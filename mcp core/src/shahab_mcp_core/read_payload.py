@@ -20,9 +20,155 @@ from . import read_binary, read_legacy
 
 TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
 TEXT = {"sparql-form","text","html","xhtml","graphql","sql","sparql"}
-FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set("rdf empty absent opaque bytes key-value json decimal json-seq ndjson sse csv tsv toml ini yaml "
+FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set(read_extensions.DOCUMENT_MEDIA) | set("rdf empty absent opaque bytes key-value json decimal json-seq ndjson sse csv tsv toml ini yaml "
                      "xml multipart cbor cbor-seq msgpack bson protobuf der ber tlv avro arrow fixed "
-                     "framed base64 base64url hex".split())
+                     "framed base16 base32 base64 base64url hex".split())
+
+
+_BASE_ENCODINGS = {"base16", "base32", "base64", "base64url", "hex"}
+
+
+def _base_options(kind, opts):
+    binary=opts.get("binary",False)
+    padding=opts.get("padding","required")
+    check(type(binary) is bool and padding in ("required","omit"))
+    return binary,padding
+
+
+def _base_wire(kind,data,padding):
+    encoded={"base16":base64.b16encode,"base32":base64.b32encode,
+             "base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,
+             "hex":lambda b:b.hex().encode()}[kind](data)
+    return encoded.rstrip(b"=") if padding=="omit" else encoded
+
+
+def _base_input(value,binary,enc,maximum=None):
+    if not binary:
+        from .read_resources import encoded_text
+        return value.encode(enc) if maximum is None else encoded_text((value,),enc,maximum)
+    # Match the existing JSON binary-value convention; never decode an
+    # unbounded input just to discover that the approved byte budget is exceeded.
+    check(type(value) is str and value.isascii())
+    if maximum is not None:
+        check(len(value)<=4*((maximum+2)//3))
+    data=base64.b64decode(value,validate=True)
+    check((maximum is None or len(data)<=maximum) and base64.b64encode(data).decode("ascii")==value)
+    return data
+
+
+def _base_encode(kind,value,opts,limit=None):
+    binary,padding=_base_options(kind,opts)
+    enc=charset(opts.get("charset","utf-8"))
+    maximum=None
+    if limit is not None:
+        if kind in ("base16","hex"):
+            maximum=limit//2
+        elif kind=="base32":
+            maximum=(limit//8)*5 if padding=="required" else limit*5//8
+        else:
+            maximum=(limit//4)*3 if padding=="required" else limit*3//4
+    data=_base_input(value,binary,enc,maximum)
+    result=_base_wire(kind,data,padding)
+    check(limit is None or len(result)<=limit)
+    return result
+
+
+def _base_decode(kind,raw,opts):
+    binary,padding=_base_options(kind,opts)
+    padded=raw
+    if padding=="omit" and kind not in ("base16","hex"):
+        check(b"=" not in raw)
+        width=8 if kind=="base32" else 4
+        padded=raw+b"="*((-len(raw))%width)
+    if kind=="base16":
+        data=base64.b16decode(padded)
+    elif kind=="hex":
+        data=bytes.fromhex(raw.decode("ascii"))
+    elif kind=="base32":
+        data=base64.b32decode(padded)
+    else:
+        data=base64.b64decode(padded,altchars=b"-_" if kind=="base64url" else None,validate=True)
+    # Reject alternate alphabets, non-zero pad bits, extra padding and
+    # noncanonical spellings. Legacy lowercase hex remains unchanged.
+    check(_base_wire(kind,data,padding)==raw)
+    if binary:return base64.b64encode(data).decode("ascii")
+    enc=charset(opts.get("charset","utf-8"))
+    decoded=data.decode(enc)
+    check(decoded.encode(enc)==data)
+    return decoded
+
+
+def _arrow_contract(opts):
+    """Use only the existing Arrow IPC SDK and a pinned, data-only schema."""
+    import pyarrow as pa
+    form=opts.get("ipc","stream")
+    batch_rows=opts.get("batch_rows")
+    check(form in ("stream","file") and (batch_rows is None or type(batch_rows) is int and batch_rows>0))
+    check(("schema" in opts)==("schema_sha256" in opts))
+    if "schema" not in opts:
+        check(form=="stream")
+        return form,None,batch_rows
+    raw=base64.b64decode(opts["schema"],validate=True)
+    check(base64.b64encode(raw).decode("ascii")==opts["schema"] and
+          hashlib.sha256(raw).hexdigest()==opts["schema_sha256"])
+    with pa.BufferReader(raw) as source:
+        schema=pa.ipc.read_schema(source)
+        check(source.tell()==len(raw))
+    def fields(items):
+        check(len({f.name for f in items})==len(items))
+        for field in items:
+            dtype=field.type
+            # No executable extension is introduced by an IPC schema.
+            check(not isinstance(dtype,pa.ExtensionType))
+            if pa.types.is_struct(dtype):
+                fields(list(dtype))
+    fields(list(schema))
+    return form,schema,batch_rows
+
+
+def _arrow_write(value,opts,limit=None):
+    import pyarrow as pa
+    form,schema,batch_rows=_arrow_contract(opts)
+    if schema is not None:
+        check(type(value) is list and all(type(row) is dict and row.keys()==set(schema.names) for row in value))
+    table=pa.Table.from_pylist(value,schema=schema)
+    table.validate(full=True)
+    if schema is not None:
+        check(all(field.nullable or column.null_count==0 for field,column in zip(schema,table.columns)))
+    writer_factory=pa.ipc.new_file if form=="file" else pa.ipc.new_stream
+    if limit is None:
+        sink=pa.BufferOutputStream()
+        with writer_factory(sink,table.schema) as writer:
+            writer.write_table(table,max_chunksize=batch_rows)
+        return sink.getvalue().to_pybytes()
+    # Existing managed sink enforces the authorized wire/representation
+    # budget as each native IPC chunk is written, not after buffering output.
+    from .read_resources import BoundedBytes
+    sink=BoundedBytes(limit)
+    class Sink(io.RawIOBase):
+        def writable(self):return True
+        def tell(self):return len(sink)
+        def write(self,chunk):return sink.write(chunk)
+    try:
+        with pa.PythonFile(Sink(),mode="w") as output:
+            with writer_factory(output,table.schema) as writer:
+                writer.write_table(table,max_chunksize=batch_rows)
+        return sink.finish()
+    finally:sink.close()
+
+
+def _arrow_read(raw,opts):
+    import pyarrow as pa
+    form,schema,_=_arrow_contract(opts)
+    with pa.BufferReader(raw) as source:
+        reader=(pa.ipc.open_file if form=="file" else pa.ipc.open_stream)(source)
+        if schema is not None:check(reader.schema.equals(schema,check_metadata=True))
+        table=reader.read_all()
+        if schema is not None:
+            table.validate(full=True)
+            check(all(field.nullable or column.null_count==0 for field,column in zip(schema,table.columns)))
+            if form=="stream":check(source.tell()==len(raw))
+        return table.to_pylist()
 
 
 def mime_boundary(value):
@@ -129,10 +275,24 @@ def mime(spec):
         check(value is None)
         return None
     typ=media(value)
+    handler=None
     if "extension_manifest" in opts or "extension_id" in opts or "media_type" in opts:
         check(opts.get("media_type")==typ)
         handler=read_extensions.resolve(opts.get("extension_manifest"), opts.get("extension_id"), typ)
         check(handler.format_name==kind)
+    if kind in read_extensions.DOCUMENT_MEDIA:
+        read_extensions.validate_document_options(kind,opts)
+        check(value in read_extensions.document_media_types(kind))
+        check(handler is not None and handler.capabilities==frozenset({"decode"}))
+    if kind in _BASE_ENCODINGS:
+        _base_options(kind,opts)
+    if kind=="arrow" and ("ipc" in opts or "schema" in opts or "schema_sha256" in opts or "batch_rows" in opts):
+        form,schema,_=_arrow_contract(opts)
+        # Some actual Arrow exporters advertise generic binary MIME. Admit
+        # only an explicitly selected IPC variant and authenticated schema;
+        # the strict decoder must still verify the complete IPC and schema.
+        check(typ=="application/vnd.apache.arrow."+form or
+              (typ=="application/octet-stream" and "ipc" in opts and schema is not None))
     if kind=="sse":
         sse_options(opts)
     if kind in ("der","ber","tlv") and "schema" in opts:
@@ -184,8 +344,22 @@ def protobuf(opts):
     raw=base64.b64decode(opts["descriptor"],validate=True)
     check(hashlib.sha256(raw).hexdigest()==opts["sha256"])
     pool=descriptor_pool.DescriptorPool()
+    # Resolve imports strictly within the approved FileDescriptorSet, even
+    # when valid descriptors are not serialized in dependency order.
+    from graphlib import TopologicalSorter
+    files={}
     for f in descriptor_pb2.FileDescriptorSet.FromString(raw).file:
-        pool.Add(f)
+        check(bool(f.name))
+        if f.name in files:
+            check(files[f.name]==f)
+        else:
+            files[f.name]=f
+    sorter=TopologicalSorter()
+    for name,f in files.items():
+        check(set(f.dependency)<=files.keys())
+        sorter.add(name,*f.dependency)
+    for name in sorter.static_order():
+        pool.Add(files[name])
     return message_factory.GetMessageClass(pool.FindMessageTypeByName(opts["message"]))
 
 
@@ -410,11 +584,8 @@ def pack_bounded(kind,value,opts,limit):
         while n and value[n-1]==pad:
             n-=1
         check(n*6//8<=limit)
-    if kind in ("base64","base64url","hex"):
-        data=encoded_text((value,),enc,limit//2 if kind=="hex" else (limit//4)*3)
-        raw={"base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,"hex":lambda b:b.hex().encode()}[kind](data)
-        check(len(raw)<=limit)
-        return raw
+    if kind in _BASE_ENCODINGS:
+        return _base_encode(kind,value,opts,limit)
     if kind in ("ndjson","json-seq","sse"):
         prefix={"ndjson":"","json-seq":"\x1e","sse":"data: "}[kind]
         def parts():
@@ -471,6 +642,8 @@ def pack_bounded(kind,value,opts,limit):
         return sink.finish()
     if kind=="multipart":
         return form_parts(value,opts,limit) if opts.get("form_data") else multipart(value,opts,limit)
+    if kind=="arrow":
+        return _arrow_write(value,opts,limit)
     raw=pack(kind,value,opts)
     check(len(raw)<=limit)
     return raw
@@ -559,9 +732,8 @@ def pack(kind,value,opts):
     if kind=="fixed":
         fmt=fixed_format(opts)
         return b"".join(fmt.pack(*v) for v in value)
-    if kind in ("base64","base64url","hex"):
-        data=value.encode(enc)
-        return {"base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,"hex":lambda b:b.hex().encode()}[kind](data)
+    if kind in _BASE_ENCODINGS:
+        return _base_encode(kind,value,opts)
     if kind in ("cbor","cbor-seq"):
         import cbor2
         check(kind != "cbor-seq" or isinstance(value, list))
@@ -591,12 +763,7 @@ def pack(kind,value,opts):
         fastavro.schemaless_writer(buf,opts["schema"],value,strict=True)
         return buf.getvalue()
     if kind=="arrow":
-        import pyarrow as pa
-        buf=pa.BufferOutputStream()
-        table=pa.Table.from_pylist(value)
-        with pa.ipc.new_stream(buf,table.schema) as writer:
-            writer.write_table(table)
-        return buf.getvalue().to_pybytes()
+        return _arrow_write(value,opts)
     raise ValueError("unapproved_payload")
 
 
@@ -604,6 +771,8 @@ def unpack(kind,raw,opts,protocol=None):
     extended=read_extensions.dispatch("decode",kind,raw,opts)
     if read_extensions.is_selected(extended):
         return extended
+    if kind in read_extensions.DOCUMENT_MEDIA:
+        raise ValueError("unapproved_document_consumer")
     if kind in read_legacy.MEDIA:
         return read_legacy.decode(kind, raw, opts)
     if kind in read_binary.FORMATS:
@@ -680,12 +849,8 @@ def unpack(kind,raw,opts,protocol=None):
         return frame_rows(cfg,out,"response")
     if kind=="fixed":
         return list(map(list,fixed_format(opts).iter_unpack(raw)))
-    if kind in ("base64","base64url","hex"):
-        data=bytes.fromhex(raw.decode()) if kind=="hex" else base64.b64decode(
-            raw,altchars=b"-_" if kind=="base64url" else None,validate=True)
-        decoded=data.decode(enc)
-        check(pack(kind,decoded,opts)==raw)
-        return decoded
+    if kind in _BASE_ENCODINGS:
+        return _base_decode(kind,raw,opts)
     if kind in ("cbor","cbor-seq"):
         import cbor2
         data=io.BytesIO(raw)
@@ -730,9 +895,7 @@ def unpack(kind,raw,opts,protocol=None):
         check(not buf.read())
         return obj
     if kind=="arrow":
-        import pyarrow as pa
-        with pa.ipc.open_stream(raw) as reader:
-            return reader.read_all().to_pylist()
+        return _arrow_read(raw,opts)
     raise ValueError("unapproved_payload")
 
 

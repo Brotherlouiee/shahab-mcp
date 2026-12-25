@@ -101,6 +101,12 @@ def validate(policy, plan, profile, plan_path, profile_path):
             require(("steps" in r) == (p["version"] in (3, 4)))
             require(("resources" in r) == (p["version"] == 4))
             validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+            if p["version"] in (3,4):
+                from shahab_mcp_core.read_plan import document_get
+                if document_get(r) and r["operation"]=="read_document":
+                    from shahab_mcp_core.parsers import entity_id
+                    require(r["filters"]["document_id"]==entity_id(profile.bank_id,"document",r["steps"][-1]["url"]),
+                            "document identity does not match approved destination")
             if p["version"] in (3, 4):
                 from shahab_mcp_core.read_plan import count
                 require(count(r) <= p["requests"])
@@ -222,6 +228,9 @@ class Host:
         folder = tempfile.TemporaryDirectory(prefix="mcp-host-")
         path = Path(folder.name)
         owner=uuid4().hex
+        # The private worker channel inherits this Host's existing approved
+        # deadline. It is not a new grant, independent timeout or resource cap.
+        publish(path/"host.deadline.json", {"until": self.end}, self.end)
         if self.resource_runtime is not None:
             self.resource_runtime.prepare(owner,path)
         thread = threading.Thread(target=self.serve, args=(path, owner,), daemon=True)
@@ -273,17 +282,21 @@ class Host:
                 if not request.exists():
                     continue
                 message = json.loads(mailbox_io(request.read_bytes, self.end))
-                mailbox_io(request.unlink, message["until"])
+                require(number(message["until"]) and message["until"] <= self.end, "invalid channel deadline")
+                until = min(message["until"], time.monotonic() + self.remaining())
+                require(time.monotonic() < until, "channel expired")
+                mailbox_io(request.unlink, until)
                 seq += 1
-                require(message["seq"] == seq and time.monotonic() < message["until"])
+                require(message["seq"] == seq and time.monotonic() < until)
                 with self.lock:
                     require(not self.stopped.is_set())
                     require(all(digest(f) == pin for f,pin in self.pins.items()), "input changed")
-                    require(self.remaining() > 0)
+                    require(self.remaining() > 0 and time.monotonic() < until, "channel expired")
                     value = self.handle(owner, message["method"], message["args"])
                     self.log(message["method"] if value else "denied", action=message["method"],
                              worker=owner, sequence=seq)
-                    publish(path/"response.json", dict(seq=seq, value=value), message["until"])
+                    require(self.remaining() > 0 and time.monotonic() < until, "channel expired")
+                    publish(path/"response.json", dict(seq=seq, value=value), until)
         except Exception as e:
             self.failure = type(e).__name__
             self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None),
@@ -362,6 +375,9 @@ class Host:
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
                                              until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
+                    from shahab_mcp_core.read_paging import get_page_enabled
+                    if get_page_enabled(r):
+                        self.flows[owner].update(get_page_start=r["paging"]["start"],get_prior_pages=0)
                     if admission is not None:self.flows[owner]["resource_dispatches"]=[]
                     key=(p["bank_id"],session,r["operation"],r["contract"],hashlib.sha256(
                         json.dumps(r["filters"],sort_keys=True,separators=(",",":")).encode()).hexdigest())
@@ -380,6 +396,11 @@ class Host:
                                 "run":p["run_id"],"previous_run":payload.get("run"),
                                 "checkpoint":envelope}
                             self.flows[owner]["parent"]=payload.get("parent")
+                            if get_page_enabled(r):
+                                from shahab_mcp_core.read_paging import validate_get_checkpoint
+                                try:validate_get_checkpoint(r,payload)
+                                except (ValueError,TypeError,KeyError):return False
+                                self.flows[owner].update(get_page_start=payload["page"],get_prior_pages=payload["committed_pages"])
                             self.resume_intents.remove(key)
                     return result
             return False
@@ -414,6 +435,13 @@ class Host:
             if (payload.get("context")!=checkpoint_context(bank_id=p["bank_id"],session_id=a["session_id"],rule=rule)
                     or payload.get("rule_sha256")!=digest(rule)):
                 return False
+            from shahab_mcp_core.read_paging import get_page_enabled,validate_get_checkpoint
+            if get_page_enabled(rule):
+                try:validate_get_checkpoint(rule,payload)
+                except (ValueError,TypeError,KeyError):return False
+                settled_pages=max(0,state["index"]-len(rule["steps"])+1)
+                if payload["committed_pages"]!=state["get_prior_pages"]+settled_pages:
+                    return False
             self.read_checkpoints[key]=envelope
             return True
         if method == "close_flow":
@@ -463,6 +491,7 @@ class Host:
         v3 = p["version"] in (3, 4)
         destination=None
         dynamic=False
+        get_query=False
         if v3:
             from shahab_mcp_core.read_plan import count, at, metadata
             if i >= count(rule):
@@ -487,6 +516,12 @@ class Host:
                     destination=state.get("resolved_destination")
                     if destination is None:
                         return False
+            from shahab_mcp_core.read_paging import get_page_enabled,get_page_url
+            get_query=get_page_enabled(rule) and i>=len(rule["steps"])-1
+            if get_query:
+                try:
+                    destination=get_page_url(rule,state["get_page_start"]+i-len(rule["steps"])+1)
+                except (ValueError,TypeError,KeyError):return False
             step = at(rule, i, destination)
             for b in step["bindings"]:
                 if time.time() >= state["times"][b["from"]] + b["ttl"]:
@@ -540,12 +575,26 @@ class Host:
             if expected is not None and (len(expected) != a["size"] or
                     hashlib.sha256(expected).hexdigest() != a["body_hash"]):
                 return False
-            protected = {k:hashlib.sha256(v.encode()).hexdigest() for k,v in extra.items()}
+            protected = {k:authorization.header_commitment(v) for k,v in extra.items()}
             if v3:
                 if "provider" in step:
                     from shahab_mcp_core.authorization import provider_headers
                     for key in provider_headers(step["provider"]):
                         protected[key]=a["headers"].get(key)
+                    if isinstance(step["provider"],dict) and step["provider"].get("kind")=="Message-Signature":
+                        from shahab_mcp_core.read_signing import content_digest
+                        algorithms=step["provider"]["digest_algorithms"]
+                        if expected is not None:
+                            digest=content_digest(expected,algorithms)
+                        elif algorithms==["sha-256"]:
+                            import base64
+                            digest="sha-256=:"+base64.b64encode(bytes.fromhex(a["body_hash"])).decode()+":"
+                        else:
+                            digest=None
+                        # Static content checked independently by Host;
+                        # dynamic content checked again at actual transport.
+                        if digest is not None and protected["Content-Digest"]!=hashlib.sha256(digest.encode()).hexdigest():
+                            return False
                 for binding in step["bindings"]:
                     if binding["to"] == "header":
                         name = binding["name"]
@@ -564,9 +613,9 @@ class Host:
                 return False
             grant = uuid4().hex
             state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"])
-            if dynamic:
+            if dynamic or get_query:
                 state["resolved_destination"]=destination
-                state.setdefault("destinations",set()).add(destination)
+                if dynamic:state.setdefault("destinations",set()).add(destination)
             return grant
         if (method != "reserve" or state["phase"] != "held"
                 or set(a) != set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds grant identity".split())
@@ -729,6 +778,10 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
 
     def __init__(self, path):
         self.path = Path(path)
+        grant = json.loads((self.path/"host.deadline.json").read_text(encoding="utf-8"))
+        require(set(grant)=={"until"} and number(grant["until"])
+                and time.monotonic()<grant["until"], "invalid or expired channel deadline")
+        self.deadline = grant["until"]
         self.read_cancel_event = threading.Event()
         self.seq = 0
         self.lock = threading.Lock()
@@ -739,10 +792,11 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
             require(not self.failed, "host channel closed")
             self.failed = True
             self.seq += 1
-            end = time.monotonic()+3
+            end = self.deadline
+            require(time.monotonic() < end, "channel expired")
             publish(self.path/"request.json", dict(seq=self.seq, until=end, method=action, args=args), end)
             reply = self.path/"response.json"
-            while time.monotonic() < end:
+            while time.monotonic() < end and self.path.is_dir():
                 if reply.exists():
                     result = json.loads(mailbox_io(reply.read_bytes, end))
                     mailbox_io(reply.unlink, end)

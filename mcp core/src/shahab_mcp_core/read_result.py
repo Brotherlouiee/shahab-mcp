@@ -143,6 +143,7 @@ def document(result, profile=None):
         raw = _document_text(result)
         dom = BeautifulSoup(raw, "html.parser")
         dom._read_exact = raw
+        dom._read_origin = getattr(result,"final_url",None)
         return dom
     if mime == "text/plain":
         return _document_text(result).strip()
@@ -176,6 +177,10 @@ def validate_profile(profile, mime, caps=None):
         validate_schema(schema,caps["depth"])
         public=set(schema["properties"])
     options = set()
+    if "cardinality" in profile:
+        if mime!="application/json" or not caps or profile.get("version")!=1 or "schema" not in profile or profile["cardinality"]!="one":
+            raise ValueError("invalid_cardinality")
+        options.add("cardinality")
     if caps and "unique" in profile:
         options.add("unique")
         keys = profile["unique"]
@@ -220,6 +225,10 @@ def project(doc, profile, mime, caps=None):
     rows = []
     if mime == "application/json":
         rows = locate(doc, path)
+        if profile.get("cardinality")=="one":
+            if type(rows) is not dict:
+                return "error", []
+            rows=[rows]
     elif mime == "text/plain":
         rows = [{"text": doc}] if doc else []
     elif mime == "text/html":

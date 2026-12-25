@@ -9,10 +9,10 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 import httpx
 
-from .authorization import wire_digest
+from .authorization import wire_digest, header_commitment
 from .read_codec import encode_read
 from .read_result import extract_result
-from .source import SourceClient, SourceError
+from .source import SourceClient, SourceError, TRANSPORT_ERROR_KINDS
 from .models import response
 
 MEDIA = {"application/json", "text/html", "text/xml", "application/xml",
@@ -105,7 +105,7 @@ def step_spec(rule, index, destination=None):
     if "steps" in rule:
         from .read_plan import at
         step = at(rule, index, destination)
-        return step["method"], step["url"], step["accept"]+(";q="+step["quality"] if "quality" in step else "")
+        return step["method"], step["url"], step.get("accept_ranges",step["accept"]+(";q="+step["quality"] if "quality" in step else ""))
     if index == 0 and rule["form"]:
         return "GET", rule["form"], "text/html"
     return "POST", rule["url"], rule["accept"]
@@ -119,6 +119,10 @@ def scope_for(bank, session, run, rule, index, parent, destination=None):
         if "resources" in rule:
             step = at(rule,index,destination)
             options={key:step[key] for key in ("wire","on_status","provider","precondition") if key in step}
+            if "connect_rpc" in step:
+                options["connect_rpc"]=step["connect_rpc"]
+            if "accept_ranges" in step:
+                options["expected_response_type"]=step["accept"]
             if destination is not None:
                 options["destination_v1"] = step["url"]
             if step.get("public_headers"):
@@ -181,6 +185,7 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
                           monotonic_clock=client._monotonic, budget_authority=provider)
     managed_token=None
     flow_outcome="failed"
+    primary_failure=None
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
         resume_checkpoint=opened.get("read_resume_v1")
@@ -245,6 +250,9 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
                       delivery_mode=opened.get("read_delivery_v1") is True)
         flow_outcome=result.status
         return result
+    except SourceError as exc:
+        primary_failure=exc
+        raise
     finally:
         if scoped._client is not None:
             scoped._client.cookies.clear()
@@ -256,7 +264,20 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
                 if managed_token is not None:r2.deactivate(managed_token)
         evidence={} if r2 is None else {"resource_receipt_v1":r2.receipt(run,contract,outcome=flow_outcome)}
         if not provider.close_flow(session_id=session, contract=contract,**evidence):
-            raise SourceError("request_budget_authority_error")
+            # Keep the terminal fail-closed authority outcome. Preserve the
+            # original classified failure separately so that a transport or
+            # protocol error is not mistaken for a request-budget denial.
+            failure=SourceError("request_budget_authority_error")
+            failure.diagnostic={"flow_close_denied":True}
+            if primary_failure is not None:
+                failure.status_code=primary_failure.status_code
+                failure.network_attempts=primary_failure.network_attempts
+                failure.response_body_bytes=primary_failure.response_body_bytes
+                failure.diagnostic["primary_error_code"]=primary_failure.code
+                kind=getattr(primary_failure,"diagnostic",{}).get("transport_kind")
+                if kind in TRANSPORT_ERROR_KINDS:
+                    failure.diagnostic["transport_kind"]=kind
+            raise failure from None
 
 
 def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resume_checkpoint=None, rebuild_steps=None, delivery_mode=False):
@@ -278,6 +299,9 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resu
                                   response_body_bytes=exc.response_body_bytes)
             detail.update(control=exc.code, http_status=exc.status_code,
                           response_bytes=exc.response_body_bytes or None)
+            kind=getattr(exc,"diagnostic",{}).get("transport_kind")
+            if kind in TRANSPORT_ERROR_KINDS:
+                detail["transport_kind"]=kind
         except ControlFailure as exc:
             detail.update(control=exc.control, field=exc.field)
             failure = SourceError("invalid_read_flow")
@@ -338,7 +362,7 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resu
     return response(status, {"items": rows}, sources=sources, freshness="live")
 
 
-def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, stream_consumer=None, destination=None):
+def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, stream_consumer=None, destination=None, signature_commitment=None):
     bank = client.profile.profile
     method, url, accept = step_spec(rule, index, destination)
     if "steps" in rule:
@@ -348,7 +372,7 @@ def dispatch(client, session, run, rule, index, parent, body, mime, extra, expir
         step={}
     scope = scope_for(bank.bank_id, session, run, rule, index, parent, destination)
     body_hash = sha256(body or b"").hexdigest()
-    protected = {k:sha256(v.encode()).hexdigest() for k,v in extra.items()}
+    protected = {k:header_commitment(v) for k,v in extra.items()}
     identity = wire_digest(method, url, mime, accept, body_hash, protected, scope)
     grant = client.budget_authority.bind_step(scope=scope, body_hash=body_hash,
         size=len(body or b""), mime=mime, headers=protected, identity=identity)
@@ -360,5 +384,6 @@ def dispatch(client, session, run, rule, index, parent, body, mime, extra, expir
         if decoder and decoder["format"] in ("sse","json-seq","ndjson","multipart","cbor-seq"):
             streaming["stream_sink"]=(decoder,rule["resources"]["records"],stream_output,
                                  stream_consumer,(step.get("codec") or {}).get("protocol"))
+    if signature_commitment is not None:streaming["signature_commitment"]=signature_commitment
     return client._send_read(url, rule["operation"], method, body, mime, accept,
         extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope, **streaming)

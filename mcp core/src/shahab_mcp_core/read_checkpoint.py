@@ -118,6 +118,8 @@ def make(*, bank_id, session_id, run, rule, page, seen_pages, rows, sources,
     if delivery is not None:
         check_delivery(delivery, rows)
         payload["delivery_v1"] = delivery
+    from .read_paging import validate_get_checkpoint
+    validate_get_checkpoint(rule,payload)
     if rebuild is not None:
         check(set(rebuild) == {"steps", "public_state_sha256"})
         rebuild_plan(rule, rebuild["steps"])
@@ -199,6 +201,8 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
         check("rebuild_v1" not in payload and "rebuild_steps" not in grant)
     if not initial:check(isinstance(payload["parent"],str) and re.fullmatch(r"[0-9a-f]{64}",payload["parent"]))
     check(payload["seen_pages"] and payload["page"]==payload["seen_pages"][-1])
+    from .read_paging import validate_get_checkpoint
+    validate_get_checkpoint(rule,payload)
     if "delivery_v1" in payload:
         delivery=payload["delivery_v1"]
         check_delivery(delivery,payload["rows"])

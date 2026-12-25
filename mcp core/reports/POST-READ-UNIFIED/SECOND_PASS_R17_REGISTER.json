@@ -26213,5 +26213,2239 @@
   },
   "report": "mcp core/reports/POST-READ-UNIFIED/P15_EXECUTION_RECORD.md",
   "no_acceptance_promotion": true
-}
+},
+  "p17": {
+    "status": "PARTIAL_READY_FOR_OWNER_REVIEW",
+    "base_commit": "1912445289cef2b6785fc87f44a7abcc6a758744",
+    "branch": "mission/p17-functional-gaps",
+    "pull_request": 39,
+    "scope": "P17 v1.1 only; no PR29 merge, P16 gate reopen, P18-P21/T22, production, tunnel or skill changes.",
+    "official_criteria": {
+      "A03.1": "e93eae246a485c38033067a40ae7fea2ef34e62bfe2cec7c3894861bf55d79d3",
+      "A03.2": "e2e09a2cf34d8e8d1665a7c90a9c96b6674163a6e5abb88f2a4737e441d5798d",
+      "B01.2": "e4f5bed056c734c5d948ba672f044b676b1dd001b05faf904a91d0bca3967364",
+      "B07.4": "30a85f26322e049b6aaf7d348c8143dd6758f020fd887ecb89cb617bfe8d6732",
+      "B07.10": "522bac4a8e5d753acaa4640dec9918a0aa2d8a296af20bd1d56c20600fc51305",
+      "B07.13": "d890b8ebc5f8750dc5ba27a82443573763be3a9b517c4a4a8060287498b03b10",
+      "B08.1": "514400b864ef14867add3f5261fc9364bc9d876d97962ea7315d08adc68511df",
+      "B08.2": "31c51f634668c1868889691be808b9d585a922438bb5c8401dc6d2eedd6bedcc",
+      "B08.3": "5e9f4e52ad3a76eb5137ac53377b2ae0a30d2f3c913f0d42318f3894ff1c29a0",
+      "C04.3": "e4cbaf0e7ff86b9b63c0eca6ca64aa3e5c66ada0773d21fdadb7d9713ac3f2cd",
+      "D02.3": "078aec0dabb112035211207b6e7b44f7474bcf0d21395f81aa1712c3af1aacc8",
+      "E04.3": "a6aa91ff4a047b89242f1e2a6d86a252a64be03257cfd35617490426fbe91d0f",
+      "F01.1": "a722750da39fc1a88c590afda32b333c6def1e92302f8b567e2997569d2bf977",
+      "F02.1": "3ab150fe64f346048b3893aaf098493d48d939df254ad94092211600fb4e8784",
+      "U07": null
+    },
+    "crosswalk": {
+      "A03.1": {
+        "status": "PARTIAL",
+        "commit": "aca0563",
+        "controlled": "27/27 targeted; actual peer custom typed names, list and language/charset",
+        "online": "2x HTTP200, 1726 bytes",
+        "residual": "Distinct repeated physical non-combinable fields and header-specific fixed caps require reviewed multimap / wire-digest and budget contract; no allowlist expansion."
+      },
+      "A03.2": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "aca0563",
+        "controlled": "27/27; explicit q=0 specificity, exact selected representation",
+        "online": "2x HTTP200; exact ranked Accept and params",
+        "residual": "No global acceptance or alternate unapproved decoder."
+      },
+      "B01.2": {
+        "status": "PARTIAL",
+        "commit": "145d24c",
+        "controlled": "P13 exact outbound; TLS document hash and byte settlement 26/26",
+        "online": "PDF/XLSX GET HTTP200, hashes and extracted contents",
+        "residual": "Approved POST binary consumer binding not established; no arbitrary raw exposure."
+      },
+      "B07.4": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "d5fbe2d",
+        "controlled": "32/32; independent protobuf SDK vectors and dependency order",
+        "online": "2x HTTP200/1280 bytes exact golden wire digest",
+        "residual": "Pinned schema and no external import; native final gates below."
+      },
+      "B07.10": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "67b0b08",
+        "controlled": "19/19 + 4/4; independent Arrow file and stream schema/batches",
+        "online": "2x HTTP200/3668 bytes exact candidate wire and SDK fields",
+        "residual": "Existing native OS and bounded writer retained."
+      },
+      "B07.13": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "02e211f",
+        "controlled": "33/33; independent RFC4648 and non-UTF8 vectors, secret denial",
+        "online": "2x HTTP200/1720 bytes",
+        "residual": "Legacy text and canonical padding retained."
+      },
+      "B08.1": {
+        "status": "PARTIAL",
+        "commit": "145d24c",
+        "controlled": "26/26; PDF existing parser actual TLS exact text",
+        "online": "W3C HTTP200/13264 bytes exact text",
+        "residual": "Existing GET path proven; approved POST binding absent."
+      },
+      "B08.2": {
+        "status": "PARTIAL",
+        "commit": "145d24c",
+        "controlled": "26/26; XLSX existing parser exact typed cells/null",
+        "online": "Microsoft HTTP200/83418 bytes exact sheet/header",
+        "residual": "Existing XLSX GET proven, DOCX/POST consumer not approved."
+      },
+      "B08.3": {
+        "status": "BLOCKED",
+        "commit": "145d24c",
+        "controlled": "Existing parser inventory: no approved image-content consumer",
+        "online": "No compatible approved image consumer",
+        "residual": "New image/OCR engine or dependency explicitly excluded."
+      },
+      "C04.3": {
+        "status": "PARTIAL",
+        "commit": "1f9ecd1",
+        "controlled": "19/19; real TLS unary JSON/Protobuf and finite compressed streaming/terminal errors",
+        "online": "BLOCKED: public demo HTTP403, settled; origin of refusal unknown",
+        "residual": "Live compatible source/witness required."
+      },
+      "D02.3": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "f5f9627",
+        "controlled": "31/31; wire excludes internal filter, empty selected page progresses; PostgreSQL 2/2",
+        "online": "3x HTTP200/2424 bytes, exact Pilot result",
+        "residual": "P16 positive L07/L08/T12 untouched."
+      },
+      "E04.3": {
+        "status": "PARTIAL",
+        "commit": "44eb751",
+        "controlled": "3/3 actual TLS signer, method/URL/header/body HMAC, signature components",
+        "online": "BLOCKED: no approved scoped live signer",
+        "residual": "RFC9421 Content-Digest provider extension requires authorization."
+      },
+      "F01.1": {
+        "status": "PARTIAL",
+        "commit": "aca0563,e1bddaf",
+        "controlled": "37/37; final 11/11; vendor+json and BOM, exact MIME mismatch denial",
+        "online": "HTTP200 public negotiated MIME and nested data; GET PDF/XLSX",
+        "residual": "Independent all-family MIME consumer differential remains P18."
+      },
+      "F02.1": {
+        "status": "PARTIAL",
+        "commit": "e1bddaf",
+        "controlled": "37/37 + 11/11; explicit nested wildcard and anchor/title, encoded-secret rejection",
+        "online": "HTTP200/1267 bytes, exact nested result",
+        "residual": "Remaining wider XML/external attribute aggregation contract / P10 not merged; independent SDK coverage."
+      },
+      "U07": {
+        "status": "PARTIAL",
+        "commit": "f5f9627,e1bddaf",
+        "controlled": "31/31, PG 2/2; 37/37 + 11/11 exact typed projection and paging",
+        "online": "GraphQL 3x HTTP200/2424 bytes; public echo 200/1267",
+        "residual": "Full independent SDK/combination and mutation oracle remains P18. No reopen P16."
+      }
+    },
+    "family_dispositions": {
+      "R01": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R02": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R03": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R04": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R05": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R06": {
+        "linked_p17_ids": [
+          "F01.1"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R07": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R08": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R09": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R10": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R11": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R12": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R13": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R14": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R15": {
+        "linked_p17_ids": [],
+        "disposition": "P10_PR29_OPEN_NOT_MERGED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R16": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R17": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P11_P16_PRIOR_SCOPE_PRESERVED_P17_RELATED_REGRESSION_ONLY",
+        "prior_status": "P11_SCOPED_SOURCE_AND_INSTALLED_EVIDENCE_COMPLETE; INDEPENDENT_L3_PENDING"
+      },
+      "R18": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R19": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R20": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R21": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R22": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R23": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R24": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R25": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R26": {
+        "linked_p17_ids": [
+          "F02.1",
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R27": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R28": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P11_P16_PRIOR_SCOPE_PRESERVED_P17_RELATED_REGRESSION_ONLY",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R29": {
+        "linked_p17_ids": [
+          "A03.1",
+          "A03.2"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R30": {
+        "linked_p17_ids": [
+          "B07.4"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R31": {
+        "linked_p17_ids": [
+          "F02.1",
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R32": {
+        "linked_p17_ids": [],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R33": {
+        "linked_p17_ids": [
+          "F01.1"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R34": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R35": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R36": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      }
+    },
+    "verification": {
+      "tested_commit": "911d67439625421e0ed7c78b05b5080b1b917e46",
+      "source_tree": "cfe1adb3f42f13ed8e9818f6894240b731500ba7",
+      "candidate_tests_tree": "567cf45f1bf2f9f1e5b8881f6f6cf5140d3749f1",
+      "prior_tests_tree": "39d37c53e8fe2a7e78cf252b047739a8f08efde7",
+      "run_id": 51673854616,
+      "initial_failed_run": 51673349320,
+      "initial_failure": "Both lanes 224 test executions including two harness errors; missing locked Node GraphQL oracle and root import path; no source/test change",
+      "linux": {
+        "job": 159732541480,
+        "passed": 234,
+        "source": 230,
+        "native": 4,
+        "artifact_id": 17803966559,
+        "artifact_zip_sha256": "6ac50173a66464cdb469ab1b983cdeb89d4a0c2e79929713b5d9673e1355957c"
+      },
+      "windows": {
+        "job": 159732541075,
+        "passed": 234,
+        "source": 230,
+        "native": 4,
+        "artifact_id": 17804540320,
+        "artifact_zip_sha256": "3d55a777f339a573dc2310a9d6a23b586977585e4110a4133fb2a75194f64154"
+      },
+      "postgresql": "2/2 Windows isolated P17/P16 targeted witness prior slice; final cross-platform matrix did not reopen P16 DB suite."
+    },
+    "acceptance": {
+      "AC01": "PASS: exact merged baseline, PR22 only",
+      "AC02": "PASS: all 15 historical criteria dispositioned",
+      "AC03": "PASS: all 36 family cross-references; prior states retained",
+      "AC04": "PARTIAL: demonstrated separable defects corrected; approved POST-document/image consumer, header multimap and signer contract decisions remain",
+      "AC05": "PASS: reused native codecs, Host, parsers, paging and existing controls",
+      "AC06": "PARTIAL: q=0, wildcard and known bounds corrected; header-specific caps require reviewed resource/wire contract",
+      "AC07": "PASS_WITHIN_SCOPE: local reference Host, negative and native gate tests, no policy or authority expansion",
+      "AC08": "PASS_WITHIN_SCOPE: both native test lanes 4/4 plus managed and policy regressions; no full recertification of every native codec",
+      "AC09": "PASS: fixed source independent controlled tests 230/230 on each OS",
+      "AC10": "PASS_WITH_LIMITATIONS: compatible L1 sources exercised; C04.3 HTTP403, E04.3 no signer, B08.3 no approved consumer",
+      "AC11": "PASS: live evidence separated from controlled and historical",
+      "AC12": "PASS: final same-head targeted regression source 230 and native 4 on each OS",
+      "AC13": "PASS: verified fixed source and tests on Windows and Linux; no deployed wheel or production claim",
+      "AC14": "PASS: limitations and dependencies stated",
+      "AC15": "PASS: 168 rows, 165 required + 3 N/A, official criterion hashes unchanged",
+      "AC16": "PASS: PR39 only, source/toolbox tests/CI/report; no product/backend/tunnel/phase1/skill changes",
+      "AC17": "PASS: commits, exact trees, artifact IDs and raw logs mapped; live separate",
+      "AC18": "PASS: this report and register updated; no global acceptance promotion"
+    },
+    "no_acceptance_promotion": true,
+    "report": "mcp core/reports/POST-READ-UNIFIED/P17_EXECUTION_RECORD.md",
+    "v1_2": {
+      "status": "OPEN_PENDING_REAL_L1_EVIDENCE_AND_OWNER_REVIEW",
+      "baseline": "8568ada",
+      "tested_commit": "e6eb5815b2670570b642e76e40233e1324748f1e",
+      "source_tree": "d3c0b0b1d6d446b6ca1067ced54332d509cc12cc",
+      "candidate_tests_tree": "da7d3e4a1f407010c7f6e817dfe784bf40138f3f",
+      "scripts_tree": "fa5ed33ae25e60dfe357b8c2d83cdfe288fc9902",
+      "owner_decision": "2026-12-25: final functional acceptance requires real service/data/natural execution; diagnostic peers, echo, mocks, CI, previously scoped PASS not final. No added test-only permission, limits or product change. Existing Host policy and P08 controls retained.",
+      "criterion_dispositions": {
+        "A03.1": {
+          "initial": "PARTIAL",
+          "current": "OPEN_REAL_WITNESS",
+          "implementation": "cf59a01",
+          "evidence": "35/35 integrated diagnostics; independent HTTPX/curl repeated physical lines, exact order/digest and empty field; no real service verified physical non-combinable fields.",
+          "destination": "P17 real service witness"
+        },
+        "A03.2": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_REAL_NEGOTIATION_WITNESS",
+          "implementation": "aca0563 (historical); current real XLSX MIME exact",
+          "evidence": "LDP actual MIME selection and rejection diagnostics; real q/representation negotiation not yet witnessed.",
+          "destination": "P17 real negotiation"
+        },
+        "B01.2": {
+          "initial": "PARTIAL",
+          "current": "PARTIAL_REAL_XLSX",
+          "implementation": "c1f6d03,421a92a",
+          "evidence": "Actual native Runner XLSX POST 200/5369 bytes/12 cells, settled and reconciled; PDF path controlled only.",
+          "destination": "P17 real PDF"
+        },
+        "B07.4": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_REAL_WITNESS",
+          "implementation": "historical protobuf codec",
+          "evidence": "Real Buf JSON and Protobuf public RPC rejected HTTP403 in reference Host, not a confirmed codec defect.",
+          "destination": "P17 compatible real protobuf service"
+        },
+        "B07.10": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_REAL_WITNESS",
+          "implementation": "historical Arrow File/Stream",
+          "evidence": "Public ClickPy endpoint TLS EOF; alternate ClickHouse discovery did not run (authorization changed before reviewer could apply). No dispatch or source result claimed.",
+          "destination": "P17 compatible natural Arrow service"
+        },
+        "B07.13": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_REAL_WITNESS",
+          "implementation": "historical RFC4648 encodings",
+          "evidence": "Independent codec and TLS diagnostic tests; no genuine read-only POST Base16/32/64/URL source matching contract.",
+          "destination": "P17 compatible real source"
+        },
+        "B08.1": {
+          "initial": "PARTIAL",
+          "current": "OPEN_REAL_POST_PDF",
+          "implementation": "c1f6d03",
+          "evidence": "PDF parser and native POST diagnostic complete; real W3C PDF GET diagnostic, actual DEFRA PDF POST HTTP500. No valid live POST PDF.",
+          "destination": "P17 natural PDF source"
+        },
+        "B08.2": {
+          "initial": "PARTIAL",
+          "current": "PARTIAL_REAL_XLSX_DOCX_OPEN",
+          "implementation": "c1f6d03,421a92a,9870796",
+          "evidence": "AC06 live XLSX passed with official independent reference values; DOCX real files diagnostic parsing and native POST control only, no compatible actual DOCX POST.",
+          "destination": "P17 natural DOCX source and required GET contract review"
+        },
+        "B08.3": {
+          "initial": "BLOCKED",
+          "current": "OPEN_REAL_IMAGE_ROUTE",
+          "implementation": "9870796",
+          "evidence": "PNG/JPEG native POST diagnostics and real NOAA file parsing/size/hash/dimensions; actual DEFRA PNG endpoint empty, WMS GET only. No natural POST image witness.",
+          "destination": "P17 real compatible image source"
+        },
+        "C04.3": {
+          "initial": "PARTIAL",
+          "current": "BLOCKED_COMPATIBLE_REAL_CONNECT",
+          "implementation": "existing Connect unary/stream",
+          "evidence": "Buf real endpoints 403 for JSON/Protobuf, 1 dispatch each/settlement; origin of denial unknown. No bypass or new Connect implementation.",
+          "destination": "P17 actual approved compatible service"
+        },
+        "D02.3": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_LATEST_REAL_CONTINUATION",
+          "implementation": "historical f5f9627",
+          "evidence": "Historical real Rick and Morty catalog GraphQL; controlled exact internal selection plus PostgreSQL fresh-session recovery. Not current candidate natural final witness.",
+          "destination": "P17 current real source; P18 combination"
+        },
+        "E04.3": {
+          "initial": "PARTIAL",
+          "current": "BLOCKED_REAL_SIGNER",
+          "implementation": "2d5e833",
+          "evidence": "16/16 independent controlled RFC9530/9421, HMAC/Ed25519 + exact content/body. Existing Runner refuses unprovisioned provider; no approved actual signer credential/service.",
+          "destination": "P17 actual existing trusted provider and service; no new security service"
+        },
+        "F01.1": {
+          "initial": "PARTIAL",
+          "current": "PARTIAL_REAL_XLSX_MIME",
+          "implementation": "c1f6d03,9870796 and existing MIME dispatch",
+          "evidence": "Real exact spreadsheet MIME and independent typed values, controlled all existing targeted formats; broader combination/other actual sources open.",
+          "destination": "P17 direct real sources; P18 combination"
+        },
+        "F02.1": {
+          "initial": "PARTIAL",
+          "current": "PARTIAL_REAL_TYPED_XLSX",
+          "implementation": "existing projection, c1f6d03,9870796",
+          "evidence": "Actual typed cell projection 12/12, native test regressions; real nested DEFRA JSON direct diagnostic only. Wider XML/Schema depends P10 and P18.",
+          "destination": "P17 direct necessary defects; P10/PR29, P18"
+        },
+        "U07": {
+          "initial": "PARTIAL",
+          "current": "OPEN_REAL_COMPOSED_WITNESS",
+          "implementation": "existing paging/projection, P17 target regression",
+          "evidence": "Targeted composition green, historical durable recovery; exact real XLSX only single read not proof of paging combinations.",
+          "destination": "P18 matrix; P16 L07/L08/T12 untouched"
+        }
+      },
+      "verification": {
+        "ci_run": 51774089502,
+        "windows": {
+          "job": 160058152433,
+          "source": 254,
+          "native": 11,
+          "installed_runner": 7,
+          "total": 272,
+          "status": "PASS_CONTROLLED"
+        },
+        "linux": {
+          "job": 160058152572,
+          "source": 254,
+          "native": 11,
+          "installed_runner": 2,
+          "total": 267,
+          "status": "PASS_CONTROLLED"
+        },
+        "previous_failed_installed_run": 51771909947,
+        "core_wheel_windows": "2435f9c2723ab88130e50a133c84a391415de5da03739bdaeac1d112132605d4",
+        "manifest_windows": "b662a59db022af41c621914a28b9a4887151dc178e6ed67885b86568754a0c17",
+        "lock": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df",
+        "all_nine_remote_author_committer": "Brotherlouiee 95291836",
+        "native_patch_sha256": "b4da5268d493ff590acd96d9e8567581c8e6f861b5bf05cab21a689bf8179920",
+        "native_positive_log_sha256": "1532acd192eae23e56ae6c3c19c0572d6f0709121b3c3435eeb610e589fce9c2",
+        "native_other_six_sha256": "a82289a7cbe4738b677eaa1351322aec5db9812811c025a49f5b0a2ae2ca4cb8",
+        "rejected_guarded_patch_sha256": "75931b0327949c238d31e9ea745330c69ec5484933bba92760a12787142bafca",
+        "boundary_repeat_sha256": "929fb8da58e283d7c7c749577a7067d62291f160c2838bf8984cd01464754e83",
+        "direct_spawn_diagnostic_sha256": "6bd8e9f44ce3c3dc5ac0d7e589c777cbc43d3b61359163a2bcef62ed7e085e23"
+      },
+      "real_l1": {
+        "status": "TECHNICAL_PASS_PENDING_OWNER_ACCEPTANCE",
+        "scope": "AC06 Excel POST only; same installed candidate, standard real Host, no MockTransport or replay",
+        "source": "https://api.dataportal.gov.lt/v1/data/organizations/188600177/tables/S3R167_M3010203_en/export?format=xlsx",
+        "independent_reference": "https://guides.dataportal.gov.lt/docs/api/guides/overview",
+        "observed_at": "2026-12-25T11:00:55.370278+00:00",
+        "http": 200,
+        "tls": "verified",
+        "freshness": "live",
+        "cache": "network",
+        "calls": 1,
+        "requests": 1,
+        "decoded_bytes": 5369,
+        "records": 12,
+        "values": {
+          "2024": 86595,
+          "2025": 85802,
+          "2026": 84319
+        },
+        "response_sha256": "cd0f4484ef31d593e890ca3ff97ab4c758fdd4ee176591a27f06c0c3d36804a6",
+        "request_sha256": "c3e1036ea5b5902a4e8486aba5f6f4db68e5667ed6d5eb0a53606da179d06c4f",
+        "approval_sha256": "6d8ed2cf0bdad8c3ecc794ce4a5f5fcca947f44414197e0be8bcff5d8020d485",
+        "policy_sha256": "c35d1e8beee485b0a9d97c047eb98209e5873c76b7cf757ab1f8e937fc640603",
+        "audit_sha256": "92e7656f65c0a217323198f44f25798fe0e7a9be94dca3167dacf2784499fc4b",
+        "live_log_sha256": "19476c4e5d1a40e287db6bf61ee8efba4e0a33b6605c53392e58a311af1de65f",
+        "ready_log_sha256": "b27334fef4d0b2ab8cf74028e1b2d4793ccfe6f61b9a6c0e1e6fe657c8e00839",
+        "settled": true,
+        "unsettled": 0,
+        "resource_evidence_complete": true,
+        "managed_verified": true,
+        "receipt_reconciled": true,
+        "active_processes_after_close": 0,
+        "job_peak_bytes": 109604864,
+        "network_latency_ms": 2266
+      },
+      "acceptance": {
+        "AC01": "OPEN real source physical repetition; implementation and controlled evidence complete",
+        "AC02": "PASS_STATIC: removed unauthorized header-only caps; protocol and P08 retained",
+        "AC03": "OPEN real signing service; RFC implementation and controlled evidence",
+        "AC04": "PARTIAL: real XLSX binary binding; other real consumers pending",
+        "AC05": "OPEN real PDF POST",
+        "AC06": "PASS_REAL_L1_TECHNICAL: actual XLSX complete with independent official values; owner acceptance pending",
+        "AC07": "OPEN DOCX real route, diagnostics complete",
+        "AC08": "OPEN image real route, diagnostics complete",
+        "AC09": "PASS_EFFORT: targeted real Connect source rejected, evidence retained; actual capability open",
+        "AC10": "PASS_CONTROLLED_REGRESSION_ONLY; real evidence partial; P18 not started",
+        "AC11": "PASS_WITHIN_REAL_XLSX_SCOPE, all other real capabilities still open",
+        "AC12": "PASS_WITHIN_REAL_XLSX_SCOPE, all other real capabilities still open",
+        "AC13": "PASS_CONTROLLED_ONLY",
+        "AC14": "PARTIAL_REAL_XLSX; compatible real sources outstanding",
+        "AC15": "PASS_CONTROLLED_FIXED_SOURCE_WINDOWS_LINUX",
+        "AC16": "PASS all nine current published commits author/committer verified",
+        "AC17": "PASS no product changes/merge/restart by agent",
+        "AC18": "PASS current and prior dispositions preserved; not final closure"
+      },
+      "no_acceptance_promotion": true,
+      "prior_status": "PARTIAL_READY_FOR_OWNER_REVIEW",
+      "prior_scope": "P17 v1.1 only; no PR29 merge, P16 gate reopen, P18-P21/T22, production, tunnel or skill changes.",
+      "domestic_live_attempt": {
+        "date": "2026-12-25",
+        "owner_scope": "Iranian banks only; direct public read; no mock or test-only authority",
+        "source_discovery": {
+          "total_candidate_addresses": 26,
+          "public_page_observed": 12,
+          "connection_or_parse_error": 11,
+          "unverified_redirect": 2,
+          "http_error": 1,
+          "cbi_directory": "request rejected; candidate directory not certification of licenses",
+          "sha256": "cbee11ebdfa4bd06cb6cde8247aafb26894f295a1c80d3c82f5e9bf181d22575",
+          "targeted_source_discovery_sha256": "b6385050502a48fe4366e76d54c6ff32a2f9122e35dacf25014d0f028eb4bc28"
+        },
+        "bank": "Tejarat Bank",
+        "source_form": "https://www.tejaratbank.ir/web_directory/2336-Contract-Forms.html",
+        "endpoint": "https://www.tejaratbank.ir/index.php",
+        "method": "POST",
+        "public_query": "تسهیلات",
+        "independent_reference": {
+          "http": 200,
+          "bytes": 105132,
+          "total_results": 857,
+          "category_counts": [
+            1,
+            7,
+            1,
+            830,
+            2,
+            1,
+            12,
+            3
+          ],
+          "body_sha256": "3c7a2415ab7f73b403ad31ea2f85a9981bb42d749f2b0659afed458649db40e2",
+          "reference_sha256": "c246728afd5d3f21710dc050bccd11d028c860e76747ca49371019b5771375ab",
+          "status": "DISCOVERY_ONLY_NOT_P17_ACCEPTANCE"
+        },
+        "exact_approval_sha256": "12b899e1af3546fff33c89f36396035f9498887b0bd3c5e1649ee789aeeb94d8",
+        "policy_sha256": "b0a9e1234373b1b4402052606897dfd273c577c6cbed236f9b4049a3193c12e8",
+        "candidate_wheel_sha256": "2435f9c2723ab88130e50a133c84a391415de5da03739bdaeac1d112132605d4",
+        "execution": {
+          "readiness": "READY_FOR_APPROVED_LIVE",
+          "status": "BLOCKED",
+          "requests_reserved": 1,
+          "outbound_bytes": 119,
+          "encoded_response_bytes": 0,
+          "decoded_response_bytes": 0,
+          "transport_settlement": "transport_error",
+          "resource_receipt_outcome": "failed",
+          "evidence_complete": false,
+          "reconciliation_consistent": false,
+          "close_flow": "denied",
+          "unsettled_request_reservations": 0,
+          "active_processes_after_close": 0,
+          "public_error": "request_budget_authority_error",
+          "audit_sha256": "0e07d7b3fb77cc47a046a4e83f0444f7e744fcd48178fc85b221760bb0b45add",
+          "live_log_sha256": "39458405124a1ad74c815341ab9140a62f57c7231285d783cafd1e1bd9e47f64"
+        },
+        "diagnosis": {
+          "transport_cause": "UNKNOWN; original failure detail replaced by close_flow rejection; same-source GET succeeded with both default and P17 protected public transport, no proxy detected, public DNS answer",
+          "masked_error_mechanism": "CONFIRMED from audit and source: read_flow.py:262-263 raises SourceError after failed resource receipt; test_host_authority.py:442-451 rejects incomplete or inconsistent evidence. Fail-closed remains mandatory. No POST replay or code change.",
+          "scope": "private one-use L1 bank profile and preselected public search contract; native Host/RuntimeController and MCP SDK, not Backend/Launcher product flow; no autonomous selection or automatic response structure discovery; not complete P17 acceptance"
+        },
+        "pending": "Domestic sources only; Saman/BSI forms PDF and XLSX public GET links are not POST evidence. No verified compatible bank service for remaining binary POST, signature or Connect/Arrow yet. No promotion, no new code, no further dispatch.",
+        "no_acceptance_promotion": true
+      },
+      "domestic_live_retry_403": {
+        "source_commit": "e42416d21c8f7271ee726af12d5532006aeac0a5",
+        "ci_run": "51784529048",
+        "controlled_ci": {
+          "windows": "275/275",
+          "linux": "270/270"
+        },
+        "candidate_version": "0.2.7.dev13",
+        "owner_approval_sha256": "b77694a4023d403e31330e72d513fbc3fdf451bd2fca3a90f3b7afde08cf98b0",
+        "wheel_sha256": "29b0459dd84610beb0cc25aaf82fdbbd7340b32112d876589587fa76ddd7f99e",
+        "manifest_sha256": "a4885af874e64fb19178573c5a5c358944d1d09f550494c4400f60719e0fb4c5",
+        "readiness": "READY_FOR_APPROVED_LIVE",
+        "execution": {
+          "status": "BLOCKED",
+          "http_status": 403,
+          "primary_error_code": "http_error",
+          "public_error": "request_budget_authority_error",
+          "flow_close_denied": true,
+          "requests_reserved": 1,
+          "outbound_bytes": 119,
+          "encoded_response_bytes": 0,
+          "resource_receipt_outcome": "failed",
+          "evidence_complete": false,
+          "reconciliation_consistent": false,
+          "unsettled_request_reservations": 0,
+          "active_processes_after_close": 0,
+          "audit_sha256": "0d917f3f552e5fad8fd9db02eea9bb87918817512470f319c6175c2b1df43a8a",
+          "live_log_sha256": "8c1c7cdb623d8eec5dda17b4f77656b847e73addbad3e3d406255d6341445847"
+        },
+        "diagnosis": {
+          "direct_boundary": "CONFIRMED: current real POST received HTTP 403 via source.py:814-815; reserve and network dispatch occurred; close_flow denial is subsequent",
+          "root_cause": "PARTIAL: remote refusal is directly observed; reason for refusal, including differences from independent prior HTTP 200, UNKNOWN. Empty explicitly configured headers, HTTP client defaults and prior reference are not causal proof. No replay or access-control workaround.",
+          "scope": "Isolated native L1, not product Backend/Launcher autonomy or semantic acceptance."
+        },
+        "no_acceptance_promotion": true
+      },
+      "tourism_real_branch_chain": {
+        "status": "PASS_REAL_L1_TECHNICAL_PENDING_OWNER_REVIEW",
+        "source_commit": "e42416d21c8f7271ee726af12d5532006aeac0a5",
+        "candidate_version": "0.2.7.dev13",
+        "wheel_sha256": "29b0459dd84610beb0cc25aaf82fdbbd7340b32112d876589587fa76ddd7f99e",
+        "manifest_sha256": "a4885af874e64fb19178573c5a5c358944d1d09f550494c4400f60719e0fb4c5",
+        "owner_approval_sha256": "bd1423648b9606145be509a8f3bf26923fd4230794840762e00099250e3fc0b3",
+        "policy_sha256": "b8eb1452569f57797e5142dbaa0de2c0b66f2ac84428c7591d14a8d1452de1aa",
+        "bank_profile_unchanged": true,
+        "source": "https://www.tourismbank.ir/fa/page/100550.html",
+        "chain": [
+          {
+            "method": "GET",
+            "http": 200,
+            "bytes": 231799,
+            "tls": "verified",
+            "freshness": "live",
+            "origin": "network"
+          },
+          {
+            "method": "GET",
+            "http": 200,
+            "bytes": 128,
+            "tls": "verified",
+            "freshness": "live",
+            "origin": "network"
+          },
+          {
+            "method": "POST",
+            "http": 200,
+            "bytes": 282363,
+            "tls": "verified",
+            "freshness": "live",
+            "origin": "network"
+          }
+        ],
+        "requests": 3,
+        "decoded_bytes": 514290,
+        "records": 20,
+        "unique_numbers": 20,
+        "unique_titles": 20,
+        "unique_center_codes": 20,
+        "canonical_rows_sha256": "bf07a5d9689f3f996d4063ad19f4fe9ce7116e6af648a8d7b1edebfc39bc99c8",
+        "previous_owner_rows_exact_match": true,
+        "audit_sha256": "fdd2a74a65d5b956e3d776c0855fd1b23ac2a3307ee2ed1d236d0759e31230c5",
+        "live_log_sha256": "e93a2c4734d62a052c62b4dbf5e22880ad7ae9a626d3e414bbb6d8f7729225e7",
+        "receipt_evidence_complete": true,
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "active_processes_after_close": 0,
+        "close_failure": null,
+        "scope": "Real installed P17 candidate / existing native RuntimeController / Host / MCP SDK, existing branch profile and approved form contract; real GET, token acquisition, POST and typed HTML row projection. Not product Backend/Launcher autonomy, paging continuation, repeat-header wire proof, binary POST or signing acceptance.",
+        "criteria": {
+          "F01.1": "additional live HTML representation evidence; broader criterion remains PARTIAL",
+          "F02.1": "additional live typed HTML branch evidence; broader criterion remains PARTIAL",
+          "U07": "real three-step form chain with complete resource reconciliation; composed paging criterion remains OPEN",
+          "D02.3": "not a durable page-token continuation witness"
+        },
+        "remaining_source_order": "Tourism and Saman first, other Iranian banks for unsupported capabilities; no synthetic acceptance or unrelated changes",
+        "p17_status": "OPEN"
+      },
+      "bsi_real_page_count_complete": {
+        "status": "PASS_REAL_L1_TECHNICAL_PENDING_OWNER_REVIEW",
+        "base_commit": "a2e99f76a87b63b84a83b50e99e9bdaff0ceff1a",
+        "owner_decisions": [
+          "generic GET page-count paging approved",
+          "remove implicit test result limits; do not introduce new contract or authorization limits"
+        ],
+        "candidate_version": "0.2.7.dev13",
+        "wheel_sha256": "1dad38004d47d869e8766629331591d260560bc9e464a8baca1a042bb3e6c5b1",
+        "manifest_sha256": "73c40c8fe18727e4d3ea5994fc7230f1e2d998b2757d830b98c8e1cb8fd0a723",
+        "approval_sha256": "0fb51c3fc74e91484c51e85c30e85e15be080b43b6779b88863503b3cc4ca851",
+        "policy_sha256": "adea3fa090cb116c1e21b073c59ed227cd1f783c8140c0eace802c5c1166e129",
+        "source_form": "https://www.bsi.ir/branchsearch/index.aspx",
+        "endpoint": "https://apps.bsi.ir/api-shift/get_info",
+        "scope": "province Tehran; public GET; existing native RuntimeController, concrete Host and MCP SDK installed L1, not production Backend/Launcher autonomy",
+        "requests": 6,
+        "decoded_bytes": 149212,
+        "records": 288,
+        "unique_ids": 288,
+        "unique_branch_codes": 288,
+        "pages": [
+          {
+            "page": 1,
+            "http": 200,
+            "bytes": 25833,
+            "body_sha256": "44b8257dfb121c237685c7c7d011c2f99a03163f7bcded209c8a557ea1fb5c11",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 2,
+            "http": 200,
+            "bytes": 25482,
+            "body_sha256": "1abeda0f4a676befda52ef44f839f83b10ac227dff4a86d8ba58a50268f60f3a",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 3,
+            "http": 200,
+            "bytes": 26052,
+            "body_sha256": "5872d6249274b5f1e90d7634aa9239a181698e0a6b5ce2b2ddb9a73bd622cda3",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 4,
+            "http": 200,
+            "bytes": 26141,
+            "body_sha256": "99ef64c1bf5424f08cb7ccc267fbdfbe3b35027223cac5d15308e7eabcb38713",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 5,
+            "http": 200,
+            "bytes": 26132,
+            "body_sha256": "c7b6240ab196224bcc1a49a01897edce3dc10fdbc06d48465c48d987b7940062",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 6,
+            "http": 200,
+            "bytes": 19572,
+            "body_sha256": "b3876620d42af16b4cd01bdde7dee687648273645c4e0917495daed6281be17c",
+            "tls": "verified",
+            "freshness": "live"
+          }
+        ],
+        "reference_sha256": "89c0236499494cb2f47e703f2d7d94a920d8de02ee6a40c9c31f864f8c67a60c",
+        "all_rows_exact_match": true,
+        "all_source_digests_exact_match": true,
+        "canonical_rows_sha256": "2e29ebad5121f6dfeca936e29e5b6a4367e4d60205ffe7ab7231575915551da6",
+        "audit_sha256": "39e6c41f2ac4e9a60fc2fd426151dd85499976cbf496a6cb8a571587038f453e",
+        "live_log_sha256": "f0b0eeca8604296a7ae4198b2169c00f97f2274a87c06b63a280ca9722561726",
+        "resource_evidence_complete": true,
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "active_processes_after_close": 0,
+        "diagnosis": {
+          "get_count_contract": "direct source returns current_page/total_pages; old validator assumed payload POST and rejected GET before dispatch; controlled reproduction",
+          "negotiation": "same transparent UA, guarded TLS transport, URI and identity encoding; Accept application/json yielded HTTP 200 text/html 111 bytes, public title unauthorized address; published fetch's natural Accept */* yielded application/json 25833 bytes and original first page. Existing accept_ranges preserves expected application/json; no spoofing, bypass or automatic replay.",
+          "default_limit": "actual successful first page stopped at 50 SDK default; runner selection did not specify full authorized record count, and MCP schema and handler additionally capped limit at 200. Runner derives existing authorized record count; read-contract MCP schema/handler remove fixed upper cap only; no new limits, no policy/filter fields, explicit caller choice and existing authority/resource limits preserved."
+        },
+        "controlled_tests": {
+          "initial_paging_regression": "93/93 before later runner/schema correction",
+          "final_direct_and_regression": "85/85 distinct (78 passed in 79-entry run, one test module import due local path then 7/7 correctly loaded; no assertion regressions)",
+          "new_direct_tests": 12,
+          "media_regression": "13/13 before runner/schema correction"
+        },
+        "source_identity": "49 manifest inputs checked; 46 byte-exact, three committed LF-only normalizations of previously successful Windows artifact (run_post_candidate.py, contracts.py, server.py); byte equality after LF conversion and AST equality verified. Live wheel/manifests refer to exact tested artifact; normalized source CI is separate.",
+        "criteria": {
+          "GET_page_count": "PASS_REAL_L1_TECHNICAL",
+          "A03.2": "real natural Accept and expected representation demonstrated; q and broader acceptance remain OPEN",
+          "F01.1": "additional exact real JSON MIME evidence; broader criterion remains PARTIAL",
+          "F02.1": "288 typed rows exact; broader criterion remains PARTIAL",
+          "U07": "six actual page composition; broader combinations remain OPEN",
+          "D02.3": "in-run page advancement real and fresh approved continuation controlled; real cross-session persistent continuation remains OPEN"
+        },
+        "p17_status": "OPEN"
+      },
+      "bsi_real_get_document_consumer": {
+        "status": "PASS_REAL_L1_TECHNICAL_XLSX_GET_ONLY",
+        "scope": "Reuse strict existing native document consumer for exact authorized terminal GET, no new decoder or alternative path. No POST promotion.",
+        "source_url": "https://www.bsi.ir/files/form-cheque.xlsx",
+        "source_page": "https://www.bsi.ir/Pages/formsforcheque.aspx",
+        "wheel_sha256": "b6176305b87cd13da51b00e544ee02a38efebf02fefbbeff707d298b9f4c0515",
+        "manifest_sha256": "c5f85795c734e218220718e260dc30c6f6345c76fe47a51accdbbe595d3ce689",
+        "approval_sha256": "ac43134bd7fa3fda9c2b37ccee039dc4160f375519d60924e1a7cabba783b8bc",
+        "source_sha256": "ae9e57e10f0786d18a1b01c3a507bd789980efd031d1e3e9f8766c6549bff4d0",
+        "read_document": {
+          "http": 200,
+          "tls": "verified",
+          "freshness": "live",
+          "origin": "network",
+          "requests": 1,
+          "bytes": 27069,
+          "sheet": "Sheet1",
+          "rows": 42,
+          "columns": 19,
+          "records": 798,
+          "unique_cells": 798,
+          "independent_openpyxl_exact_values_and_types": true,
+          "complete": true
+        },
+        "audit_sha256": "e1e36806f54295b8f79423abc6d2124d7174e903d75a408ffa564f7a000656a0",
+        "live_log_sha256": "5d5ba3a488844d75d7f841e79dabe124a7a41d4c657c4d976c4a4975e5b06b9f",
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "controlled_tests": {
+          "direct_and_regression": 59,
+          "native_get_document": 3,
+          "total": 62
+        },
+        "build": "two identical builds; all 49 manifest inputs exact to working source",
+        "saman_pdf_get": {
+          "status": "OPEN",
+          "source_body_received_exact_sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "bytes": 592972,
+          "primary_error": "invalid_read_flow",
+          "terminal": "request_budget_authority_error",
+          "resource_reconciliation_consistent": false,
+          "diagnostic": "independent source headers show multiple Set-Cookie fields, including physical repeats, while approved contract declared no cookies. Exact failing primary component not retained by terminal close error. No cookie authority modified."
+        },
+        "p17_status": "OPEN"
+      },
+      "terminal_document_cookie_real_regression": {
+        "status": "PASS_REAL_L1_TECHNICAL_STATELESS_TERMINAL_COOKIE_CORRECTION",
+        "scope": "Generic final strict GET document with an empty cookie policy, no paging, no send/set, no transition/precondition; discard response-only cookies and transiently prevent their values from escaping. No name/domain specialization, no cookie slot or authority added; prior controls unchanged.",
+        "wheel_sha256": "f87772ad83c42aa2857ac433a9910b8dea0f672674d2be7d4c46a9b1225c5b90",
+        "manifest_sha256": "1c3b191fd1dbda0aa71c3d3ed964b21de4b7cab02b7abe498d37c27f3fa03749",
+        "build_inputs_exact": 49,
+        "reproduction": "Real Saman source body received yet failed prior flow; exact real GET header diagnostic reproduced COOKIE_UNEXPECTED (9 fields). Controlled native test before fix failed; after fix succeeded.",
+        "tests": {
+          "direct_and_native_distinct_final": 34,
+          "installed_integration_distinct": 14,
+          "installed_elapsed_seconds": 148.474,
+          "note": "33/34 initial direct pass; extra native POST probe blocked before dispatch RuntimeUnavailable, replaced with direct unchanged POST control rejection in scope suite (3/3 including two reruns). Installed regression first blocked by unavailable local artifact/fixture paths, corrected isolation only; final 14/14. Previous commit CI green."
+        },
+        "saman": {
+          "approval_sha256": "8352ca7cab6504b77cb8051f5fdc7d97c43a607f86226e208aa955d4218bbc1b",
+          "audit_sha256": "3c27edd7456815bb00a3f24a6c6eac9ac1d1fb114d1c89d1f8d20f6adcf876c5",
+          "live_log_sha256": "2d1ba9ba24597870f361fbc1b5cf313990a2db7a1ad1c0e1b03302fa57412fa8",
+          "status": "PASS_REAL_L1_TECHNICAL",
+          "source_url": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+          "source_sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "bytes": 592972,
+          "http": 200,
+          "tls": "verified",
+          "pages": 4,
+          "text_chars": 5600,
+          "independent_pdfreader_exact_text": true,
+          "reconciled": true,
+          "unsettled": 0
+        },
+        "bsi": {
+          "approval_sha256": "9d2bcb3f1d365a5b0a07dec0b9ed460cabfc52b72c2b92d4933460551e58be5a",
+          "audit_sha256": "6187b578c5bb322f98e231bfad5632adecd39da5bc48d881dfcbbc1f8521b486",
+          "live_log_sha256": "e63f45593cb6cd78957405bf98b7eab666bc4525c40791ab78a0179850c3194c",
+          "status": "PASS_REAL_L1_TECHNICAL_REGRESSION",
+          "source_url": "https://www.bsi.ir/files/form-cheque.xlsx",
+          "source_sha256": "ae9e57e10f0786d18a1b01c3a507bd789980efd031d1e3e9f8766c6549bff4d0",
+          "bytes": 27069,
+          "http": 200,
+          "tls": "verified",
+          "records": 798,
+          "rows": 42,
+          "columns": 19,
+          "independent_openpyxl_exact_values_types": true,
+          "reconciled": true,
+          "unsettled": 0
+        },
+        "tourism": {
+          "approval_sha256": "687886b23e12200d794a33fd2389e5484fc9a2eca89a4d58be42e386d58c61a0",
+          "audit_sha256": "fe3fb6f9f05b1335c49849a6040c1cdb43f7fe9724d05590206d5f9729f2a16c",
+          "live_log_sha256": "10bf818a63649c931776e75dccc16e9b89b9e8e5d5b612fe3edca909feb5cabb",
+          "status": "OPEN",
+          "primary_error": "unsupported_content_encoding",
+          "dispatches": 1,
+          "consumed_bytes": 0,
+          "resource_evidence_complete": false
+        },
+        "p17_status": "OPEN"
+      },
+      "tourism_real_pdf_identity_marker": {
+        "status": "PASS_REAL_L1_TECHNICAL_PUBLIC_PDF_GET",
+        "scope": "Generic singleton nonstandard Content-Encoding: none on authorized GET without explicit wire encoding policy; uses raw stream, preserves all existing authorization, MIME, schema, deadline and byte accounting. Other markers, repeated/composite fields, POST, explicit wire policy unchanged. No bank or URL specialization.",
+        "root_cause": "Prior real Tourism transport blocked with unsupported_content_encoding before body. Independent GET using same honest UA, Accept and identity encoding returned HTTP 200 Content-Encoding: none; independent raw stream PDF signature and exact 5898513 bytes with source SHA verified. Controlled GET paging reproducer failed before patch and passed after.",
+        "wheel_sha256": "1f5ff96366601bd85f6069b9834a883ffacdb0e1256aee71531f6d0ce22260aa",
+        "manifest_sha256": "a5054e91febe496c3c6504beff1021f4fb1b456b431f99a13731c9a909dd45ac",
+        "approval_sha256": "634f862b9bb066399af3bc58ad892b513102483fda5349607acbd8376d855268",
+        "build_inputs_exact": 49,
+        "source_url": "https://www.tourismbank.ir/fa/cdk/func/getFile/file_ctp_id/602/file_id/31/file_field/cnt_file/file/%D9%81%D8%B1%D9%85+%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF+%D9%82%D8%B1%D8%B6+%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%87.pdf/",
+        "source_sha256": "3aa7ac35dad8e59f50d9ccac24e52ee688cc09a474bfa64d9e8fafec0a1d8433",
+        "bytes": 5898513,
+        "http": 200,
+        "tls": "verified",
+        "network_dispatches": 1,
+        "pages": 4,
+        "page_chars": [
+          6155,
+          4273,
+          5648,
+          4809
+        ],
+        "text_chars": 20888,
+        "pagewise_same_strict_consumer_exact": true,
+        "prior_reference_strict_text_sha256": "b4cd3ab4b8e26f0387f1e467e623a93bdcc14ddc8dda8b594caaa1dc56d04d1e",
+        "independent_semantic_fidelity": "OPEN: independent direct PDFium original page lengths 6091/4193/5581/4711 differed; original font/glyph repairs are used in strict consumer. Exact raw file and no truncation within existing strict output are established, not independent semantic text equivalence.",
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "audit_sha256": "acff64767d31349399e6468d360032c5699ab00a1eea7da458c033f19938273f",
+        "live_log_sha256": "a2265d10b4bbc04aa0e670c7d30f3f4d0fee8b9343dac98ee6783e082546cb47",
+        "tests": {
+          "distinct_final": 67,
+          "initial": "65/66; isolation test used non-isolated Python invocation, then 1/1 with required -I; separate 1/1 raw-compression negative test. No remaining regression failure.",
+          "coverage": "ordinary GET JSON paging and PDF, cookie isolation, strict MIME, actual gzip disguised as none denied, unknown/composite/repeated markers denied, POST unsupported marker denied, transport/authorization/paging regression."
+        },
+        "previous_commit_ci": "1c6c9ec parent run 51795814806 successful.",
+        "p17_status": "OPEN"
+      },
+      "maskan_real_jpeg_get": {
+        "status": "PASS_REAL_L1_TECHNICAL_JPEG_GET",
+        "source": "Bank Maskan official public financing banner",
+        "source_url": "https://www.bank-maskan.ir/documents/10184/15480915/_74RN0cjQ.jpg/805a637e-f2bc-41d1-8d85-411fed719f89?version=1.0&t=1793076896038",
+        "image": {
+          "width": 2000,
+          "height": 600,
+          "frames": 1,
+          "format": "JPEG",
+          "sha256": "6675da743a4e8f27858ed903f25ff24b45419e5ba9510f5d2f771292313738c5",
+          "size": 152988
+        },
+        "http": 200,
+        "tls": "verified",
+        "requests": 1,
+        "freshness": "live",
+        "bytes": 152988,
+        "independent_pillow_full_load_format_dimensions_hash_exact": true,
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "approval_sha256": "c1342a41732775713a8afe4786b1ea2469308c9f7626110c492f6fc8b8d63dce",
+        "audit_sha256": "61bb2e9080e7019666efa094a997196fe172a8013390dcfb402c7de1c812d80a",
+        "live_log_sha256": "60947c96127aaa9a6111f2c76d82bae9fd38e742729dc3c0145a99a761456c91",
+        "wheel_sha256": "1f5ff96366601bd85f6069b9834a883ffacdb0e1256aee71531f6d0ce22260aa",
+        "manifest_sha256": "a5054e91febe496c3c6504beff1021f4fb1b456b431f99a13731c9a909dd45ac",
+        "qmb_png": {
+          "status": "OPEN_UNSAFE_DESTINATION",
+          "primary": "ConnectError",
+          "diagnosis": "Exact live source refused at connection. Independent diagnostic DNS returned two global and one non-public 10.x address; standard direct header diagnostic 200, existing guarded transport reproducibly refused destination_resolves_to_non_public_address. Intended fail-closed control unchanged; no attempt to bypass, no PNG failure attributed to parser."
+        },
+        "limitations": "GET JPEG strict full pixel decode/metadata; no OCR, independent semantic image content, POST or general P17 acceptance. No code change.",
+        "p17_status": "OPEN"
+      },
+      "parsian_real_png_get": {
+        "status": "PASS_REAL_L1_TECHNICAL_PNG_GET",
+        "source": "Parsian Bank official Parsvam product icon (144x144, not a document infographic)",
+        "source_url": "https://parsian-bank.ir/data/0/sis_advService/3/17821151805150ok6e90b5td59hnbkb05bsl8f4n.png",
+        "image": {
+          "width": 144,
+          "height": 144,
+          "frames": 1,
+          "format": "PNG",
+          "sha256": "91b47237443f19b1c720f0fa0fd4fec3cb119217773cedf0da6ddf36a80e53f7",
+          "size": 4774
+        },
+        "http": 200,
+        "tls": "verified",
+        "requests": 1,
+        "freshness": "live",
+        "bytes": 4774,
+        "independent_pillow_full_load_format_dimensions_hash_exact": true,
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "approval_sha256": "09abf6693c7013b56a2f68f6f95df8540fc56c8a630407c3b83e33e0ccecc9de",
+        "audit_sha256": "123358612276fc293f31ce2ba238954369a5f22a801cda1756cfde2ead4eaa8c",
+        "live_log_sha256": "e331cffaab52d08f4ca60027824a9df13d57d8115b227888666c68cb9d689794",
+        "wheel_sha256": "1f5ff96366601bd85f6069b9834a883ffacdb0e1256aee71531f6d0ce22260aa",
+        "manifest_sha256": "a5054e91febe496c3c6504beff1021f4fb1b456b431f99a13731c9a909dd45ac",
+        "domestic_source_discovery": {
+          "homepage_seeds": 29,
+          "homepage_http_200": 21,
+          "connection_errors": 7,
+          "connection_timeout": 1,
+          "first_level_page_probes": 42,
+          "targeted_deeper_parent_pages": 25,
+          "deeper_parent_http_200": 24,
+          "deeper_timeout": 1,
+          "detail_page_probes": 14,
+          "doc_docx_rar_found": 0,
+          "zip_found_unique": 1,
+          "refah_zip": {
+            "url": "https://refah-bank.rkb24.ir/Upload/Modules/Contents/asset0/infographic.zip",
+            "mime": "application/x-zip-compressed",
+            "bytes": 365206,
+            "sha256": "1aa38d753e5ce4f58b5b06b91d249be59e3a2649ab01240f320b5368f18512c0",
+            "entries": 4,
+            "entry_kind": "JPEG",
+            "expanded_bytes": 405138,
+            "status": "SOURCE_ONLY; no generic archive decoder in current toolbox, not tested or accepted through MCP"
+          },
+          "logs_sha256": {
+            "p17-domestic-public-document-discovery-3569319.json": "5f23ad0fc2399d76e0d7d55edd919ba70125155b880aff0245f7ab1c583ea3d6",
+            "p17-domestic-public-document-discovery-cbi-rest-3569319.json": "091ac6784f6eb34287d2a5d027ec0616edb638d7f716c6e2f2902ad294d1a2c0",
+            "p17-domestic-public-document-deeper-3569319.json": "c31b88f2de9f1d10ef440ba8fe6d6a1e2a90a6328c923d559aaa81a25ba0f211"
+          },
+          "limit": "bounded source discovery, not proof of global absence; no compatible real DOCX source observed on inspected public paths."
+        },
+        "limitations": "GET PNG strict pixel decode/metadata; no OCR or semantic content or POST image acceptance; P17 remains OPEN. No source change.",
+        "p17_status": "OPEN"
+      },
+      "generic_archive_zip_rar_owner_extension": {
+        "status": "ZIP_PASS_REAL_L1_TECHNICAL_RAR_CONTROLLED_ONLY",
+        "scope": "Owner-approved additional generic ZIP/RAR consumer, beyond original P17 online POST-specific witnesses. Reuses closed extension manifest, strict GET/POST document path, native R2 resource gate and existing parsers. No new public tool, no bank-special-case, no filesystem extraction or execution of members. Archive tree identities, aggregate expansion/record/depth resources, exact sizes, unsafe path/symlink/duplicate/password/multivolume rejection; raw unsupported member bytes represented explicitly; nested archives supported within authorized resource scope.",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "4c180131235830d572cc6fee5cec0fb1adf73b473329353459542db7ae364122",
+        "build_inputs_exact": 50,
+        "dependency": {
+          "rarfile_version": "4.5",
+          "official_pypi_wheel_sha256": "c74341f4b9a3a3ebb35ef396d59daf059eb028f34995a7162950a41d97b84de9",
+          "existing_windows_unrar_sha256": "0056a0660d6befb56f0179ff843efcce923f6f8e4c9836db1142aad55a8f8ce4",
+          "signature": "Valid, win.rar GmbH",
+          "engine_discovery": "Trusted absolute directories of runtime PATH; no archive/model supplied executable, no fallback. Compressed archive may require a temporary input archive managed by rarfile; the trusted decompressor emits only stdout and is contained by existing native Job/cgroup. No archive member extracted to disk."
+        },
+        "controlled_regressions": {
+          "distinct_final": 93,
+          "initial_batch": "92/93; one existing identity-marker denial had IPC channel failure during concurrent build, then exact test 1/1 after build. Initial archive direct fixture backslash normalised by Windows zipfile; corrected physical archive fixture passed; no production security weakening.",
+          "native_archive": "ZIP, RAR5 stored, RAR5 compressed Windows installed UnRAR all passed, complete exact fixture, settled; controlled only. RAR compressed engine not provisioned on other OS in this scope."
+        },
+        "live_zip": {
+          "source_url": "https://refah-bank.rkb24.ir/Upload/Modules/Contents/asset0/infographic.zip",
+          "source_sha256": "1aa38d753e5ce4f58b5b06b91d249be59e3a2649ab01240f320b5368f18512c0",
+          "bytes": 365206,
+          "members": [
+            {
+              "name": "2.jpg",
+              "sha256": "de19e43afae42cfa4bafe004ffa26f9ec996d718d70aace14387d238560bafcc",
+              "size": 118979,
+              "width": 843,
+              "height": 596
+            },
+            {
+              "name": "3.jpg",
+              "sha256": "d7bc8fe5915b03155aa1881e0b8280a8f6da072f5a00238470251bafc850b397",
+              "size": 124040,
+              "width": 1024,
+              "height": 724
+            },
+            {
+              "name": "4.jpg",
+              "sha256": "848bb74475079cdf3ababa6e371dd6d228aa8034d4b89c4246a138cc4c55ff94",
+              "size": 84597,
+              "width": 1024,
+              "height": 724
+            },
+            {
+              "name": "1.jpg",
+              "sha256": "e8f02962075efc8c33eebe1f247fb96d0ad7585af8b7fab4bec2990cdcf6dd3c",
+              "size": 77522,
+              "width": 1024,
+              "height": 724
+            }
+          ],
+          "expanded_bytes": 405138,
+          "all_members_exact_independent_zipfile_pillow": true,
+          "http": 200,
+          "tls": "verified",
+          "freshness": "live",
+          "requests": 1,
+          "reconciled": true,
+          "unsettled": 0,
+          "approval_sha256": "3e356c35c7ab5bce63445cc1024dbda613a25e2d5288b350df3ba4c42e702522",
+          "audit_sha256": "dbef8c557b965a9f54f7aa7235fb6fbf479bcbbe45de88ed38b27c92f99e78fe",
+          "live_log_sha256": "419ccedf8b2d23175fae7aafa8c83e81afff3bb29ab9778847b1e451dced9a3f"
+        },
+        "rar_live": "OPEN; no real domestic bank RAR source observed during bounded public source discovery; no synthetic fixture claimed as live evidence.",
+        "p17_status": "OPEN"
+      },
+      "domestic_real_durable_continuation": {
+        "status": "PASS_REAL_L1_DURABLE_CROSS_SESSION_CONTINUATION",
+        "scope": "Existing P16 DurableHost and guarded PostgreSQL CheckpointStore via existing P17 Runner, MCP SDK, RuntimeController and native Host; no changes to Core wheel, Host authority, product Backend/Launcher, bank profiles, existing budgets or tunnel.",
+        "source": "https://apps.bsi.ir/api-shift/get_info (public Tehran branch listing)",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "993073780e97e1760c1b69c3eaa5a8f9b179cdbde65b574554217a51d8fe62bd",
+        "controlled_runner_regression": "7/7; optional binding approval tamper rejection, legacy runner/native receipt/cancellation and preflight unchanged",
+        "generations": [
+          {
+            "phase": 1,
+            "requested_delivery_records": 50,
+            "new_records": 50,
+            "actual_https_gets": 1,
+            "pages": [
+              1
+            ],
+            "technical": "partial",
+            "approval_sha256": "91ec7d6aaf36e6e4f0d2f878d89386b0e8bbbc6bf06d8f505f01a458c5a8c3d5",
+            "audit_sha256": "7727e0199023e38af940e229479e5a659802f0e5f6d86b515c34bd5dcb791f46",
+            "result_sha256": "58784513c401518d767ac5ae83082432db70706b1ab2da90ea3ad6301bc922bc"
+          },
+          {
+            "phase": 2,
+            "requested_delivery_records": "all remaining",
+            "new_records": 238,
+            "actual_https_gets": 5,
+            "pages": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "technical": "ok",
+            "approval_sha256": "0d9644a8f1390702ca1499630d2a6d77666b9c3342c1926d66e66dffb8e41781",
+            "audit_sha256": "929a518058c7b7af32560ef56b5bdfffc0f6096a99d53461c39a43fa4260b720",
+            "result_sha256": "6bd80ca20cedf975348fb08675ca4bd503ffebe32a12ee8c71ba26a127d3de91"
+          },
+          {
+            "phase": 3,
+            "new_records": 0,
+            "actual_https_gets": 0,
+            "technical": "ok",
+            "freshness": "local_checkpoint",
+            "approval_sha256": "3dbd8335b6681c81ee598bc356233f39df73797287a077fab44f616448910bc4",
+            "audit_sha256": "554faf5884f20f97da993e7f620836f103aca4229751dd20418572a430e1298b",
+            "result_sha256": "8501d66ad9cfda22f506be2048932617def1cd5998157b133e784d8bd6a71f6d"
+          }
+        ],
+        "verification": {
+          "unique_records": 288,
+          "exact_previous_live_reference": true,
+          "pages_no_duplicate": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "http_200_verified_tls_live": 6,
+          "distinct_runs_sessions": 3,
+          "native_resource_receipts_reconciled": 3,
+          "unsettled": 0,
+          "native_processes_remaining": 0,
+          "checkpoint_consumed": true,
+          "ciphertext_cleared": true
+        },
+        "criteria": {
+          "D02.3": "Current domestic live persistent continuation subcriterion demonstrated. This source uses wire-mapped province, not a local-only filter; distinct live evidence for that combination remains open under owner domestic-real-services rule.",
+          "P16": "L07/L08/T12 untouched; no general acceptance of fault recovery or operational agent integration."
+        },
+        "p17_status": "OPEN"
+      },
+      "domestic_real_docx_get": {
+        "status": "PASS_REAL_DOMESTIC_L1_DOCX_GET",
+        "scope": "Two real public Word OOXML main-document body texts/tables, existing generic strict decoder and native authority path. No code change. Does not claim DOC binary format, OCR, full rendered layout, Word POST, or production Backend autonomy.",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "993073780e97e1760c1b69c3eaa5a8f9b179cdbde65b574554217a51d8fe62bd",
+        "live": [
+          {
+            "bank": "karafarin",
+            "source": "https://www.karafarinbnk.ir/Content/media/image/2024/03/16401_orig.docx",
+            "source_sha256": "be3069b4fadf9817f74197a337b21fbfac305456f1cb5b50a21811427b59a80f",
+            "bytes": 678517,
+            "records": 309,
+            "paragraphs": 18,
+            "cell_paragraphs": 291,
+            "characters": 9959,
+            "all_blocks_exact": true,
+            "source_http": 200,
+            "tls": "verified",
+            "settled": true,
+            "audit_sha256": "06b9644ccb02f122ce35ac43cf4c317c03f2bdbbf61f9d073a41582283e28aff",
+            "live_sha256": "33136fe68228b98623115a1c30c484b39c40b4ab52c310bc56881b2b8a37c185",
+            "approval_sha256": "f15463cdf93b39618f1c470a7160fc9c5a7251d29fec0880b592bfbb1ef9aae9"
+          },
+          {
+            "bank": "sepah",
+            "source": "https://sphbank.ir/Upload/Modules/Contents/asset0/documents/Research/Proposal_Form99.docx",
+            "source_sha256": "b5e79bf115e8f684c02f141780b53ee9347eec072c6005f569ede6a64f04e1f4",
+            "bytes": 59954,
+            "records": 528,
+            "paragraphs": 86,
+            "cell_paragraphs": 442,
+            "characters": 2800,
+            "all_blocks_exact": true,
+            "source_http": 200,
+            "tls": "verified",
+            "settled": true,
+            "audit_sha256": "acf2d7cb16823cf9ee80f33b4e9a26aada3487c7c1f146ea74adce438281fb10",
+            "live_sha256": "00e12b12b476b53f491dde84625f9cbf9be5a60dac60c06672da2c548319880a",
+            "approval_sha256": "594c103e34ddd28fe710231691b87a2e17eca59dfe964e024df2f296f7246025"
+          }
+        ],
+        "criteria": {
+          "B08.2": "Actual domestic Word/DOCX GET consumer and body records demonstrated; binary POST-specific witness not promoted.",
+          "F02.1": "Additional exact typed document evidence; broader combos not promoted."
+        },
+        "rar": "No verified actual bank RAR source yet; controlled RAR only. Separate bounded discovery: 357 page observations across 30 bank seed groups plus 157 page observations in deeper RAR-specific search across 4 banks; distinct observed links include two DOCX. Do not equate inaccessible/unobserved with absent.",
+        "p17_status": "OPEN"
+      },
+      "iranian_nonbank_real_rar_get": {
+        "status": "PASS_REAL_IRANIAN_NONBANK_L1_COMPRESSED_RAR_GET",
+        "source_domain_class": "Iranian nonbank professional document repository; explicitly owner-approved after 514 bank-page observations without verified RAR",
+        "scope": "Actual compressed RAR5 with PDF and HTML, existing generic native archive consumer, signed previously pinned UnRAR. No Core, product Backend/Launcher, authority, profile, or tunnel change; no bank-source RAR claim.",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "993073780e97e1760c1b69c3eaa5a8f9b179cdbde65b574554217a51d8fe62bd",
+        "approval_sha256": "5fc1a936629101db954f94bc7e3ad5e34ea2de740e90af45d4e3bc9a1566c532",
+        "unrar_sha256": "0056a0660d6befb56f0179ff843efcce923f6f8e4c9836db1142aad55a8f8ce4",
+        "live": {
+          "source": "https://www.saeedasgarii.ir/downloads/02-Zavabete-Sazman-barnameh/04-Sal1405/Downloads.rar",
+          "source_sha256": "b025be51eeacedc2b01e9ade301052df66d02955b83b1994ef03ab37d7daaafc",
+          "bytes": 305449,
+          "members": [
+            {
+              "member": "Namotanaseb-final.html",
+              "format": "html",
+              "size": 29016,
+              "sha256": "7c7d06f9ca8a9d0b534804ec191d20182d7bf078a6a1c985cd18cdbb692af37f",
+              "exact_bytes": true,
+              "characters": 26973,
+              "exact_content": true
+            },
+            {
+              "member": "1405-225438-14050511.pdf",
+              "format": "pdf",
+              "size": 335707,
+              "sha256": "9c1766d6009c15b684f15afd0bac940e7795899b3d01585674e38618cec73004",
+              "exact_bytes": true,
+              "pages": 5,
+              "characters": 7063,
+              "independent_pypdf_exact": true,
+              "independent_pypdf_characters": 7063,
+              "exact_content": true
+            }
+          ],
+          "expanded_bytes": 364723,
+          "http": 200,
+          "tls": "verified",
+          "live": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "native_remaining": 0,
+          "audit_sha256": "771536b423a06005ca9555a37b60c216c00c8d36e70181843a74dcdaece197aa",
+          "live_sha256": "9c4fc47b2523221281607c18525fd37f43298f313eb9a301e0ce56816f2fabd1"
+        },
+        "verification": "Independent archive bytes and member digests, exact HTML decoded string; all 5 PDF pages and extracted text exactly match independent strict pypdf. No members written to disk or executed. One real GET, all reconciled.",
+        "document_format_scope": "ZIP (Refah), RAR (owner-approved nonbank), DOCX (Karafarin and Sepah), PDF, XLSX, JPEG, PNG real L1 technical witnesses recorded. Legacy binary DOC and unrelated protocol criteria not promoted.",
+        "p17_status": "OPEN_PENDING_FINAL_CRITERIA_ADJUDICATION"
+      },
+      "domestic_real_bsi_internal_city_filter": {
+        "status": "PASS_REAL_DOMESTIC_L1_INTERNAL_FILTER",
+        "criterion": "D02.3",
+        "source": "Public BSI Tehran province branch listing; natural request for all Rey city branches. Exact city label supplied from bank values, not semantic inference.",
+        "approval_sha256": "7e564c2bd5141fec8a6bb40bd250988c5a94875fd62c2f95706559665c059342",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "993073780e97e1760c1b69c3eaa5a8f9b179cdbde65b574554217a51d8fe62bd",
+        "live": {
+          "exact_prior_independent_selection": true,
+          "city_filter_on_wire": false,
+          "records": 6,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "http200": 6,
+          "verified_tls": 6,
+          "actual_source_hashes_match_prior": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unsettled": 0,
+          "reconciled": true,
+          "audit_sha256": "a89e10f63d7eaef0b4f2fe4da00f171e19f32a9bb403a00738ae1b000ca341ae",
+          "live_sha256": "8dd816acebb6d959682f20b4d29e008afc3d45ae9f1912378502bf122c9b78cc"
+        },
+        "scope": "Actual bank data; only province_name/page present on wire, city mapped locally after existing typed projection. Exact six prior independent reference rows and all six response hashes equal prior real full data. No software or authority changes. Independent successful persistent continuation already documented; live combined internal-filter plus cross-session continuation not claimed.",
+        "p17_status": "OPEN"
+      },
+      "real_post_arrow_cookie_and_documents": {
+        "status": "LIVE_WITNESSES_VERIFIED_P17_OPEN",
+        "base_commit": "adc115e182c4788d760b67789af3d113cbe03a39",
+        "wheel_sha256": "4eb0364334cf0c2175b3810f67413d8590fcf28b2719f2a6aeaf96284aa2390b",
+        "manifest_sha256": "62d88ad91af19e5567f23cf9b4b3a8fff8818debceee55add6e637f06376b57d",
+        "lock_sha256": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df",
+        "source_changes": [
+          "src/shahab_mcp_core/read_cookies.py",
+          "src/shahab_mcp_core/read_payload.py",
+          "src/shahab_mcp_core/read_plan.py",
+          "tests_candidate/test_p17_arrow_ipc.py",
+          "tests_candidate/test_p17_get_documents.py"
+        ],
+        "controlled": {
+          "initial_tests": 57,
+          "initial_pass": 56,
+          "initial_failure": "XLSX corrupt-data negative subtest host channel closed before dispatch",
+          "standalone_initial_identity_mismatch": "source-first imports caused guarded verifier startup failure; no authority bypass",
+          "pinned_wheel_targeted_rerun": "PASS all 3 negative subcases",
+          "log_hashes": {
+            "targeted-regression-final.log": "02faf19a305f7ce1ddf4899343c4469b1ead6313d79cc85e5e1d1074ba835956",
+            "regression-corrupt-document-retry.log": "2e473a7cf3281d077bb21c653d5cf4c82e394777c374f3161a8f89d7781bb580",
+            "regression-runtime-diagnostic.log": "4e30fb68dc1ea7e3d1d5f86bf0d321e2845a3bd5a6815d3710d4dbaf66045a40",
+            "regression-pinned-wheel-corruption.log": "3a710828446d3fd3bf702f69b730ce863776ec5b1a82b50d0fc24d0664595d82"
+          }
+        },
+        "live": {
+          "quickchart-png": {
+            "approval_sha256": "f673914cb604f679bdedbbfde42e1f99052d5b5078aa4b7035799c4fe3b5d6de",
+            "source_sha256": "be4569647771ce79e58b6c9926b2140b63f83710d0c82f3e6d93379f3b52c61b",
+            "bytes": 18603,
+            "records": 1,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "ac996c640f91ac57f471887df5ca2a029b38966360192e889d4bc6a58e42a568",
+            "live_sha256": "12a3cfb9a99eeaac6f37e505830109f3550bd8dd1c9b8a27c507b54bce14fbbb"
+          },
+          "quickchart-jpg": {
+            "approval_sha256": "e52d4b4980f4010326c895f1975b9e569207f4d2d36e847c376891165f99a23f",
+            "source_sha256": "f07b405c3d2408c4d0e0f24d44d987b81e63c367cef4781d1014796df6d9af00",
+            "bytes": 19885,
+            "records": 1,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "b7bb442e2067836577a4ad6221f89a09e18207078019e7121248910dbd785f7d",
+            "live_sha256": "30aa1ddfba9dae0a4fe80bb42ba312a6291c10990cff2a2df20686ddb3f66e6d"
+          },
+          "quickchart-base64-typed": {
+            "approval_sha256": "320f01c2432c8756f4218210f1e7b1affeb0849a20bdb417b8a3ad165520a8cf",
+            "source_sha256": "5329aa7ffec26a9f07cc4c14a1a72dad19d1651eb10b15dbdcadd293ee263c74",
+            "bytes": 24804,
+            "records": 1,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "35513849e319ed003b09f57162d0fc40a797e10a701435fbdc2ac3fe1187b3cf",
+            "live_sha256": "3687cb85e5caed218e4e30ec8d44a295eaf89206210a1dc60e484bcfc21a5077"
+          },
+          "clickhouse-arrowstream": {
+            "approval_sha256": "1f915e685810fdf15cef5f7bc307ca15dd713bd6447f1f502a6fcfff197b2d09",
+            "source_sha256": "e89888a239496c62a87a60eec2a724a5b4ac903c648a4a529edc578d36636792",
+            "bytes": 664,
+            "records": 9,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "af0165abfcf3e6656495ea457fd40526071fda26027301f5a409607e6bbf82d6",
+            "live_sha256": "07075e499dd30ca58334746a22b62268586208421a19f85f4d499acab83c5001"
+          },
+          "clickhouse-arrow": {
+            "approval_sha256": "f1bb431b8e67b7c03aeb3858dd028341dda28ba8237d7ba53edbd8f663dc6d35",
+            "source_sha256": "21e1e005c62494c33089f36ae0c405d60a390c2c152629b3de72c703a07da0eb",
+            "bytes": 890,
+            "records": 9,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "5b756db4de0976cbe133b78d3188e8c5a60d4777def557cb1c9129fc79341488",
+            "live_sha256": "77df8f7251d05b7de540148dc46c9f0f4216039082599434e52921ffac0edf5e"
+          },
+          "dotic-docx-v2": {
+            "approval_sha256": "819e1b2251beba36abbbf81fa8002ab64b323004d2d66162f77fde7b68d511ef",
+            "source_sha256": "41f972ce0d2218f2657a1f5e36f0286f73cf4795fadb2758ef3102e56ca4b4bf",
+            "bytes": 9329,
+            "records": 6,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "74f9a583f135c96a56e97d73013a5089e0dec99d1e3ee40fdc73dcc2d1821554",
+            "live_sha256": "16e43fc8f1fcc65a1f2a293fa318a7aba7033e2307fe3509b2b38a3b4b180be1"
+          }
+        },
+        "base64_preceding_failure": {
+          "reason": "legacy untyped projection 8192-byte string cap, reproduced on exact response bytes; typed projection accepted whole exact string; no source or resource changes",
+          "raw_response_sha256": "5329aa7ffec26a9f07cc4c14a1a72dad19d1651eb10b15dbdcadd293ee263c74",
+          "audit_sha256": "77e4e16a6dfbd25cb3646e1c435c0d7cf8fa8d8b54248d0e66243b3b601e4e10",
+          "live_sha256": "cb16905b48b4c87218f051403a919070e7066573beb871f7f85e24f5c2769cb3",
+          "reconciled": false
+        },
+        "scope": "Real isolated MCP L1 POST via existing Host and native worker; not production Backend or agent path, no bank-specific code, no claim of remaining P17 acceptance; Arrow schemas explicit and digest-pinned; stateless terminal-only incidental cookies discarded without retention/resend or secret disclosure. Word uses public Dotic article via third-party real document conversion. DOCX archive metadata differs; exact six ordered text paragraphs match independent reference. No promotion of untested other Base-N formats."
+      },
+      "real_host_deadline_negotiation_pdf": {
+        "status": "VERIFIED_LIVE_PROOF_P17_OPEN",
+        "base_commit": "ccbaa7e41659f4e5cbac85cc4ad9da8dbe0459da",
+        "wheel_sha256": "4eb0364334cf0c2175b3810f67413d8590fcf28b2719f2a6aeaf96284aa2390b",
+        "manifest_sha256": "df24829728941d33304fa2e9663c2e748872189bc2785719d5471678cb80e432",
+        "only_manifest_input_changed": "mcp core/scripts/test_host_authority.py",
+        "prior_live_failures": {
+          "dbpedia-json": {
+            "dispatches": 0,
+            "raw_audit_sha256": "199929f627df9c8cb8d283dcc4d60875000a1229bf3ae1147d138354ad8614c6",
+            "live_sha256": "2edf8d25404e4a3e0c7c21dbda27072ba2662f6b23f8b75ac745be47841c34d8"
+          },
+          "dbpedia-xml": {
+            "dispatches": 0,
+            "raw_audit_sha256": "b3c56e0d469b96a901d9e1bd261f1c8a0a4fd2b6365d49f797cf6f2ec9e45279",
+            "live_sha256": "2edf8d25404e4a3e0c7c21dbda27072ba2662f6b23f8b75ac745be47841c34d8"
+          }
+        },
+        "root_cause": "The isolated Host Provider hard-coded 3 seconds per IPC call. Both actual SPARQL binds exceeded the local channel time before any network dispatch; standalone guarded verifier measured 3.000 and 2.688 seconds. Host deadline metadata uses already approved absolute run deadline; Host independently rejects forged longer horizon, enforces expiry before and after handle, no new authority or replay. Existing dispatch, resource, cookie, expiry, cancellation and settlement semantics retained.",
+        "controlled": {
+          "mailbox_pass": 4,
+          "protocol_regression_pass": 18,
+          "initial_loader_error": "ProtocolTests class name incorrect; correct ProtocolV2 ran 18/18 with related codecs",
+          "initial_log_sha256": "a516785416663c3b5da0639e2f0974d91eb2c918a926ca27c2d423f233fb9d64",
+          "regression_log_sha256": "185b7fbc27fa3fc66ada1a6cf893445e008d5c1318bdd2e8ac34a9f53b3da73b",
+          "verifier_timing_sha256": "e56ea79b4a68e2fa3906bf2cf364be84ebe3b31b23cfdfa83ebb04dcd681ca9f"
+        },
+        "live": {
+          "dbpedia-json": {
+            "approval_sha256": "20ca9420996e24d14780e47051b63004c8e91f830e152bb39d46dd8a545df5d5",
+            "source_sha256": "a1ae754c4d32e66e64d427aba32181685f5b62d2c0dd85938399f1d05f9d096e",
+            "media": "application/sparql-results+json",
+            "http": 200,
+            "tls": "verified",
+            "records": 1,
+            "bytes": 189,
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "a59f61db41d5f7e72f20c0d7943b220ce9ca5944814cd6574e7ce39e8e94392b",
+            "live_sha256": "39a105f3408b8edd6437d13b4e4ff532615fd1d4c5be7890d8449634d5d41a42"
+          },
+          "dbpedia-xml": {
+            "approval_sha256": "cfafe0d056a9f9ab7c37ef63da8492ff4eb73c4204003862eba5c5e2bf99261e",
+            "source_sha256": "c7898d44339f8c1c93551d51fa41229c86748035493975a2c44906351ec21698",
+            "media": "application/sparql-results+xml",
+            "http": 200,
+            "tls": "verified",
+            "records": 1,
+            "bytes": 389,
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "94df238f11e9d2ab71398222ef1cd4b9f37abf00f92939a699c83774af4fea63",
+            "live_sha256": "8bb7ca639991a47034cd4be228db7687e50c102e1497088600b9868bfa8b87cd"
+          },
+          "bsi-branch-report-pdf": {
+            "approval_sha256": "e3a3583d5d164b6c4dbfec26e0dabda22f1e0a047f28cea5a93057c0cdb86bae",
+            "source_sha256": "e5411bdf0395c6f1ea683ba7e3c4ee0b6bdfa855921f40647c8d069645f03fb8",
+            "media": "application/pdf",
+            "http": 200,
+            "tls": "verified",
+            "records": 1,
+            "bytes": 16113,
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "099d2067f7f558fd19350dc529e89d6ea567abf11227bc150b93f8c064e60166",
+            "live_sha256": "83ba3227087976fc448dea53d2a795557e260987ae7abd7ab66c5f79718af2bb"
+          }
+        },
+        "scope": "A03.2 actual q preference JSON and XML same query/record; B01.2/B08.1 direct real PDF POST using actual public BSI branch data converted by actual PDF export service, exact all 11 counts and full text. F01.1/F02.1 broader combinations scoped separately. Persian PDF text order on Dotic diagnostic remains a separate semantic concern; no claim it was corrected. No production Host/Launcher/tunnel/Backend changes. Protobuf actual ClickHouse service refuses inline schema in read-only session; no bypass. P17 remains OPEN for unobserved/wider criteria."
+      },
+      "real_public_base_n_request_encodings": {
+        "status": "PASS_REAL_REQUEST_ENCODING_WITH_EXACT_SERVICE_DECODE",
+        "base_commit": "f9fe0a106ac9df4b5cfc52d979a42dfbc8f905cc",
+        "wheel_sha256": "4eb0364334cf0c2175b3810f67413d8590fcf28b2719f2a6aeaf96284aa2390b",
+        "manifest_sha256": "df24829728941d33304fa2e9663c2e748872189bc2785719d5471678cb80e432",
+        "source": "https://www.bsi.ir/branchsearch/index.aspx",
+        "service": "https://www.aisense.no/encoding-apis",
+        "live": {
+          "base16": {
+            "approval_sha256": "fe2ee543c33dc3c6b690d11662bad82e921b12e5bfd35270f142f4af46675dad",
+            "request_codec_sha256": "15aaf036bf4feb9ffad3e09b35b5bcdb439bbbc93b1f22e11a33d1af983ca9d5",
+            "outbound_bytes": 934,
+            "source_sha256": "72fde1aeb137076b96b5549423432be3487965a706cdbf8a5d1f511d66b4a979",
+            "response_bytes": 467,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "42112a52b8ade63c49e555668af82b636b65ba9d5b615b82f5f52de21b065a40",
+            "live_sha256": "e082bc081a939ca5351d34cbd7cf8e3daf5e7042f4ade06091095d10625db5a3"
+          },
+          "hex": {
+            "approval_sha256": "9c01ee6e417e88ef93fe12f154afa32849bec25c989a3ad6bec5b12ba4cefe89",
+            "request_codec_sha256": "04b8a0e93124f0dafd9636242d4d6a55159f64727ae0ca81e0d8b703e80d6835",
+            "outbound_bytes": 934,
+            "source_sha256": "72fde1aeb137076b96b5549423432be3487965a706cdbf8a5d1f511d66b4a979",
+            "response_bytes": 467,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "43b9cfe8d19fd9422899f4d4df254bd94adf461c6b6bb428461dc69d7799b707",
+            "live_sha256": "2ffff9d9502ac829bff3fb4989e58aacc66cfcffffe096b201d257226f0250e0"
+          },
+          "base32": {
+            "approval_sha256": "44378a1b0499060fd49ccfe5f6769e4c4bcff433782f74667cce544c9798ac0e",
+            "request_codec_sha256": "8e3cc97da81a07b530f7a33faf68e9b2363e4000d1c3209d88b2cdd2f8587a91",
+            "outbound_bytes": 752,
+            "source_sha256": "72fde1aeb137076b96b5549423432be3487965a706cdbf8a5d1f511d66b4a979",
+            "response_bytes": 467,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "740da01ab11f2052b6d0c18568febcbb55ff3ed1e09a91cff5048f04115e4924",
+            "live_sha256": "42feba31532a9cd5dd81d9224f019343cb6ec57c903b2b17de9647289d7a64ed"
+          },
+          "base64url": {
+            "approval_sha256": "7b2bd4442f6adbfb4e1aeeb52dcd5876f513503d0f459f789953423803768c28",
+            "request_codec_sha256": "f8dac418a70b64410d4fb5bb9e7d52d7fc9c44c9f1bf4a79fa266b30bdb86b74",
+            "outbound_bytes": 623,
+            "source_sha256": "72fde1aeb137076b96b5549423432be3487965a706cdbf8a5d1f511d66b4a979",
+            "response_bytes": 467,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "279d321f9146817ca6b2f822042444a0cad4f3ec2733b90df972f6f56b3cf13f",
+            "live_sha256": "63ce39433b0825f16a2bc12790f8385fdf3ef7dca1cef257ad6f0c4d119bd78b"
+          }
+        },
+        "scope": "Actual source-derived 467-byte public bank branch report; actual independent external decoder verified outbound codec and returned complete original bytes through typed projection. Prior real Base64 response success separately recorded. B07.13 additional actual request-format coverage; no claim that all response formats, combinations or production route are accepted. No code change."
+      },
+      "real_valhalla_tehran_protobuf_response": {
+        "status": "PASS_REAL_PROTOBUF_RESPONSE_TECHNICAL_WITHIN_SCOPE",
+        "base_commit": "8a7fcc785187dbccbf04efc383a6418d2bfdb1da",
+        "wheel_sha256": "4eb0364334cf0c2175b3810f67413d8590fcf28b2719f2a6aeaf96284aa2390b",
+        "manifest_sha256": "df24829728941d33304fa2e9663c2e748872189bc2785719d5471678cb80e432",
+        "official_source_commit": "478164b660488d81d4e1dfbe6dbbbd9bcb06a09b",
+        "service_version": "3.9.3-478164b",
+        "source": "https://valhalla1.openstreetmap.de/route",
+        "schema": {
+          "tree": "478164b660488d81d4e1dfbe6dbbbd9bcb06a09b",
+          "commit": "478164b",
+          "sources": [
+            {
+              "path": "proto/descriptors/api.proto",
+              "sha256": "f1156ccbf937610838aa396678663dcd17555a6ea819ef3e8fde4c076bb50326"
+            },
+            {
+              "path": "proto/descriptors/common.proto",
+              "sha256": "a7a9f09685575d0b1f5ee1b70d625c0d8651ac9f63c0867eea2c9d2ebabd49ed"
+            },
+            {
+              "path": "proto/descriptors/directions.proto",
+              "sha256": "94fe1152f4424c37242607a034468701b8b8c4820db2cd0928dd55f62bc3adcd"
+            },
+            {
+              "path": "proto/descriptors/expansion.proto",
+              "sha256": "ad7c1391b174b314124935d22f695a01598e7cdd4866140255c49fcaba4886e9"
+            },
+            {
+              "path": "proto/descriptors/incidents.proto",
+              "sha256": "5499efae398aed2257b3e646ae8c0f9f13b93db8c92e4dd235780c39cbe8628e"
+            },
+            {
+              "path": "proto/descriptors/info.proto",
+              "sha256": "2eedcb5d59cccf433cebcf44aef358b5c2764467a8ee484d2f7daa9724442780"
+            },
+            {
+              "path": "proto/descriptors/isochrone.proto",
+              "sha256": "ddbe7070ead996a8b6f78d3fc213884a4852904da5ab55044c23fcedd359f1c2"
+            },
+            {
+              "path": "proto/descriptors/matrix.proto",
+              "sha256": "12d8d53275b0170051cc68d75d338e59664f21b3de79158c8bf9f41e1f3706ea"
+            },
+            {
+              "path": "proto/descriptors/options.proto",
+              "sha256": "9ec7ac2afc857af730daba28351eba442ec7baa02133f30610c312db6b30a113"
+            },
+            {
+              "path": "proto/descriptors/sign.proto",
+              "sha256": "3ff7823334953d7d9386d6d60b8cc4ca02be0cbf94298ffef415901f28a66fdc"
+            },
+            {
+              "path": "proto/descriptors/status.proto",
+              "sha256": "f651baaeef7b0e032febc3e7d9c07c8d41c763880a07d02e02afdf1d0e9f1f31"
+            },
+            {
+              "path": "proto/descriptors/transit.proto",
+              "sha256": "41849f9f3f59dfd58aaa0cd7a1837687e8f5e4b85571c741c942dbdbeda72480"
+            },
+            {
+              "path": "proto/descriptors/transit_fetch.proto",
+              "sha256": "e099382d521669686163c4d5f562b0ae46685716b3f000db28a2ff725c4f0148"
+            },
+            {
+              "path": "proto/descriptors/trip.proto",
+              "sha256": "08a1671ef924025d15230b68da51e55db2602ce1018a2e91a078a06005b45cac"
+            }
+          ]
+        },
+        "compiler": {
+          "asset": "protoc-37.0-win64.zip",
+          "asset_sha256": "52c6d9c7e3172f1b4fdd4fe4701f6f743acd95a0cb8cbc8d780cf540ce98ec54",
+          "exe_sha256": "a742f5800c7fc6f5ee5b3581b12767ca8ad8bb610ba83b7e88e7d29bb90e682f",
+          "descriptor_sha256": "b32803045dcb713143303c1ff336522e77bd25ae9f63d7e140c8983c3af38bfb"
+        },
+        "descriptor_sha256": "b32803045dcb713143303c1ff336522e77bd25ae9f63d7e140c8983c3af38bfb",
+        "independent_reference_sha256": "056059b782b935cd340badaece04b137c589dcf4eba2c13af63cf7ca38325cdd",
+        "independent_full_parse_exact": true,
+        "live": {
+          "approval_sha256": "22ea27504de9f399cc55703f9f40d36e8ee31933acc8abdd39b6b8690c1a1e7d",
+          "source_sha256": "135d8051844974f90f21826e9a6b18ccbed0b989c4245f1cd7a24b6bb54f1fd7",
+          "reference_wire_digest_equal": false,
+          "media": "application/json",
+          "records": 12,
+          "bytes": 4271,
+          "http": 200,
+          "tls": "verified",
+          "exact_projected_rows": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "audit_sha256": "6ef678358822b17635a0c840eb123db3abdf58c4edb9698bf39ffe4a3750788b",
+          "live_sha256": "a8e651be7a11ec9b36f23bc03b55135e756c37ded8be665e70ace4947dd7dee0"
+        },
+        "scope": "Actual public routing on OpenStreetMap Tehran data, official read-only POST with format pbf; service advertises application/json despite binary protobuf body. Exact official compiled descriptor and strict decoder make interpretation unambiguous. All twelve maneuver type/instruction records match independent SDK reference; raw digest varies across regeneration, no claim of byte-identical complete live binary. Reference has relaxed restriction warning; technical codec witness, not route safety or recommendation. B07.4 real response format within detailed scope, no source changes or product Backend acceptance; P17 remains OPEN."
+      },
+      "real_connect_normal_http_metadata": {
+        "status": "PASS_REAL_CONNECT_UNARY_JSON_PROTOBUF_WITHIN_SCOPE",
+        "base_commit": "0c143aa863401013ad87802bb8a84c11beea337f",
+        "wheel_sha256": "8f1f7c3f2e9746983c08e1c5ff9b0bcebbf4f423347bce80458adde882b320d8",
+        "manifest_sha256": "f3e9c119a589cbcfb7704b61103a230650d8c66b8b70c4a54e90b3df6a0911a5",
+        "build_log_sha256": "97e4336853608f778fc46d85011dcc3c4ba0f61beef7fc7af349f98374d6fea7",
+        "build_twice_identical": true,
+        "root_cause": "encode_step only added generated metadata for conditional or explicit wire profiles; ordinary HTTP Connect worker omitted Connect-Protocol-Version while actual independent Host required it. Both exact pre-correction plans reproduced omission and bind denied before network. Existing metadata helper now used for Connect even without wire profile; no Host relaxation or special test configuration.",
+        "changed": [
+          "src/shahab_mcp_core/read_plan.py",
+          "tests_candidate/test_p17_connect.py"
+        ],
+        "controlled": {
+          "tests": 21,
+          "passed": 21,
+          "normal_path_subcases": [
+            "unary JSON",
+            "unary protobuf",
+            "stream JSON",
+            "stream protobuf"
+          ],
+          "log": "050e7ff3e877207dbcc943d09827688e148e24edd90c86e55fe31b117435e381"
+        },
+        "prior": {
+          "json": {
+            "dispatches": 0,
+            "audit_sha256": "01369c2032dc003e24cf5033c4a9b7f3b63f45b16e146339e451bb350e257ab3",
+            "live_sha256": "c769df4b4c8dc3aad93f8246849852539a0c4ec77c8a52054a51959462453ff6"
+          },
+          "proto": {
+            "dispatches": 0,
+            "audit_sha256": "db6e672e0117d22f2096938138349564f82c22d4e903664ad85f363aec6fb254",
+            "live_sha256": "c769df4b4c8dc3aad93f8246849852539a0c4ec77c8a52054a51959462453ff6"
+          }
+        },
+        "service": "https://graalvm.elide.dev/elide.graal.v1.DashboardService/ListRecords",
+        "schema_sha256": "63212f4475012d05f7ce31fa3c771487598b298fd66acd1045db1dd5ca557988",
+        "official_schema_sha256": "cffa91198e031f4078a8200c0e7825518fe5e3df4f4fdf59fb1b8d7d75810d4e",
+        "generation": "58d285fece45da4011a6ce9b28adc2db6c75c24bf013b182057831b5016a131b",
+        "live": {
+          "json": {
+            "approval_sha256": "872a86a1d6ac25e37b9f0f7dc0a0d3c2ddf87b9aee9f4412fb6fff4c703b8d76",
+            "source_sha256": "63323a9309fd1941c0a6845dbafea9eac5dcbc855fa223893954c9f424e86603",
+            "media": "application/json",
+            "records": 6,
+            "bytes": 2993,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "4d3a02f382ea70edb847bb59279faaba7c67de0ee11fdd29b8fb1ee87c52ff95",
+            "live_sha256": "322b9b4cc652b2aa875440f2a049178372c20b82041632fb58ab685769be93d5"
+          },
+          "proto": {
+            "approval_sha256": "cad92a428aaed34af3d52f0f8fbb685dc01d2b40e5346fa6ac894cf7f7a0694a",
+            "source_sha256": "c59801b1a814902482f6f097cabfab2a0f7b79675505f6192f529e328fdc7ed3",
+            "media": "application/proto",
+            "records": 6,
+            "bytes": 3153,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "29eca72ce62809dff7222c0b74418a38c0ca452d054fc8987e1653d599085aae",
+            "live_sha256": "e7d1bc57ed0524e02d5d8b4f9c06f5a30a6033163b46b99469993fbe2a7b79f0"
+          }
+        },
+        "scope": "Actual same pinned generation returned all six public repository records; nine requested public inventory fields per row match independent JSON and protobuf direct references, actual metadata generates standard Connect header, both no explicit wire profile. C04.3 real unary JSON/protobuf; server streaming remains controlled and requires compatible live service if required by owner. No operational Backend/Launcher/tunnel changes; no full P17 closure."
+      },
+      "real_saman_repeated_header_witness": {
+        "status": "PASS_REAL_STANDARD_REPEATED_REQUEST_LINES_WITHIN_SCOPE",
+        "base_commit": "f8c2536c8ddaa55ebd1efc62098f09550919571a",
+        "wheel_sha256": "8f1f7c3f2e9746983c08e1c5ff9b0bcebbf4f423347bce80458adde882b320d8",
+        "manifest_sha256": "f3e9c119a589cbcfb7704b61103a230650d8c66b8b70c4a54e90b3df6a0911a5",
+        "source": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+        "request_headers": {
+          "Cache-Control": [
+            "no-cache",
+            "max-age=0"
+          ]
+        },
+        "independent_source_probe": {
+          "status": 200,
+          "response_set_cookie_physical_lines": 9,
+          "request_cache_control_lines": [
+            "no-cache",
+            "max-age=0"
+          ],
+          "reference_sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "pages": 4,
+          "text_chars": 5600
+        },
+        "live": {
+          "approval_sha256": "642bfd378df9fa54f1e8af3607373a12d5f7d71d1d46fbf476e7ecb4c39a7329",
+          "source_sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "bytes": 592972,
+          "http": 200,
+          "tls": "verified",
+          "exact_independent_text": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "audit_sha256": "1c5951983688d2d14f1ef4b1624d0e251c379cbc69316565ec1005b8139e5313",
+          "live_sha256": "7f6b468f4679e2ea3125fcd659331a313bf2515b066f8ffbc85c59e35d88b790"
+        },
+        "scope": "A03.1 real native ordinary HTTP request with ordered, separately declared standard list-valued Cache-Control lines and independent Host exact pre-dispatch commitment. Independent actual network probe to same source observes nine non-combinable Set-Cookie lines; no cookie values published. Actual native receipt does not separately expose response-cookie count or independent remote request-header echo. RFC9110 forbids generating duplicate non-list request fields absent defined exceptions; no deliberately invalid duplicate requests. Exact current PDF content and successful receipt, prior controlled raw lines/TLS peer remain separate. No code change."
+      },
+      "real_ermite_connect_finite_server_stream": {
+        "status": "PASS_REAL_CONNECT_SERVER_STREAM_FINITE_JSON",
+        "base_commit": "643050ff1b31f8d7e19e521ce2d5dd49d89c7416",
+        "wheel_sha256": "8f1f7c3f2e9746983c08e1c5ff9b0bcebbf4f423347bce80458adde882b320d8",
+        "manifest_sha256": "f3e9c119a589cbcfb7704b61103a230650d8c66b8b70c4a54e90b3df6a0911a5",
+        "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob",
+        "request": {
+          "repo": "ermite",
+          "revision": "59aea6e",
+          "path": "skills/ermite/API.md"
+        },
+        "live": {
+          "approval_sha256": "a63ab9ee0126a1a915406d4006dc1b5d3ecf52ddb953f5a3984497660e4c4447",
+          "source_sha256": "03a5a6ea24825c8f9eb9053c06d75731ec92d56af1ba39bd6dcd145b736c1d10",
+          "media": "application/connect+json",
+          "frames": 1,
+          "end_stream_verified": true,
+          "file_bytes": 7134,
+          "git_blob_sha1": "03db0a34a3c6b9fafb9a4164d0c37b0071640ebc",
+          "file_sha256": "f47cd6809611d12cb3667b2388938eca027c4859c5ec818e5e077267707cc77b",
+          "wire_bytes": 9683,
+          "http": 200,
+          "tls": "verified",
+          "exact_independent": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "audit_sha256": "8cb49b41a41c2f056fa2d3dfcd2fe18e785b0c1c6b1ad034635a6fec735b786a",
+          "live_sha256": "ac84cab75384d51907b0a97febb72406194327c8967e51633ba6cf72f586bd2f"
+        },
+        "scope": "Actual anonymous public GitService/GetBlob on Erm ite source at fixed revision, one complete data frame and clean terminal frame; all 7134 Git file bytes recovered byte-for-byte, exact source wire hash and Git blob identity. Version1 typed projection preserves full Base64 chunk; initial draft version2 nested projection plus decoder rejected statically, no live dispatch and no new combination contract. Existing resource budgets supply frame limits; no added caps or source change. C04.3 real finite JSON server-stream witness, previous unary JSON/protobuf actual; other stream codecs/gzip combinations remain controlled, not promoted."
+      },
+      "real_ermite_connect_gzip_protobuf_stream": {
+        "status": "PASS_REAL_CONNECT_SERVER_STREAM_PROTOBUF_GZIP",
+        "base_commit": "082642b90f4ba178bd3c7bb415f760d885b62dc2",
+        "wheel_sha256": "8f1f7c3f2e9746983c08e1c5ff9b0bcebbf4f423347bce80458adde882b320d8",
+        "manifest_sha256": "f3e9c119a589cbcfb7704b61103a230650d8c66b8b70c4a54e90b3df6a0911a5",
+        "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob",
+        "request": {
+          "repo": "ermite",
+          "revision": "59aea6e",
+          "path": "skills/ermite/API.md"
+        },
+        "schema_sources": {
+          "revision": "111f789fc9e5e01087256226e024493d93a2c74a",
+          "files": [
+            {
+              "name": "ermite/git.proto",
+              "sha256": "918190aba8a6777c0e36620021befd5aeac6b57f306aac746e7c29cd0496d890",
+              "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob"
+            },
+            {
+              "name": "ermite/types.proto",
+              "sha256": "381e3a61a7493dfbe9872b68dca20cd5681e6ba3e4e86d26aa2e17f924bc09e9",
+              "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob"
+            },
+            {
+              "name": "ermite/signature.proto",
+              "sha256": "9f601b69642998a0ff177900a3fc60f8c901615338e637bc7352630ca0b3f640",
+              "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob"
+            },
+            {
+              "name": "google/protobuf/timestamp.proto",
+              "sha256": "fa6c44dca2c90a2aaf3a1e4776cef2e9177f70fba365f236269f0f41ac166c96",
+              "source": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v37.0/src/google/protobuf/timestamp.proto"
+            }
+          ]
+        },
+        "descriptor_sha256": "76a5bbdbaa02c836701592225db82b957a440d034c39e550f9f9f084669bf3a7",
+        "live": {
+          "approval_sha256": "baa98a7cbb91ababf2ab5e2b53e469cecb7890bcf4d098ab2a9116c8608ad601",
+          "source_sha256": "f2a7b4bebb7cf7f37213558702980001e982e8dded781fa541c105e129b9034b",
+          "media": "application/connect+proto",
+          "frames": 1,
+          "compressed_data_and_end_flags": [
+            1,
+            3
+          ],
+          "end_stream_verified": true,
+          "file_bytes": 7134,
+          "git_blob_sha1": "03db0a34a3c6b9fafb9a4164d0c37b0071640ebc",
+          "file_sha256": "f47cd6809611d12cb3667b2388938eca027c4859c5ec818e5e077267707cc77b",
+          "wire_bytes": 3117,
+          "http": 200,
+          "tls": "verified",
+          "exact_independent": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "audit_sha256": "1fa3445ba840f961cf3bb1caa2f38c07b7eaccd3e1376299c8a1ef68708791ee",
+          "live_sha256": "0b1901fa5dcd61637f01a9c1e2a11bf2b8a8c14a7271a27b4db809d2793067c0"
+        },
+        "dotic_recheck": {
+          "status": "DIRECT_PUBLIC_DISCOVERY_ONLY",
+          "source": "https://dotic.ir/new-search?query=%D8%A8%D8%A7%D9%86%DA%A9+%D9%85%D8%B1%DA%A9%D8%B2%DB%8C&text=1",
+          "http": 200,
+          "records_first_page": 15,
+          "page_count_observed": 137,
+          "source_sha256": "88eb41fdc502db93a02a42af12936d16e81683a81151f49157a43cc2ee330ae9",
+          "reason": "Actual form button builds a GET query in site JavaScript, not a literal POST submit. Earlier POST result did not prove search. The direct corrected GET returned relevant banking law links; not claimed MCP acceptance. qavanin.ir direct still returns transfer interstitial."
+        },
+        "scope": "Actual anonymous public GitService/GetBlob on Ermite at fixed revision with published official ermite-api schema, gzip compressed data and terminal Protobuf stream; exact full file and independent wire bytes verified. No software changes, no arbitrary caps. C04.3 real compressed binary server streaming in addition to JSON streaming and both unary variants. Other composition broad scope remains distinct; no P17 full closure."
+      },
+      "real_storeware_signed_get": {
+        "criteria": [
+          "E04.3",
+          "F02.1"
+        ],
+        "source": "https://api.storeware.ai/api/agent-standing/self",
+        "contract_evidence": "https://storeware.ai/docs/agents/standing",
+        "baseline": "d8a4f05664b9cc75ad0318cfe6497d141d878560",
+        "owner_approval_sha256": "ebd429baf2908c8f5a272e56dce82da98c5ac92b2e11701726b93ba3c75edb6c",
+        "candidate": {
+          "version": "0.2.7.dev13",
+          "wheel": "3ad52c86310049946db34fbe4fd9e3f0d8604fee4bb50c98ebf692a55ce0b8af",
+          "manifest": "19f26f21bfd4d1b4aaf74bcb4248334d538dc587d62bf3027f1321ac118ed2c8",
+          "lock": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df"
+        },
+        "runner_sha256": "c5047916416b230e8d91f286a3fd6d9d27eea5a022edd94efe7071a4c1551cac",
+        "signer_binding_sha256": "9b3ba5b953a81a3a2c84f4fbbcb9d8f3b8559a9f13045c9334511b9e40961b43",
+        "controlled": {
+          "tests": 45,
+          "passed": 45,
+          "six_new_methods": true,
+          "wrong_scope_wrong_key_digest_and_shape_denied": true
+        },
+        "direct_diagnostic": {
+          "http": 200,
+          "server_jws_verified": true,
+          "response_sha256": "5bd774ff1ca62ee7dc7d347a8ca526c5d9699d79ca8405cef1a458c2b6e53cde",
+          "not_native_acceptance": true
+        },
+        "live": {
+          "is_live_mode": true,
+          "method": "GET",
+          "http": 200,
+          "tls": "verified",
+          "actual_signature_algorithm": "ed25519",
+          "content_digest": "sha-256 over empty GET body, included in actual signed components",
+          "server_jws_verified": true,
+          "full_statement_matches_jws": true,
+          "identity_matches": true,
+          "result_state": "too_new",
+          "complete_top_level_fields": 3,
+          "complete_statement_fields": 10,
+          "requests": 1,
+          "records": 1,
+          "wire_bytes": 1176,
+          "source_sha256": "f092c40643efd32d0a443f105ec9d9625064638c0c1caa4127c8b1c0ecee82b8",
+          "audit_sha256": "4a65ec6666065ba0c47f8225bc9ff86e918c8a079f0f3d637a0d1770396fd0e0",
+          "live_sha256": "b439f137e105ef89eeb761bdde887219c874e6861b257bd27eb394c4fdd12b91",
+          "reconciled": true,
+          "unsettled": 0
+        },
+        "scope": "Actual independent Ed25519 credential via existing local provider interface and complete live Storeware read-only GET. Native Host/Runtime/STDIO, no purchases, no test lane, no operational profile changes. Actual empty-body Content-Digest and signature accepted; HMAC and signed nonempty POST remain controlled evidence, not claimed real service acceptance. Two generic fixes: stateless terminal GET and explicit singleton JSON projection (v1 and v2). No secrets or key directory locator committed."
+      },
+      "real_artos_signed_post": {
+        "criteria": [
+          "E04.3"
+        ],
+        "source": "https://api.artos.sh/catalog/search",
+        "contract_evidence": "https://docs.artos.sh/catalog | https://docs.artos.sh/auth",
+        "independent_product_reference": "https://merch.sui.io/products/blue-unisex-hoodie-copy",
+        "baseline": "782b414f42f627e62f7d9fffc0ffce1003a97d54",
+        "owner_approval_sha256": "44a659e1a755ae2dfd76a315c579b1b6a6c097e57f52acfdae44419225c8d8a1",
+        "candidate": {
+          "version": "0.2.7.dev13",
+          "wheel": "3ad52c86310049946db34fbe4fd9e3f0d8604fee4bb50c98ebf692a55ce0b8af",
+          "manifest": "cfe302ad2cb80a092958c85418a2a382998fd5e59340b4f280e8a6d7dff955fd",
+          "lock": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df"
+        },
+        "runner_sha256": "27cbebda5fa72b5fd27a0f3bd215031865969b17a62f647032d674de94510eb2",
+        "signer_binding_sha256": "1aaba0bff994591df7ce2e89a91562862c2fe087ff8a95688df6e9f6ff089246",
+        "controlled": {
+          "tests": 15,
+          "passed": 15,
+          "new_methods": 2,
+          "raw_fixed_width_p256_signature_verified": true,
+          "exact_nonempty_body_verified": true,
+          "wrong_algorithm_scope_key_and_body_rejected": true,
+          "previous_ed25519_unchanged": true
+        },
+        "direct_diagnostic": {
+          "valid_es256_http": 200,
+          "tampered_es256_signature_http": 401,
+          "tampered_es256_body_digest_http": 401,
+          "invalid_ed25519_http": 401,
+          "invalid_signature_http": 401,
+          "response_full_equality_with_native": true,
+          "not_native_acceptance": true
+        },
+        "live": {
+          "method": "POST",
+          "http": 200,
+          "tls": "verified",
+          "freshness": "live",
+          "algorithm": "ecdsa-p256-sha256",
+          "outbound_body_bytes": 34,
+          "network_response_bytes": 5254,
+          "records": 1,
+          "products": 1,
+          "variants": 5,
+          "complete_top_level_fields": 4,
+          "pagination_complete": true,
+          "native_complete": true,
+          "source_sha256": "4abbac3b132d8b0b9c8e887bb2d45fe37a45ae7b2296ed6f94e7a6e2d8b192dc",
+          "audit_sha256": "1bfe387f37695b01e00fa54a23716fe47c5d62596649e344baaab06fc3f25f0e",
+          "live_sha256": "494ff1bc702fdf9fb277c8fe4dde956e18f193a44b7bd5c3a6dd0b1eb31a2740",
+          "reconciled": true,
+          "unsettled": 0,
+          "requests": 1
+        },
+        "scope": "Actual independent P-256 HTTP Message Signature and RFC9530 digest over a nonempty public catalog search through existing Native Host/Runtime/STDIO. Full response exactly equals direct independently signed response. Product title, description and five sizes corroborated by official merchant page; displayed price differs from official merchant, so no price/business acceptance is claimed. Other three Artos sellers explicitly use sample catalog and were excluded. No checkout, transaction, bank profile, production or Core Wheel change. HMAC remote acceptance still open."
+      },
+      "real_apinator_hmac": {
+        "criteria": [
+          "E04.3"
+        ],
+        "source": "https://ws-eu.apinator.io/apps/{owner-app-id}/channels",
+        "contract_evidence": "https://apinator.io/documentation/",
+        "baseline": "1cc5187bb276598a2bebbffe7572decbb51e20c8",
+        "owner_approval_sha256": "ff89d4f35a9188af9951ff51ce2a02ac85f979c29f26a7448a44a5653cee4eee",
+        "candidate": {
+          "version": "0.2.7.dev14",
+          "wheel": "a089d705c870df5797e3d67f1d34ae1e8125f14308df641efe15cc196e43c156",
+          "manifest": "dc2e685a4f0a3a657ee0472019746132513f0e5acc41d0b9040a63d3fc33383c",
+          "lock": "ae49d57c9269e19dd8f2739a30c338b5cd381b4982db8652f0c66c73b7e36b06",
+          "reproducible_wheel": true
+        },
+        "runner_sha256": "eabce1262af89d1d96a54a25d8f591107ed3e652cbb7c94f7dfe2407da80073a",
+        "policy_sha256": "6baa5d1929dd243cc163d77282cb8ccd335f7bfa12f359f33ca76913bbd34f8d",
+        "signer_binding_sha256": "26ba75596a506de9ae4d9689c56a537ae37602034222b617603600487e8b2e16",
+        "controlled": {
+          "distinct": 52,
+          "passed": 52,
+          "executions": 55,
+          "first_pass": 49,
+          "affected_retest": 3,
+          "initial_failures": "One audit assertion confused public time with credential material; two historical artifacts were missing in isolated fixture. Assertion and fixture availability corrected; no Core change between runs."
+        },
+        "direct_diagnostic": {
+          "valid_hmac_http": 200,
+          "tampered_hmac_http": 401,
+          "response_full_equality_with_native": true,
+          "not_native_acceptance": true
+        },
+        "live": {
+          "method": "GET",
+          "http": 200,
+          "tls": "verified",
+          "freshness": "live",
+          "algorithm": "HMAC-SHA256",
+          "protocol": "actual Apinator service authentication; not RFC9421",
+          "outbound_body_bytes": 0,
+          "network_response_bytes": 18,
+          "records": 1,
+          "channels": null,
+          "native_complete": true,
+          "latency_ms": 1578,
+          "source_sha256": "66230e90f3fc5e8a94c67a8b7c22ed3a96cb168eff5a1ec5951a6ca6dd661110",
+          "audit_sha256": "9aa9db9d68df7b30224257f5701afa2e3f246cffcb99aa32f4d6774e02c80dcc",
+          "live_sha256": "b02da80491a76b502320f795d5544ab2e22981ceae4e979913cfc2f662bce956",
+          "request_sha256": "9467ec041845dbd5e38a3b02725a82dbe0cc351f293db15547034513fb615929",
+          "reconciled": true,
+          "unsettled": 0,
+          "requests": 1
+        },
+        "scope": "Actual authenticated read of complete empty account channel state; owner-authorized independent real account and service-specific HMAC. No synthetic data, event, purchase, or remote mutation during live query. RFC9421 HMAC remains controlled-only; real RFC9421 Ed25519 GET and ES256 POST separately recorded. No production, bank profile, or Backend/Launcher changes; credentials excluded."
+      },
+      "final_direct_scope_review": {
+        "status": "DIRECT_P17_LIVE_WITNESSES_RECORDED_PENDING_FINAL_CI_AND_OWNER_REVIEW",
+        "historical_dispositions_preserved": true,
+        "all_criteria_have_associated_real_witness": true,
+        "criteria": {
+          "A03.1": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_saman_repeated_header_witness"
+            ],
+            "scope": "Native actual repeated request-field execution; separate independent real response observes repeated Set-Cookie fields. Native receipt does not enumerate remote response repetition; no arbitrary invalid HTTP repetitions claimed."
+          },
+          "A03.2": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_host_deadline_negotiation_pdf"
+            ],
+            "scope": "Actual DBpedia JSON/XML representation negotiation."
+          },
+          "B01.2": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_l1",
+              "real_post_arrow_cookie_and_documents",
+              "real_host_deadline_negotiation_pdf"
+            ],
+            "scope": "Actual spreadsheet and PDF POST consumers."
+          },
+          "B07.4": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_valhalla_tehran_protobuf_response",
+              "real_connect_normal_http_metadata"
+            ],
+            "scope": "Actual Tehran route and public Connect Protobuf."
+          },
+          "B07.10": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_post_arrow_cookie_and_documents"
+            ],
+            "scope": "Actual Arrow File/Stream records."
+          },
+          "B07.13": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_public_base_n_request_encodings",
+              "real_post_arrow_cookie_and_documents"
+            ],
+            "scope": "Actual Base16/32/64/64URL request encodings and complete returned Base64 image."
+          },
+          "B08.1": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "bsi_real_get_document_consumer",
+              "tourism_real_pdf_identity_marker",
+              "real_post_arrow_cookie_and_documents",
+              "real_host_deadline_negotiation_pdf"
+            ],
+            "scope": "Actual bank PDF GET and PDF POST."
+          },
+          "B08.2": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "domestic_real_docx_get",
+              "real_l1",
+              "real_post_arrow_cookie_and_documents"
+            ],
+            "scope": "Actual DOCX and XLSX, GET and POST examples."
+          },
+          "B08.3": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "maskan_real_jpeg_get",
+              "parsian_real_png_get",
+              "real_post_arrow_cookie_and_documents"
+            ],
+            "scope": "Actual domestic images and public POST images."
+          },
+          "C04.3": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_connect_normal_http_metadata",
+              "real_ermite_connect_finite_server_stream",
+              "real_ermite_connect_gzip_protobuf_stream"
+            ],
+            "scope": "Actual unary JSON/Protobuf and finite JSON/compressed Protobuf server streams; not arbitrary streaming combinations."
+          },
+          "D02.3": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "domestic_real_durable_continuation",
+              "domestic_real_bsi_internal_city_filter",
+              "bsi_real_page_count_complete"
+            ],
+            "scope": "Actual 288 branch rows, cross-session continuation and internal city filter; combined filter+continuation not promoted."
+          },
+          "E04.3": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_storeware_signed_get",
+              "real_artos_signed_post",
+              "real_apinator_hmac"
+            ],
+            "scope": "Actual RFC9421 Ed25519 GET, ES256 nonempty POST and owner-approved service-specific HMAC GET; RFC9421 HMAC remote verification not established."
+          },
+          "F01.1": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_post_arrow_cookie_and_documents",
+              "real_host_deadline_negotiation_pdf",
+              "tourism_real_branch_chain"
+            ],
+            "scope": "Actual MIME dispatch across direct formats; full cross-family combination not promoted."
+          },
+          "F02.1": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "tourism_real_branch_chain",
+              "real_artos_signed_post",
+              "real_post_arrow_cookie_and_documents",
+              "domestic_real_docx_get"
+            ],
+            "scope": "Actual typed HTML, singleton/nested JSON and document extraction; wider XML/schema work remains separate."
+          },
+          "U07": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "tourism_real_branch_chain",
+              "bsi_real_page_count_complete",
+              "domestic_real_durable_continuation",
+              "domestic_real_bsi_internal_city_filter"
+            ],
+            "scope": "Actual composed retrieval, paging and continuation; full combination matrix remains P18; P16 L07/L08/T12 untouched."
+          }
+        },
+        "owner_extensions": {
+          "ZIP": "generic_archive_zip_rar_owner_extension",
+          "RAR": "iranian_nonbank_real_rar_get",
+          "Word": "domestic_real_docx_get"
+        },
+        "limits": "Direct capability evidence is not universal protocol coverage or P18 cross-combination acceptance. No promotion of P16 L07/L08/T12 or production acceptance. Prior evidence belongs to explicitly identified candidate versions; final candidate CI is a separate regression gate."
+      }
+    }
+  }
 }
