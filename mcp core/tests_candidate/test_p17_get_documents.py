@@ -55,11 +55,60 @@ class GetDocumentPolicy(unittest.TestCase):
                 else:rule["paging"]={"kind":"page"};rule["pages"]=2
                 with self.assertRaises((ValueError,KeyError,TypeError)):validate(p,plan,loaded.profile,path,profile)
 
+class TerminalCookieScope(unittest.TestCase):
+    def test_only_cookie_independent_terminal_document_get(self):
+        from copy import deepcopy
+        from shahab_mcp_core.read_plan import stateless_document_terminal
+        with tempfile.TemporaryDirectory() as td:
+            p,_,_,_,_=fixture(Path(td)); rule=get_setup(p,"pdf"); step=rule["steps"][0]
+            self.assertTrue(stateless_document_terminal(rule,step,0))
+            for field,value in (("cookies",{"sid":"/"}),("paging",{"kind":"page"})):
+                altered=deepcopy(rule);altered[field]=value
+                self.assertFalse(stateless_document_terminal(altered,altered["steps"][0],0))
+            for field,value in (("method","POST"),("send",["sid"]),("set",["sid"]),("on_status",{}),("precondition",{})):
+                altered=deepcopy(rule);altered["steps"][0][field]=value
+                self.assertFalse(stateless_document_terminal(altered,altered["steps"][0],0))
+            altered=deepcopy(rule);altered["steps"].append(deepcopy(step))
+            self.assertFalse(stateless_document_terminal(altered,altered["steps"][0],0))
+    def test_physical_repetition_discards_all_without_accepting_or_retaining(self):
+        import httpx
+        from shahab_mcp_core.read_cookies import discard_terminal
+        jar=httpx.Cookies();jar.set("incidental","last-value",domain="alpha.example.test",path="/")
+        headers=httpx.Headers([("Set-Cookie","incidental=earlier-value; Path=/"),("Set-Cookie","incidental=last-value; Path=/")])
+        detail={};secrets=set()
+        self.assertEqual(discard_terminal(jar,headers,detail,secrets),{})
+        self.assertEqual(len(jar.jar),0)
+        self.assertEqual(detail,dict(received=2,accepted=0,ignored=2,rejected=0))
+        self.assertEqual(secrets,{"earlier-value","last-value"})
+
+    def test_existing_post_cookie_policy_still_rejects_unsolicited_cookie(self):
+        import httpx
+        from shahab_mcp_core.read_cookies import receive
+        from shahab_mcp_core.read_flow import ControlFailure
+        from shahab_mcp_core.read_plan import stateless_document_terminal
+        with tempfile.TemporaryDirectory() as td:
+            p,_,_,_,_=fixture(Path(td));rule=post_setup(p,"pdf");step=rule["steps"][0]
+            self.assertFalse(stateless_document_terminal(rule,step,0))
+            detail={};jar=httpx.Cookies()
+            with self.assertRaises(ControlFailure) as error:
+                receive(rule,step,jar,httpx.Headers([("Set-Cookie","incidental=unrelated-token; Path=/; Secure")]),detail)
+            self.assertEqual(error.exception.control,"COOKIE_UNEXPECTED")
+            self.assertEqual(detail["rejected"],1)
+            self.assertEqual(len(jar.jar),0)
+
 class NativeGetDocuments(unittest.TestCase):
     def test_pdf(self):
         PostDocuments().actual("pdf",pdf_bytes(),PDF,setup_rule=get_setup,method="GET")
     def test_xlsx(self):
         PostDocuments().actual("xlsx",workbook(),XLSX,setup_rule=get_setup,method="GET")
+    def test_terminal_get_repeated_unsolicited_cookies_are_discarded(self):
+        fields=(("Set-Cookie","incidental=unrelated-token-one; Path=/; Secure"),
+                ("Set-Cookie","incidental=unrelated-token-two; Path=/; Secure; HttpOnly"),
+                ("Set-Cookie","another=unrelated-token-three; Path=/"))
+        PostDocuments().actual("pdf",pdf_bytes(),PDF,setup_rule=get_setup,method="GET",response_headers=fields)
+    def test_discarded_cookie_cannot_escape_in_document(self):
+        PostDocuments().actual("pdf",pdf_bytes(),PDF,setup_rule=get_setup,method="GET",expected=False,
+            response_headers=(("Set-Cookie","incidental=fixture; Path=/; Secure"),))
     def test_wrong_mime(self):
         PostDocuments().actual("pdf",pdf_bytes(),"text/html",setup_rule=get_setup,method="GET",expected=False)
 

@@ -343,6 +343,14 @@ def document_get(rule):
             and decoder.get("format") in DOCUMENT_MEDIA)
 
 
+def stateless_document_terminal(rule,step,index):
+    """Only a final strict document GET with no cookie or continuation authority."""
+    return (document_get(rule) and index==len(rule["steps"])-1
+            and step["method"]=="GET" and not rule["cookies"] and not rule["paging"]
+            and not step["send"] and not step["set"]
+            and "on_status" not in step and "precondition" not in step)
+
+
 def validate_plan(r, domains, limit):
     from .read_resources import validate_resource_policy
     resource_policy=validate_resource_policy(r)
@@ -1365,7 +1373,12 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 for dest in rule["steps"] for b in dest["bindings"]):
             ref["digest_mode"]="ephemeral_salted_commitment"
         sources.append(ref)
-        changed = read_cookies.receive(rule, step, jar, headers, detail)
+        if stateless_document_terminal(rule,step,i):
+            # The response is the last operation; incidental Set-Cookie lines
+            # confer no authority. HTTPX has no automatic redirects here.
+            changed = read_cookies.discard_terminal(jar,headers,detail,secrets)
+        else:
+            changed = read_cookies.receive(rule, step, jar, headers, detail)
         detail["component"] = "binding"
         if "on_status" in step:
             follow(step,at(rule,i+1),headers,expires-now())

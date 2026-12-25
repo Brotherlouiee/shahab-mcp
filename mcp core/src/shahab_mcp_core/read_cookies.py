@@ -151,6 +151,30 @@ def matches(spec,item):
             and (not spec["http_only"] or item.has_nonstandard_attr("HttpOnly")))
 
 
+def discard_terminal(jar,headers,detail,secrets):
+    """Discard response-only cookies; guard their values against output disclosure.
+
+    This is not a cookie slot, authorization or state transition. The caller
+    proves a stateless terminal document GET before invoking it. Physical
+    repetition is harmless because no value is accepted or replayed.
+    """
+    values=headers.get_list("set-cookie")
+    try:
+        for raw in values:
+            _,sep,value=raw.partition(";")[0].partition("=")
+            if sep and value.strip():
+                value=value.strip()
+                secrets.add(value)
+                if len(value)>2 and value.startswith('"') and value.endswith('"'):
+                    secrets.add(value[1:-1])
+        for item in jar.jar:
+            if item.value:secrets.add(item.value)
+    finally:
+        jar.clear()
+    detail.update(received=len(values),accepted=0,ignored=len(values),rejected=0)
+    return {}
+
+
 def receive(rule,step,jar,headers,detail=None):
     if detail is None:
         detail = {}

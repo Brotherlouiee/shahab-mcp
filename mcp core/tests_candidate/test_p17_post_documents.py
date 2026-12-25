@@ -81,19 +81,21 @@ def worker(channel,profile,out,port,cert,method="POST"):
     Path(out).write_text(json.dumps(observed),encoding='utf-8')
 
 class PostDocuments(unittest.TestCase):
-    def actual(self,kind,raw,mime,*,expected=True,options=None,setup_rule=setup,oracle=None,method="POST"):
+    def actual(self,kind,raw,mime,*,expected=True,options=None,setup_rule=setup,oracle=None,method="POST",response_headers=()):
         with tempfile.TemporaryDirectory() as td:
             cert,key=certificate(Path(td));received=[]
             class Handler(http.server.BaseHTTPRequestHandler):
                 def log_message(self,*a):pass
                 def reply(self):
                     self.send_response(200);self.send_header('Content-Type',mime)
+                    for key,value in response_headers:self.send_header(key,value)
                     self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
                 def do_POST(self):
                     if method!="POST":self.send_error(405);return
                     received.append(self.rfile.read(int(self.headers['Content-Length'])));self.reply()
                 def do_GET(self):
                     if method!="GET":self.send_error(405);return
+                    if self.headers.get("Cookie"):self.send_error(400);return
                     received.append(b"");self.reply()
             peer=http.server.HTTPServer(('127.0.0.1',0),Handler)
             ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(cert,key)

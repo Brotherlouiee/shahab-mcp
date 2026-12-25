@@ -27110,6 +27110,64 @@
           "diagnostic": "independent source headers show multiple Set-Cookie fields, including physical repeats, while approved contract declared no cookies. Exact failing primary component not retained by terminal close error. No cookie authority modified."
         },
         "p17_status": "OPEN"
+      },
+      "terminal_document_cookie_real_regression": {
+        "status": "PASS_REAL_L1_TECHNICAL_STATELESS_TERMINAL_COOKIE_CORRECTION",
+        "scope": "Generic final strict GET document with an empty cookie policy, no paging, no send/set, no transition/precondition; discard response-only cookies and transiently prevent their values from escaping. No name/domain specialization, no cookie slot or authority added; prior controls unchanged.",
+        "wheel_sha256": "f87772ad83c42aa2857ac433a9910b8dea0f672674d2be7d4c46a9b1225c5b90",
+        "manifest_sha256": "1c3b191fd1dbda0aa71c3d3ed964b21de4b7cab02b7abe498d37c27f3fa03749",
+        "build_inputs_exact": 49,
+        "reproduction": "Real Saman source body received yet failed prior flow; exact real GET header diagnostic reproduced COOKIE_UNEXPECTED (9 fields). Controlled native test before fix failed; after fix succeeded.",
+        "tests": {
+          "direct_and_native_distinct_final": 34,
+          "installed_integration_distinct": 14,
+          "installed_elapsed_seconds": 148.474,
+          "note": "33/34 initial direct pass; extra native POST probe blocked before dispatch RuntimeUnavailable, replaced with direct unchanged POST control rejection in scope suite (3/3 including two reruns). Installed regression first blocked by unavailable local artifact/fixture paths, corrected isolation only; final 14/14. Previous commit CI green."
+        },
+        "saman": {
+          "approval_sha256": "8352ca7cab6504b77cb8051f5fdc7d97c43a607f86226e208aa955d4218bbc1b",
+          "audit_sha256": "3c27edd7456815bb00a3f24a6c6eac9ac1d1fb114d1c89d1f8d20f6adcf876c5",
+          "live_log_sha256": "2d1ba9ba24597870f361fbc1b5cf313990a2db7a1ad1c0e1b03302fa57412fa8",
+          "status": "PASS_REAL_L1_TECHNICAL",
+          "source_url": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+          "source_sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "bytes": 592972,
+          "http": 200,
+          "tls": "verified",
+          "pages": 4,
+          "text_chars": 5600,
+          "independent_pdfreader_exact_text": true,
+          "reconciled": true,
+          "unsettled": 0
+        },
+        "bsi": {
+          "approval_sha256": "9d2bcb3f1d365a5b0a07dec0b9ed460cabfc52b72c2b92d4933460551e58be5a",
+          "audit_sha256": "6187b578c5bb322f98e231bfad5632adecd39da5bc48d881dfcbbc1f8521b486",
+          "live_log_sha256": "e63f45593cb6cd78957405bf98b7eab666bc4525c40791ab78a0179850c3194c",
+          "status": "PASS_REAL_L1_TECHNICAL_REGRESSION",
+          "source_url": "https://www.bsi.ir/files/form-cheque.xlsx",
+          "source_sha256": "ae9e57e10f0786d18a1b01c3a507bd789980efd031d1e3e9f8766c6549bff4d0",
+          "bytes": 27069,
+          "http": 200,
+          "tls": "verified",
+          "records": 798,
+          "rows": 42,
+          "columns": 19,
+          "independent_openpyxl_exact_values_types": true,
+          "reconciled": true,
+          "unsettled": 0
+        },
+        "tourism": {
+          "approval_sha256": "687886b23e12200d794a33fd2389e5484fc9a2eca89a4d58be42e386d58c61a0",
+          "audit_sha256": "fe3fb6f9f05b1335c49849a6040c1cdb43f7fe9724d05590206d5f9729f2a16c",
+          "live_log_sha256": "10bf818a63649c931776e75dccc16e9b89b9e8e5d5b612fe3edca909feb5cabb",
+          "status": "OPEN",
+          "primary_error": "unsupported_content_encoding",
+          "dispatches": 1,
+          "consumed_bytes": 0,
+          "resource_evidence_complete": false
+        },
+        "p17_status": "OPEN"
       }
     }
   }
