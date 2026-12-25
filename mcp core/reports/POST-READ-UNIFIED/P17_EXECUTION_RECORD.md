@@ -164,3 +164,88 @@ Initial source triage only. Subsequent independent offline reproduction, narrow 
 5. F01.1/F02.1/U07 independent wider combinations/SDK oracle in P18 and existing P10 decisions; no reopening P16.
 
 **Recommendation:** owner review of conditional P17 closure, with residuals traceable and no automatic merge. Do not equate 234/234 cross-platform tests with 15/15 online or product acceptance.
+
+
+---
+
+## وضعیت جاری اصلاحیه P17 v1.2 — ۲۵ دسامبر ۲۰۲۶
+
+**OPEN — پذیرش زنده فقط در محدوده XLSX احراز شده و داوری مالک باقی است. این PR همچنان Draft است؛ هیچ ادغام یا فعال‌سازی محصول انجام نشده است.** مصوبه جدید مالک: داده واقعی، سرویس طبیعی و مسیر اجرایی واقعی؛ Echo، Mock، آزمون تشخیصی و CI شاهد پذیرش نهایی محسوب نمی‌شوند. وضعیت تاریخی ۵ معیار PASS_WITHIN_SCOPE در نسخه ۱.۱ به معنای پذیرش نهایی زنده نسخه جاری نیست.
+
+### اصلاحات مصوب (کامیت‌های مستقل)
+| اصلاح | کامیت | شاهد و حد دامنه |
+|---|---|---|
+| اتصال مصرف‌کننده موجود PDF/XLSX به POST | `c1f6d03` | کنترل P13، MIME واقعی، Digest، استخراج سلول نوع‌دار و P08 حفظ شد |
+| اصلاح پروتکل Peer تشخیصی و شاهد منفی حسابداری | `64faad6` | رفع اختلاف HTTP/1.0 و 1.1 در آزمون، نه تغییر رفتار سرویس واقعی |
+| Header تکرار فیزیکی | `cf59a01` | حفظ ترتیب و Wire Digest، حذف سقف اختصاصی غیرمصوب، کنترل هدر رزروشده و امنیتی؛ ۳۵/۳۵ تشخیصی |
+| رفع نقصی که با فایل واقعی XLSX کشف شد | `421a92a` | Workbook واقعی لیتوانی فاقد dimension؛ پیش از اصلاح رد، پس از اصلاح تطبیق مستقل محتوا؛ ۸/۸ رگرسیون |
+| تکمیل HTTP Message Signing | `2d5e833` | RFC9530 و RFC9421 با Provider موجود، ۱۶/۱۶ کنترل‌شده؛ سرویس/اعتبارنامه واقعی امضاشده هنوز احراز نشده |
+| تکمیل DOCX و PNG/JPEG | `9870796` | وابستگی‌های مصوب python-docx/Pillow، مصرف‌کننده موجود، فایل‌های واقعی دولتی/NOAA در تشخیص مستقل؛ مسیر واقعی POST عمومی هنوز باز |
+| اتصال RuntimeController/Host موجود به Runner نامزد | `4c35d62` | Wheel/Manifest پین‌شده، بدون مسیر موازی یا تغییر Backend عملیاتی |
+| احراز هویت فرزند venv در Windows | `4c6bb21` | بررسی PID/parent/image با handle واقعی؛ CI همان نسخه هنوز خطای Job داشت |
+| رفع تداخل Job واقعاً بازتولیدشده | `e6eb581` | حفظ SDK MCP، راه استاندارد CPython برای فرزند همان venv، Job مشترک P08 و کنترل پاک‌سازی؛ ۷/۷ آزمون نصب‌شده Windows |
+
+### شاهد زنده واقعی L1 — XLSX
+- مالک هش دقیق فایل اختیار موجود را تأیید کرد؛ از Runner واقعی نصب‌شده با شماره نسخه `0.2.7.dev13`، بدون Fixture، Mock، Replay یا Cache، یک درخواست POST خواندنی به [سرویس رسمی آمار لیتوانی](https://guides.dataportal.gov.lt/docs/api/guides/downloading) ارسال شد.
+- HTTP 200، TLS verified، ۵٬۳۶۹ بایت، ۲٬۲۶۶ms شبکه، ۱۲ سلول نوع‌دار، سه رکورد جمعیت (۲۰۲۶: ۸۴۳۱۹، ۲۰۲۵: ۸۵۸۰۲، ۲۰۲۴: ۸۶۵۹۵). دقیقاً مطابق [مرجع مستقل رسمی](https://guides.dataportal.gov.lt/docs/api/guides/overview).
+- بایت پاسخ SHA256: `cd0f4484ef31d593e890ca3ff97ab4c758fdd4ee176591a27f06c0c3d36804a6`؛ رسید Audit SHA256: `92e7656f65c0a217323198f44f25798fe0e7a9be94dca3167dacf2784499fc4b`. یک Dispatch، تسویه کامل، `evidence_complete=true`، تطبیق رسید منابع، صفر پردازه باقی‌مانده. وضعیت Runner: PENDING_OWNER_REVIEW. AC06 شاهد مستقیم کافی دارد؛ B08.2 (DOCX هم) همچنان PARTIAL است.
+- این آزمون، آزمون بانک یا پذیرش محصول نیست. بررسی جداگانه بانک گردشگری به درخواست مالک روی نامزد قدیمی Backend، پس از Restart توسط مالک، دو خواندن زنده موفق و سومِ وام ازدواج رد شده؛ ۳ call/۲ request، settled=true، completed=false. علت مجزای محدوده لینک کوتاه/Redirect در مسیر قدیمی باید در مأموریت مستقل اصلاح شود؛ هیچ کد یا پروفایل عملیاتی با این PR تغییر نکرد.
+
+### نسخه ثابت و رگرسیون
+- [CI نهایی 51774089502](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/51774089502) روی `e6eb5815b2670570b642e76e40233e1324748f1e`: Windows **272/272** (۲۵۴ سورس، ۱۱ Native P08، ۷ Runner نصب‌شده)؛ Linux **267/267** (۲۵۴+۱۱+۲)، بدون Skip. این شاهد رگرسیون است، نه پذیرش همه قابلیت‌های زنده.
+- پیش از اصلاح Job، [CI 51771909947](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/51771909947) در Windows شکست خورد؛ حذف Job SDK به‌تنهایی کافی نبود و دوباره WinError 5 در پردازه دوم مشاهده شد. CPython venv redirector نیز Job جدا ایجاد می‌کند؛ با استفاده از رفتار استاندارد spawn و حفظ sys.prefix و منشأ بسته، Worker و verifier در Job واحد پذیرفته شدند. Patch ناموفق ادغام نشد.
+- Wheel Windows `2435f9c2723ab88130e50a133c84a391415de5da03739bdaeac1d112132605d4`؛ Manifest `b662a59db022af41c621914a28b9a4887151dc178e6ed67885b86568754a0c17`؛ Lock `dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df`.
+- هر ۹ کامیت v1.2 مستقیماً در GitHub از حیث نویسنده و ثبت‌کننده به حساب مالک **Brotherlouiee (95291836)** تطبیق داده شد.
+
+### وضعیت موارد باز
+- A03.1/A03.2: تکرار فیزیکی و negotiation در کنترل‌شده اصلاح/احراز؛ شاهد سرویس واقعی سازگار برای پوشش کامل باز.
+- B01.2/B08.1/B08.2/B08.3: XLSX واقعی موفق؛ PDF/DOCX/PNG/JPEG واقعی از مسیر POST هنوز احراز نشده‌اند. شواهد خواندن فایل واقعی در مرحله تشخیصی جایگزین پذیرش نیست.
+- B07.4/B07.10/B07.13/C04.3: منبع واقعی Protobuf/Connect 403، Arrow در منبع عمومی دیگر TLS EOF، Base encoding هنوز منبع طبیعی سازگار ندارد. علت خطای مقصد، نقص قطعی سورس اعلام نشده است.
+- E04.3: پیاده‌سازی RFC و شاهد مستقل کنترل‌شده موجود؛ Provider/سرویس واقعی مجاز باز.
+- D02.3/F01.1/F02.1/U07: شواهد واقعی XLSX و تاریخچه محدود؛ پوشش وسیع‌تر Schema/Paging و Oracle ترکیبی در P18 و P10، نه بازگشایی P16.
+- مخرج ۱۶۵ REQUIRED و ۳ N/A و معیارهای اصلی ثابت است؛ PR29، P16 L07/L08/T12 و T22 باز نشده‌اند. **عدم پذیرش کامل، نه خاتمه مشروط.**
+- این بخش و رجیستری موجود در همان شاخه ثبت شده‌اند؛ تمام شواهد خام خصوصی محفوظ‌اند. هیچ داده خصوصی یا اعتبارنامه منتشر نشده است.
+
+
+### ماتریس شواهد معیارهای اصلی نسخه ۱.۲
+
+|معیار|وضعیت نسخه ۱.۱|وضعیت فعلی|شاهد و مقصد پیگیری|
+|---|---|---|---|
+|A03.1|PARTIAL|OPEN_REAL_WITNESS|35/35 integrated diagnostics; independent HTTPX/curl repeated physical lines, exact order/digest and empty field; no real service verified physical non-combinable fields. P17 real service witness|
+|A03.2|PASS_WITHIN_SCOPE|OPEN_REAL_NEGOTIATION_WITNESS|LDP actual MIME selection and rejection diagnostics; real q/representation negotiation not yet witnessed. P17 real negotiation|
+|B01.2|PARTIAL|PARTIAL_REAL_XLSX|Actual native Runner XLSX POST 200/5369 bytes/12 cells, settled and reconciled; PDF path controlled only. P17 real PDF|
+|B07.4|PASS_WITHIN_SCOPE|OPEN_REAL_WITNESS|Real Buf JSON and Protobuf public RPC rejected HTTP403 in reference Host, not a confirmed codec defect. P17 compatible real protobuf service|
+|B07.10|PASS_WITHIN_SCOPE|OPEN_REAL_WITNESS|Public ClickPy endpoint TLS EOF; alternate ClickHouse discovery did not run (authorization changed before reviewer could apply). No dispatch or source result claimed. P17 compatible natural Arrow service|
+|B07.13|PASS_WITHIN_SCOPE|OPEN_REAL_WITNESS|Independent codec and TLS diagnostic tests; no genuine read-only POST Base16/32/64/URL source matching contract. P17 compatible real source|
+|B08.1|PARTIAL|OPEN_REAL_POST_PDF|PDF parser and native POST diagnostic complete; real W3C PDF GET diagnostic, actual DEFRA PDF POST HTTP500. No valid live POST PDF. P17 natural PDF source|
+|B08.2|PARTIAL|PARTIAL_REAL_XLSX_DOCX_OPEN|AC06 live XLSX passed with official independent reference values; DOCX real files diagnostic parsing and native POST control only, no compatible actual DOCX POST. P17 natural DOCX source and required GET contract review|
+|B08.3|BLOCKED|OPEN_REAL_IMAGE_ROUTE|PNG/JPEG native POST diagnostics and real NOAA file parsing/size/hash/dimensions; actual DEFRA PNG endpoint empty, WMS GET only. No natural POST image witness. P17 real compatible image source|
+|C04.3|PARTIAL|BLOCKED_COMPATIBLE_REAL_CONNECT|Buf real endpoints 403 for JSON/Protobuf, 1 dispatch each/settlement; origin of denial unknown. No bypass or new Connect implementation. P17 actual approved compatible service|
+|D02.3|PASS_WITHIN_SCOPE|OPEN_LATEST_REAL_CONTINUATION|Historical real Rick and Morty catalog GraphQL; controlled exact internal selection plus PostgreSQL fresh-session recovery. Not current candidate natural final witness. P17 current real source; P18 combination|
+|E04.3|PARTIAL|BLOCKED_REAL_SIGNER|16/16 independent controlled RFC9530/9421, HMAC/Ed25519 + exact content/body. Existing Runner refuses unprovisioned provider; no approved actual signer credential/service. P17 actual existing trusted provider and service; no new security service|
+|F01.1|PARTIAL|PARTIAL_REAL_XLSX_MIME|Real exact spreadsheet MIME and independent typed values, controlled all existing targeted formats; broader combination/other actual sources open. P17 direct real sources; P18 combination|
+|F02.1|PARTIAL|PARTIAL_REAL_TYPED_XLSX|Actual typed cell projection 12/12, native test regressions; real nested DEFRA JSON direct diagnostic only. Wider XML/Schema depends P10 and P18. P17 direct necessary defects; P10/PR29, P18|
+|U07|PARTIAL|OPEN_REAL_COMPOSED_WITNESS|Targeted composition green, historical durable recovery; exact real XLSX only single read not proof of paging combinations. P18 matrix; P16 L07/L08/T12 untouched|
+
+### معیارهای مکمل اصلاحیه
+
+|معیار|نتیجه مستند|
+|---|---|
+|AC01|OPEN real source physical repetition; implementation and controlled evidence complete|
+|AC02|PASS_STATIC: removed unauthorized header-only caps; protocol and P08 retained|
+|AC03|OPEN real signing service; RFC implementation and controlled evidence|
+|AC04|PARTIAL: real XLSX binary binding; other real consumers pending|
+|AC05|OPEN real PDF POST|
+|AC06|PASS_REAL_L1_TECHNICAL: actual XLSX complete with independent official values; owner acceptance pending|
+|AC07|OPEN DOCX real route, diagnostics complete|
+|AC08|OPEN image real route, diagnostics complete|
+|AC09|PASS_EFFORT: targeted real Connect source rejected, evidence retained; actual capability open|
+|AC10|PASS_CONTROLLED_REGRESSION_ONLY; real evidence partial; P18 not started|
+|AC11|PASS_WITHIN_REAL_XLSX_SCOPE, all other real capabilities still open|
+|AC12|PASS_WITHIN_REAL_XLSX_SCOPE, all other real capabilities still open|
+|AC13|PASS_CONTROLLED_ONLY|
+|AC14|PARTIAL_REAL_XLSX; compatible real sources outstanding|
+|AC15|PASS_CONTROLLED_FIXED_SOURCE_WINDOWS_LINUX|
+|AC16|PASS all nine current published commits author/committer verified|
+|AC17|PASS no product changes/merge/restart by agent|
+|AC18|PASS current and prior dispositions preserved; not final closure|

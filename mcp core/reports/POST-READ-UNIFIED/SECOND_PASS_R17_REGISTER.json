@@ -26598,6 +26598,210 @@
       "AC18": "PASS: this report and register updated; no global acceptance promotion"
     },
     "no_acceptance_promotion": true,
-    "report": "mcp core/reports/POST-READ-UNIFIED/P17_EXECUTION_RECORD.md"
+    "report": "mcp core/reports/POST-READ-UNIFIED/P17_EXECUTION_RECORD.md",
+    "v1_2": {
+      "status": "OPEN_PENDING_REAL_L1_EVIDENCE_AND_OWNER_REVIEW",
+      "baseline": "8568ada",
+      "tested_commit": "e6eb5815b2670570b642e76e40233e1324748f1e",
+      "source_tree": "d3c0b0b1d6d446b6ca1067ced54332d509cc12cc",
+      "candidate_tests_tree": "da7d3e4a1f407010c7f6e817dfe784bf40138f3f",
+      "scripts_tree": "fa5ed33ae25e60dfe357b8c2d83cdfe288fc9902",
+      "owner_decision": "2026-12-25: final functional acceptance requires real service/data/natural execution; diagnostic peers, echo, mocks, CI, previously scoped PASS not final. No added test-only permission, limits or product change. Existing Host policy and P08 controls retained.",
+      "criterion_dispositions": {
+        "A03.1": {
+          "initial": "PARTIAL",
+          "current": "OPEN_REAL_WITNESS",
+          "implementation": "cf59a01",
+          "evidence": "35/35 integrated diagnostics; independent HTTPX/curl repeated physical lines, exact order/digest and empty field; no real service verified physical non-combinable fields.",
+          "destination": "P17 real service witness"
+        },
+        "A03.2": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_REAL_NEGOTIATION_WITNESS",
+          "implementation": "aca0563 (historical); current real XLSX MIME exact",
+          "evidence": "LDP actual MIME selection and rejection diagnostics; real q/representation negotiation not yet witnessed.",
+          "destination": "P17 real negotiation"
+        },
+        "B01.2": {
+          "initial": "PARTIAL",
+          "current": "PARTIAL_REAL_XLSX",
+          "implementation": "c1f6d03,421a92a",
+          "evidence": "Actual native Runner XLSX POST 200/5369 bytes/12 cells, settled and reconciled; PDF path controlled only.",
+          "destination": "P17 real PDF"
+        },
+        "B07.4": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_REAL_WITNESS",
+          "implementation": "historical protobuf codec",
+          "evidence": "Real Buf JSON and Protobuf public RPC rejected HTTP403 in reference Host, not a confirmed codec defect.",
+          "destination": "P17 compatible real protobuf service"
+        },
+        "B07.10": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_REAL_WITNESS",
+          "implementation": "historical Arrow File/Stream",
+          "evidence": "Public ClickPy endpoint TLS EOF; alternate ClickHouse discovery did not run (authorization changed before reviewer could apply). No dispatch or source result claimed.",
+          "destination": "P17 compatible natural Arrow service"
+        },
+        "B07.13": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_REAL_WITNESS",
+          "implementation": "historical RFC4648 encodings",
+          "evidence": "Independent codec and TLS diagnostic tests; no genuine read-only POST Base16/32/64/URL source matching contract.",
+          "destination": "P17 compatible real source"
+        },
+        "B08.1": {
+          "initial": "PARTIAL",
+          "current": "OPEN_REAL_POST_PDF",
+          "implementation": "c1f6d03",
+          "evidence": "PDF parser and native POST diagnostic complete; real W3C PDF GET diagnostic, actual DEFRA PDF POST HTTP500. No valid live POST PDF.",
+          "destination": "P17 natural PDF source"
+        },
+        "B08.2": {
+          "initial": "PARTIAL",
+          "current": "PARTIAL_REAL_XLSX_DOCX_OPEN",
+          "implementation": "c1f6d03,421a92a,9870796",
+          "evidence": "AC06 live XLSX passed with official independent reference values; DOCX real files diagnostic parsing and native POST control only, no compatible actual DOCX POST.",
+          "destination": "P17 natural DOCX source and required GET contract review"
+        },
+        "B08.3": {
+          "initial": "BLOCKED",
+          "current": "OPEN_REAL_IMAGE_ROUTE",
+          "implementation": "9870796",
+          "evidence": "PNG/JPEG native POST diagnostics and real NOAA file parsing/size/hash/dimensions; actual DEFRA PNG endpoint empty, WMS GET only. No natural POST image witness.",
+          "destination": "P17 real compatible image source"
+        },
+        "C04.3": {
+          "initial": "PARTIAL",
+          "current": "BLOCKED_COMPATIBLE_REAL_CONNECT",
+          "implementation": "existing Connect unary/stream",
+          "evidence": "Buf real endpoints 403 for JSON/Protobuf, 1 dispatch each/settlement; origin of denial unknown. No bypass or new Connect implementation.",
+          "destination": "P17 actual approved compatible service"
+        },
+        "D02.3": {
+          "initial": "PASS_WITHIN_SCOPE",
+          "current": "OPEN_LATEST_REAL_CONTINUATION",
+          "implementation": "historical f5f9627",
+          "evidence": "Historical real Rick and Morty catalog GraphQL; controlled exact internal selection plus PostgreSQL fresh-session recovery. Not current candidate natural final witness.",
+          "destination": "P17 current real source; P18 combination"
+        },
+        "E04.3": {
+          "initial": "PARTIAL",
+          "current": "BLOCKED_REAL_SIGNER",
+          "implementation": "2d5e833",
+          "evidence": "16/16 independent controlled RFC9530/9421, HMAC/Ed25519 + exact content/body. Existing Runner refuses unprovisioned provider; no approved actual signer credential/service.",
+          "destination": "P17 actual existing trusted provider and service; no new security service"
+        },
+        "F01.1": {
+          "initial": "PARTIAL",
+          "current": "PARTIAL_REAL_XLSX_MIME",
+          "implementation": "c1f6d03,9870796 and existing MIME dispatch",
+          "evidence": "Real exact spreadsheet MIME and independent typed values, controlled all existing targeted formats; broader combination/other actual sources open.",
+          "destination": "P17 direct real sources; P18 combination"
+        },
+        "F02.1": {
+          "initial": "PARTIAL",
+          "current": "PARTIAL_REAL_TYPED_XLSX",
+          "implementation": "existing projection, c1f6d03,9870796",
+          "evidence": "Actual typed cell projection 12/12, native test regressions; real nested DEFRA JSON direct diagnostic only. Wider XML/Schema depends P10 and P18.",
+          "destination": "P17 direct necessary defects; P10/PR29, P18"
+        },
+        "U07": {
+          "initial": "PARTIAL",
+          "current": "OPEN_REAL_COMPOSED_WITNESS",
+          "implementation": "existing paging/projection, P17 target regression",
+          "evidence": "Targeted composition green, historical durable recovery; exact real XLSX only single read not proof of paging combinations.",
+          "destination": "P18 matrix; P16 L07/L08/T12 untouched"
+        }
+      },
+      "verification": {
+        "ci_run": 51774089502,
+        "windows": {
+          "job": 160058152433,
+          "source": 254,
+          "native": 11,
+          "installed_runner": 7,
+          "total": 272,
+          "status": "PASS_CONTROLLED"
+        },
+        "linux": {
+          "job": 160058152572,
+          "source": 254,
+          "native": 11,
+          "installed_runner": 2,
+          "total": 267,
+          "status": "PASS_CONTROLLED"
+        },
+        "previous_failed_installed_run": 51771909947,
+        "core_wheel_windows": "2435f9c2723ab88130e50a133c84a391415de5da03739bdaeac1d112132605d4",
+        "manifest_windows": "b662a59db022af41c621914a28b9a4887151dc178e6ed67885b86568754a0c17",
+        "lock": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df",
+        "all_nine_remote_author_committer": "Brotherlouiee 95291836",
+        "native_patch_sha256": "b4da5268d493ff590acd96d9e8567581c8e6f861b5bf05cab21a689bf8179920",
+        "native_positive_log_sha256": "1532acd192eae23e56ae6c3c19c0572d6f0709121b3c3435eeb610e589fce9c2",
+        "native_other_six_sha256": "a82289a7cbe4738b677eaa1351322aec5db9812811c025a49f5b0a2ae2ca4cb8",
+        "rejected_guarded_patch_sha256": "75931b0327949c238d31e9ea745330c69ec5484933bba92760a12787142bafca",
+        "boundary_repeat_sha256": "929fb8da58e283d7c7c749577a7067d62291f160c2838bf8984cd01464754e83",
+        "direct_spawn_diagnostic_sha256": "6bd8e9f44ce3c3dc5ac0d7e589c777cbc43d3b61359163a2bcef62ed7e085e23"
+      },
+      "real_l1": {
+        "status": "TECHNICAL_PASS_PENDING_OWNER_ACCEPTANCE",
+        "scope": "AC06 Excel POST only; same installed candidate, standard real Host, no MockTransport or replay",
+        "source": "https://api.dataportal.gov.lt/v1/data/organizations/188600177/tables/S3R167_M3010203_en/export?format=xlsx",
+        "independent_reference": "https://guides.dataportal.gov.lt/docs/api/guides/overview",
+        "observed_at": "2026-12-25T11:00:55.370278+00:00",
+        "http": 200,
+        "tls": "verified",
+        "freshness": "live",
+        "cache": "network",
+        "calls": 1,
+        "requests": 1,
+        "decoded_bytes": 5369,
+        "records": 12,
+        "values": {
+          "2024": 86595,
+          "2025": 85802,
+          "2026": 84319
+        },
+        "response_sha256": "cd0f4484ef31d593e890ca3ff97ab4c758fdd4ee176591a27f06c0c3d36804a6",
+        "request_sha256": "c3e1036ea5b5902a4e8486aba5f6f4db68e5667ed6d5eb0a53606da179d06c4f",
+        "approval_sha256": "6d8ed2cf0bdad8c3ecc794ce4a5f5fcca947f44414197e0be8bcff5d8020d485",
+        "policy_sha256": "c35d1e8beee485b0a9d97c047eb98209e5873c76b7cf757ab1f8e937fc640603",
+        "audit_sha256": "92e7656f65c0a217323198f44f25798fe0e7a9be94dca3167dacf2784499fc4b",
+        "live_log_sha256": "19476c4e5d1a40e287db6bf61ee8efba4e0a33b6605c53392e58a311af1de65f",
+        "ready_log_sha256": "b27334fef4d0b2ab8cf74028e1b2d4793ccfe6f61b9a6c0e1e6fe657c8e00839",
+        "settled": true,
+        "unsettled": 0,
+        "resource_evidence_complete": true,
+        "managed_verified": true,
+        "receipt_reconciled": true,
+        "active_processes_after_close": 0,
+        "job_peak_bytes": 109604864,
+        "network_latency_ms": 2266
+      },
+      "acceptance": {
+        "AC01": "OPEN real source physical repetition; implementation and controlled evidence complete",
+        "AC02": "PASS_STATIC: removed unauthorized header-only caps; protocol and P08 retained",
+        "AC03": "OPEN real signing service; RFC implementation and controlled evidence",
+        "AC04": "PARTIAL: real XLSX binary binding; other real consumers pending",
+        "AC05": "OPEN real PDF POST",
+        "AC06": "PASS_REAL_L1_TECHNICAL: actual XLSX complete with independent official values; owner acceptance pending",
+        "AC07": "OPEN DOCX real route, diagnostics complete",
+        "AC08": "OPEN image real route, diagnostics complete",
+        "AC09": "PASS_EFFORT: targeted real Connect source rejected, evidence retained; actual capability open",
+        "AC10": "PASS_CONTROLLED_REGRESSION_ONLY; real evidence partial; P18 not started",
+        "AC11": "PASS_WITHIN_REAL_XLSX_SCOPE, all other real capabilities still open",
+        "AC12": "PASS_WITHIN_REAL_XLSX_SCOPE, all other real capabilities still open",
+        "AC13": "PASS_CONTROLLED_ONLY",
+        "AC14": "PARTIAL_REAL_XLSX; compatible real sources outstanding",
+        "AC15": "PASS_CONTROLLED_FIXED_SOURCE_WINDOWS_LINUX",
+        "AC16": "PASS all nine current published commits author/committer verified",
+        "AC17": "PASS no product changes/merge/restart by agent",
+        "AC18": "PASS current and prior dispositions preserved; not final closure"
+      },
+      "no_acceptance_promotion": true,
+      "prior_status": "PARTIAL_READY_FOR_OWNER_REVIEW",
+      "prior_scope": "P17 v1.1 only; no PR29 merge, P16 gate reopen, P18-P21/T22, production, tunnel or skill changes."
+    }
   }
 }
