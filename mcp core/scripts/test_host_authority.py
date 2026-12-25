@@ -540,7 +540,7 @@ class Host:
             if expected is not None and (len(expected) != a["size"] or
                     hashlib.sha256(expected).hexdigest() != a["body_hash"]):
                 return False
-            protected = {k:hashlib.sha256(v.encode()).hexdigest() for k,v in extra.items()}
+            protected = {k:authorization.header_commitment(v) for k,v in extra.items()}
             if v3:
                 if "provider" in step:
                     from shahab_mcp_core.authorization import provider_headers

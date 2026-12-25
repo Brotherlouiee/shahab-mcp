@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 import httpx
 
-from .authorization import wire_digest
+from .authorization import wire_digest, header_commitment
 from .read_codec import encode_read
 from .read_result import extract_result
 from .source import SourceClient, SourceError
@@ -352,7 +352,7 @@ def dispatch(client, session, run, rule, index, parent, body, mime, extra, expir
         step={}
     scope = scope_for(bank.bank_id, session, run, rule, index, parent, destination)
     body_hash = sha256(body or b"").hexdigest()
-    protected = {k:sha256(v.encode()).hexdigest() for k,v in extra.items()}
+    protected = {k:header_commitment(v) for k,v in extra.items()}
     identity = wire_digest(method, url, mime, accept, body_hash, protected, scope)
     grant = client.budget_authority.bind_step(scope=scope, body_hash=body_hash,
         size=len(body or b""), mime=mime, headers=protected, identity=identity)

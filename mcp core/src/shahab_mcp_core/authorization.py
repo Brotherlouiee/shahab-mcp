@@ -124,6 +124,23 @@ class ReadAuthorizationProvider:
 
 
 
+def header_commitment(value):
+    """Commit each physical field line in order without changing legacy scalar digests.
+
+    Repeated lines use a domain-separated digest of their fixed-width ordered
+    hashes. No raw fields, cookies or signer values cross the Host boundary.
+    The leading NUL cannot occur in an approved HTTP field value.
+    """
+    if isinstance(value, str):
+        return sha256(value.encode()).hexdigest()
+    if not isinstance(value, (tuple, list)) or not value:
+        raise ValueError("invalid_header_lines")
+    digest = sha256(b"\0shahab-field-lines-v1\0")
+    for line in value:
+        digest.update(sha256(line.encode()).digest())
+    return digest.hexdigest()
+
+
 def wire_digest(method, url, mime, accept, body_hash, headers, scope):
     """Versioned wire identity. Never persist cookie values or transient fields."""
     parts = [2, method, url, mime, accept, body_hash, sorted(headers.items()), scope]

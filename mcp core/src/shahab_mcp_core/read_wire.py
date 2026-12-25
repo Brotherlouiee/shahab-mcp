@@ -454,7 +454,9 @@ def perform(request,address,port,ca):
             opts.update({O.POST:1,O.POSTFIELDSIZE:len(request.content),O.POSTFIELDS:request.content})
         else:
             check(request.method=="GET")
-        lines=[k+b": "+v for k,v in request.headers.raw if k.lower() not in
+        # libcurl treats "Name:" as header suppression; its documented
+        # "Name;" spelling sends a physical empty field line instead.
+        lines=[k+b": "+v if v else k+b";" for k,v in request.headers.raw if k.lower() not in
                (b"host",b"connection",b"content-length",b"transfer-encoding")]
         lines.append(b"Expect: 100-continue" if wire.get("continue") else b"Expect:")
         if wire.get("chunked"):

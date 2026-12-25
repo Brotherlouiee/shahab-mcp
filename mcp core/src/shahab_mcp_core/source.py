@@ -662,12 +662,15 @@ class SourceClient:
         fields = {"Accept": accept, "Accept-Encoding": "identity", **headers}
         if mime:
             fields["Content-Type"] = mime
-        request = client.build_request(method, url, content=payload, headers=fields,
+        def values(value):
+            return [value] if isinstance(value, str) else list(value)
+        request = client.build_request(method, url, content=payload,
+            headers=[(name, line) for name, value in fields.items() for line in values(value)],
             timeout=httpx.Timeout(remaining, connect=min(cfg.connect_timeout_seconds, remaining)))
         if "Cookie" not in fields:
             request.headers.pop("Cookie", None)
         if (str(request.url) != url or request.content != (payload or b"")
-                or any(request.headers.get(k) != v for k,v in fields.items())):
+                or any(request.headers.get_list(k) != values(v) for k,v in fields.items())):
             raise SourceError("read_wire_mismatch")
         notification_only = False
         if method=="POST" and mime=="application/json" and payload:
@@ -693,8 +696,9 @@ class SourceClient:
                     for call in calls)
             except (ValueError,TypeError):
                 notification_only=False
-        from .authorization import wire_digest
-        effective = {k:sha256(request.headers[k].encode()).hexdigest() for k in headers}
+        from .authorization import wire_digest, header_commitment
+        effective = {k:header_commitment(request.headers[k] if isinstance(v,str) else request.headers.get_list(k))
+                     for k,v in headers.items()}
         actual = wire_digest(request.method, str(request.url), request.headers.get("content-type"),
                              request.headers["accept"], sha256(request.content).hexdigest(),
                              effective, scope)

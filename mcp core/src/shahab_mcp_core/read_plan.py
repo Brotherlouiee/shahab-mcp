@@ -201,7 +201,7 @@ def public_schema(step):
               and key not in _RESERVED and key not in result
               and not key.startswith(("proxy-", "sec-", "x-forwarded-", "grpc-", "connect-", "trailer-connect-"))
               and set(spec) == {"type", "url"} and spec["url"] == step["url"]
-              and spec["type"] in ("string", "integer", "boolean", "list", "field-value"))
+              and spec["type"] in ("string", "integer", "boolean", "list", "field-value", "repeat"))
         result[key] = (name, spec["type"])
     return result
 
@@ -229,6 +229,11 @@ def public_value(value, kind):
     if kind == "list":
         check(type(value) is list and value)
         return ", ".join(public_value(item, "string") for item in value)
+    if kind == "repeat":
+        # The approved field definition, pinned to this URL, permits distinct
+        # repeated lines. Unlike a combinable list, commas are not separators.
+        check(type(value) is list and value)
+        return tuple(field_value(item) for item in value)
     check(type(value) is str and value.isascii() and value.isprintable() and value == value.strip())
     return value
 
@@ -250,7 +255,7 @@ def application_headers(step):
         name=allowed.get(raw.lower())
         check(name and raw.isascii() and name not in approved)
         if isinstance(value,list):
-            check(name in ("Accept-Language","Accept-Charset") and 0<len(value)<=16
+            check(name in ("Accept-Language","Accept-Charset") and len(value)>0
                   and all(isinstance(item,str) and item.strip() for item in value))
             value=", ".join(value)
         check(isinstance(value,str) and value==value.strip())
@@ -518,7 +523,7 @@ def validate_plan(r, domains, limit):
                     check(re.fullmatch(r"(?:[a-zA-Z0-9_-]+|[*])(?:; *q=(?:0(?:[.]\d{1,3})?|1(?:[.]0{1,3})?))?",item.strip(),re.ASCII))
             check(value.isascii() and value.isprintable() and (
                 "resources" in r and key in ("Accept-Language","Accept-Charset","X-API-Version") and
-                0 < len(value) <= 512 or
+                bool(value) or
                 key == "Origin" and value == "https://" + target.netloc or
                 key == "Referer" and endpoint(value, domains).netloc == target.netloc or
                 key == "X-Requested-With" and value == "XMLHttpRequest" or
