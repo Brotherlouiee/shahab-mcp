@@ -1,0 +1,436 @@
+{
+  "task": "TASK-05A-R01",
+  "base": "026a67d06a386355be7d227eaa4de908ac40659f",
+  "start_utc": "2026-12-13T13:53:30Z",
+  "original_seconds": 885.25038,
+  "live": "BLOCKED",
+  "wheel": "0.1.1",
+  "wheel_sha256": "8dfb61a2aa8e0bd1c0c5faefc7907b279468bef402105a1ebca9efe43146ff6b",
+  "core": "0.2.5",
+  "record_verified": true,
+  "archive_sha256": "af9b46490b42f3d85cd1a162d2bad822d64b87810b7643e8e805866f1e36c81c",
+  "sources": {
+    "003": {
+      "sha256": "5c41b5b1259f863c8dd29270870a065dd909cb93cd8eaba1053c88194574a914",
+      "metadata": "captures/003/5c41b5b1259f863c8dd29270870a065dd909cb93cd8eaba1053c88194574a914.json",
+      "observed": "2026-11-30T09:12:09.359925+00:00",
+      "accepted_answers": 10
+    },
+    "014": {
+      "sha256": "14b9be05e66ed32fb80dfd9c9a5e4f2b53958b6fb00f2666fa63a1567de074a8",
+      "metadata": "captures/014/14b9be05e66ed32fb80dfd9c9a5e4f2b53958b6fb00f2666fa63a1567de074a8.json",
+      "observed": "2026-11-30T09:32:44.571120+00:00",
+      "options": 2526,
+      "rows": 0,
+      "search_form": true
+    },
+    "016": {
+      "sha256": "193badb39678048a755e95b3ae3b9d681e0e81fba19fe7c8e652cd966fb869da",
+      "metadata": "captures/016/193badb39678048a755e95b3ae3b9d681e0e81fba19fe7c8e652cd966fb869da.json",
+      "observed": "2026-11-30T10:08:35.858542+00:00",
+      "accepted_answers": 10
+    },
+    "028": {
+      "sha256": "3189051c9d173a61aa4b2a6c3cb864a150f27e396c8d51f122a0c4ed7a5c1555",
+      "metadata": "captures/028/3189051c9d173a61aa4b2a6c3cb864a150f27e396c8d51f122a0c4ed7a5c1555.json",
+      "observed": "2026-11-30T09:32:37.534275+00:00",
+      "accepted_answers": 10
+    },
+    "032": {
+      "sha256": "484fb25c58482a9d1265c1f0e9de8f9b23d818ffb34bdce371e35769b83b76ff",
+      "metadata": "captures/032/484fb25c58482a9d1265c1f0e9de8f9b23d818ffb34bdce371e35769b83b76ff.json",
+      "observed": "2026-11-30T11:25:45.032722+00:00",
+      "options": 2526,
+      "rows": 0,
+      "search_form": true
+    },
+    "033": {
+      "sha256": "4bdd2173cab75cbe284df59fef676ee0ab881812690ace079d84581cc77db07c",
+      "metadata": "captures/033/4bdd2173cab75cbe284df59fef676ee0ab881812690ace079d84581cc77db07c.json",
+      "observed": "2026-11-30T10:08:49.918810+00:00",
+      "options": 2526,
+      "rows": 0,
+      "search_form": true
+    },
+    "038": {
+      "sha256": "5b9ca1e2b51da7fe84b73c492c224b4b87d13be88f69169d571054db4db42b5f",
+      "metadata": "captures/038/5b9ca1e2b51da7fe84b73c492c224b4b87d13be88f69169d571054db4db42b5f.json",
+      "observed": "2026-11-30T10:05:54.529687+00:00",
+      "items": 20,
+      "route": "source_routes.rss[0]",
+      "status": 200
+    },
+    "084": {
+      "sha256": "4c9a9286cad001e990754e753d6175b67892c372cb85e8f96c68dbb09c1dbd46",
+      "metadata": "captures/084/4c9a9286cad001e990754e753d6175b67892c372cb85e8f96c68dbb09c1dbd46.json",
+      "observed": "2026-11-29T18:49:57.074813+00:00",
+      "accepted_answers": 10
+    },
+    "092": {
+      "sha256": "aaf88cbd49770dfb4a464d56b2e54bedf615416713c5d05172623fb72f5f47cf",
+      "metadata": "captures/092/aaf88cbd49770dfb4a464d56b2e54bedf615416713c5d05172623fb72f5f47cf.json",
+      "observed": "2026-11-29T18:51:55.530377+00:00",
+      "options": 2526,
+      "rows": 0,
+      "search_form": true
+    },
+    "098": {
+      "sha256": "c58b2840f133066e18839be4b85367b92da5dc82944c3db91d2b92a3117cbfa0",
+      "metadata": "captures/098/c58b2840f133066e18839be4b85367b92da5dc82944c3db91d2b92a3117cbfa0.json",
+      "observed": "2026-11-29T18:54:48.899216+00:00",
+      "accepted_answers": 10
+    },
+    "111": {
+      "sha256": "93513fbaeb223bd77946c33186220c42ee3fcd539081e4a9152a2af78666c65b",
+      "metadata": "captures/111/93513fbaeb223bd77946c33186220c42ee3fcd539081e4a9152a2af78666c65b.json",
+      "observed": "2026-11-29T19:16:48.846881+00:00",
+      "accepted_answers": 10
+    },
+    "138": {
+      "sha256": "53e96940152bfe7fe8bcf73b23931855bbfc14664d373a5100cdcef8b435f21b",
+      "metadata": "captures/138/53e96940152bfe7fe8bcf73b23931855bbfc14664d373a5100cdcef8b435f21b.json",
+      "observed": "2026-12-01T10:02:07.334892+00:00",
+      "options": 2526,
+      "rows": 0,
+      "search_form": true
+    },
+    "139": {
+      "sha256": "5ccc40ea46fe39da702d6b8f572d3f30557b39451ffec1c8b9fcdb82acec101a",
+      "metadata": "captures/139/5ccc40ea46fe39da702d6b8f572d3f30557b39451ffec1c8b9fcdb82acec101a.json",
+      "observed": "2026-12-01T10:02:03.024100+00:00",
+      "accepted_answers": 10
+    },
+    "141": {
+      "sha256": "62db5f1418113380799da2a882c0eafdefacf32bce3fc1a6f4f8de651b1ffbd7",
+      "metadata": "captures/141/62db5f1418113380799da2a882c0eafdefacf32bce3fc1a6f4f8de651b1ffbd7.json",
+      "observed": "2026-12-01T10:03:04.318381+00:00",
+      "items": 0,
+      "route": "source_routes.rss[0]",
+      "status": 200
+    },
+    "142": {
+      "sha256": "70f873cb583b43de7b7e485916ed6c5e404e1cffc602e525407f967902f779cf",
+      "metadata": "captures/142/70f873cb583b43de7b7e485916ed6c5e404e1cffc602e525407f967902f779cf.json",
+      "observed": "2026-12-01T09:59:43.118807+00:00",
+      "accepted_answers": 10
+    },
+    "148": {
+      "sha256": "93e74fa979a1dee8627bee9cf5e90c1d771af30b23dfb9188d1192d496e50ce4",
+      "metadata": "captures/148/93e74fa979a1dee8627bee9cf5e90c1d771af30b23dfb9188d1192d496e50ce4.json",
+      "observed": "2026-12-01T09:59:48.758874+00:00",
+      "options": 2526,
+      "rows": 0,
+      "search_form": true
+    },
+    "167": {
+      "sha256": "d68f8fb79b88196f6262b302fea2d0965462168c84c73e1d586af84fbca88be6",
+      "metadata": "captures/167/d68f8fb79b88196f6262b302fea2d0965462168c84c73e1d586af84fbca88be6.json",
+      "observed": "2026-12-01T09:28:49.423444+00:00",
+      "options": 2526,
+      "rows": 0,
+      "search_form": true
+    },
+    "172": {
+      "sha256": "ee8f7eb87abace8ef0cc1d549a8c326a8b6988b143f7e342c36e9aa39972a84d",
+      "metadata": "captures/172/ee8f7eb87abace8ef0cc1d549a8c326a8b6988b143f7e342c36e9aa39972a84d.json",
+      "observed": "2026-12-01T09:28:42.899021+00:00",
+      "accepted_answers": 10
+    },
+    "175": {
+      "sha256": "fb4e385681ea79e36384da837d32d425426f0b1fe278b87552b75e658b264edc",
+      "metadata": "captures/175/fb4e385681ea79e36384da837d32d425426f0b1fe278b87552b75e658b264edc.json",
+      "observed": "2026-12-01T09:29:24.348095+00:00",
+      "accepted_answers": 10
+    },
+    "186": {
+      "sha256": "41f6c76e038da68ee4059c1cdb74ad166c71e915a23e4541bc58a85cbe15d6aa",
+      "metadata": "captures/186/41f6c76e038da68ee4059c1cdb74ad166c71e915a23e4541bc58a85cbe15d6aa.json",
+      "observed": null,
+      "options": 2526,
+      "rows": 0,
+      "search_form": true
+    },
+    "189": {
+      "sha256": "5bbc68090a1df9dac70f6c4cdf3a2049f3e2579fbacd7cd87a99b2c028b5d06a",
+      "metadata": "captures/189/5bbc68090a1df9dac70f6c4cdf3a2049f3e2579fbacd7cd87a99b2c028b5d06a.json",
+      "observed": null,
+      "accepted_answers": 10
+    }
+  },
+  "private_stdio": {
+    "rss01": {
+      "sha256": "76286ee2a3af903efa4dbf6f1605aeb95d804a983eb25217a5f17c30d98f818f",
+      "matrix": [
+        [
+          "2026-12-13T13:56:36.741362+00:00",
+          "rss",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:56:37.006184+00:00",
+          "rss",
+          "valid",
+          "ok"
+        ]
+      ],
+      "result": "PASS RSS 038 20"
+    },
+    "r01b": {
+      "sha256": "56e92959d588023140aa588d81e98edc4fc3db1db9051138ae6d58e3894dd422",
+      "matrix": [
+        [
+          "2026-12-13T13:57:14.979863+00:00",
+          "sitemap",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:14.988403+00:00",
+          "categories",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:14.993995+00:00",
+          "list_pages",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:14.998544+00:00",
+          "read_page",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.026683+00:00",
+          "services",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.034496+00:00",
+          "service_details",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.044998+00:00",
+          "search",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.051387+00:00",
+          "documents",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.059565+00:00",
+          "read_document",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.066116+00:00",
+          "digital_systems",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.076131+00:00",
+          "contact",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.084278+00:00",
+          "branches",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.100897+00:00",
+          "news",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.114173+00:00",
+          "rss",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.121335+00:00",
+          "faq",
+          "invalid",
+          "rejected"
+        ],
+        [
+          "2026-12-13T13:57:15.128455+00:00",
+          "sitemap",
+          "valid",
+          "partial"
+        ],
+        [
+          "2026-12-13T13:57:15.373544+00:00",
+          "categories",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:15.414097+00:00",
+          "list_pages",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:15.490930+00:00",
+          "read_page",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:15.836323+00:00",
+          "services",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:17.084239+00:00",
+          "service_details",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:17.347412+00:00",
+          "search",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:17.490196+00:00",
+          "search",
+          "valid",
+          "not_found"
+        ],
+        [
+          "2026-12-13T13:57:17.562447+00:00",
+          "digital_systems",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:18.136834+00:00",
+          "documents",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:18.664411+00:00",
+          "read_document",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:22.400556+00:00",
+          "contact",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:22.620228+00:00",
+          "news",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:22.847355+00:00",
+          "news",
+          "valid",
+          "partial"
+        ],
+        [
+          "2026-12-13T13:57:23.201314+00:00",
+          "news",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:23.854648+00:00",
+          "news",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:24.329847+00:00",
+          "branches",
+          "valid",
+          "partial"
+        ],
+        [
+          "2026-12-13T13:57:25.169095+00:00",
+          "faq",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:25.570074+00:00",
+          "faq",
+          "valid",
+          "partial"
+        ],
+        [
+          "2026-12-13T13:57:25.880093+00:00",
+          "rss",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:25.918819+00:00",
+          "rss",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:26.030434+00:00",
+          "services",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:28.246786+00:00",
+          "services",
+          "valid",
+          "ok"
+        ],
+        [
+          "2026-12-13T13:57:34.453417+00:00",
+          "service_details",
+          "valid",
+          "ok"
+        ]
+      ],
+      "result": "PASS"
+    }
+  },
+  "regression": [
+    "Ran 38 tests in 9.556s",
+    "",
+    "OK"
+  ],
+  "synthetic": [
+    "PASS synthetic FAQ branches RSS, content.parse_faq spy, 3 recorder body/metadata pairs",
+    "D04 reproduced {('error', 'network_attempts'): 'string_type', ('error', 'response_body_bytes'): 'string_type'}",
+    "PASS D06 missing/incomplete/default authority denied; 2 reservations before dispatch; third denied"
+  ],
+  "D01": "PASS installed RSS 038 and 141. Same requested and final URL. 20 normalized titles, exact links and dates, then zero items with feed_empty. No freshness change.",
+  "D02": "FIXED Profile faq_item/question/answer. 175: 10 full raw pairs; excluded 7 title-only sections. Negative query empty.",
+  "D03": "PARTIAL 138 and related search forms. No verified branch rows. No POST.",
+  "D04": "REPRODUCED GenericBankAdapter.call with SourceError: shahab_mcp_core/adapter_base.py:33-38 numeric counters vs models.py:32,37 dict[str,str]. Separately no matching cheque PDF capture.",
+  "D05": "PLAN: 13/100 and 2/200 end with null token. Historical page-two arguments null. limit 5 token accepted. No runner changes.",
+  "D06": "GUARDED. authorization.py:89-113 host interface only. adapter_base.py:20-24 attaches provider. source.py:257-259 allows None; 402 reserves before 407 dispatch. CLI absent authority exit 2, no network. Core SharedHostBudget test fixture only, no production authority delivered."
+}

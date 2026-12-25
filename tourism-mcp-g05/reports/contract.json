@@ -1,0 +1,1905 @@
+{
+  "tourism_sitemap": {
+    "name": "tourism_sitemap",
+    "title": null,
+    "description": "Return configured or previously registered public nodes; automatic link traversal is disabled.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "refresh": {
+          "default": false,
+          "description": "Force a fresh GET.",
+          "title": "Refresh",
+          "type": "boolean"
+        },
+        "limit": {
+          "default": 100,
+          "description": "Maximum returned nodes.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "page_token": {
+          "default": null,
+          "description": "Opaque offset token.",
+          "title": "Page Token",
+          "type": "string"
+        }
+      },
+      "title": "sitemapArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_categories": {
+    "name": "tourism_categories",
+    "title": null,
+    "description": "List configured or observed public categories.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "parent_id": {
+          "default": null,
+          "description": "Optional parent category.",
+          "title": "Parent Id",
+          "type": "string"
+        },
+        "query": {
+          "default": null,
+          "description": "Filter category title.",
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 50,
+          "description": "Maximum results.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "categoriesArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_list_pages": {
+    "name": "tourism_list_pages",
+    "title": null,
+    "description": "List pages in an observed category.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category_id": {
+          "description": "Category identifier.",
+          "title": "Category Id",
+          "type": "string"
+        },
+        "include_descendants": {
+          "default": false,
+          "description": "Include descendants when known.",
+          "title": "Include Descendants",
+          "type": "boolean"
+        },
+        "limit": {
+          "default": 50,
+          "description": "Maximum results.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "page_token": {
+          "default": null,
+          "description": "Opaque offset token.",
+          "title": "Page Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category_id"
+      ],
+      "title": "list_pagesArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_read_page": {
+    "name": "tourism_read_page",
+    "title": null,
+    "description": "Fetch a registered page, or read one explicit destination only by a reference_id issued during this session and separately authorized by the host.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "default": null,
+          "description": "Registered page identifier.",
+          "title": "Page Id",
+          "type": "string"
+        },
+        "reference_id": {
+          "default": null,
+          "description": "Opaque reference_id returned by digital_systems; requires separate host authorization.",
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 12000,
+          "description": "Maximum extracted characters.",
+          "maximum": 40000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        }
+      },
+      "title": "read_pageArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_services": {
+    "name": "tourism_services",
+    "title": null,
+    "description": "List services from configured public service indexes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category_id": {
+          "default": null,
+          "description": "Optional category identifier.",
+          "title": "Category Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 50,
+          "description": "Maximum results.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "page_token": {
+          "default": null,
+          "description": "Opaque offset token.",
+          "title": "Page Token",
+          "type": "string"
+        }
+      },
+      "title": "servicesArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_service_details": {
+    "name": "tourism_service_details",
+    "title": null,
+    "description": "Read one observed public service page.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "service_id": {
+          "description": "Service identifier from services.",
+          "title": "Service Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service_id"
+      ],
+      "title": "service_detailsArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_search": {
+    "name": "tourism_search",
+    "title": null,
+    "description": "Search observed public page titles and summaries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "description": "Search terms.",
+          "title": "Query",
+          "type": "string"
+        },
+        "category_id": {
+          "default": null,
+          "description": "Optional category filter.",
+          "title": "Category Id",
+          "type": "string"
+        },
+        "content_type": {
+          "default": null,
+          "description": "Optional page content type.",
+          "title": "Content Type",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Maximum results.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "searchArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_documents": {
+    "name": "tourism_documents",
+    "title": null,
+    "description": "List observed public document links.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category_id": {
+          "default": null,
+          "description": "Optional category identifier.",
+          "title": "Category Id",
+          "type": "string"
+        },
+        "service_id": {
+          "default": null,
+          "description": "Optional service identifier.",
+          "title": "Service Id",
+          "type": "string"
+        },
+        "page_id": {
+          "default": null,
+          "description": "Optional parent page identifier.",
+          "title": "Page Id",
+          "type": "string"
+        },
+        "document_type": {
+          "default": null,
+          "description": "Optional document type.",
+          "title": "Document Type",
+          "type": "string"
+        },
+        "limit": {
+          "default": 50,
+          "description": "Maximum results.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "documentsArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_read_document": {
+    "name": "tourism_read_document",
+    "title": null,
+    "description": "Fetch and extract a supported public document.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "description": "Document identifier from documents.",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page_range": {
+          "default": null,
+          "description": "PDF page range such as 1-2.",
+          "title": "Page Range",
+          "type": "string"
+        },
+        "sheet": {
+          "default": null,
+          "description": "XLSX sheet name.",
+          "title": "Sheet",
+          "type": "string"
+        },
+        "max_rows": {
+          "default": 100,
+          "description": "Maximum table rows.",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Max Rows",
+          "type": "integer"
+        },
+        "max_chars": {
+          "default": 12000,
+          "description": "Maximum text characters.",
+          "maximum": 40000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "title": "read_documentArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_digital_systems": {
+    "name": "tourism_digital_systems",
+    "title": null,
+    "description": "List published links to digital channels without asserting destination identity.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "default": null,
+          "description": "Optional platform filter.",
+          "title": "Platform",
+          "type": "string"
+        },
+        "query": {
+          "default": null,
+          "description": "Optional label filter.",
+          "title": "Query",
+          "type": "string"
+        },
+        "service_id": {
+          "default": null,
+          "description": "Optional service identifier.",
+          "title": "Service Id",
+          "type": "string"
+        }
+      },
+      "title": "digital_systemsArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_contact": {
+    "name": "tourism_contact",
+    "title": null,
+    "description": "Read public contact channels from configured pages.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel_type": {
+          "default": null,
+          "description": "Optional channel type.",
+          "title": "Channel Type",
+          "type": "string"
+        },
+        "department": {
+          "default": null,
+          "description": "Optional department label.",
+          "title": "Department",
+          "type": "string"
+        }
+      },
+      "title": "contactArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_branches": {
+    "name": "tourism_branches",
+    "title": null,
+    "description": "Read public branch tables from configured GET pages only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "province": {
+          "default": null,
+          "description": "Optional province filter.",
+          "title": "Province",
+          "type": "string"
+        },
+        "city": {
+          "default": null,
+          "description": "Optional city filter.",
+          "title": "City",
+          "type": "string"
+        },
+        "branch_code": {
+          "default": null,
+          "description": "Branch code as text.",
+          "title": "Branch Code",
+          "type": "string"
+        },
+        "query": {
+          "default": null,
+          "description": "Optional text filter.",
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 50,
+          "description": "Maximum results.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "page_token": {
+          "default": null,
+          "description": "Opaque offset token.",
+          "title": "Page Token",
+          "type": "string"
+        }
+      },
+      "title": "branchesArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_news": {
+    "name": "tourism_news",
+    "title": null,
+    "description": "Read public news links and metadata.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "default": null,
+          "description": "Optional title filter.",
+          "title": "Query",
+          "type": "string"
+        },
+        "category_id": {
+          "default": null,
+          "description": "Optional category filter.",
+          "title": "Category Id",
+          "type": "string"
+        },
+        "from_date": {
+          "default": null,
+          "description": "Inclusive date filter when dates are parseable.",
+          "title": "From Date",
+          "type": "string"
+        },
+        "to_date": {
+          "default": null,
+          "description": "Inclusive date filter when dates are parseable.",
+          "title": "To Date",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Maximum results.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "page_token": {
+          "default": null,
+          "description": "Opaque offset token.",
+          "title": "Page Token",
+          "type": "string"
+        }
+      },
+      "title": "newsArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_rss": {
+    "name": "tourism_rss",
+    "title": null,
+    "description": "Discover public feeds or read one feed by feed_id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "feed_id": {
+          "default": null,
+          "description": "Feed identifier returned by discovery.",
+          "title": "Feed Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Maximum feed items.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "rssArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  },
+  "tourism_faq": {
+    "name": "tourism_faq",
+    "title": null,
+    "description": "Read question-answer pairs from configured public FAQ pages.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category_id": {
+          "default": null,
+          "description": "Optional category identifier.",
+          "title": "Category Id",
+          "type": "string"
+        },
+        "service_id": {
+          "default": null,
+          "description": "Optional service identifier.",
+          "title": "Service Id",
+          "type": "string"
+        },
+        "query": {
+          "default": null,
+          "description": "Optional text filter.",
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "description": "Maximum results.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "faqArguments"
+    },
+    "execution": null,
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "not_found",
+            "not_supported",
+            "blocked",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "default": null,
+          "title": "Data"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "responded_at": {
+          "title": "Responded At",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "live",
+            "cached",
+            "offline",
+            "mixed"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status",
+        "observed_at",
+        "responded_at",
+        "freshness"
+      ],
+      "title": "MCPResponse",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "_meta": null
+  }
+}

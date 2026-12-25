@@ -13,6 +13,9 @@ on:
       - 'mcp core/pyproject.toml'
       - 'mcp core/requirements.lock'
       - 'mcp core/acceptance/**'
+      - 'mcp core/scripts/test_host_authority.py'
+      - 'mcp core/scripts/run_20q_acceptance.py'
+      - 'mcp core/tests/test_harness_host.py'
       - '.github/workflows/acceptance-harness.yml'
   push:
     branches: [main]
@@ -26,6 +29,9 @@ on:
       - 'mcp core/pyproject.toml'
       - 'mcp core/requirements.lock'
       - 'mcp core/acceptance/**'
+      - 'mcp core/scripts/test_host_authority.py'
+      - 'mcp core/scripts/run_20q_acceptance.py'
+      - 'mcp core/tests/test_harness_host.py'
       - '.github/workflows/acceptance-harness.yml'
 
 jobs:
@@ -60,6 +66,22 @@ jobs:
           SHAHAB_PACKAGE2_INSTALLED_WHEEL: YES
           SHAHAB_PACKAGE2_WHEEL_PATH: mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl
         run: python -B "mcp core/acceptance/test_stable_candidate_wheel.py"
+      - name: Check shared temporary host with installed fixture Wheels
+        working-directory: mcp core
+        shell: bash
+        run: |
+          code=$(cat <<'PYTHON'
+          import re, sys, unittest
+          suite = unittest.defaultTestLoader.loadTestsFromName("tests.test_harness_host")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          for test, trace in result.errors + result.failures:
+              lines = re.findall(r'line (\d+), in (\w+)', trace)
+              reason = re.sub(r'[A-Za-z]:[\\/][^\n]+', '<path>', trace.splitlines()[-1])
+              print(f"::error::{test.id()} {lines[-4:]} {reason[:450]}")
+          sys.exit(not result.wasSuccessful())
+          PYTHON
+          )
+          python -B -c "$code"
       - name: Run offline acceptance harness tests
         run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v
       - name: Exercise Windows PowerShell 5.1 identity and Unicode path cases

@@ -1,0 +1,1114 @@
+{
+  "start": "2026-12-13T13:06:00.278508+00:00",
+  "end": "2026-12-13T13:06:13.068201+00:00",
+  "sha256": "f23bafa954cbcecfc8e1566bb64054034a7912f6d2d81c681bf67deeaf2076f8",
+  "trace_sha256": "99fad7c7ada8e078f1ff0fb0c0c850c803591a14f81d4d5fece7f0d31da27947",
+  "status": "PARTIAL",
+  "exit": 2,
+  "calls": [
+    {
+      "key": "sitemap",
+      "questions": [
+        1,
+        11,
+        20
+      ],
+      "tool": "tourism_sitemap",
+      "arguments": {
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "partial",
+      "seconds": 0.089117,
+      "refs": [],
+      "bytes_utf8": 6173,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "categories",
+      "questions": [
+        1,
+        5,
+        20
+      ],
+      "tool": "tourism_categories",
+      "arguments": {
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.021269,
+      "refs": [],
+      "bytes_utf8": 5482,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "read_home_seed",
+      "questions": [
+        1,
+        2,
+        11,
+        14,
+        20
+      ],
+      "tool": "tourism_read_page",
+      "arguments": {
+        "page_id": "9c30b2e8c7976c9aaf03a39c",
+        "max_chars": 12000
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.150784,
+      "refs": [
+        {
+          "captures": [
+            "060"
+          ],
+          "sha256": "bfe7d6bf0e70479153511efaa5225af213d608e0f281093ae00718a409020f70"
+        }
+      ],
+      "bytes_utf8": 131803,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "read_services_seed",
+      "questions": [
+        1,
+        5,
+        20
+      ],
+      "tool": "tourism_read_page",
+      "arguments": {
+        "page_id": "53994c962fea18dd5671afd5",
+        "max_chars": 20000
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.271461,
+      "refs": [
+        {
+          "captures": [
+            "132"
+          ],
+          "sha256": "42258c3785176861ef2e69ffebb790cd8cb009144d8bdedef8de3f69def2350f"
+        }
+      ],
+      "bytes_utf8": 133111,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "services_catalog",
+      "questions": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        20
+      ],
+      "tool": "tourism_services",
+      "arguments": {
+        "limit": 200
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.543655,
+      "refs": [
+        {
+          "captures": [
+            "132"
+          ],
+          "sha256": "42258c3785176861ef2e69ffebb790cd8cb009144d8bdedef8de3f69def2350f"
+        }
+      ],
+      "bytes_utf8": 63489,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "list_site_pages",
+      "questions": [
+        1,
+        2,
+        4,
+        5,
+        15,
+        18,
+        20
+      ],
+      "tool": "tourism_list_pages",
+      "arguments": {
+        "category_id": "b2f991dd3890cdf224ab7b32",
+        "include_descendants": true,
+        "limit": 200
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.015652,
+      "refs": [],
+      "bytes_utf8": 50379,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "list_services_category_pages",
+      "questions": [
+        1,
+        5,
+        20
+      ],
+      "tool": "tourism_list_pages",
+      "arguments": {
+        "category_id": "fcff7a921357bf06808ab5f4",
+        "include_descendants": true,
+        "limit": 200
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.012685,
+      "refs": [],
+      "bytes_utf8": 48376,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "list_official_service_pages",
+      "questions": [
+        1,
+        5,
+        20
+      ],
+      "tool": "tourism_list_pages",
+      "arguments": {
+        "category_id": "fcff7a921357bf06808ab5f4",
+        "include_descendants": true,
+        "limit": 200
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.010536,
+      "refs": [],
+      "bytes_utf8": 48376,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_savings",
+      "questions": [
+        1,
+        2,
+        4,
+        20
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "802abdc071ec82de8c5caa20"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.156454,
+      "refs": [
+        {
+          "captures": [
+            "165"
+          ],
+          "sha256": "cb9803560d0794925801b68562ddc3ad73eed4b9c53e4b1d0eb6367e769b0fb2"
+        }
+      ],
+      "bytes_utf8": 94439,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_current_deposit",
+      "questions": [
+        1,
+        2,
+        4,
+        20
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "5a3ee33cdac54fc606393176"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.177093,
+      "refs": [
+        {
+          "captures": [
+            "130"
+          ],
+          "sha256": "3487c687db71f83f70106a37a1279711091bbae52fca7dcd280449a035854c3e"
+        }
+      ],
+      "bytes_utf8": 95176,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_short_deposit_normal",
+      "questions": [
+        1,
+        2,
+        4
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "fff3a72cb2b02f736ca942c2"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.168675,
+      "refs": [
+        {
+          "captures": [
+            "145"
+          ],
+          "sha256": "80f27b025e1e9bccc83594b36f6984a918ae932eee2463cc7c7c2bed7b782462"
+        }
+      ],
+      "bytes_utf8": 93762,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_short_deposit_special",
+      "questions": [
+        1,
+        2,
+        4
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "8987526f368e21255bbd03f1"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.154429,
+      "refs": [
+        {
+          "captures": [
+            "146"
+          ],
+          "sha256": "8bfc9072604567c982955d6051b381f9325d51881de07837c04508124068bb4e"
+        }
+      ],
+      "bytes_utf8": 92792,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_long_deposit",
+      "questions": [
+        1,
+        2,
+        4
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "1150435625e85921b33383ad"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.236813,
+      "refs": [
+        {
+          "captures": [
+            "123"
+          ],
+          "sha256": "271c67ed3313efe7e6b9f9f5ae62a4cdd3db533cf55bc1bcb077f2b0e0178534"
+        }
+      ],
+      "bytes_utf8": 92260,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_marriage_loan",
+      "questions": [
+        5,
+        6,
+        10
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "3943468f08ced2ddebd455df"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.141754,
+      "refs": [
+        {
+          "captures": [
+            "166"
+          ],
+          "sha256": "d5dc5eaa093a022c6ca541e7d5d2d270a9d6c5b5b1fa6a60c890952751b921ca"
+        }
+      ],
+      "bytes_utf8": 79306,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_working_capital",
+      "questions": [
+        5,
+        7,
+        10
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "c4bc0283a997f5a37521531f"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.161594,
+      "refs": [
+        {
+          "captures": [
+            "150"
+          ],
+          "sha256": "942db83f988f81c273cf6b6acd1f8037d626ced3a13e0e0d9f0694edfb118db6"
+        }
+      ],
+      "bytes_utf8": 99108,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_home_repair",
+      "questions": [
+        5,
+        8,
+        10,
+        20
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "6c4b2224f0761c979fb8e2c5"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.170137,
+      "refs": [
+        {
+          "captures": [
+            "153"
+          ],
+          "sha256": "a0ff8421b89c3167be26aafcc4c779189914e18ceba28eeb9874fac444a8c9cd"
+        }
+      ],
+      "bytes_utf8": 98660,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_fx_accounts",
+      "questions": [
+        1,
+        3
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "f606bb90b54240c3c4b10346"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.122282,
+      "refs": [
+        {
+          "captures": [
+            "131"
+          ],
+          "sha256": "3b9d521e9afa37b923f2ccbe89a4fdc020338a547a3f68bb98e595649c70f2f3"
+        }
+      ],
+      "bytes_utf8": 82488,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_fx_deposit_services",
+      "questions": [
+        1,
+        3
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "c0fbc77fc62f6fe1efda8a5a"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.16638,
+      "refs": [
+        {
+          "captures": [
+            "176"
+          ],
+          "sha256": "fd55d454a24d324024df505b4fd5082fd23719fffe4d28e8c3f9d3c11fe4205a"
+        }
+      ],
+      "bytes_utf8": 81624,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "detail_fx_loan",
+      "questions": [
+        5,
+        9
+      ],
+      "tool": "tourism_service_details",
+      "arguments": {
+        "service_id": "091bfa6e651809d5ed5ec597"
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.138208,
+      "refs": [
+        {
+          "captures": [
+            "140"
+          ],
+          "sha256": "5eb4f0e41baed83b3f89e001bd917e8046a86d4386c9368c20e69b2e3f577c8a"
+        }
+      ],
+      "bytes_utf8": 81353,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "documents_catalog",
+      "questions": [
+        2,
+        3,
+        13,
+        16,
+        17,
+        20
+      ],
+      "tool": "tourism_documents",
+      "arguments": {
+        "limit": 200
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.756995,
+      "refs": [
+        {
+          "captures": [
+            "168"
+          ],
+          "sha256": "e0f3ec1dc822cb50e4a19bc84bd22dd6279c3f069162c4fcf1e66def6b076f07"
+        }
+      ],
+      "bytes_utf8": 28748,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "read_account_form",
+      "questions": [
+        2,
+        16,
+        20
+      ],
+      "tool": "tourism_read_document",
+      "arguments": {
+        "document_id": "5fff776becef71d0ab4f32df",
+        "max_chars": 12000
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 2.345233,
+      "refs": [
+        {
+          "captures": [
+            "122"
+          ],
+          "sha256": "1e4168ee3e53e9fe86d06be39cc105aea8e5ae4e9d742e08d1c535446e4595c2"
+        }
+      ],
+      "bytes_utf8": 14177,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "read_fx_account_form",
+      "questions": [
+        3,
+        16
+      ],
+      "tool": "tourism_read_document",
+      "arguments": {
+        "document_id": "8f157a4a48bc8bad6476b6fc",
+        "max_chars": 12000
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.085437,
+      "refs": [
+        {
+          "captures": [
+            "029"
+          ],
+          "sha256": "3400f33d47d98bee452f78d209dba30f45c75fd4eada8046277966e61cefd516"
+        }
+      ],
+      "bytes_utf8": 6937,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "read_cheque_form",
+      "questions": [
+        13,
+        16
+      ],
+      "tool": "tourism_read_document",
+      "arguments": {
+        "document_id": "920d2eea4dc246ba09909a14",
+        "max_chars": 12000
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": true,
+      "status": null,
+      "seconds": 0.036481,
+      "refs": [],
+      "bytes_utf8": null,
+      "semantic": "NOT_RUN",
+      "reason": "NO_SOURCE_SAMPLE; error model rejects integer counters"
+    },
+    {
+      "key": "search_guarantee",
+      "questions": [
+        17
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "ضمانت",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.543228,
+      "refs": [],
+      "bytes_utf8": 1215390,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_guarantor",
+      "questions": [
+        17
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "ضامن",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.225784,
+      "refs": [],
+      "bytes_utf8": 97489,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_collateral",
+      "questions": [
+        17
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "وثیقه",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.213365,
+      "refs": [],
+      "bytes_utf8": 98093,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_mobile_banking",
+      "questions": [
+        12
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "همراه بانک",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.303708,
+      "refs": [],
+      "bytes_utf8": 586899,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_cheque",
+      "questions": [
+        13
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "چک صیادی",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "not_found",
+      "seconds": 0.202708,
+      "refs": [],
+      "bytes_utf8": 502,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_fx_deposit",
+      "questions": [
+        3
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "سپرده ارزی",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.326925,
+      "refs": [],
+      "bytes_utf8": 779867,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_fx_loan",
+      "questions": [
+        9
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "تسهیلات ارزی",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.39075,
+      "refs": [],
+      "bytes_utf8": 1013956,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_recent_installments",
+      "questions": [
+        19
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "تسهیلات",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.452293,
+      "refs": [],
+      "bytes_utf8": 1166023,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_recent_accounts",
+      "questions": [
+        19
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "حساب",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.408431,
+      "refs": [],
+      "bytes_utf8": 1137188,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "search_recent_digital_services",
+      "questions": [
+        19
+      ],
+      "tool": "tourism_search",
+      "arguments": {
+        "query": "خدمات دیجیتال",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.207861,
+      "refs": [],
+      "bytes_utf8": 51486,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "digital_catalog",
+      "questions": [
+        11,
+        12,
+        13,
+        20
+      ],
+      "tool": "tourism_digital_systems",
+      "arguments": {
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.316432,
+      "refs": [
+        {
+          "captures": [
+            "132"
+          ],
+          "sha256": "42258c3785176861ef2e69ffebb790cd8cb009144d8bdedef8de3f69def2350f"
+        }
+      ],
+      "bytes_utf8": 196214,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "faq_mobile_banking",
+      "questions": [
+        12,
+        20
+      ],
+      "tool": "tourism_faq",
+      "arguments": {
+        "query": "همراه بانک",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "partial",
+      "seconds": 0.178425,
+      "refs": [
+        {
+          "captures": [
+            "175"
+          ],
+          "sha256": "fb4e385681ea79e36384da837d32d425426f0b1fe278b87552b75e658b264edc"
+        }
+      ],
+      "bytes_utf8": 1252,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "faq_cheque_sayad",
+      "questions": [
+        13
+      ],
+      "tool": "tourism_faq",
+      "arguments": {
+        "query": "چک صیادی",
+        "limit": 50
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "partial",
+      "seconds": 0.176169,
+      "refs": [
+        {
+          "captures": [
+            "175"
+          ],
+          "sha256": "fb4e385681ea79e36384da837d32d425426f0b1fe278b87552b75e658b264edc"
+        }
+      ],
+      "bytes_utf8": 1252,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "contact_channels",
+      "questions": [
+        14
+      ],
+      "tool": "tourism_contact",
+      "arguments": {},
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.154606,
+      "refs": [
+        {
+          "captures": [
+            "162"
+          ],
+          "sha256": "c0233e3b30fec5bd566a11e38d1fbf8ef6bcb63d7b3932d5565d35354c29d525"
+        }
+      ],
+      "bytes_utf8": 2874,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "tehran_branches",
+      "questions": [
+        15
+      ],
+      "tool": "tourism_branches",
+      "arguments": {
+        "city": "تهران",
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "partial",
+      "seconds": 0.473239,
+      "refs": [
+        {
+          "captures": [
+            "138"
+          ],
+          "sha256": "53e96940152bfe7fe8bcf73b23931855bbfc14664d373a5100cdcef8b435f21b"
+        }
+      ],
+      "bytes_utf8": 1129,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "latest_news",
+      "questions": [
+        18
+      ],
+      "tool": "tourism_news",
+      "arguments": {
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.202329,
+      "refs": [
+        {
+          "captures": [
+            "060"
+          ],
+          "sha256": "bfe7d6bf0e70479153511efaa5225af213d608e0f281093ae00718a409020f70"
+        }
+      ],
+      "bytes_utf8": 10969,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "news_page_2",
+      "questions": [
+        18
+      ],
+      "tool": "tourism_news",
+      "arguments": {
+        "page_token": null,
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": true,
+      "status": null,
+      "seconds": 0.003735,
+      "refs": [],
+      "bytes_utf8": null,
+      "semantic": "NOT_RUN",
+      "reason": "null page token"
+    },
+    {
+      "key": "news_last_30_days",
+      "questions": [
+        19
+      ],
+      "tool": "tourism_news",
+      "arguments": {
+        "from_date": "2026-11-14",
+        "to_date": "2026-12-13",
+        "limit": 200
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "partial",
+      "seconds": 0.1972,
+      "refs": [
+        {
+          "captures": [
+            "060"
+          ],
+          "sha256": "bfe7d6bf0e70479153511efaa5225af213d608e0f281093ae00718a409020f70"
+        }
+      ],
+      "bytes_utf8": 3298,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "news_last_30_days_page_2",
+      "questions": [
+        19
+      ],
+      "tool": "tourism_news",
+      "arguments": {
+        "page_token": null,
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": true,
+      "status": null,
+      "seconds": 0.003212,
+      "refs": [],
+      "bytes_utf8": null,
+      "semantic": "NOT_RUN",
+      "reason": "null page token"
+    },
+    {
+      "key": "rss_catalog",
+      "questions": [
+        18,
+        19
+      ],
+      "tool": "tourism_rss",
+      "arguments": {
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.020952,
+      "refs": [],
+      "bytes_utf8": 1019,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    },
+    {
+      "key": "rss_items",
+      "questions": [
+        18,
+        19
+      ],
+      "tool": "tourism_rss",
+      "arguments": {
+        "feed_id": "8178cecd95f3dce1a95b7102",
+        "limit": 100
+      },
+      "expected": "structured MCPResponse; semantic evaluation pending",
+      "called": true,
+      "error": false,
+      "status": "ok",
+      "seconds": 0.030005,
+      "refs": [
+        {
+          "captures": [
+            "141"
+          ],
+          "sha256": "62db5f1418113380799da2a882c0eafdefacf32bce3fc1a6f4f8de651b1ffbd7"
+        }
+      ],
+      "bytes_utf8": 1418,
+      "semantic": "NOT_RUN",
+      "reason": "structured result only"
+    }
+  ]
+}
