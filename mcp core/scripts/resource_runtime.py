@@ -126,6 +126,15 @@ class WindowsEnvelope:
         self.injob=bind("IsProcessInJob",W.BOOL,[W.HANDLE,W.HANDLE,C.POINTER(W.BOOL)])
         self.close_handle=bind("CloseHandle",W.BOOL,[W.HANDLE])
         self.kill=bind("TerminateJobObject",W.BOOL,[W.HANDLE,W.UINT])
+        self.process_image=bind("QueryFullProcessImageNameW",W.BOOL,[W.HANDLE,W.DWORD,W.LPWSTR,C.POINTER(W.DWORD)])
+        self.wait_process=bind("WaitForSingleObject",W.DWORD,[W.HANDLE,W.DWORD])
+        class ProcessBasic(C.Structure):
+            _fields_=[("exit_status",C.c_void_p),("peb",C.c_void_p),("affinity",C.c_void_p),
+                      ("priority",C.c_void_p),("pid",C.c_size_t),("parent_pid",C.c_size_t)]
+        self.ProcessBasic=ProcessBasic
+        self.process_basic=C.WinDLL("ntdll").NtQueryInformationProcess
+        self.process_basic.restype=C.c_long
+        self.process_basic.argtypes=[W.HANDLE,C.c_int,C.c_void_p,W.ULONG,C.c_void_p]
         self.job=create(None,None);self.ok(self.job)
         self.limit=spec["job_commit_bytes"]
         try:
@@ -142,14 +151,42 @@ class WindowsEnvelope:
     def ok(self,condition):
         if not condition:raise self.C.WinError(self.C.get_last_error())
 
+    def _attach_handle(self,ph):
+        self.ok(self.assign(self.job,ph))
+        member=self.W.BOOL()
+        self.ok(self.injob(ph,self.job,self.C.byref(member)))
+        require(bool(member.value),"Job membership not verified")
+
     def attach(self,pid):
         ph=self.openproc(0x100|0x1|0x400,False,pid);self.ok(ph)
-        try:
-            self.ok(self.assign(self.job,ph))
-            member=self.W.BOOL()
-            self.ok(self.injob(ph,self.job,self.C.byref(member)))
-            require(bool(member.value),"Job membership not verified")
+        try:self._attach_handle(ph)
         finally:self.close_handle(ph)
+
+    def _image(self,ph):
+        buf=self.C.create_unicode_buffer(32768);size=self.W.DWORD(len(buf))
+        self.ok(self.process_image(ph,0,buf,self.C.byref(size)))
+        return buf.value
+
+    def attach_redirected(self,pid,expected_pid,python):
+        # CPython Windows venv launcher may remain the Popen process while a
+        # direct child runs the pinned base interpreter. Both identities must
+        # be verified through live OS handles before attaching that child.
+        require(os.path.samefile(python,sys.executable),"invalid bootstrap identity")
+        parent=self.openproc(0x1000|0x100000,False,expected_pid);self.ok(parent)
+        try:
+            child=self.openproc(0x100|0x1|0x400|0x1000|0x100000,False,pid);self.ok(child)
+            try:
+                info=self.ProcessBasic()
+                require(self.process_basic(child,0,self.C.byref(info),self.C.sizeof(info),None)==0
+                        and info.pid==pid and info.parent_pid==expected_pid
+                        and self.wait_process(parent,0)==258 and self.wait_process(child,0)==258
+                        and os.path.samefile(self._image(parent),python)
+                        and os.path.samefile(self._image(child),sys._base_executable),
+                        "invalid bootstrap identity")
+                # Assignment uses the same verified handle (no PID reopen race).
+                self._attach_handle(child)
+            finally:self.close_handle(child)
+        finally:self.close_handle(parent)
 
     def member(self,pid):
         ph=self.openproc(0x400,False,pid)
@@ -384,9 +421,12 @@ class RuntimeController:
             require(not self.closed and self.failure is None and time.monotonic()<self.deadline,"runtime expired")
             response=json.loads(ready.read_text(encoding="utf-8"))
             require(set(response)=={"nonce","pid"} and response["nonce"]==state["nonce"]
-                    and type(response["pid"]) is int and response["pid"]>0
-                    and (expected_pid is None or response["pid"]==expected_pid),"invalid bootstrap identity")
-            pid=response["pid"];self.native.attach(pid)
+                    and type(response["pid"]) is int and response["pid"]>0,"invalid bootstrap identity")
+            pid=response["pid"]
+            if expected_pid is not None and pid!=expected_pid:
+                require(self.spec["backend"]=="windows_job_commit","invalid bootstrap identity")
+                self.native.attach_redirected(pid,expected_pid,self.python)
+            else:self.native.attach(pid)
             require(self.native.member(pid),"native membership lost")
             state["pid"]=pid
             write_atomic(folder/"runtime.go.json",dict(nonce=state["nonce"],pid=pid))
@@ -412,7 +452,8 @@ class RuntimeController:
 
         No product serialization runs in the unguarded Host for R2.
         """
-        with tempfile.TemporaryDirectory(prefix="shahab-r2-verify-") as td:
+        temp=tempfile.TemporaryDirectory(prefix="shahab-r2-verify-")
+        with temp as td:
             folder=Path(td);owner="verify-"+uuid4().hex
             self.prepare(owner,folder)
             request=folder/"input.json";result=folder/"result.json"
@@ -438,6 +479,11 @@ class RuntimeController:
                     # Terminate entire dedicated envelope on unresolved native work.
                     with self.lock:
                         self.failure="verification_unresolved";self.native.terminate()
+                    # Remove the private gate before waiting: a verifier whose
+                    # identity was refused is not in the Job and will exit
+                    # without ever importing the product. Do not kill a PID
+                    # supplied by an untrusted readiness record.
+                    temp.cleanup()
                     proc.wait(timeout=5)
                 with self.lock:self.gates.pop(owner,None)
 

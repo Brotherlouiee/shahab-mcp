@@ -91,6 +91,26 @@ jobs:
             python -I -B -m unittest -v "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/p17-native.log"
           fi
           if grep -E 'skipped=|skipped ' "$RUNNER_TEMP/p17-native.log"; then exit 1; fi
+      - name: Installed candidate Runner and Windows verifier diagnostics
+        run: |
+          set -euo pipefail
+          VENV="$RUNNER_TEMP/p17-installed-venv"
+          python -m venv "$VENV"
+          PY="$VENV/bin/python"
+          if [[ "$RUNNER_OS" == Windows ]]; then PY="$VENV/Scripts/python.exe"; fi
+          "$PY" -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -I -B scripts/build_core_wheel.py --candidate
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys,pathlib; sys.path[:0]=['scripts','tests_candidate']; import shahab_mcp_core; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; p=pathlib.Path(shahab_mcp_core.__file__).resolve(); assert p.is_relative_to(pathlib.Path(sys.prefix).resolve()),p; assert not p.is_relative_to(pathlib.Path.cwd()/'src'),p; print(p,artifact()); verify(**artifact())"
+          TEST='import sys,unittest; sys.path[:0]=["scripts","tests_candidate","tests"]; suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:]); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful() or bool(result.skipped))'
+          NATIVE=test_p17_candidate_runtime.CandidateRuntime.test_native_candidate_runner_reconciles_real_gate
+          LEGACY=test_p17_candidate_runtime.CandidateRuntime.test_legacy_candidate_runner_unchanged
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            sudo -n env SHAHAB_R2_CGROUP_ROOT="$SHAHAB_R2_CGROUP_ROOT" "$PY" -I -B -c "$TEST" "$NATIVE" "$LEGACY" 2>&1 | tee "$RUNNER_TEMP/p17-installed-native.log"
+          else
+            "$PY" -I -B -c "$TEST" "$NATIVE" "$LEGACY" test_p17_windows_verifier_identity 2>&1 | tee "$RUNNER_TEMP/p17-installed-native.log"
+          fi
       - name: Verify native scope cleaned up (Linux)
         if: always() && runner.os == 'Linux'
         run: |
@@ -108,4 +128,5 @@ jobs:
           path: |
             ${{ runner.temp }}/p17-fixed-source.log
             ${{ runner.temp }}/p17-native.log
+            ${{ runner.temp }}/p17-installed-native.log
           if-no-files-found: warn
