@@ -8,7 +8,8 @@ on:
       - 'mcp core/tests_candidate/**'
       - 'mcp core/tests/**'
       - 'mcp core/scripts/**'
-      - 'mcp core/requirements-0.2.7.dev13.lock'
+      - 'mcp core/pyproject.toml'
+      - 'mcp core/requirements-*.lock'
 permissions:
   contents: read
 jobs:
@@ -33,7 +34,9 @@ jobs:
       - name: Install existing pinned dependencies
         run: |
           set -euo pipefail
-          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          LOCK=$(python -I -B -c "import sys; sys.path.insert(0, 'scripts'); from post_candidate import LOCK; print(LOCK.name)")
+          test -f "$LOCK"
+          python -m pip install -r "$LOCK" -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
       - name: Prove immutable candidate and source import for test children
         run: |
@@ -98,9 +101,13 @@ jobs:
           python -m venv "$VENV"
           PY="$VENV/bin/python"
           if [[ "$RUNNER_OS" == Windows ]]; then PY="$VENV/Scripts/python.exe"; fi
-          "$PY" -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          LOCK=$("$PY" -I -B -c "import sys; sys.path.insert(0, 'scripts'); from post_candidate import LOCK; print(LOCK.name)")
+          test -f "$LOCK"
+          "$PY" -m pip install -r "$LOCK" -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           "$PY" -I -B scripts/build_core_wheel.py --candidate
-          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+          WHEEL=$("$PY" -I -B -c "import sys; sys.path.insert(0, 'scripts'); from post_candidate import ROOT,WHEEL; print(WHEEL.relative_to(ROOT).as_posix())")
+          test -f "$WHEEL"
+          "$PY" -m pip install --no-deps "$WHEEL"
           "$PY" -m pip check
           "$PY" -I -B -c "import sys,pathlib; sys.path[:0]=['scripts','tests_candidate']; import shahab_mcp_core; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; p=pathlib.Path(shahab_mcp_core.__file__).resolve(); assert p.is_relative_to(pathlib.Path(sys.prefix).resolve()),p; assert not p.is_relative_to(pathlib.Path.cwd()/'src'),p; print(p,artifact()); verify(**artifact())"
           TEST='import sys,unittest; sys.path[:0]=["scripts","tests_candidate","tests"]; suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:]); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful() or bool(result.skipped))'
