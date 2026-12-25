@@ -933,12 +933,137 @@ def _pdf_text(reader, raw, start, end):
     return "\n".join(pages), warnings
 
 
+def _docx_body(raw, *, max_chars, max_records, max_expanded_bytes):
+    """Existing document consumer's Word SDK path: body paragraphs/tables only."""
+    import zipfile
+    from .read_codec import safe_xml
+    if (type(max_records) is not int or max_records <= 0 or
+            type(max_chars) is not int or max_chars <= 0 or
+            type(max_expanded_bytes) is not int or max_expanded_bytes <= 0):
+        raise ValueError("invalid_docx_consumer_bounds")
+    try:
+        # Validate archive structure and total expansion before the SDK opens it.
+        # The approved R2 native envelope covers actual SDK allocation lifetime.
+        with zipfile.ZipFile(BytesIO(raw)) as archive:
+            names=archive.namelist()
+            info=archive.infolist()
+            if (len(names)!=len(set(names)) or
+                    sum(x.file_size for x in info)>max_expanded_bytes or
+                    any(x.flag_bits & 1 for x in info) or
+                    any(n.startswith(("/", "\\")) or "\\" in n or
+                        ".." in n.split("/") or re.match(r"[A-Za-z]:",n) or
+                        n.lower().endswith("vbaproject.bin") or
+                        n.lower().startswith(("word/activex/","word/embeddings/"))
+                        for n in names) or
+                    not {"[Content_Types].xml","_rels/.rels","word/document.xml"}.issubset(names)):
+                raise ValueError("docx_archive_unsafe")
+            types=safe_xml(archive.read("[Content_Types].xml"))
+            expected="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
+            if ([x.get("ContentType") for x in types if x.get("PartName")=="/word/document.xml"]!=[expected] or
+                    any("macroenabled" in x.get("ContentType","").lower() for x in types)):
+                raise ValueError("docx_document_type_mismatch")
+            # Validate XML with the existing DTD/entity/XInclude guards.
+            for name in names:
+                if not name.lower().endswith((".xml",".rels")):continue
+                root=safe_xml(archive.read(name))
+                if name.lower().endswith(".rels"):
+                    # python-docx's PackageReader skips external parts, and
+                    # Unmarshaller retains only their string target_ref.
+                    # Hyperlink and attached-template references are inert in
+                    # this body-text consumer: never open, fetch, render or
+                    # deliver target references. Other external active
+                    # relationships remain rejected.
+                    rel_ns="http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+                    inert={rel_ns+"hyperlink",rel_ns+"attachedTemplate"}
+                    if any(x.get("TargetMode","").lower()=="external" and
+                           x.get("Type") not in inert for x in root):
+                        raise ValueError("docx_external_active_relationship")
+                if name=="word/document.xml" and any(
+                        x.tag.rsplit("}",1)[-1] in ("altChunk","object","OLEObject") for x in root.iter()):
+                    raise ValueError("docx_active_content")
+            if archive.testzip() is not None:raise ValueError("invalid_docx")
+    except (zipfile.BadZipFile, KeyError) as exc:raise ValueError("invalid_docx") from exc
+    from docx import Document
+    from docx.text.paragraph import Paragraph
+    from docx.table import Table
+    try: document=Document(BytesIO(raw))
+    except Exception as exc:raise ValueError("invalid_docx") from exc
+    rows=[]
+    chars=0
+    def walk(container,prefix="",in_cell=False):
+        nonlocal chars
+        for bi,block in enumerate(container.iter_inner_content(),1):
+            path=f"{prefix}{bi}"
+            if isinstance(block,Paragraph):
+                text=block.text
+                chars+=len(text)
+                if len(rows)>=max_records or chars>max_chars:
+                    raise ValueError("docx_consumer_limits_exceeded")
+                rows.append(dict(kind="cell_paragraph" if in_cell else "paragraph",path=path,text=text))
+            elif isinstance(block,Table):
+                for ri,row in enumerate(block.rows,1):
+                    # Grid coordinates include omitted leading cells. Merged
+                    # cells represent their occupied grid positions in order.
+                    for ci,cell in enumerate(row.cells,1+row.grid_cols_before):
+                        walk(cell,f"{path}/r{ri}/c{ci}/",True)
+    walk(document)
+    return dict(document_type="docx",blocks=rows,scope="main_document_body")
+
+
+def _image_document(raw,kind,*,max_pixels):
+    """Exact format-only Pillow verification+decode, not OCR or pixel analysis."""
+    import warnings
+    from PIL import Image,ImageFile
+    expected={"png":"PNG","jpeg":"JPEG"}[kind]
+    if type(max_pixels) is not int or max_pixels<=0 or ImageFile.LOAD_TRUNCATED_IMAGES:
+        raise ValueError("invalid_image_consumer_bounds")
+    def dimensions(image):
+        width,height=image.size
+        if image.format!=expected or width<=0 or height<=0:
+            raise ValueError("image_type_mismatch")
+        return width,height
+    with warnings.catch_warnings():
+        warnings.simplefilter("error",Image.DecompressionBombWarning)
+        # Exact closed format selection; no TIFF, ImageMath, OCR, EXIF access
+        # or arithmetic. Inspect dimensions before any pixel load.
+        with Image.open(BytesIO(raw),formats=[expected]) as image:
+            width,height=dimensions(image)
+            frames=getattr(image,"n_frames",1)
+            if type(frames) is not int or frames<=0 or width*height*frames>max_pixels:
+                raise ValueError("image_consumer_limits_exceeded")
+            image.verify()
+        with Image.open(BytesIO(raw),formats=[expected]) as image:
+            if dimensions(image)!=(width,height) or getattr(image,"n_frames",1)!=frames:
+                raise ValueError("image_dimension_mismatch")
+            pixels=0
+            for index in range(frames):
+                # APNG seek may load the previous frame; upfront total pixel
+                # capacity was already checked. Recheck actual frame sizes.
+                if index:image.seek(index)
+                w,h=dimensions(image)
+                pixels+=w*h
+                if pixels>max_pixels:raise ValueError("image_consumer_limits_exceeded")
+                image.load()
+    return dict(document_type=kind,format=expected,width=width,height=height,
+                frames=frames,size=len(raw),sha256=sha256(raw).hexdigest())
+
+
 def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str | None=None, sheet: str | None=None,
                   max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None,
                   strict_consumer: bool=False, max_columns: int | None=None,
-                  max_expanded_bytes: int | None=None) -> dict:
+                  max_expanded_bytes: int | None=None, max_records: int | None=None,
+                  max_pixels: int | None=None) -> dict:
     mime=content_type.split(";",1)[0].strip().lower(); low=url.lower()
     if len(raw)>20_000_000: raise ValueError("document_too_large")
+    # Only the existing manifest-selected strict POST consumer admits these
+    # types; ordinary GET document claims and legacy parser behavior are unchanged.
+    if strict_consumer and claimed_type in ("docx","png","jpeg"):
+        from .read_extensions import DOCUMENT_MEDIA
+        if mime!=DOCUMENT_MEDIA[claimed_type]:raise ValueError("document_type_mismatch")
+        if claimed_type=="docx":
+            return _docx_body(raw,max_chars=max_chars,max_records=max_records,
+                              max_expanded_bytes=max_expanded_bytes)
+        return _image_document(raw,claimed_type,max_pixels=max_pixels)
     extension=low.rsplit(".",1)[-1].split("?",1)[0] if "." in low.rsplit("/",1)[-1] else None
     url_claim=extension if extension in {"pdf","xlsx","csv","txt"} else None
     mime_claim={"application/pdf":"pdf","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"xlsx","text/csv":"csv","text/plain":"txt"}.get(mime)

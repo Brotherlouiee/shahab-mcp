@@ -63,7 +63,7 @@ def worker(channel,profile,out,port,cert):
     Path(out).write_text(json.dumps(observed),encoding='utf-8')
 
 class PostDocuments(unittest.TestCase):
-    def actual(self,kind,raw,mime,*,expected=True,options=None):
+    def actual(self,kind,raw,mime,*,expected=True,options=None,setup_rule=setup,oracle=None):
         with tempfile.TemporaryDirectory() as td:
             cert,key=certificate(Path(td));received=[]
             class Handler(http.server.BaseHTTPRequestHandler):
@@ -82,7 +82,7 @@ class PostDocuments(unittest.TestCase):
                 if sys.platform.startswith('linux') and not parent:
                     self.skipTest('No delegated Linux cgroup: native E2E BLOCKED, not PASS')
                 folder=Path(td);p,plan,loaded,path,profile=fixture(folder)
-                setup(p,kind,options=options)
+                setup_rule(p,kind,options=options)
                 validate(p,plan,loaded.profile,path,profile)
                 audit=folder/'audit.jsonl'
                 controller=RuntimeController.from_rules(p,sys.executable,time.monotonic()+45,cgroup_parent=parent)
@@ -101,7 +101,9 @@ class PostDocuments(unittest.TestCase):
                         digest=hashlib.sha256(raw).hexdigest()
                         self.assertEqual(result['sources'][0]['sha256'],digest)
                         items=result['items']
-                        if kind=='pdf':
+                        if oracle is not None:
+                            self.assertEqual(items,oracle(raw))
+                        elif kind=='pdf':
                             self.assertEqual(items,[{'text':'Public fixture value','size':len(raw),'sha256':digest}])
                         else:
                             self.assertEqual(items,[dict(row=r,column=c,value=v,size=len(raw),sha256=digest) for r,c,v in [(1,1,'Public'),(1,2,4),(2,1,True),(2,2,None)]])
@@ -109,7 +111,8 @@ class PostDocuments(unittest.TestCase):
                     else:
                         self.assertIn('error',result)
                         self.assertEqual(host.requests,1)
-                        if mime in (PDF,XLSX) and len(raw)<=4096:
+                        from shahab_mcp_core.read_extensions import DOCUMENT_MEDIA
+                        if mime==DOCUMENT_MEDIA[kind] and len(raw)<=4096:
                             self.assertEqual(host.used,len(raw))
                     self.assertEqual(len(received),1)
                     logs=[json.loads(line) for line in audit.read_text(encoding='utf-8').splitlines()]

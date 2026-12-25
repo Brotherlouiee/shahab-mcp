@@ -391,6 +391,8 @@ def validate_plan(r, domains, limit):
             # R2 admission governs actual native/parser allocation lifetime.
             if decoder["format"]=="xlsx":
                 check(opts["max_rows"]*opts["max_columns"]<=cap["records"])
+            elif decoder["format"]=="docx":
+                check(opts["max_records"]<=cap["records"])
     for i, step in enumerate(steps):
         if "wire" in step:
             from .read_wire import validate
