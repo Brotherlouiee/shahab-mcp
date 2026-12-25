@@ -12,7 +12,7 @@ import httpx
 from .authorization import wire_digest, header_commitment
 from .read_codec import encode_read
 from .read_result import extract_result
-from .source import SourceClient, SourceError
+from .source import SourceClient, SourceError, TRANSPORT_ERROR_KINDS
 from .models import response
 
 MEDIA = {"application/json", "text/html", "text/xml", "application/xml",
@@ -185,6 +185,7 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
                           monotonic_clock=client._monotonic, budget_authority=provider)
     managed_token=None
     flow_outcome="failed"
+    primary_failure=None
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
         resume_checkpoint=opened.get("read_resume_v1")
@@ -249,6 +250,9 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
                       delivery_mode=opened.get("read_delivery_v1") is True)
         flow_outcome=result.status
         return result
+    except SourceError as exc:
+        primary_failure=exc
+        raise
     finally:
         if scoped._client is not None:
             scoped._client.cookies.clear()
@@ -260,7 +264,20 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
                 if managed_token is not None:r2.deactivate(managed_token)
         evidence={} if r2 is None else {"resource_receipt_v1":r2.receipt(run,contract,outcome=flow_outcome)}
         if not provider.close_flow(session_id=session, contract=contract,**evidence):
-            raise SourceError("request_budget_authority_error")
+            # Keep the terminal fail-closed authority outcome. Preserve the
+            # original classified failure separately so that a transport or
+            # protocol error is not mistaken for a request-budget denial.
+            failure=SourceError("request_budget_authority_error")
+            failure.diagnostic={"flow_close_denied":True}
+            if primary_failure is not None:
+                failure.status_code=primary_failure.status_code
+                failure.network_attempts=primary_failure.network_attempts
+                failure.response_body_bytes=primary_failure.response_body_bytes
+                failure.diagnostic["primary_error_code"]=primary_failure.code
+                kind=getattr(primary_failure,"diagnostic",{}).get("transport_kind")
+                if kind in TRANSPORT_ERROR_KINDS:
+                    failure.diagnostic["transport_kind"]=kind
+            raise failure from None
 
 
 def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resume_checkpoint=None, rebuild_steps=None, delivery_mode=False):
@@ -282,6 +299,9 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resu
                                   response_body_bytes=exc.response_body_bytes)
             detail.update(control=exc.code, http_status=exc.status_code,
                           response_bytes=exc.response_body_bytes or None)
+            kind=getattr(exc,"diagnostic",{}).get("transport_kind")
+            if kind in TRANSPORT_ERROR_KINDS:
+                detail["transport_kind"]=kind
         except ControlFailure as exc:
             detail.update(control=exc.control, field=exc.field)
             failure = SourceError("invalid_read_flow")

@@ -116,6 +116,21 @@ class SourceError(RuntimeError):
         self.response_body_bytes = response_body_bytes
 
 
+# Fixed, non-sensitive classifications only. Never expose exception messages,
+# peer addresses, URL queries or provider data in public diagnostics.
+TRANSPORT_ERROR_KINDS = frozenset({
+    "ConnectTimeout", "ReadTimeout", "WriteTimeout", "PoolTimeout",
+    "TimeoutException", "ConnectError", "ReadError", "WriteError", "CloseError",
+    "RemoteProtocolError", "LocalProtocolError", "ProxyError",
+    "UnsupportedProtocol", "TransportError",
+})
+
+
+def _classified_transport_error(exc):
+    kind = type(exc).__name__
+    return kind if kind in TRANSPORT_ERROR_KINDS else "TransportError"
+
+
 class _UnsafeDestinationError(RuntimeError):
     """Raised before dialing when DNS yields a non-public address."""
 
@@ -940,7 +955,10 @@ class SourceClient:
         except SourceError as exc:
             exc.network_attempts=1;exc.response_body_bytes=consumed
             raise
-        except httpx.TimeoutException as exc:raise SourceError("timeout",network_attempts=1,response_body_bytes=consumed) from exc
+        except httpx.TimeoutException as exc:
+            failure = SourceError("timeout",network_attempts=1,response_body_bytes=consumed)
+            failure.diagnostic = {"transport_kind": _classified_transport_error(exc)}
+            raise failure from None
         except httpx.TransportError as exc:
             code="transport_error"
             if extended:
@@ -958,7 +976,9 @@ class SourceClient:
                     cause=cause.__cause__
                     if cause is None:
                         break
-            raise SourceError(code,network_attempts=1,response_body_bytes=consumed) from None
+            failure = SourceError(code,network_attempts=1,response_body_bytes=consumed)
+            failure.diagnostic = {"transport_kind": _classified_transport_error(exc)}
+            raise failure from None
         except OSError as exc:raise SourceError("evidence_write_failed",type(exc).__name__,network_attempts=1,response_body_bytes=consumed) from exc
         finally:
             if grant:

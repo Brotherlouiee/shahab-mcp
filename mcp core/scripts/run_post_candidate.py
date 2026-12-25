@@ -199,18 +199,37 @@ def mark_dispatch(folder, pin):
 
 
 class OwnerReadFailure(Exception):
+    PUBLIC_CODES = frozenset({"tls_error","timeout","invalid_read_flow","invalid_read_response",
+        "network_error","network_unavailable","transport_error","protocol_error",
+        "response_too_large","read_denied","invalid_projection","invalid_content_type",
+        "http_error","invalid_response","invalid_read_result","access_denied",
+        "unsupported_charset","unsupported_content_encoding","unsupported_content_type",
+        "empty_response","read_wire_mismatch","deadline_exceeded","redirect_unauthorized",
+        "unexpected_http_status","blocked","request_budget_authority_error","dns_error",
+        "protocol_version_mismatch","resource_runtime_unverified","connect_stream_error"})
+
     def __init__(self, requests, code, diagnostic=None, http_status=None):
         self.diagnostic = diagnostic
         self.requests = requests
         self.http_status = int(http_status) if isinstance(http_status,str) and http_status.isdecimal() and len(http_status)==3 else None
-        self.code = code if code in {"tls_error","timeout","invalid_read_flow","invalid_read_response",
-            "network_error","response_too_large","read_denied","invalid_projection","invalid_content_type",
-            "http_error","invalid_response","invalid_read_result","access_denied",
-            "unsupported_charset","unsupported_content_encoding","unsupported_content_type",
-            "empty_response","read_wire_mismatch","deadline_exceeded","redirect_unauthorized",
-            "unexpected_http_status","blocked","request_budget_authority_error","dns_error",
-            "protocol_version_mismatch","resource_runtime_unverified","connect_stream_error"} else "read_rejected"
+        self.code = code if code in self.PUBLIC_CODES else "read_rejected"
         super().__init__(self.code)
+
+    def public_diagnostic(self):
+        # The worker may provide additional diagnostic detail. Only known
+        # classifications are returned; no raw exception or arbitrary value.
+        from shahab_mcp_core.source import TRANSPORT_ERROR_KINDS
+        data=self.diagnostic if type(self.diagnostic) is dict else {}
+        out={}
+        primary=data.get("primary_error_code")
+        kind=data.get("transport_kind")
+        if type(primary) is str and primary in self.PUBLIC_CODES:
+            out["primary_error_code"]=primary
+        if type(kind) is str and kind in TRANSPORT_ERROR_KINDS:
+            out["transport_kind"]=kind
+        if data.get("flow_close_denied") is True:
+            out["flow_close_denied"]=True
+        return out
 
 
 def owner_result(result, evidence):
@@ -459,9 +478,9 @@ if __name__=="__main__":
     try:
         main()
     except OwnerReadFailure as exc:
-        # Only the existing classified error, status and dispatch count.
-        # Full audit stays in the one-use private bundle.
-        print(json.dumps(dict(status="BLOCKED",reason=exc.code,http_status=exc.http_status,requests=exc.requests)))
+        # Fixed classifications only; full audit stays in the private bundle.
+        print(json.dumps(dict(status="BLOCKED",reason=exc.code,http_status=exc.http_status,
+                              requests=exc.requests,diagnostic=exc.public_diagnostic())))
         sys.exit(1)
     except Exception:
         print('{"status":"BLOCKED"}')

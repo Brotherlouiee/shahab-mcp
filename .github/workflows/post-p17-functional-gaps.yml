@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           python -I -B -m unittest -v \
             test_p17_base_encoding test_p17_arrow_ipc test_p17_internal_filters test_p17_protobuf \
-            test_p17_negotiation test_p17_repeated_headers test_p17_signing test_p17_message_signing test_p17_connect test_p17_documents test_p17_projection_mime test_p17_post_documents.DocumentParserDiagnostics test_p17_post_documents.PostDocuments.test_authority test_p17_docx_image.DocxImageDiagnostics \
+            test_p17_transport_diagnostics test_p17_negotiation test_p17_repeated_headers test_p17_signing test_p17_message_signing test_p17_connect test_p17_documents test_p17_projection_mime test_p17_post_documents.DocumentParserDiagnostics test_p17_post_documents.PostDocuments.test_authority test_p17_docx_image.DocxImageDiagnostics \
             test_payload test_read_codec test_r17_codec_domain test_r17_projection test_r17_paging \
             test_read_flow test_read_result test_rpc_stream test_v2_protocol test_v2_stream test_v2_transport \
             test_r17_protocol_stream test_p13_trusted_extensions test_composition \
