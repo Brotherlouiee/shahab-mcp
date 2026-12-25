@@ -27998,6 +27998,43 @@
           }
         },
         "scope": "Actual same pinned generation returned all six public repository records; nine requested public inventory fields per row match independent JSON and protobuf direct references, actual metadata generates standard Connect header, both no explicit wire profile. C04.3 real unary JSON/protobuf; server streaming remains controlled and requires compatible live service if required by owner. No operational Backend/Launcher/tunnel changes; no full P17 closure."
+      },
+      "real_saman_repeated_header_witness": {
+        "status": "PASS_REAL_STANDARD_REPEATED_REQUEST_LINES_WITHIN_SCOPE",
+        "base_commit": "f8c2536c8ddaa55ebd1efc62098f09550919571a",
+        "wheel_sha256": "8f1f7c3f2e9746983c08e1c5ff9b0bcebbf4f423347bce80458adde882b320d8",
+        "manifest_sha256": "f3e9c119a589cbcfb7704b61103a230650d8c66b8b70c4a54e90b3df6a0911a5",
+        "source": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+        "request_headers": {
+          "Cache-Control": [
+            "no-cache",
+            "max-age=0"
+          ]
+        },
+        "independent_source_probe": {
+          "status": 200,
+          "response_set_cookie_physical_lines": 9,
+          "request_cache_control_lines": [
+            "no-cache",
+            "max-age=0"
+          ],
+          "reference_sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "pages": 4,
+          "text_chars": 5600
+        },
+        "live": {
+          "approval_sha256": "642bfd378df9fa54f1e8af3607373a12d5f7d71d1d46fbf476e7ecb4c39a7329",
+          "source_sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "bytes": 592972,
+          "http": 200,
+          "tls": "verified",
+          "exact_independent_text": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "audit_sha256": "1c5951983688d2d14f1ef4b1624d0e251c379cbc69316565ec1005b8139e5313",
+          "live_sha256": "7f6b468f4679e2ea3125fcd659331a313bf2515b066f8ffbc85c59e35d88b790"
+        },
+        "scope": "A03.1 real native ordinary HTTP request with ordered, separately declared standard list-valued Cache-Control lines and independent Host exact pre-dispatch commitment. Independent actual network probe to same source observes nine non-combinable Set-Cookie lines; no cookie values published. Actual native receipt does not separately expose response-cookie count or independent remote request-header echo. RFC9110 forbids generating duplicate non-list request fields absent defined exceptions; no deliberately invalid duplicate requests. Exact current PDF content and successful receipt, prior controlled raw lines/TLS peer remain separate. No code change."
       }
     }
   }
