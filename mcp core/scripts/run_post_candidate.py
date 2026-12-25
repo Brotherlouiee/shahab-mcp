@@ -39,7 +39,9 @@ def _worker():
     from shahab_mcp_core.source import SourceError
     from run_post_candidate import selection, full_record_limit
     rule=json.loads((Path(profile).parent/"policy.json").read_bytes())["reads"][0]
-    expected=selection(rule)
+    durable_path=Path(profile).parent/"durable.json"
+    durable=json.loads(durable_path.read_bytes()) if str(durable_path) in json.loads(pins) else None
+    expected=selection(rule, None if durable is None else durable["delivery_limit"])
     class Sample(GenericBankAdapter):
         def call(self,tool_name,arguments):
             if tool_name!=rule["operation"] or tool_name not in self.tool_names:
@@ -78,7 +80,9 @@ def _worker():
     elif mode!="approved":
         raise ValueError("mode")
     source=SourceClient(loaded,transport=transport)
-    run_stdio(loaded,adapter=Sample(loaded,client=source,authorization_provider=provider),authorization_provider=provider)
+    adapter=Sample(loaded,client=source,authorization_provider=provider)
+    if durable is not None:adapter.session_id=durable["binding"]["session"]
+    run_stdio(loaded,adapter=adapter,authorization_provider=provider)
 
 
 if __name__=="__main__" and sys.argv[1:2]==["--worker"]:
@@ -128,9 +132,11 @@ def approved(folder, pin, artifact):
     require(pin and digest(path)==pin)
     approval = strict_loads(path.read_bytes())
     policy = strict_loads((folder/"policy.json").read_bytes())
-    require(approval == dict(status="APPROVED",purpose="candidate-public-read",artifact=artifact,
+    expected=dict(status="APPROVED",purpose="candidate-public-read",artifact=artifact,
         authorization_ref=policy["approval_ref"],policy_sha256=digest(folder/"policy.json"),
-        runner_sha256=digest(HERE)))
+        runner_sha256=digest(HERE))
+    if (folder/"durable.json").is_file():expected["durable_sha256"]=digest(folder/"durable.json")
+    require(approval == expected)
     require(policy["approval_ref"].strip() and policy["approval_ref"] != "fixture-only")
     return policy
 
@@ -141,7 +147,7 @@ def full_record_limit(rule):
     return limits(rule)["records"]
 
 
-def selection(rule):
+def selection(rule, delivery_limit=None):
     from shahab_mcp_core.contracts import TOOLS
     from jsonschema import Draft202012Validator
     spec, = [spec for spec in TOOLS if spec.name==rule["operation"]]
@@ -149,11 +155,68 @@ def selection(rule):
     supplied={k:v for k,v in rule["filters"].items() if k in schema["properties"]}
     if "limit" in schema["properties"] and "limit" not in supplied:
         supplied["limit"]=full_record_limit(rule)
+    if delivery_limit is not None:
+        require("limit" in schema["properties"] and "limit" not in rule["filters"])
+        supplied["limit"]=delivery_limit
     require(Draft202012Validator(schema).is_valid(supplied))
     require(supplied.get("page_token") is None)
     if "limit" in supplied:
         require(type(supplied["limit"]) is int and 1<=supplied["limit"]<=full_record_limit(rule))
     return supplied
+
+
+DURABLE_COMPONENTS=("p16_durable_host.py","p16_checkpoint_store.py","requirements-p16-postgres-test.lock")
+
+
+def durable_spec(folder, rule):
+    """The trusted candidate owner chooses a delivery boundary, not a new resource policy."""
+    config=strict_loads((folder/"durable.json").read_bytes())
+    require(set(config)=={"binding","delivery_limit","dev_manifest","dev_manifest_sha256","mission","key_file","components"})
+    require(config["components"]=={name:digest(HERE.parent/name) for name in DURABLE_COMPONENTS})
+    manifest=Path(config["dev_manifest"]).resolve(strict=True)
+    require(digest(manifest)==config["dev_manifest_sha256"])
+    require((rule.get("paging") or {}).get("version")==2 and "resource_policy_v1" in rule)
+    from p16_durable_host import ContinuationBinding
+    binding=config["binding"]
+    require(type(binding) is dict and not set(binding)-{"actor","continuation","session","previous_session","previous_run","rebuild_steps","delivered_through","recover_pending"})
+    require(all(type(binding.get(k)) is str and binding[k] for k in ("actor","continuation","session")))
+    if "rebuild_steps" in binding:
+        require(type(binding["rebuild_steps"]) is list and all(type(x) is str for x in binding["rebuild_steps"]))
+        binding=dict(binding,rebuild_steps=tuple(binding["rebuild_steps"]))
+    ContinuationBinding(**binding)
+    selection(rule,config["delivery_limit"])
+    return config
+
+
+def durable_store(config):
+    """Reuse the guarded P16 repository; never discover or fall back to another DB."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.engine import URL
+    from sqlalchemy.pool import NullPool
+    from p16_checkpoint_store import CheckpointStore
+    import re
+    manifest=Path(config["dev_manifest"]).resolve(strict=True)
+    require(digest(manifest)==config["dev_manifest_sha256"])
+    dev=strict_loads(manifest.read_bytes())
+    require(dev["kind"]=="SHAHAB_PHASE2_DEV_TEST_ONLY" and
+            dev["marker"]=="SHAHAB-PHASE2-DEVELOPMENT-TEST-ONLY:"+dev["system_identifier"])
+    mission=config["mission"]
+    require(type(mission) is str and re.fullmatch(r"[a-z][a-z0-9_]{0,23}",mission))
+    db="phase2_dev_"+mission
+    private=Path(dev["mission_credentials"]).resolve(strict=True)
+    password=(private/(db+".password")).resolve(strict=True)
+    key=Path(config["key_file"]).resolve(strict=True)
+    require(private.is_relative_to(manifest.parent) and password.is_relative_to(private)
+            and key.is_relative_to(manifest.parent/"private"))
+    for line in (HERE.parent/"requirements-p16-postgres-test.lock").read_text().splitlines():
+        if line and not line.startswith("#"):
+            name,version=line.split("==");require(md.version(name)==version)
+    engine=create_engine(URL.create("postgresql+psycopg",username=db,password=password.read_text().strip(),
+                         host="127.0.0.1",port=dev["port"],database=db),poolclass=NullPool,hide_parameters=True)
+    store=CheckpointStore(engine,database=db,marker="SHAHAB-PHASE2-DEV-MISSION:"+mission,
+        port=dev["port"],data_directory=Path(dev["data_directory"]).resolve(strict=True).as_posix(),encryption_key=key.read_bytes())
+    store.migrate()
+    return store
 
 
 def legacy_lock(rule):
@@ -350,7 +413,9 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     from mcp import Client
     from mcp.client.stdio import StdioServerParameters
     loaded, profile, rule = inputs(folder,policy,artifact["wheel"])
-    args = selection(rule)
+    durable=durable_spec(folder,rule) if (folder/"durable.json").is_file() else None
+    require(durable is None or live)
+    args = selection(rule,None if durable is None else durable["delivery_limit"])
     pins = {f:digest(f) for f in (profile,folder/"policy.json",folder/"plan.json",HERE,
         Path(host.__file__),candidate.WHEEL,candidate.LOCK,candidate.MANIFEST)}
     if policy["version"]==4:
@@ -364,9 +429,16 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     require(strict_loads((folder/"policy.json").read_bytes()) == policy
             and pins[profile] == policy["profile_sha256"] and pins[folder/"plan.json"] == policy["plan_sha256"]
             and pins[HERE] == policy["bank_sha256"] and pins[Path(host.__file__)] == policy["launcher_sha256"])
+    if durable is not None:
+        pins[folder/"durable.json"]=digest(folder/"durable.json")
+        require(strict_loads((folder/"durable.json").read_bytes())==durable)
+        for name in DURABLE_COMPONENTS:pins[HERE.parent/name]=digest(HERE.parent/name)
+        pins[Path(durable["dev_manifest"]).resolve(strict=True)]=durable["dev_manifest_sha256"]
     if live:
         pins[folder/"approval.json"] = digest(folder/"approval.json")
         require(pins[folder/"approval.json"]==approval_pin and approved(folder,approval_pin,artifact)==policy)
+        if durable is not None:
+            require(strict_loads((folder/"approval.json").read_bytes())["durable_sha256"]==pins[folder/"durable.json"])
         require(rule["evidence"]!="synthetic-search-reviewed" and
                 all(not d.endswith(".test") for d in policy["domains"]))
         require(not (folder/"dispatch.started").exists() and not (folder/"audit.jsonl").exists() and not scenario)
@@ -389,7 +461,14 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     runtime=RuntimeController.from_rules(policy,sys.executable,deadline,
         cgroup_parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT"))
     try:
-        h=host.Host(policy,audit,deadline-time.monotonic(),loaded=loaded,resource_runtime=runtime)
+        if durable is None:
+            h=host.Host(policy,audit,deadline-time.monotonic(),loaded=loaded,resource_runtime=runtime)
+        else:
+            from p16_durable_host import DurableHost,ContinuationBinding
+            binding=dict(durable["binding"])
+            if "rebuild_steps" in binding:binding["rebuild_steps"]=tuple(binding["rebuild_steps"])
+            h=DurableHost(policy,audit,deadline-time.monotonic(),loaded=loaded,resource_runtime=runtime,
+                          checkpoint_store=durable_store(durable),binding=ContinuationBinding(**binding))
     except BaseException:
         if runtime is not None:runtime.close()
         raise
@@ -421,7 +500,9 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     finally:
         close_host()
     if failure is not None:raise failure
-    require(not h.failure and not h.active and not h.flows and h.reserved==0 and h.requests==len(result["sources"])>0)
+    require(not h.failure and not h.active and not h.flows and h.reserved==0)
+    if durable is None:require(h.requests==len(result["sources"])>0)
+    else:require(h.requests<=len(result["sources"]))
     rows = result["data"]["items"]
     if not live:
         from r01_fixture import SECRETS
@@ -437,6 +518,18 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
                   decoded_bytes=h.used,records=len(rows),policy=pins[folder/"policy.json"],receipts=pairs)
     if live:
         evidence["audit_sha256"]=digest(audit)
+    if durable is not None:
+        # Prior source provenance is carried by the verified persistent checkpoint.
+        # Only current generation receipts may count as current network reads.
+        current=result["sources"][-h.requests:] if h.requests else []
+        require([[row["request_sha256"],row["sha256"]] for row in current]==pairs)
+        require(any(row.get("event")=="p16_native_cumulative_settled" for row in receipts)
+                and any(row.get("event")=="resource_receipt_reconciliation" and row.get("consistent") is True for row in receipts))
+        evidence.update(items=rows,sources=result["sources"],current_sources=current,
+            freshness=result["freshness"] if h.requests else "local_checkpoint",technical=result["status"],
+            warnings=result.get("warnings",[]),complete=result["status"]!="partial",
+            run=policy["run_id"],session=durable["binding"]["session"])
+        return evidence
     if live or scenario=="owner-branches":
         return owner_result(result, evidence)
     return evidence

@@ -27362,6 +27362,80 @@
         },
         "rar_live": "OPEN; no real domestic bank RAR source observed during bounded public source discovery; no synthetic fixture claimed as live evidence.",
         "p17_status": "OPEN"
+      },
+      "domestic_real_durable_continuation": {
+        "status": "PASS_REAL_L1_DURABLE_CROSS_SESSION_CONTINUATION",
+        "scope": "Existing P16 DurableHost and guarded PostgreSQL CheckpointStore via existing P17 Runner, MCP SDK, RuntimeController and native Host; no changes to Core wheel, Host authority, product Backend/Launcher, bank profiles, existing budgets or tunnel.",
+        "source": "https://apps.bsi.ir/api-shift/get_info (public Tehran branch listing)",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "993073780e97e1760c1b69c3eaa5a8f9b179cdbde65b574554217a51d8fe62bd",
+        "controlled_runner_regression": "7/7; optional binding approval tamper rejection, legacy runner/native receipt/cancellation and preflight unchanged",
+        "generations": [
+          {
+            "phase": 1,
+            "requested_delivery_records": 50,
+            "new_records": 50,
+            "actual_https_gets": 1,
+            "pages": [
+              1
+            ],
+            "technical": "partial",
+            "approval_sha256": "91ec7d6aaf36e6e4f0d2f878d89386b0e8bbbc6bf06d8f505f01a458c5a8c3d5",
+            "audit_sha256": "7727e0199023e38af940e229479e5a659802f0e5f6d86b515c34bd5dcb791f46",
+            "result_sha256": "58784513c401518d767ac5ae83082432db70706b1ab2da90ea3ad6301bc922bc"
+          },
+          {
+            "phase": 2,
+            "requested_delivery_records": "all remaining",
+            "new_records": 238,
+            "actual_https_gets": 5,
+            "pages": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "technical": "ok",
+            "approval_sha256": "0d9644a8f1390702ca1499630d2a6d77666b9c3342c1926d66e66dffb8e41781",
+            "audit_sha256": "929a518058c7b7af32560ef56b5bdfffc0f6096a99d53461c39a43fa4260b720",
+            "result_sha256": "6bd80ca20cedf975348fb08675ca4bd503ffebe32a12ee8c71ba26a127d3de91"
+          },
+          {
+            "phase": 3,
+            "new_records": 0,
+            "actual_https_gets": 0,
+            "technical": "ok",
+            "freshness": "local_checkpoint",
+            "approval_sha256": "3dbd8335b6681c81ee598bc356233f39df73797287a077fab44f616448910bc4",
+            "audit_sha256": "554faf5884f20f97da993e7f620836f103aca4229751dd20418572a430e1298b",
+            "result_sha256": "8501d66ad9cfda22f506be2048932617def1cd5998157b133e784d8bd6a71f6d"
+          }
+        ],
+        "verification": {
+          "unique_records": 288,
+          "exact_previous_live_reference": true,
+          "pages_no_duplicate": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "http_200_verified_tls_live": 6,
+          "distinct_runs_sessions": 3,
+          "native_resource_receipts_reconciled": 3,
+          "unsettled": 0,
+          "native_processes_remaining": 0,
+          "checkpoint_consumed": true,
+          "ciphertext_cleared": true
+        },
+        "criteria": {
+          "D02.3": "Current domestic live persistent continuation subcriterion demonstrated. This source uses wire-mapped province, not a local-only filter; distinct live evidence for that combination remains open under owner domestic-real-services rule.",
+          "P16": "L07/L08/T12 untouched; no general acceptance of fault recovery or operational agent integration."
+        },
+        "p17_status": "OPEN"
       }
     }
   }
