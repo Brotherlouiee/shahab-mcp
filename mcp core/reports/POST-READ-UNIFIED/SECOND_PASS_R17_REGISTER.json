@@ -28035,6 +28035,37 @@
           "live_sha256": "7f6b468f4679e2ea3125fcd659331a313bf2515b066f8ffbc85c59e35d88b790"
         },
         "scope": "A03.1 real native ordinary HTTP request with ordered, separately declared standard list-valued Cache-Control lines and independent Host exact pre-dispatch commitment. Independent actual network probe to same source observes nine non-combinable Set-Cookie lines; no cookie values published. Actual native receipt does not separately expose response-cookie count or independent remote request-header echo. RFC9110 forbids generating duplicate non-list request fields absent defined exceptions; no deliberately invalid duplicate requests. Exact current PDF content and successful receipt, prior controlled raw lines/TLS peer remain separate. No code change."
+      },
+      "real_ermite_connect_finite_server_stream": {
+        "status": "PASS_REAL_CONNECT_SERVER_STREAM_FINITE_JSON",
+        "base_commit": "643050ff1b31f8d7e19e521ce2d5dd49d89c7416",
+        "wheel_sha256": "8f1f7c3f2e9746983c08e1c5ff9b0bcebbf4f423347bce80458adde882b320d8",
+        "manifest_sha256": "f3e9c119a589cbcfb7704b61103a230650d8c66b8b70c4a54e90b3df6a0911a5",
+        "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob",
+        "request": {
+          "repo": "ermite",
+          "revision": "59aea6e",
+          "path": "skills/ermite/API.md"
+        },
+        "live": {
+          "approval_sha256": "a63ab9ee0126a1a915406d4006dc1b5d3ecf52ddb953f5a3984497660e4c4447",
+          "source_sha256": "03a5a6ea24825c8f9eb9053c06d75731ec92d56af1ba39bd6dcd145b736c1d10",
+          "media": "application/connect+json",
+          "frames": 1,
+          "end_stream_verified": true,
+          "file_bytes": 7134,
+          "git_blob_sha1": "03db0a34a3c6b9fafb9a4164d0c37b0071640ebc",
+          "file_sha256": "f47cd6809611d12cb3667b2388938eca027c4859c5ec818e5e077267707cc77b",
+          "wire_bytes": 9683,
+          "http": 200,
+          "tls": "verified",
+          "exact_independent": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "audit_sha256": "8cb49b41a41c2f056fa2d3dfcd2fe18e785b0c1c6b1ad034635a6fec735b786a",
+          "live_sha256": "ac84cab75384d51907b0a97febb72406194327c8967e51633ba6cf72f586bd2f"
+        },
+        "scope": "Actual anonymous public GitService/GetBlob on Erm ite source at fixed revision, one complete data frame and clean terminal frame; all 7134 Git file bytes recovered byte-for-byte, exact source wire hash and Git blob identity. Version1 typed projection preserves full Base64 chunk; initial draft version2 nested projection plus decoder rejected statically, no live dispatch and no new combination contract. Existing resource budgets supply frame limits; no added caps or source change. C04.3 real finite JSON server-stream witness, previous unary JSON/protobuf actual; other stream codecs/gzip combinations remain controlled, not promoted."
       }
     }
   }
