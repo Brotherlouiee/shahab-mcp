@@ -27764,6 +27764,73 @@
           }
         },
         "scope": "A03.2 actual q preference JSON and XML same query/record; B01.2/B08.1 direct real PDF POST using actual public BSI branch data converted by actual PDF export service, exact all 11 counts and full text. F01.1/F02.1 broader combinations scoped separately. Persian PDF text order on Dotic diagnostic remains a separate semantic concern; no claim it was corrected. No production Host/Launcher/tunnel/Backend changes. Protobuf actual ClickHouse service refuses inline schema in read-only session; no bypass. P17 remains OPEN for unobserved/wider criteria."
+      },
+      "real_public_base_n_request_encodings": {
+        "status": "PASS_REAL_REQUEST_ENCODING_WITH_EXACT_SERVICE_DECODE",
+        "base_commit": "f9fe0a106ac9df4b5cfc52d979a42dfbc8f905cc",
+        "wheel_sha256": "4eb0364334cf0c2175b3810f67413d8590fcf28b2719f2a6aeaf96284aa2390b",
+        "manifest_sha256": "df24829728941d33304fa2e9663c2e748872189bc2785719d5471678cb80e432",
+        "source": "https://www.bsi.ir/branchsearch/index.aspx",
+        "service": "https://www.aisense.no/encoding-apis",
+        "live": {
+          "base16": {
+            "approval_sha256": "fe2ee543c33dc3c6b690d11662bad82e921b12e5bfd35270f142f4af46675dad",
+            "request_codec_sha256": "15aaf036bf4feb9ffad3e09b35b5bcdb439bbbc93b1f22e11a33d1af983ca9d5",
+            "outbound_bytes": 934,
+            "source_sha256": "72fde1aeb137076b96b5549423432be3487965a706cdbf8a5d1f511d66b4a979",
+            "response_bytes": 467,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "42112a52b8ade63c49e555668af82b636b65ba9d5b615b82f5f52de21b065a40",
+            "live_sha256": "e082bc081a939ca5351d34cbd7cf8e3daf5e7042f4ade06091095d10625db5a3"
+          },
+          "hex": {
+            "approval_sha256": "9c01ee6e417e88ef93fe12f154afa32849bec25c989a3ad6bec5b12ba4cefe89",
+            "request_codec_sha256": "04b8a0e93124f0dafd9636242d4d6a55159f64727ae0ca81e0d8b703e80d6835",
+            "outbound_bytes": 934,
+            "source_sha256": "72fde1aeb137076b96b5549423432be3487965a706cdbf8a5d1f511d66b4a979",
+            "response_bytes": 467,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "43b9cfe8d19fd9422899f4d4df254bd94adf461c6b6bb428461dc69d7799b707",
+            "live_sha256": "2ffff9d9502ac829bff3fb4989e58aacc66cfcffffe096b201d257226f0250e0"
+          },
+          "base32": {
+            "approval_sha256": "44378a1b0499060fd49ccfe5f6769e4c4bcff433782f74667cce544c9798ac0e",
+            "request_codec_sha256": "8e3cc97da81a07b530f7a33faf68e9b2363e4000d1c3209d88b2cdd2f8587a91",
+            "outbound_bytes": 752,
+            "source_sha256": "72fde1aeb137076b96b5549423432be3487965a706cdbf8a5d1f511d66b4a979",
+            "response_bytes": 467,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "740da01ab11f2052b6d0c18568febcbb55ff3ed1e09a91cff5048f04115e4924",
+            "live_sha256": "42feba31532a9cd5dd81d9224f019343cb6ec57c903b2b17de9647289d7a64ed"
+          },
+          "base64url": {
+            "approval_sha256": "7b2bd4442f6adbfb4e1aeeb52dcd5876f513503d0f459f789953423803768c28",
+            "request_codec_sha256": "f8dac418a70b64410d4fb5bb9e7d52d7fc9c44c9f1bf4a79fa266b30bdb86b74",
+            "outbound_bytes": 623,
+            "source_sha256": "72fde1aeb137076b96b5549423432be3487965a706cdbf8a5d1f511d66b4a979",
+            "response_bytes": 467,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "279d321f9146817ca6b2f822042444a0cad4f3ec2733b90df972f6f56b3cf13f",
+            "live_sha256": "63ce39433b0825f16a2bc12790f8385fdf3ef7dca1cef257ad6f0c4d119bd78b"
+          }
+        },
+        "scope": "Actual source-derived 467-byte public bank branch report; actual independent external decoder verified outbound codec and returned complete original bytes through typed projection. Prior real Base64 response success separately recorded. B07.13 additional actual request-format coverage; no claim that all response formats, combinations or production route are accepted. No code change."
       }
     }
   }
