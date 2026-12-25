@@ -27533,6 +27533,43 @@
         "verification": "Independent archive bytes and member digests, exact HTML decoded string; all 5 PDF pages and extracted text exactly match independent strict pypdf. No members written to disk or executed. One real GET, all reconciled.",
         "document_format_scope": "ZIP (Refah), RAR (owner-approved nonbank), DOCX (Karafarin and Sepah), PDF, XLSX, JPEG, PNG real L1 technical witnesses recorded. Legacy binary DOC and unrelated protocol criteria not promoted.",
         "p17_status": "OPEN_PENDING_FINAL_CRITERIA_ADJUDICATION"
+      },
+      "domestic_real_bsi_internal_city_filter": {
+        "status": "PASS_REAL_DOMESTIC_L1_INTERNAL_FILTER",
+        "criterion": "D02.3",
+        "source": "Public BSI Tehran province branch listing; natural request for all Rey city branches. Exact city label supplied from bank values, not semantic inference.",
+        "approval_sha256": "7e564c2bd5141fec8a6bb40bd250988c5a94875fd62c2f95706559665c059342",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "993073780e97e1760c1b69c3eaa5a8f9b179cdbde65b574554217a51d8fe62bd",
+        "live": {
+          "exact_prior_independent_selection": true,
+          "city_filter_on_wire": false,
+          "records": 6,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "http200": 6,
+          "verified_tls": 6,
+          "actual_source_hashes_match_prior": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "unsettled": 0,
+          "reconciled": true,
+          "audit_sha256": "a89e10f63d7eaef0b4f2fe4da00f171e19f32a9bb403a00738ae1b000ca341ae",
+          "live_sha256": "8dd816acebb6d959682f20b4d29e008afc3d45ae9f1912378502bf122c9b78cc"
+        },
+        "scope": "Actual bank data; only province_name/page present on wire, city mapped locally after existing typed projection. Exact six prior independent reference rows and all six response hashes equal prior real full data. No software or authority changes. Independent successful persistent continuation already documented; live combined internal-filter plus cross-session continuation not claimed.",
+        "p17_status": "OPEN"
       }
     }
   }
