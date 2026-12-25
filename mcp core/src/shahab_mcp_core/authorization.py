@@ -167,6 +167,21 @@ class ReadFlowProvider(ReadAuthorizationProvider):
 def provider_headers(kind):
     """Names only. The optional trusted provider never obtains credentials from MCP."""
     if isinstance(kind, dict):
+        if kind.get("kind")=="HMAC":
+            # Exact, owner-pinned opaque authentication fields. The trusted
+            # signer, not the profile or MCP agent, computes their values.
+            # Preserve the existing transport/control field boundary.
+            import re
+            from .read_plan import _RESERVED
+            auth_fields={"authorization","x-api-key","api-key","date","digest","content-digest","signature","signature-input"}
+            names=kind.get("headers")
+            if (set(kind)!={"kind","headers"} or type(names) is not list or not names or
+                    not all(type(name) is str and re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+",name)
+                            and name.lower() not in (_RESERVED-auth_fields)
+                            and not name.lower().startswith(("proxy-","sec-","x-forwarded-","grpc-","connect-","trailer-connect-")) for name in names)
+                    or len({name.lower() for name in names})!=len(names)):
+                raise ValueError("invalid_provider_fields")
+            return tuple(names)
         from .read_signing import validate_spec
         validate_spec(kind)
         return ("Signature-Input", "Signature", "Content-Digest")

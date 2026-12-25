@@ -243,6 +243,22 @@ def signing_binding(folder, rule):
         return None
     require(path.is_file() and sys.platform=="win32","credential provider unavailable")
     cfg=strict_loads(path.read_bytes())
+    if cfg.get("kind")=="windows-dpapi-hmac-sha256":
+        from shahab_mcp_core.authorization import provider_headers
+        require(set(cfg)=={"kind","key_file","key_sha256","keyid","steps","header_roles","canonicalization"})
+        key=Path(cfg["key_file"])
+        require(key.is_absolute() and key.resolve(strict=True)==key and digest(key)==cfg["key_sha256"])
+        require(re.fullmatch(r"[a-f0-9]{64}",cfg["key_sha256"]) is not None)
+        require(type(cfg["keyid"]) is str and cfg["keyid"] and cfg["keyid"].isascii() and cfg["keyid"].isprintable())
+        require(cfg["steps"]==[{"id":step["id"],"method":step["method"],"url":step["url"],"spec":step["provider"]} for step in steps])
+        roles=cfg["header_roles"]
+        require(type(roles) is dict and set(roles)=={"key","timestamp","signature"}
+                and all(type(value) is str for value in roles.values()) and len(set(roles.values()))==3)
+        require(all(type(step["provider"]) is dict and step["provider"].get("kind")=="HMAC"
+                    and set(provider_headers(step["provider"]))==set(roles.values()) for step in steps))
+        validate_hmac_format(cfg["canonicalization"])
+        cfg["key_file"]=key
+        return cfg
     algorithms={"windows-dpapi-ed25519":("ed25519",{"crv":"Ed25519","kty":"OKP"},("x",)),
                 "windows-dpapi-ecdsa-p256":("ecdsa-p256-sha256",{"crv":"P-256","kty":"EC"},("x","y"))}
     require(cfg.get("kind") in algorithms)
@@ -330,6 +346,40 @@ def message_signature_headers(key, spec, method, url, raw_headers, body, expires
     return {"Signature-Input":label+"="+signature_params,"Signature":label+"=:"+signature+":"}
 
 
+def validate_hmac_format(config):
+    """Owner-pinned common request-MAC components; no executable templates."""
+    choices={"timestamp","method","authority","path","query","request-target","target-uri",
+             "body-md5-hex-or-empty","body-sha256-hex","body-sha256-base64"}
+    require(type(config) is dict and set(config)=={"components","separator","encoding","timestamp_unit"})
+    selected=config["components"]
+    require(type(selected) is list and all(type(field) is str and field in choices for field in selected)
+            and len(set(selected))==len(selected) and {"timestamp","method"}<=set(selected)
+            and bool({"path","request-target","target-uri"}&set(selected)))
+    separator=config["separator"]
+    require(type(separator) is str and separator.isascii() and all(ch=="\n" or 32<=ord(ch)<=126 for ch in separator))
+    require(config["encoding"] in ("hex","base64") and config["timestamp_unit"] in ("seconds","milliseconds"))
+
+
+def hmac_headers(key, binding, method, url, body, expires):
+    """A trusted local MAC signer with explicitly bound, reusable wire format."""
+    import base64, hashlib, hmac
+    from urllib.parse import urlsplit
+    config=binding["canonicalization"]; validate_hmac_format(config)
+    require(type(key) is bytes and bool(key)); require(body is None or type(body) is bytes)
+    current=time.time(); require(current<expires)
+    timestamp=str(int(current*(1000 if config["timestamp_unit"]=="milliseconds" else 1)))
+    parsed=urlsplit(url); data=body or b""; selected=config["components"]
+    values={"timestamp":timestamp,"method":method,"authority":parsed.netloc,"path":parsed.path or "/",
+            "query":"?"+parsed.query,"request-target":(parsed.path or "/")+("?"+parsed.query if "?" in url else ""),
+            "target-uri":url,"body-md5-hex-or-empty":hashlib.md5(data,usedforsecurity=False).hexdigest() if data else "",
+            "body-sha256-hex":hashlib.sha256(data).hexdigest(),"body-sha256-base64":base64.b64encode(hashlib.sha256(data).digest()).decode()}
+    require(not data or any(name.startswith("body-") for name in selected),"uncovered body")
+    message=config["separator"].join(values[name] for name in selected).encode("ascii")
+    digest=hmac.new(key,message,hashlib.sha256).digest(); mac=digest.hex() if config["encoding"]=="hex" else base64.b64encode(digest).decode("ascii")
+    roles=binding["header_roles"]
+    return {roles["key"]:binding["keyid"],roles["timestamp"]:timestamp,roles["signature"]:mac}
+
+
 def ed25519_headers(key, spec, method, url, raw_headers, body, expires):
     # Preserve the existing caller contract while sharing serialization.
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -345,7 +395,9 @@ def bind_signer(provider, binding, rule):
     require(digest(binding["key_file"])==binding["key_sha256"])
     raw=win32crypt.CryptUnprotectData(binding["key_file"].read_bytes(),None,None,None,0)[1]
     b64=lambda value:base64.urlsafe_b64encode(value).decode().rstrip("=")
-    if binding["kind"]=="windows-dpapi-ed25519":
+    if binding["kind"]=="windows-dpapi-hmac-sha256":
+        require(bool(raw)); private=raw
+    elif binding["kind"]=="windows-dpapi-ed25519":
         private=Ed25519PrivateKey.from_private_bytes(raw)
         require(b64(private.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw))==binding["public_x"],"credential key mismatch")
     else:
@@ -355,10 +407,12 @@ def bind_signer(provider, binding, rule):
         point=private.public_key().public_numbers()
         require(b64(point.x.to_bytes(32,"big"))==binding["public_x"] and b64(point.y.to_bytes(32,"big"))==binding["public_y"],"credential key mismatch")
     def inject(*,kind,session,run,method,url,body,mime,step_id,signature_spec,headers):
-        require(kind=="Message-Signature" and bool(session) and bool(run))
+        expected_kind="HMAC" if binding["kind"]=="windows-dpapi-hmac-sha256" else "Message-Signature"
+        require(kind==expected_kind and bool(session) and bool(run))
         require(dict(id=step_id,method=method,url=url,spec=signature_spec) in binding["steps"],"credential scope mismatch")
         # Never outlive the currently authorized rule or the Host deadline.
         expires=int(min(host.expiry(rule["expires"]), time.time()+rule["ttl"],time.time()+provider.deadline-time.monotonic()))
+        if expected_kind=="HMAC":return hmac_headers(private,binding,method,url,body,expires)
         return message_signature_headers(private,signature_spec,method,url,headers,body,expires)
     provider.local_read_headers=inject
 

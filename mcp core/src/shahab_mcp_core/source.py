@@ -744,7 +744,11 @@ class SourceClient:
         if "provider" in options:
             from .authorization import provider_headers
             allowed.update(provider_headers(options["provider"]))
-            if isinstance(options["provider"],dict):
+            if isinstance(options["provider"],dict) and options["provider"].get("kind")=="HMAC":
+                if any(name not in headers or len(request.headers.get_list(name))!=1
+                       for name in provider_headers(options["provider"])):
+                    raise SourceError("read_wire_mismatch")
+            if isinstance(options["provider"],dict) and options["provider"].get("kind")=="Message-Signature":
                 from .read_signing import validate_fields, header_commitment
                 try:
                     validate_fields(options["provider"],request.headers,request.content,

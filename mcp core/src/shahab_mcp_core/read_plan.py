@@ -433,7 +433,12 @@ def validate_plan(r, domains, limit):
             validate(step["wire"],None if resource_policy is None else resource_policy.get("r2_capacity"))
         if "provider" in step:
             from .authorization import provider_headers
-            check("resources" in r and provider_headers(step["provider"]) and "on_status" not in step)
+            provider_names=provider_headers(step["provider"])
+            check("resources" in r and provider_names and "on_status" not in step)
+            if isinstance(step["provider"],dict) and step["provider"].get("kind")=="HMAC":
+                owned={name.lower() for name in provider_names}
+                check(not owned & {name.lower() for name in step["headers"]}
+                      and not owned & {binding["name"].lower() for binding in step["bindings"] if binding["to"]=="header"})
         if "form_check" in step:
             check("resources" in r and step["form_check"]["from"] in ids
                   and steps[ids[step["form_check"]["from"]]]["accept"]=="text/html")
@@ -1321,7 +1326,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             check(callable(inject))
             scope=dict(session=session,run=run,method=step["method"],url=step["url"],
                        body=body,mime=mime,step_id=step["id"])
-            if isinstance(kind,dict):
+            if isinstance(kind,dict) and kind.get("kind")=="Message-Signature":
                 from .read_signing import content_digest, validate_fields, header_commitment
                 digest=content_digest(body or b"",kind["digest_algorithms"])
                 accept=step.get("accept_ranges",step["accept"]+(";q="+step["quality"] if "quality" in step else ""))
@@ -1336,12 +1341,19 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 supplied=dict(supplied,**{"Content-Digest":digest})
                 for key,value in supplied.items():request.headers[key]=value
                 validate_fields(kind,request.headers,request.content,url=request.url,now=now())
+            elif isinstance(kind,dict) and kind.get("kind")=="HMAC":
+                owned={name.lower() for name in provider_headers(kind)}
+                check(not owned & {name.lower() for name in extra})
+                accept=step.get("accept_ranges",step["accept"]+(";q="+step["quality"] if "quality" in step else ""))
+                request=client._read_request(step["method"],step["url"],body,mime,accept,extra)
+                check(not owned & {name.lower() for name in request.headers.keys()})
+                supplied=inject(kind="HMAC",**scope,signature_spec=kind,headers=tuple(request.headers.raw))
             else:
                 supplied=inject(kind=kind,**scope)
-            check(set(supplied)==set(provider_headers(kind)))
+            check(type(supplied) is dict and set(supplied)==set(provider_headers(kind)))
             for key,value in supplied.items():
                 check(type(value) is str and value.isascii() and value.isprintable() and bool(value))
-                if key=="Authorization":
+                if key=="Authorization" and isinstance(kind,str):
                     check(value.startswith(kind+" "))
                 secrets.add(value)
                 secrets.add(value.split(" ")[-1])

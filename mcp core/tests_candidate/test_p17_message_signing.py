@@ -367,4 +367,70 @@ class P256LocalSigning(unittest.TestCase):
             with self.assertRaises(ValueError):signing_binding(root,rule)
 
 
+class HmacHeaderBinding(unittest.TestCase):
+    URL="https://alpha.example.test/search"
+    NAMES=["X-Client-Id","X-Client-Time","X-Client-Mac"]
+    def rule(self,p):
+        rule=StatelessSignedRead().rule(p); rule["steps"][0]["provider"]={"kind":"HMAC","headers":self.NAMES.copy()}; return rule
+
+    def binding(self):
+        return {"keyid":"owner-fixture-id","header_roles":dict(zip(("key","timestamp","signature"),self.NAMES)),
+                "canonicalization":{"components":["timestamp","method","path","body-md5-hex-or-empty"],"separator":"\n","encoding":"hex","timestamp_unit":"seconds"}}
+
+    def test_generic_hmac_real_wire_fields_and_host_settlement(self):
+        import time
+        from run_post_candidate import hmac_headers
+        key=b"fixture-only-secret"; binding=self.binding(); captured=[]
+        def inject(self,**scope):
+            assert scope["kind"]=="HMAC" and scope["body"] is None
+            return hmac_headers(key,binding,scope["method"],scope["url"],scope["body"],int(time.time())+30)
+        def peer(req):
+            self.assertEqual((req.method,str(req.url),req.content),("GET",self.URL,b""))
+            ts=req.headers[self.NAMES[1]]; expected=hmac.new(key,(ts+"\nGET\n/search\n").encode("ascii"),hashlib.sha256).hexdigest()
+            self.assertEqual(req.headers[self.NAMES[2]],expected); self.assertEqual(req.headers[self.NAMES[0]],"owner-fixture-id")
+            captured.extend([req.headers[name] for name in self.NAMES]); return httpx.Response(200,json={"record":{"title":"Actual-shaped response"}})
+        with exercise(peer,change=self.rule) as (app,h,sent):
+            with patch.object(host.Provider,"local_read_headers",inject,create=True):
+                out=app._read_contract("branches",{})
+                self.assertEqual(out.status,"ok");self.assertEqual(out.data["items"],[{"title":"Actual-shaped response"}])
+            self.assertEqual(len(sent),1);self.assertEqual(h.reserved,0);self.assertFalse(h.flows)
+            # A public Unix timestamp may legitimately equal the Host event time.
+            for value in (captured[0],captured[2]):self.assertNotIn(value,h.audit.read_text()+str(out))
+            for name in self.NAMES:self.assertNotIn(name,h.audit.read_text()+str(out))
+        def wrong(self,**scope):return {"X-Client-Id":"owner-fixture-id","X-Client-Time":"1","Unexpected":"bad"}
+        with exercise(lambda req:self.fail("unapproved header dispatched"),change=self.rule) as (app,h,sent):
+            with patch.object(host.Provider,"local_read_headers",wrong,create=True),self.assertRaises(SourceError):app._read_contract("branches",{})
+            self.assertEqual(sent,[])
+
+    def test_hmac_fields_collision_and_reserved_controls_rejected(self):
+        from shahab_mcp_core.authorization import provider_headers
+        from shahab_mcp_core.read_plan import validate_plan
+        from test_read_flow import fixture
+        self.assertEqual(provider_headers("HMAC"),("Authorization",))
+        for names in (["Host"],["Cookie"],["Content-Length"],["X-Forwarded-Host"],["Signature","signature"],["bad name"],[]):
+            with self.subTest(names=names),self.assertRaises(ValueError):provider_headers({"kind":"HMAC","headers":names})
+        with tempfile.TemporaryDirectory() as td:
+            p,*_=fixture(Path(td)); rule=self.rule(p); step=rule["steps"][0]
+            step["headers"]={"X-Client-Id":"collision"};step["public_headers"]={"X-Client-Id":{"type":"string","url":self.URL}}
+            with self.assertRaises(ValueError):validate_plan(rule,p["domains"],p["response_bytes"])
+
+    @unittest.skipUnless(__import__("sys").platform=="win32","Windows-bound independent credential")
+    def test_hmac_dpapi_scope_and_pinned_format(self):
+        import json,time,win32crypt
+        from types import SimpleNamespace
+        from run_post_candidate import signing_binding,bind_signer,hmac_headers
+        from test_read_flow import fixture
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td).resolve(); p,*_=fixture(root); rule=self.rule(p); step=rule["steps"][0]; key=b"independent-fixture-key"; file=root/"key.dpapi"; file.write_bytes(win32crypt.CryptProtectData(key,"test",None,None,None,0)); cfg=self.binding(); cfg.update(kind="windows-dpapi-hmac-sha256",key_file=str(file),key_sha256=hashlib.sha256(file.read_bytes()).hexdigest(),steps=[dict(id=step["id"],method="GET",url=self.URL,spec=step["provider"])])
+            path=root/"signing.json";path.write_text(json.dumps(cfg)); bound=signing_binding(root,rule); provider=SimpleNamespace(deadline=time.monotonic()+60);bind_signer(provider,bound,rule)
+            req=dict(kind="HMAC",session="s",run="r",method="GET",url=self.URL,body=None,mime=None,step_id=step["id"],signature_spec=step["provider"],headers=[])
+            self.assertEqual(set(provider.local_read_headers(**req)),set(self.NAMES))
+            for changed in (dict(method="POST"),dict(url="https://other.example.test/search"),dict(kind="Message-Signature")):
+                with self.assertRaises(ValueError):provider.local_read_headers(**dict(req,**changed))
+            bad=dict(cfg,key_sha256="0"*64);path.write_text(json.dumps(bad))
+            with self.assertRaises(ValueError):signing_binding(root,rule)
+            bad=dict(cfg,canonicalization=dict(cfg["canonicalization"],components=["timestamp","method","path"]));path.write_text(json.dumps(bad)); bound=signing_binding(root,rule)
+            with self.assertRaises(ValueError):hmac_headers(key,bound,"POST",self.URL,b"body",time.time()+30)
+
+
 if __name__=="__main__":unittest.main()

@@ -28247,6 +28247,204 @@
           "requests": 1
         },
         "scope": "Actual independent P-256 HTTP Message Signature and RFC9530 digest over a nonempty public catalog search through existing Native Host/Runtime/STDIO. Full response exactly equals direct independently signed response. Product title, description and five sizes corroborated by official merchant page; displayed price differs from official merchant, so no price/business acceptance is claimed. Other three Artos sellers explicitly use sample catalog and were excluded. No checkout, transaction, bank profile, production or Core Wheel change. HMAC remote acceptance still open."
+      },
+      "real_apinator_hmac": {
+        "criteria": [
+          "E04.3"
+        ],
+        "source": "https://ws-eu.apinator.io/apps/{owner-app-id}/channels",
+        "contract_evidence": "https://apinator.io/documentation/",
+        "baseline": "1cc5187bb276598a2bebbffe7572decbb51e20c8",
+        "owner_approval_sha256": "ff89d4f35a9188af9951ff51ce2a02ac85f979c29f26a7448a44a5653cee4eee",
+        "candidate": {
+          "version": "0.2.7.dev14",
+          "wheel": "a089d705c870df5797e3d67f1d34ae1e8125f14308df641efe15cc196e43c156",
+          "manifest": "dc2e685a4f0a3a657ee0472019746132513f0e5acc41d0b9040a63d3fc33383c",
+          "lock": "ae49d57c9269e19dd8f2739a30c338b5cd381b4982db8652f0c66c73b7e36b06",
+          "reproducible_wheel": true
+        },
+        "runner_sha256": "eabce1262af89d1d96a54a25d8f591107ed3e652cbb7c94f7dfe2407da80073a",
+        "policy_sha256": "6baa5d1929dd243cc163d77282cb8ccd335f7bfa12f359f33ca76913bbd34f8d",
+        "signer_binding_sha256": "26ba75596a506de9ae4d9689c56a537ae37602034222b617603600487e8b2e16",
+        "controlled": {
+          "distinct": 52,
+          "passed": 52,
+          "executions": 55,
+          "first_pass": 49,
+          "affected_retest": 3,
+          "initial_failures": "One audit assertion confused public time with credential material; two historical artifacts were missing in isolated fixture. Assertion and fixture availability corrected; no Core change between runs."
+        },
+        "direct_diagnostic": {
+          "valid_hmac_http": 200,
+          "tampered_hmac_http": 401,
+          "response_full_equality_with_native": true,
+          "not_native_acceptance": true
+        },
+        "live": {
+          "method": "GET",
+          "http": 200,
+          "tls": "verified",
+          "freshness": "live",
+          "algorithm": "HMAC-SHA256",
+          "protocol": "actual Apinator service authentication; not RFC9421",
+          "outbound_body_bytes": 0,
+          "network_response_bytes": 18,
+          "records": 1,
+          "channels": null,
+          "native_complete": true,
+          "latency_ms": 1578,
+          "source_sha256": "66230e90f3fc5e8a94c67a8b7c22ed3a96cb168eff5a1ec5951a6ca6dd661110",
+          "audit_sha256": "9aa9db9d68df7b30224257f5701afa2e3f246cffcb99aa32f4d6774e02c80dcc",
+          "live_sha256": "b02da80491a76b502320f795d5544ab2e22981ceae4e979913cfc2f662bce956",
+          "request_sha256": "9467ec041845dbd5e38a3b02725a82dbe0cc351f293db15547034513fb615929",
+          "reconciled": true,
+          "unsettled": 0,
+          "requests": 1
+        },
+        "scope": "Actual authenticated read of complete empty account channel state; owner-authorized independent real account and service-specific HMAC. No synthetic data, event, purchase, or remote mutation during live query. RFC9421 HMAC remains controlled-only; real RFC9421 Ed25519 GET and ES256 POST separately recorded. No production, bank profile, or Backend/Launcher changes; credentials excluded."
+      },
+      "final_direct_scope_review": {
+        "status": "DIRECT_P17_LIVE_WITNESSES_RECORDED_PENDING_FINAL_CI_AND_OWNER_REVIEW",
+        "historical_dispositions_preserved": true,
+        "all_criteria_have_associated_real_witness": true,
+        "criteria": {
+          "A03.1": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_saman_repeated_header_witness"
+            ],
+            "scope": "Native actual repeated request-field execution; separate independent real response observes repeated Set-Cookie fields. Native receipt does not enumerate remote response repetition; no arbitrary invalid HTTP repetitions claimed."
+          },
+          "A03.2": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_host_deadline_negotiation_pdf"
+            ],
+            "scope": "Actual DBpedia JSON/XML representation negotiation."
+          },
+          "B01.2": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_l1",
+              "real_post_arrow_cookie_and_documents",
+              "real_host_deadline_negotiation_pdf"
+            ],
+            "scope": "Actual spreadsheet and PDF POST consumers."
+          },
+          "B07.4": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_valhalla_tehran_protobuf_response",
+              "real_connect_normal_http_metadata"
+            ],
+            "scope": "Actual Tehran route and public Connect Protobuf."
+          },
+          "B07.10": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_post_arrow_cookie_and_documents"
+            ],
+            "scope": "Actual Arrow File/Stream records."
+          },
+          "B07.13": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_public_base_n_request_encodings",
+              "real_post_arrow_cookie_and_documents"
+            ],
+            "scope": "Actual Base16/32/64/64URL request encodings and complete returned Base64 image."
+          },
+          "B08.1": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "bsi_real_get_document_consumer",
+              "tourism_real_pdf_identity_marker",
+              "real_post_arrow_cookie_and_documents",
+              "real_host_deadline_negotiation_pdf"
+            ],
+            "scope": "Actual bank PDF GET and PDF POST."
+          },
+          "B08.2": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "domestic_real_docx_get",
+              "real_l1",
+              "real_post_arrow_cookie_and_documents"
+            ],
+            "scope": "Actual DOCX and XLSX, GET and POST examples."
+          },
+          "B08.3": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "maskan_real_jpeg_get",
+              "parsian_real_png_get",
+              "real_post_arrow_cookie_and_documents"
+            ],
+            "scope": "Actual domestic images and public POST images."
+          },
+          "C04.3": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_connect_normal_http_metadata",
+              "real_ermite_connect_finite_server_stream",
+              "real_ermite_connect_gzip_protobuf_stream"
+            ],
+            "scope": "Actual unary JSON/Protobuf and finite JSON/compressed Protobuf server streams; not arbitrary streaming combinations."
+          },
+          "D02.3": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "domestic_real_durable_continuation",
+              "domestic_real_bsi_internal_city_filter",
+              "bsi_real_page_count_complete"
+            ],
+            "scope": "Actual 288 branch rows, cross-session continuation and internal city filter; combined filter+continuation not promoted."
+          },
+          "E04.3": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_storeware_signed_get",
+              "real_artos_signed_post",
+              "real_apinator_hmac"
+            ],
+            "scope": "Actual RFC9421 Ed25519 GET, ES256 nonempty POST and owner-approved service-specific HMAC GET; RFC9421 HMAC remote verification not established."
+          },
+          "F01.1": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "real_post_arrow_cookie_and_documents",
+              "real_host_deadline_negotiation_pdf",
+              "tourism_real_branch_chain"
+            ],
+            "scope": "Actual MIME dispatch across direct formats; full cross-family combination not promoted."
+          },
+          "F02.1": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "tourism_real_branch_chain",
+              "real_artos_signed_post",
+              "real_post_arrow_cookie_and_documents",
+              "domestic_real_docx_get"
+            ],
+            "scope": "Actual typed HTML, singleton/nested JSON and document extraction; wider XML/schema work remains separate."
+          },
+          "U07": {
+            "status": "REAL_DIRECT_WITNESS_RECORDED",
+            "references": [
+              "tourism_real_branch_chain",
+              "bsi_real_page_count_complete",
+              "domestic_real_durable_continuation",
+              "domestic_real_bsi_internal_city_filter"
+            ],
+            "scope": "Actual composed retrieval, paging and continuation; full combination matrix remains P18; P16 L07/L08/T12 untouched."
+          }
+        },
+        "owner_extensions": {
+          "ZIP": "generic_archive_zip_rar_owner_extension",
+          "RAR": "iranian_nonbank_real_rar_get",
+          "Word": "domestic_real_docx_get"
+        },
+        "limits": "Direct capability evidence is not universal protocol coverage or P18 cross-combination acceptance. No promotion of P16 L07/L08/T12 or production acceptance. Prior evidence belongs to explicitly identified candidate versions; final candidate CI is a separate regression gate."
       }
     }
   }

@@ -581,7 +581,7 @@ class Host:
                     from shahab_mcp_core.authorization import provider_headers
                     for key in provider_headers(step["provider"]):
                         protected[key]=a["headers"].get(key)
-                    if isinstance(step["provider"],dict):
+                    if isinstance(step["provider"],dict) and step["provider"].get("kind")=="Message-Signature":
                         from shahab_mcp_core.read_signing import content_digest
                         algorithms=step["provider"]["digest_algorithms"]
                         if expected is not None:
