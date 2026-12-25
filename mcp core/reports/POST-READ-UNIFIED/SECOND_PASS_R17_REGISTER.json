@@ -27238,6 +27238,63 @@
         },
         "limitations": "GET JPEG strict full pixel decode/metadata; no OCR, independent semantic image content, POST or general P17 acceptance. No code change.",
         "p17_status": "OPEN"
+      },
+      "parsian_real_png_get": {
+        "status": "PASS_REAL_L1_TECHNICAL_PNG_GET",
+        "source": "Parsian Bank official Parsvam product icon (144x144, not a document infographic)",
+        "source_url": "https://parsian-bank.ir/data/0/sis_advService/3/17821151805150ok6e90b5td59hnbkb05bsl8f4n.png",
+        "image": {
+          "width": 144,
+          "height": 144,
+          "frames": 1,
+          "format": "PNG",
+          "sha256": "91b47237443f19b1c720f0fa0fd4fec3cb119217773cedf0da6ddf36a80e53f7",
+          "size": 4774
+        },
+        "http": 200,
+        "tls": "verified",
+        "requests": 1,
+        "freshness": "live",
+        "bytes": 4774,
+        "independent_pillow_full_load_format_dimensions_hash_exact": true,
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "approval_sha256": "09abf6693c7013b56a2f68f6f95df8540fc56c8a630407c3b83e33e0ccecc9de",
+        "audit_sha256": "123358612276fc293f31ce2ba238954369a5f22a801cda1756cfde2ead4eaa8c",
+        "live_log_sha256": "e331cffaab52d08f4ca60027824a9df13d57d8115b227888666c68cb9d689794",
+        "wheel_sha256": "1f5ff96366601bd85f6069b9834a883ffacdb0e1256aee71531f6d0ce22260aa",
+        "manifest_sha256": "a5054e91febe496c3c6504beff1021f4fb1b456b431f99a13731c9a909dd45ac",
+        "domestic_source_discovery": {
+          "homepage_seeds": 29,
+          "homepage_http_200": 21,
+          "connection_errors": 7,
+          "connection_timeout": 1,
+          "first_level_page_probes": 42,
+          "targeted_deeper_parent_pages": 25,
+          "deeper_parent_http_200": 24,
+          "deeper_timeout": 1,
+          "detail_page_probes": 14,
+          "doc_docx_rar_found": 0,
+          "zip_found_unique": 1,
+          "refah_zip": {
+            "url": "https://refah-bank.rkb24.ir/Upload/Modules/Contents/asset0/infographic.zip",
+            "mime": "application/x-zip-compressed",
+            "bytes": 365206,
+            "sha256": "1aa38d753e5ce4f58b5b06b91d249be59e3a2649ab01240f320b5368f18512c0",
+            "entries": 4,
+            "entry_kind": "JPEG",
+            "expanded_bytes": 405138,
+            "status": "SOURCE_ONLY; no generic archive decoder in current toolbox, not tested or accepted through MCP"
+          },
+          "logs_sha256": {
+            "p17-domestic-public-document-discovery-3569319.json": "5f23ad0fc2399d76e0d7d55edd919ba70125155b880aff0245f7ab1c583ea3d6",
+            "p17-domestic-public-document-discovery-cbi-rest-3569319.json": "091ac6784f6eb34287d2a5d027ec0616edb638d7f716c6e2f2902ad294d1a2c0",
+            "p17-domestic-public-document-deeper-3569319.json": "c31b88f2de9f1d10ef440ba8fe6d6a1e2a90a6328c923d559aaa81a25ba0f211"
+          },
+          "limit": "bounded source discovery, not proof of global absence; no compatible real DOCX source observed on inspected public paths."
+        },
+        "limitations": "GET PNG strict pixel decode/metadata; no OCR or semantic content or POST image acceptance; P17 remains OPEN. No source change.",
+        "p17_status": "OPEN"
       }
     }
   }
