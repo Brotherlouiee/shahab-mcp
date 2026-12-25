@@ -335,6 +335,14 @@ def select_internal_rows(rule,items):
         for key,field in internal.items())]
 
 
+def document_get(rule):
+    """Existing native document decoder, on an exact authorized terminal GET."""
+    from .read_extensions import DOCUMENT_MEDIA
+    decoder=rule.get("result",{}).get("decoder") or {}
+    return (bool(rule.get("steps")) and rule["steps"][-1]["method"]=="GET"
+            and decoder.get("format") in DOCUMENT_MEDIA)
+
+
 def validate_plan(r, domains, limit):
     from .read_resources import validate_resource_policy
     resource_policy=validate_resource_policy(r)
@@ -375,6 +383,12 @@ def validate_plan(r, domains, limit):
     internal=internal_filter_fields(r)
     wire_filters=r["filters"].keys()-internal.keys()
     decoder = result.get("decoder")
+    if document_get(r) and r["operation"]=="read_document":
+        # The document ID is local selection identity, not an HTTP form field.
+        # The concrete Host independently binds it to the exact approved URL.
+        check(set(r["filters"])=={"document_id"} and isinstance(r["filters"]["document_id"],str)
+              and re.fullmatch(r"[a-f0-9]{24}",r["filters"]["document_id"]))
+        wire_filters=wire_filters-{"document_id"}
     if result.get("version")==2:
         # Explicit error evidence applies to original documents, not already
         # interpreted protocol envelopes or decoded application responses.
@@ -389,7 +403,11 @@ def validate_plan(r, domains, limit):
             opts=decoder["options"]
             check(resource_policy is not None and result.get("version")==1
                   and "schema" in result and not r["paging"]
-                  and steps[-1]["method"]=="POST" and not steps[-1]["codec"].get("protocol"))
+                  and (steps[-1]["method"]=="POST" or document_get(r))
+                  and not (steps[-1]["codec"] or {}).get("protocol"))
+            if document_get(r):
+                check(steps[-1]["codec"] is None and not steps[-1]["mapping"]
+                      and not any(b["to"] in ("body","query") for b in steps[-1]["bindings"]))
             # Consumer expansion/text bounds are independently pinned in the
             # approved decoder. They are not HTTP response-byte limits.
             # R2 admission governs actual native/parser allocation lifetime.
@@ -700,7 +718,7 @@ def validate_plan(r, domains, limit):
                 check(len(encoded[0]) <= r["max_request_bytes"])
         ids[step["id"]] = i
         available.update(k for k in step["set"] if read_cookies.mode(read_cookies.slot(r,k)) != "ignore")
-    check(steps[-1]["method"] == "POST" or read_paging.get_page_enabled(r))
+    check(steps[-1]["method"] == "POST" or read_paging.get_page_enabled(r) or document_get(r))
     if decoder and "resume_after" in decoder["options"]:
         check("Last-Event-ID" in application_headers(steps[-1]) and not r["paging"])
     if not r["paging"]:

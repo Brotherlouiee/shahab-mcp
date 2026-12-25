@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           python -I -B -m unittest -v \
             test_p17_base_encoding test_p17_arrow_ipc test_p17_internal_filters test_p17_protobuf \
-            test_p17_transport_diagnostics test_p17_get_page_count test_p17_negotiation test_p17_repeated_headers test_p17_signing test_p17_message_signing test_p17_connect test_p17_documents test_p17_projection_mime test_p17_post_documents.DocumentParserDiagnostics test_p17_post_documents.PostDocuments.test_authority test_p17_docx_image.DocxImageDiagnostics \
+            test_p17_transport_diagnostics test_p17_get_page_count test_p17_get_documents.GetDocumentPolicy test_p17_negotiation test_p17_repeated_headers test_p17_signing test_p17_message_signing test_p17_connect test_p17_documents test_p17_projection_mime test_p17_post_documents.DocumentParserDiagnostics test_p17_post_documents.PostDocuments.test_authority test_p17_docx_image.DocxImageDiagnostics \
             test_payload test_read_codec test_r17_codec_domain test_r17_projection test_r17_paging \
             test_read_flow test_read_result test_rpc_stream test_v2_protocol test_v2_stream test_v2_transport \
             test_r17_protocol_stream test_p13_trusted_extensions test_composition \
@@ -83,7 +83,7 @@ jobs:
       - name: Targeted real P08 native accounting gates
         run: |
           set -euo pipefail
-          tests=(test_p08_r2_e2e.GatedR2.test_guarded_processing_and_verified_settlement test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic test_p08_r2_e2e.GatedR2.test_independent_representation_and_encode_limits test_p08_r2_e2e.GatedR2.test_interrupted_flow_has_no_unauthorized_dispatch test_p17_post_documents.PostDocuments.test_pdf test_p17_post_documents.PostDocuments.test_xlsx test_p17_post_documents.PostDocuments.test_mismatch_and_corruption test_p17_post_documents.PostDocuments.test_budget test_p17_docx_image.NativeDocxImage)
+          tests=(test_p08_r2_e2e.GatedR2.test_guarded_processing_and_verified_settlement test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic test_p08_r2_e2e.GatedR2.test_independent_representation_and_encode_limits test_p08_r2_e2e.GatedR2.test_interrupted_flow_has_no_unauthorized_dispatch test_p17_post_documents.PostDocuments.test_pdf test_p17_post_documents.PostDocuments.test_xlsx test_p17_post_documents.PostDocuments.test_mismatch_and_corruption test_p17_post_documents.PostDocuments.test_budget test_p17_docx_image.NativeDocxImage test_p17_get_documents.NativeGetDocuments)
           if [[ "$RUNNER_OS" == Linux ]]; then
             python_exe=$(python -c 'import sys;print(sys.executable)')
             sudo -n env SHAHAB_R2_CGROUP_ROOT="$SHAHAB_R2_CGROUP_ROOT" "$python_exe" -I -B -m unittest -v "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/p17-native.log"

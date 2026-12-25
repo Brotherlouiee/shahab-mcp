@@ -1055,8 +1055,8 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
                   max_pixels: int | None=None) -> dict:
     mime=content_type.split(";",1)[0].strip().lower(); low=url.lower()
     if len(raw)>20_000_000: raise ValueError("document_too_large")
-    # Only the existing manifest-selected strict POST consumer admits these
-    # types; ordinary GET document claims and legacy parser behavior are unchanged.
+    # Only the manifest-selected strict read-plan consumer admits these
+    # types; legacy document claims and parser behavior are unchanged.
     if strict_consumer and claimed_type in ("docx","png","jpeg"):
         from .read_extensions import DOCUMENT_MEDIA
         if mime!=DOCUMENT_MEDIA[claimed_type]:raise ValueError("document_type_mismatch")

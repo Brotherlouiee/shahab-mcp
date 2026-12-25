@@ -101,6 +101,12 @@ def validate(policy, plan, profile, plan_path, profile_path):
             require(("steps" in r) == (p["version"] in (3, 4)))
             require(("resources" in r) == (p["version"] == 4))
             validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+            if p["version"] in (3,4):
+                from shahab_mcp_core.read_plan import document_get
+                if document_get(r) and r["operation"]=="read_document":
+                    from shahab_mcp_core.parsers import entity_id
+                    require(r["filters"]["document_id"]==entity_id(profile.bank_id,"document",r["steps"][-1]["url"]),
+                            "document identity does not match approved destination")
             if p["version"] in (3, 4):
                 from shahab_mcp_core.read_plan import count
                 require(count(r) <= p["requests"])

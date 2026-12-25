@@ -47,31 +47,54 @@ def setup(p,kind,*,approved=True,options=None):
     rule['resource_policy_v1']=dict(version=1,step_limits={step['id']:dict(representation_bytes=65536,encode_intermediate_bytes=[],decode_intermediate_bytes=[])},codec_input_bytes_total=0,codec_output_bytes_total=0,managed_live_bytes=1024*1024,runtime_memory=native_spec())
     return rule
 
-def worker(channel,profile,out,port,cert):
+def worker(channel,profile,out,port,cert,method="POST"):
     import httpx
     from shahab_mcp_core.profile import load_profile
     from shahab_mcp_core.adapter import GenericBankAdapter
     from shahab_mcp_core.source import SourceClient
     loaded=load_profile(profile);provider=Provider(channel)
-    client=SourceClient(loaded,transport=httpx.MockTransport(lambda req:w.perform(req,'127.0.0.1',int(port),Path(cert))))
+    def peer(req):
+        if method=="POST":
+            return w.perform(req,'127.0.0.1',int(port),Path(cert))
+        import http.client,socket
+        from urllib.parse import urlsplit
+        if req.method!="GET" or req.url.host!="alpha.example.test" or req.content:
+            raise RuntimeError("unexpected local GET request")
+        tls=ssl.create_default_context(cafile=cert)
+        class LocalHTTPS(http.client.HTTPSConnection):
+            def connect(self):
+                raw=socket.create_connection(("127.0.0.1",int(port)),timeout=4)
+                self.sock=tls.wrap_socket(raw,server_hostname=self.host)
+        conn=LocalHTTPS(req.url.host,int(port),timeout=4,context=tls)
+        try:
+            conn.request("GET",req.url.raw_path.decode(),headers=dict(req.headers))
+            response=conn.getresponse()
+            return httpx.Response(response.status,headers=response.getheaders(),content=response.read())
+        finally:conn.close()
+    client=SourceClient(loaded,transport=httpx.MockTransport(peer))
     adapter=GenericBankAdapter(loaded,client=client,authorization_provider=provider)
     try:
-        result=search(adapter)
+        result=search(adapter) if method=="POST" else adapter._read_contract("branches",{})
         observed=dict(status=result.status,sources=result.sources,items=result.data['items'])
     except SourceError as e:observed=dict(error=e.code)
     finally:client.close()
     Path(out).write_text(json.dumps(observed),encoding='utf-8')
 
 class PostDocuments(unittest.TestCase):
-    def actual(self,kind,raw,mime,*,expected=True,options=None,setup_rule=setup,oracle=None):
+    def actual(self,kind,raw,mime,*,expected=True,options=None,setup_rule=setup,oracle=None,method="POST"):
         with tempfile.TemporaryDirectory() as td:
             cert,key=certificate(Path(td));received=[]
             class Handler(http.server.BaseHTTPRequestHandler):
                 def log_message(self,*a):pass
-                def do_POST(self):
-                    received.append(self.rfile.read(int(self.headers['Content-Length'])))
+                def reply(self):
                     self.send_response(200);self.send_header('Content-Type',mime)
                     self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
+                def do_POST(self):
+                    if method!="POST":self.send_error(405);return
+                    received.append(self.rfile.read(int(self.headers['Content-Length'])));self.reply()
+                def do_GET(self):
+                    if method!="GET":self.send_error(405);return
+                    received.append(b"");self.reply()
             peer=http.server.HTTPServer(('127.0.0.1',0),Handler)
             ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(cert,key)
             peer.socket=ctx.wrap_socket(peer.socket,server_side=True)
@@ -92,7 +115,7 @@ class PostDocuments(unittest.TestCase):
                 try:
                     channel=host.channel()
                     out=folder/'post-doc-result.json'
-                    proc=subprocess.Popen([sys.executable,'-I','-B',str(ROOT/'scripts/resource_gate.py'),str(channel),str(Path(__file__).resolve()),'--worker',str(channel),str(profile),str(out),str(peer.server_port),str(cert)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                    proc=subprocess.Popen([sys.executable,'-I','-B',str(ROOT/'scripts/resource_gate.py'),str(channel),str(Path(__file__).resolve()),'--worker',str(channel),str(profile),str(out),str(peer.server_port),str(cert),method],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
                     stdout,stderr=proc.communicate(timeout=40)
                     self.assertEqual(proc.returncode,0,stdout+stderr)
                     result=json.loads(out.read_text(encoding='utf-8'))

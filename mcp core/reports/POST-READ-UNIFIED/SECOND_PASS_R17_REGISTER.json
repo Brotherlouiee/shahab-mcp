@@ -27065,6 +27065,51 @@
           "D02.3": "in-run page advancement real and fresh approved continuation controlled; real cross-session persistent continuation remains OPEN"
         },
         "p17_status": "OPEN"
+      },
+      "bsi_real_get_document_consumer": {
+        "status": "PASS_REAL_L1_TECHNICAL_XLSX_GET_ONLY",
+        "scope": "Reuse strict existing native document consumer for exact authorized terminal GET, no new decoder or alternative path. No POST promotion.",
+        "source_url": "https://www.bsi.ir/files/form-cheque.xlsx",
+        "source_page": "https://www.bsi.ir/Pages/formsforcheque.aspx",
+        "wheel_sha256": "b6176305b87cd13da51b00e544ee02a38efebf02fefbbeff707d298b9f4c0515",
+        "manifest_sha256": "c5f85795c734e218220718e260dc30c6f6345c76fe47a51accdbbe595d3ce689",
+        "approval_sha256": "ac43134bd7fa3fda9c2b37ccee039dc4160f375519d60924e1a7cabba783b8bc",
+        "source_sha256": "ae9e57e10f0786d18a1b01c3a507bd789980efd031d1e3e9f8766c6549bff4d0",
+        "read_document": {
+          "http": 200,
+          "tls": "verified",
+          "freshness": "live",
+          "origin": "network",
+          "requests": 1,
+          "bytes": 27069,
+          "sheet": "Sheet1",
+          "rows": 42,
+          "columns": 19,
+          "records": 798,
+          "unique_cells": 798,
+          "independent_openpyxl_exact_values_and_types": true,
+          "complete": true
+        },
+        "audit_sha256": "e1e36806f54295b8f79423abc6d2124d7174e903d75a408ffa564f7a000656a0",
+        "live_log_sha256": "5d5ba3a488844d75d7f841e79dabe124a7a41d4c657c4d976c4a4975e5b06b9f",
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "controlled_tests": {
+          "direct_and_regression": 59,
+          "native_get_document": 3,
+          "total": 62
+        },
+        "build": "two identical builds; all 49 manifest inputs exact to working source",
+        "saman_pdf_get": {
+          "status": "OPEN",
+          "source_body_received_exact_sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "bytes": 592972,
+          "primary_error": "invalid_read_flow",
+          "terminal": "request_budget_authority_error",
+          "resource_reconciliation_consistent": false,
+          "diagnostic": "independent source headers show multiple Set-Cookie fields, including physical repeats, while approved contract declared no cookies. Exact failing primary component not retained by terminal close error. No cookie authority modified."
+        },
+        "p17_status": "OPEN"
       }
     }
   }
