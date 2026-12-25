@@ -934,7 +934,9 @@ def _pdf_text(reader, raw, start, end):
 
 
 def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str | None=None, sheet: str | None=None,
-                  max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None) -> dict:
+                  max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None,
+                  strict_consumer: bool=False, max_columns: int | None=None,
+                  max_expanded_bytes: int | None=None) -> dict:
     mime=content_type.split(";",1)[0].strip().lower(); low=url.lower()
     if len(raw)>20_000_000: raise ValueError("document_too_large")
     extension=low.rsplit(".",1)[-1].split("?",1)[0] if "." in low.rsplit("/",1)[-1] else None
@@ -950,8 +952,9 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
         if not pdf_magic or (mime not in {"application/pdf","application/octet-stream",""}):
             raise ValueError("document_type_mismatch")
         from pypdf import PdfReader
-        try: reader=PdfReader(BytesIO(raw),strict=False)
+        try: reader=PdfReader(BytesIO(raw),strict=strict_consumer)
         except Exception as exc: raise ValueError("invalid_pdf") from exc
+        if strict_consumer and reader.is_encrypted:raise ValueError("invalid_pdf")
         total=len(reader.pages); start,end=0,total
         if page_range:
             match=re.fullmatch(r"(\d+)(?:-(\d+))?",page_range.strip())
@@ -959,6 +962,8 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
             start=int(match.group(1))-1;end=int(match.group(2) or match.group(1))
             if start<0 or end<start or end>total:raise ValueError("page_range_out_of_bounds")
         text,warnings=_pdf_text(reader,raw,start,end)
+        if strict_consumer and (warnings or len(text)>max_chars):
+            raise ValueError("document_consumer_incomplete")
         return {"document_type":"pdf","pages_total":total,"page_range":{"start":start+1,"end":end},"text":text[:max_chars],"ocr_performed":False,"ocr_available":False,**({"extraction_warnings":warnings} if warnings else {})}
     if xlsx_claim:
         if mime not in {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/octet-stream",""}:
@@ -974,18 +979,49 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
                     raise ValueError("xlsx_archive_unsafe")
                 if not {"[Content_Types].xml","xl/workbook.xml"}.issubset(names):
                     raise ValueError("invalid_xlsx")
+                if strict_consumer:
+                    if (len(names)!=len(set(names)) or max_expanded_bytes is None or
+                            sum(x.file_size for x in info)>max_expanded_bytes or
+                            any("\\" in n or n.lower().endswith("vbaproject.bin") or
+                                n.lower().startswith("xl/externallinks/") for n in names)):
+                        raise ValueError("xlsx_archive_unsafe")
+                    from .read_codec import safe_xml
+                    types=safe_xml(archive.read("[Content_Types].xml"))
+                    if any("macroenabled" in x.get("ContentType","").lower() for x in types):
+                        raise ValueError("xlsx_archive_unsafe")
+                    if archive.testzip() is not None:raise ValueError("invalid_xlsx")
         except zipfile.BadZipFile as exc: raise ValueError("invalid_xlsx") from exc
         from openpyxl import load_workbook
-        try: book=load_workbook(BytesIO(raw),read_only=True,data_only=True)
+        try: book=load_workbook(BytesIO(raw),read_only=True,data_only=True,**({"keep_links":False} if strict_consumer else {}))
         except Exception as exc: raise ValueError("invalid_xlsx") from exc
-        ws=book[sheet] if sheet and sheet in book.sheetnames else book.active
-        if sheet and sheet not in book.sheetnames:raise ValueError("sheet_not_found")
-        rows=[]
-        for row in ws.iter_rows(values_only=True):
-            rows.append([str(v) if v is not None else None for v in row])
-            if len(rows)>=max(1,min(max_rows,1000)):break
-        book.close()
-        return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":ws.max_row>len(rows)}
+        try:
+            ws=book[sheet] if sheet and sheet in book.sheetnames else book.active
+            if sheet and sheet not in book.sheetnames:raise ValueError("sheet_not_found")
+            rows=[]
+            if strict_consumer:
+                import math
+                if (type(ws.max_row) is not int or type(ws.max_column) is not int or
+                        max_columns is None or ws.max_row>max_rows or ws.max_column>max_columns):
+                    raise ValueError("xlsx_consumer_limits_exceeded")
+                # Ignore unreliable dimension hints; independently parse the
+                # worksheet with the same SDK while limiting materialized rows
+                # and columns. The native worker envelope covers SDK scratch.
+                ws.reset_dimensions()
+                for row in ws.iter_rows(values_only=True):
+                    if len(rows)>=max_rows or len(row)>max_columns:
+                        raise ValueError("xlsx_consumer_limits_exceeded")
+                    if any(type(v) not in (str,int,float,bool,type(None)) or
+                           type(v) is float and not math.isfinite(v) for v in row):
+                        raise ValueError("xlsx_unsupported_cell_type")
+                    rows.append(list(row))
+                width=max((len(row) for row in rows),default=0)
+                for row in rows:row.extend([None]*(width-len(row)))
+                return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":False}
+            for row in ws.iter_rows(values_only=True):
+                rows.append([str(v) if v is not None else None for v in row])
+                if len(rows)>=max(1,min(max_rows,1000)):break
+            return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":ws.max_row>len(rows)}
+        finally:book.close()
     if mime.startswith("text/") or low.endswith((".txt",".csv")) or claimed_type in {"txt","csv"}:
         declared_text_type=claimed_type or ("csv" if low.endswith(".csv") else "txt" if low.endswith(".txt") else None)
         allowed_mimes={"application/octet-stream",""}

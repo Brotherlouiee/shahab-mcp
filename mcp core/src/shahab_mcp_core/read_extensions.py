@@ -91,7 +91,7 @@ def parse_manifest(raw: bytes | str) -> ParsedManifest:
             if any(not _CAPABILITY.fullmatch(value) for value in capabilities):
                 raise ValueError("invalid_extension_capability")
             if kind == "codec":
-                if (set(capabilities) != {"encode", "decode"} or not media_types
+                if (set(capabilities) not in ({"encode", "decode"}, {"decode"}) or not media_types
                         or any(not re.fullmatch(r"[a-z0-9!#$&^_.+-]+/[a-z0-9!#$&^_.+-]+", v)
                                            for v in media_types)
                         or any(v in aliases for v in media_types)):
@@ -143,6 +143,62 @@ def _json_decode(raw: bytes, options: dict) -> object:
     return strict_loads(raw)
 
 
+DOCUMENT_MEDIA = {
+    "pdf": "application/pdf",
+    "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+}
+
+
+def validate_document_options(kind, options):
+    common = {"extension_manifest", "extension_id", "media_type"}
+    fields = {"max_chars"} if kind == "pdf" else {
+        "sheet", "max_rows", "max_columns", "max_expanded_bytes"}
+    if (kind not in DOCUMENT_MEDIA or set(options) != common | fields or
+            options["media_type"] != DOCUMENT_MEDIA[kind] or
+            any(type(options[k]) is not int or options[k] <= 0
+                for k in fields - {"sheet"}) or
+            ("sheet" in fields and (type(options["sheet"]) is not str or not options["sheet"]))):
+        raise ValueError("invalid_document_consumer_options")
+
+
+def _document_decode(kind, raw, options):
+    validate_document_options(kind, options)
+    if type(raw) is not bytes:
+        raise ValueError("invalid_document_bytes")
+    # Require the existing Host-authenticated R2 native admission before any
+    # native parser loads or allocates. The active budget is established by
+    # read_flow only after the Host verifies the worker's OS envelope.
+    from .read_resources import _active_r2
+    budget = _active_r2.get()
+    if budget is None or budget.admitted_envelope is None or budget.checkpoint is None:
+        raise ValueError("resource_runtime_unverified")
+    budget.checkpoint()
+    from .parsers import parse_document
+    digest = hashlib.sha256(raw).hexdigest()
+    common = {"url": "", "claimed_type": kind, "content_type": DOCUMENT_MEDIA[kind],
+              "strict_consumer": True}
+    evidence = {"size": len(raw), "sha256": digest}
+    if kind == "pdf":
+        parsed = parse_document(raw, max_chars=options["max_chars"], **common)
+        budget.checkpoint()
+        return [{"text": parsed["text"], **evidence}]
+    parsed = parse_document(raw, sheet=options["sheet"], max_rows=options["max_rows"],
+                            max_columns=options["max_columns"],
+                            max_expanded_bytes=options["max_expanded_bytes"], **common)
+    budget.checkpoint()
+    return [{"row": r, "column": c, "value": value, **evidence}
+            for r, row in enumerate(parsed["rows"], 1)
+            for c, value in enumerate(row, 1)]
+
+
+def _pdf_decode(raw, options):
+    return _document_decode("pdf", raw, options)
+
+
+def _xlsx_decode(raw, options):
+    return _document_decode("xlsx", raw, options)
+
+
 @dataclass(frozen=True)
 class _Builtin:
     kind: str
@@ -160,6 +216,10 @@ _INSTALLED = {
                                       frozenset({"encode", "decode"}), _json_encode, _json_decode),
     "builtin.codec.opaque.v1": _Builtin("codec", "opaque", frozenset({"application/octet-stream"}),
                                         frozenset({"encode", "decode"}), _opaque_encode, _opaque_decode),
+    "builtin.codec.pdf.v1": _Builtin("codec", "pdf", frozenset({DOCUMENT_MEDIA["pdf"]}),
+                                     frozenset({"decode"}), None, _pdf_decode),
+    "builtin.codec.xlsx.v1": _Builtin("codec", "xlsx", frozenset({DOCUMENT_MEDIA["xlsx"]}),
+                                      frozenset({"decode"}), None, _xlsx_decode),
 }
 
 
@@ -192,7 +252,7 @@ def dispatch(direction: str, kind: str, value: object, options: dict):
     handler = resolve(options["extension_manifest"], options["extension_id"], options["media_type"])
     if kind != handler.format_name:
         raise ValueError("extension_format_mismatch")
-    if direction == "encode":
+    if direction == "encode" and "encode" in handler.capabilities:
         return handler.encode(value, options)
     if direction == "decode":
         return handler.decode(value, options)

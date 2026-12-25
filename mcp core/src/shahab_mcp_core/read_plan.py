@@ -130,6 +130,8 @@ def representation(step):
     kind = codec["kind"]
     if kind == "payload":
         from .read_payload import mime
+        from .read_extensions import DOCUMENT_MEDIA
+        check(codec["format"] not in DOCUMENT_MEDIA)
         return mime(codec), {}
     if kind == "ordered":
         return "application/x-www-form-urlencoded", {}
@@ -373,6 +375,17 @@ def validate_plan(r, domains, limit):
         from .read_payload import media, mime
         check("resources" in r and set(decoder)=={"format","media","options"}
               and media(mime(decoder))==steps[-1]["accept"])
+        from .read_extensions import DOCUMENT_MEDIA
+        if decoder["format"] in DOCUMENT_MEDIA:
+            opts=decoder["options"]
+            check(resource_policy is not None and result.get("version")==1
+                  and "schema" in result and not r["paging"]
+                  and steps[-1]["method"]=="POST" and not steps[-1]["codec"].get("protocol"))
+            # Consumer expansion/text bounds are independently pinned in the
+            # approved decoder. They are not HTTP response-byte limits.
+            # R2 admission governs actual native/parser allocation lifetime.
+            if decoder["format"]=="xlsx":
+                check(opts["max_rows"]*opts["max_columns"]<=cap["records"])
     for i, step in enumerate(steps):
         if "wire" in step:
             from .read_wire import validate

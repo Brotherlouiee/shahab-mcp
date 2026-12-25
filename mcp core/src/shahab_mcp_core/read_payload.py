@@ -20,7 +20,7 @@ from . import read_binary, read_legacy
 
 TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
 TEXT = {"sparql-form","text","html","xhtml","graphql","sql","sparql"}
-FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set("rdf empty absent opaque bytes key-value json decimal json-seq ndjson sse csv tsv toml ini yaml "
+FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set(read_extensions.DOCUMENT_MEDIA) | set("rdf empty absent opaque bytes key-value json decimal json-seq ndjson sse csv tsv toml ini yaml "
                      "xml multipart cbor cbor-seq msgpack bson protobuf der ber tlv avro arrow fixed "
                      "framed base16 base32 base64 base64url hex".split())
 
@@ -275,10 +275,15 @@ def mime(spec):
         check(value is None)
         return None
     typ=media(value)
+    handler=None
     if "extension_manifest" in opts or "extension_id" in opts or "media_type" in opts:
         check(opts.get("media_type")==typ)
         handler=read_extensions.resolve(opts.get("extension_manifest"), opts.get("extension_id"), typ)
         check(handler.format_name==kind)
+    if kind in read_extensions.DOCUMENT_MEDIA:
+        read_extensions.validate_document_options(kind,opts)
+        check(value==read_extensions.DOCUMENT_MEDIA[kind])
+        check(handler is not None and handler.capabilities==frozenset({"decode"}))
     if kind in _BASE_ENCODINGS:
         _base_options(kind,opts)
     if kind=="arrow" and ("ipc" in opts or "schema" in opts or "schema_sha256" in opts or "batch_rows" in opts):
@@ -762,6 +767,8 @@ def unpack(kind,raw,opts,protocol=None):
     extended=read_extensions.dispatch("decode",kind,raw,opts)
     if read_extensions.is_selected(extended):
         return extended
+    if kind in read_extensions.DOCUMENT_MEDIA:
+        raise ValueError("unapproved_document_consumer")
     if kind in read_legacy.MEDIA:
         return read_legacy.decode(kind, raw, opts)
     if kind in read_binary.FORMATS:
