@@ -1,0 +1,114 @@
+name: POST R17 implementation probes
+on:
+  push:
+    branches: [mission/post-r17-valid-domain-implementation, mission/p09-native-stream-backpressure]
+    paths: ['.github/workflows/post-r17-implementation-probes.yml']
+permissions:
+  contents: read
+jobs:
+  source-probes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned dependencies; do not install historical wheel as new candidate
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Verify production P09 native TLS stream backpressure and installed regressions
+        run: |
+          set -euo pipefail
+          python -B -c "import sys; from pathlib import Path; sys.path[:0]=['src']; import shahab_mcp_core.read_cookies as c; assert Path(c.__file__).resolve().is_relative_to(Path('src').resolve()); print(c.__file__)"
+          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_valid_domain','test_r17_transport_schema','test_r17_form_headers','test_r17_protocol_stream','test_r17_paging','test_r17_projection','test_r17_codec_domain','test_r17_binary_stream_query','test_r17_destination','test_owner_prepost_nonce_scope']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/r17-source.log"
+      - name: Run existing policy, HAR and cookie scope probes without rewriting tests
+        if: always()
+        run: |
+          set -euo pipefail
+          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_session_cookie_policy','test_session_cookie_legacy','test_session_cookie_har','test_post_v3_cookie_scope','test_payload.PayloadTests','test_payload.Structured','test_payload.BinarySchemas','test_v2_bindings','test_post_v3_wire','test_wire.WireTests.test_compression','test_v2_transport.Transport','test_v2_pairs.Coverage','test_v2_protocol','test_v2_stream','test_post_v3_thrift']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/r17-historical.log"
+      - name: Capture actual output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-source-probes-${{ runner.os }}
+          path: |
+            ${{ runner.temp }}/r17-source.log
+            ${{ runner.temp }}/r17-historical.log
+          if-no-files-found: warn
+
+  installed-candidate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build candidate twice in isolated pinned environment
+        run: |
+          set -euo pipefail
+          python -m venv .r17-wheel-venv
+          if [[ -f .r17-wheel-venv/Scripts/python.exe ]]; then PY=.r17-wheel-venv/Scripts/python.exe; else PY=.r17-wheel-venv/bin/python; fi
+          "$PY" -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -I -B scripts/build_core_wheel.py --candidate
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
+      - name: Run installed SDK, STDIO and loopback TLS regression
+        run: |
+          set -euo pipefail
+          if [[ -f .r17-wheel-venv/Scripts/python.exe ]]; then PY=.r17-wheel-venv/Scripts/python.exe; else PY=.r17-wheel-venv/bin/python; fi
+          "$PY" -I -B -c "import sys,unittest; sys.path[:0]=['scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_live_observed_stdio','test_session_cookie_integration.Integration','test_r01_launcher.LauncherTests','test_owner_prepost_nonce_scope']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/r17-installed.log"
+      - name: Upload candidate and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-dev13-wheel-${{ runner.os }}
+          path: |
+            mcp core/dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+            mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev13-manifest.json
+            ${{ runner.temp }}/r17-installed.log
+          if-no-files-found: warn
+
+# Correction: complete fixture step shape and cross-check partial HAR representation.
+
+# Second checkpoint correction: native window byte unit and response charset contract.
+
+# R17 checkpoint 03: explicit relationship metadata budget.
+
+# R17 fourth checkpoint correction: RPC fixture projection, bounded GraphQL queue and exact HTTP batch members.
+
+# R17 checkpoint 05: explicit public timestamp projection and offset validation.
+
+# R17 checkpoint 06: error-named data requires explicit independently approved shape.
+
+# R17 checkpoint 06: avoid legacy scalar hashing in non-paged structured results.
+
+# R17 checkpoint 07: verify native typed ASN.1 and Protobuf response path.
+
+# R17 checkpoint 09: assert authority denial outside worker exception handler.
+
+# R17 checkpoint 09: patch actual locally imported dispatch callable.
+
+# Observed terminal lookup edge cookie: exact ignore policy and negative scope regression.
+
+# Stabilization: isolated build imports the exact sibling candidate helper.

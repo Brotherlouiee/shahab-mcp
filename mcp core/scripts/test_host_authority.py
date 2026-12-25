@@ -101,6 +101,12 @@ def validate(policy, plan, profile, plan_path, profile_path):
             require(("steps" in r) == (p["version"] in (3, 4)))
             require(("resources" in r) == (p["version"] == 4))
             validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+            if p["version"] in (3,4):
+                from shahab_mcp_core.read_plan import document_get
+                if document_get(r) and r["operation"]=="read_document":
+                    from shahab_mcp_core.parsers import entity_id
+                    require(r["filters"]["document_id"]==entity_id(profile.bank_id,"document",r["steps"][-1]["url"]),
+                            "document identity does not match approved destination")
             if p["version"] in (3, 4):
                 from shahab_mcp_core.read_plan import count
                 require(count(r) <= p["requests"])
@@ -171,14 +177,21 @@ def publish(path, data, until=0):
 
 class Host:
     """Single writer. Used bytes + outstanding unconsumed reservations <= total."""
-    def __init__(self, policy, audit, seconds, *, loaded=None):
+    def __init__(self, policy, audit, seconds, *, loaded=None, resource_runtime=None):
         require(type(policy["version"]) is int and policy["version"] in (1,2,3,4))
         self.loaded = loaded
+        # Trusted local controller only, never populated from policy JSON or IPC.
+        # No default backend: R2 admission fails closed until an independently
+        # verified runtime controller is wired into the launcher.
+        self.resource_runtime=resource_runtime
         self.p = policy
         self.audit = audit
         self.end = time.monotonic() + min(seconds, policy["seconds"], expiry(policy["expires"]) - time.time())
         self.active, self.pending, self.sessions = {}, {}, {}
         self.flows = {}
+        # Private Host-owned continuation records. Never exported through MCP.
+        self.read_checkpoints = {}
+        self.resume_intents = set()
         self.spent = set()
         self.requests = self.used = self.reserved = 0
         self.stopped = threading.Event()
@@ -198,11 +211,29 @@ class Host:
     def remaining(self):
         return min(self.end-time.monotonic(), expiry(self.p["expires"])-time.time())
 
+    def request_read_resume(self, *, bank_id, session_id, operation, contract, filters):
+        """Record a fresh, explicit Host decision for one exact continuation context."""
+        key=(bank_id,session_id,operation,contract,hashlib.sha256(
+            json.dumps(filters,sort_keys=True,separators=(",",":")).encode()).hexdigest())
+        with self.lock:
+            envelope=self.read_checkpoints.get(key)
+            if not envelope:
+                return False
+            self.resume_intents.add(key)
+            self.spent.discard(contract)
+            return True
+
     def channel(self):
         # EV04 file IPC, private mailbox per worker with strictly ordered RPCs.
         folder = tempfile.TemporaryDirectory(prefix="mcp-host-")
         path = Path(folder.name)
-        thread = threading.Thread(target=self.serve, args=(path, uuid4().hex,), daemon=True)
+        owner=uuid4().hex
+        # The private worker channel inherits this Host's existing approved
+        # deadline. It is not a new grant, independent timeout or resource cap.
+        publish(path/"host.deadline.json", {"until": self.end}, self.end)
+        if self.resource_runtime is not None:
+            self.resource_runtime.prepare(owner,path)
+        thread = threading.Thread(target=self.serve, args=(path, owner,), daemon=True)
         self.workers.append((thread, folder))
         thread.start()
         return path
@@ -212,6 +243,31 @@ class Host:
         for thread, folder in self.workers:
             thread.join()
             folder.cleanup()
+        if self.resource_runtime is not None and hasattr(self.resource_runtime,"close"):
+            try:
+                evidence=self.resource_runtime.close()
+                self.log("resource_runtime_closed",evidence=evidence)
+                if self.resource_runtime.active is not None or self.resource_runtime.failure:
+                    self.failure=self.failure or "resource_runtime_unresolved"
+            except Exception:
+                self.failure=self.failure or "resource_runtime_cleanup_failed"
+        if any(s["phase"]=="resource_unresolved" for s in self.flows.values()):
+            self.failure=self.failure or "resource_receipt_unresolved"
+        # No successful reconciliation can be fabricated for a lost worker.
+        # Independently recorded decoded bytes stay consumed; outstanding
+        # uncertain reservation remains charged. Native memory cleanup above
+        # is a separate resource dimension.
+        for row in self.active.values():
+            state=self.flows.get(row["owner"])
+            if state is not None and "resource_policy_v1" in state["rule"]:
+                self.log("resource_dispatch_unresolved",index=row["index"],
+                         known_decoded_bytes=row["limit"]-row["left"],
+                         unresolved_reserved_bytes=row["left"],codec_consumption="unknown")
+        for state in self.flows.values():
+            if "resource_policy_v1" in state["rule"]:
+                self.log("resource_flow_unresolved",contract=state["rule"]["contract"],
+                         phase=state["phase"],codec_consumption="unknown_or_unreconciled",
+                         known_dispatches=len(state.get("resource_dispatches",[])))
         self.log("closed", failure=self.failure, unsettled=len(self.active))
 
     def serve(self, path, owner):
@@ -219,21 +275,28 @@ class Host:
         try:
             while not self.stopped.wait(.003):
                 require(self.remaining() > 0, "deadline")
+                if self.resource_runtime is not None:
+                    if not self.resource_runtime.attach_ready(owner):
+                        continue
                 request = path/"request.json"
                 if not request.exists():
                     continue
                 message = json.loads(mailbox_io(request.read_bytes, self.end))
-                mailbox_io(request.unlink, message["until"])
+                require(number(message["until"]) and message["until"] <= self.end, "invalid channel deadline")
+                until = min(message["until"], time.monotonic() + self.remaining())
+                require(time.monotonic() < until, "channel expired")
+                mailbox_io(request.unlink, until)
                 seq += 1
-                require(message["seq"] == seq and time.monotonic() < message["until"])
+                require(message["seq"] == seq and time.monotonic() < until)
                 with self.lock:
                     require(not self.stopped.is_set())
                     require(all(digest(f) == pin for f,pin in self.pins.items()), "input changed")
-                    require(self.remaining() > 0)
+                    require(self.remaining() > 0 and time.monotonic() < until, "channel expired")
                     value = self.handle(owner, message["method"], message["args"])
                     self.log(message["method"] if value else "denied", action=message["method"],
                              worker=owner, sequence=seq)
-                    publish(path/"response.json", dict(seq=seq, value=value), message["until"])
+                    require(self.remaining() > 0 and time.monotonic() < until, "channel expired")
+                    publish(path/"response.json", dict(seq=seq, value=value), until)
         except Exception as e:
             self.failure = type(e).__name__
             self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None),
@@ -286,44 +349,192 @@ class Host:
                 return False
             session = a["session_id"]
             if (not session or a["bank_id"] != p["bank_id"] or self.sessions.setdefault(owner, session) != session
-                    or state and state["phase"] in ("held","active")):
+                    or state and state["phase"] in ("held","active","resource_unresolved")
+                    or any(x["phase"]=="resource_unresolved" for x in self.flows.values())):
                 return False
             for r in p["reads"]:
                 if (r["contract"] == a["contract"] and r["operation"] == a["operation"]
                         and r["contract"] not in self.spent and expiry(r["expires"]) > time.time()
                         and json.dumps(r["filters"], sort_keys=True) == json.dumps(a["filters"], sort_keys=True)):
+                    admission=None
+                    if "resource_policy_v1" in r:
+                        from shahab_mcp_core.read_resources import validate_resource_policy,resource_policy_digest
+                        policy=validate_resource_policy(r)
+                        # The guard must already cover the actual execution context.
+                        # Missing controller or unverifiable capability is a denial.
+                        if self.resource_runtime is None or self.resource_runtime.admit(
+                            owner=owner,run=p["run_id"],contract=r["contract"],policy=policy) is not True:
+                            self.log("resource_runtime_denied",contract=r["contract"])
+                            return False
+                        remaining=min(self.remaining(),expiry(r["expires"])-time.time(),r["ttl"])
+                        if remaining<=0:
+                            return False
+                        admission=dict(run=p["run_id"],contract=r["contract"],
+                                       policy_sha256=resource_policy_digest(policy),
+                                       backend=policy["runtime_memory"]["backend"],deadline_seconds=remaining)
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
                                              until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
-                    return dict(rule=r, run=p["run_id"])
+                    from shahab_mcp_core.read_paging import get_page_enabled
+                    if get_page_enabled(r):
+                        self.flows[owner].update(get_page_start=r["paging"]["start"],get_prior_pages=0)
+                    if admission is not None:self.flows[owner]["resource_dispatches"]=[]
+                    key=(p["bank_id"],session,r["operation"],r["contract"],hashlib.sha256(
+                        json.dumps(r["filters"],sort_keys=True,separators=(",",":")).encode()).hexdigest())
+                    envelope=self.read_checkpoints.get(key)
+                    result=dict(rule=r,run=p["run_id"],
+                                **({"resource_admission":admission} if admission is not None else {}))
+                    if envelope is not None:
+                        if key not in self.resume_intents:
+                            result["read_resume_required"]=True
+                        else:
+                            from shahab_mcp_core.read_checkpoint import digest
+                            payload=envelope.get("payload",{})
+                            if envelope.get("digest")!=digest(payload):
+                                return False
+                            result["read_resume_v1"]={"explicit":True,"approved":True,
+                                "run":p["run_id"],"previous_run":payload.get("run"),
+                                "checkpoint":envelope}
+                            self.flows[owner]["parent"]=payload.get("parent")
+                            if get_page_enabled(r):
+                                from shahab_mcp_core.read_paging import validate_get_checkpoint
+                                try:validate_get_checkpoint(r,payload)
+                                except (ValueError,TypeError,KeyError):return False
+                                self.flows[owner].update(get_page_start=payload["page"],get_prior_pages=payload["committed_pages"])
+                            self.resume_intents.remove(key)
+                    return result
             return False
+        if method == "read_checkpoint":
+            if (not state or state["phase"] in ("active","resource_unresolved")
+                    or set(a)!={"session_id","run","contract","consumed_digest","checkpoint"}
+                    or a["session_id"]!=self.sessions.get(owner) or a["run"]!=p["run_id"]
+                    or a["contract"]!=state["rule"]["contract"]):
+                return False
+            rule=state["rule"]
+            key=(p["bank_id"],a["session_id"],rule["operation"],rule["contract"],hashlib.sha256(
+                json.dumps(rule["filters"],sort_keys=True,separators=(",",":")).encode()).hexdigest())
+            current=self.read_checkpoints.get(key)
+            current_digest=current.get("digest") if current else None
+            if a["consumed_digest"]!=current_digest:
+                return False
+            if a["checkpoint"] is None:
+                self.read_checkpoints.pop(key,None)
+                return True
+            envelope=a["checkpoint"]
+            from shahab_mcp_core.read_checkpoint import digest
+            if (type(envelope) is not dict or set(envelope)!={"payload","digest"}
+                    or envelope["digest"]!=digest(envelope["payload"])):
+                return False
+            payload=envelope["payload"]
+            if (payload.get("run")!=a["run"] or payload.get("session_id")!=a["session_id"]
+                    or payload.get("contract")!=a["contract"]
+                    or payload.get("operation")!=rule["operation"]
+                    or payload.get("bank_id")!=p["bank_id"]):
+                return False
+            from shahab_mcp_core.read_checkpoint import context as checkpoint_context
+            if (payload.get("context")!=checkpoint_context(bank_id=p["bank_id"],session_id=a["session_id"],rule=rule)
+                    or payload.get("rule_sha256")!=digest(rule)):
+                return False
+            from shahab_mcp_core.read_paging import get_page_enabled,validate_get_checkpoint
+            if get_page_enabled(rule):
+                try:validate_get_checkpoint(rule,payload)
+                except (ValueError,TypeError,KeyError):return False
+                settled_pages=max(0,state["index"]-len(rule["steps"])+1)
+                if payload["committed_pages"]!=state["get_prior_pages"]+settled_pages:
+                    return False
+            self.read_checkpoints[key]=envelope
+            return True
         if method == "close_flow":
-            if (not state or state["phase"] == "active"
-                    or a != dict(session_id=self.sessions[owner], contract=state["rule"]["contract"])):
+            if not state or state["phase"] in ("active","resource_unresolved"):
+                return False
+            expected=dict(session_id=self.sessions[owner],contract=state["rule"]["contract"])
+            if "resource_policy_v1" in state["rule"]:
+                from shahab_mcp_core.read_resources import resource_policy_digest
+                policy=state["rule"]["resource_policy_v1"]
+                receipt=a.get("resource_receipt_v1")
+                if {k:v for k,v in a.items() if k!="resource_receipt_v1"}!=expected:
+                    return False
+                # Seal the flow before any external cleanup/verification. An
+                # incomplete receipt must never authorize another operation.
+                state["phase"]="resource_unresolved"
+                if type(receipt) is not dict or (receipt.get("run")!=p["run_id"] or
+                    receipt.get("contract")!=expected["contract"] or
+                    receipt.get("policy_sha256")!=resource_policy_digest(policy)):
+                    self.log("resource_receipt_missing_or_invalid",contract=expected["contract"])
+                    return False
+                # A partial logical receipt is not a native/lifetime proof.
+                # Preserve the state and deny continuation on ambiguous loss.
+                self.log("resource_receipt",contract=expected["contract"],receipt=receipt)
+                if self.resource_runtime is None:return False
+                from resource_reconcile import reconcile_completed
+                consistent=reconcile_completed(policy,receipt,state["resource_dispatches"],allow_empty=state.get("p16_verified_local_delivery") is True)
+                self.log("resource_receipt_reconciliation",contract=expected["contract"],consistent=consistent)
+                # No release on a claimed-complete but contradictory receipt.
+                # Incomplete receipts still obtain native diagnostic evidence.
+                if not consistent and receipt.get("evidence_complete") is True:return False
+                verified=self.resource_runtime.finish(
+                    owner=owner,run=p["run_id"],contract=expected["contract"],receipt=receipt)
+                native=getattr(self.resource_runtime,"last_flow_evidence",None)
+                if native is not None:self.log("resource_runtime_at_settlement",contract=expected["contract"],evidence=native)
+                if verified is not True or not consistent:return False
+                if receipt.get("evidence_complete") is not True or receipt.get("managed_verified") is not True:
+                    return False
+            elif a!=expected:
                 return False
             del self.flows[owner]
             self.pending.pop(owner, None)
             return True
-        if not state or state["until"] <= time.time():
+        if (not state or state["until"] <= time.time()
+                or any(x["phase"]=="resource_unresolved" for x in self.flows.values())):
             return False
         rule, i = state["rule"], state["index"]
         v3 = p["version"] in (3, 4)
+        destination=None
+        dynamic=False
+        get_query=False
         if v3:
             from shahab_mcp_core.read_plan import count, at, metadata
             if i >= count(rule):
                 return False
-            step = at(rule, i)
+            from shahab_mcp_core import read_destination
+            dynamic=read_destination.pending(rule,i)
+            if dynamic:
+                if method=="bind_step":
+                    if state["phase"]!="ready" or not state["parent"]:
+                        return False
+                    scope=a.get("scope")
+                    if not (type(scope) is list and len(scope)==12 and type(scope[11]) is dict):
+                        return False
+                    candidate=scope[11].get("destination_v1")
+                    try:
+                        destination=read_destination.resolve(rule,candidate)
+                    except (ValueError,TypeError,KeyError,OverflowError):
+                        return False
+                    if candidate!=destination or destination in state.get("destinations",set()) or destination==rule["steps"][-1]["url"]:
+                        return False
+                else:
+                    destination=state.get("resolved_destination")
+                    if destination is None:
+                        return False
+            from shahab_mcp_core.read_paging import get_page_enabled,get_page_url
+            get_query=get_page_enabled(rule) and i>=len(rule["steps"])-1
+            if get_query:
+                try:
+                    destination=get_page_url(rule,state["get_page_start"]+i-len(rule["steps"])+1)
+                except (ValueError,TypeError,KeyError):return False
+            step = at(rule, i, destination)
             for b in step["bindings"]:
                 if time.time() >= state["times"][b["from"]] + b["ttl"]:
                     return False
-        verb, url, accept = step_spec(rule, i)
+        verb, url, accept = step_spec(rule, i, destination)
         if method == "bind_step":
             if (state["phase"] != "ready" or (not v3 and i >= rule["pages"] + int(bool(rule["form"])))
                     or set(a) != {"scope","size","mime","body_hash","headers","identity"}):
                 return False
-            scope = scope_for(p["bank_id"], self.sessions[owner], p["run_id"], rule, i, state["parent"])
+            scope = scope_for(p["bank_id"], self.sessions[owner], p["run_id"], rule, i, state["parent"],destination)
             if a["scope"] != scope or type(a["size"]) is not int:
                 return False
+            expected_commitment=None
             if v3:
                 mime, extra = metadata(step)
                 if p["version"]==4:
@@ -337,10 +548,14 @@ class Host:
                     if not minimum <= a["size"] <= rule["max_request_bytes"]:
                         return False
                     expected = None
-                    if not step["bindings"] and not (i >= len(rule["steps"])-1 and rule["paging"]):
+                    if not step["bindings"] and (dynamic or not (i >= len(rule["steps"])-1 and rule["paging"])):
                         from shahab_mcp_core.read_plan import encode_step
-                        expected = encode_step(rule, step, {
-                            v:rule["filters"][k] for k,v in step["mapping"].items()})[0]
+                        if "resource_policy_v1" in rule:
+                            if self.resource_runtime is None:return False
+                            expected_commitment=self.resource_runtime.verify_static(rule,step)
+                        else:
+                            expected = encode_step(rule, step, {
+                                v:rule["filters"][k] for k,v in step["mapping"].items()})[0]
             else:
                 mime, extra = validate_rule(rule, p["domains"], p["response_bytes"])
                 expected = b""
@@ -355,15 +570,31 @@ class Host:
                         expected = None
                     else:
                         expected = mapped(rule, page=first_page(rule))[0]
+            if expected_commitment is not None and expected_commitment!=dict(size=a["size"],sha256=a["body_hash"]):
+                return False
             if expected is not None and (len(expected) != a["size"] or
                     hashlib.sha256(expected).hexdigest() != a["body_hash"]):
                 return False
-            protected = {k:hashlib.sha256(v.encode()).hexdigest() for k,v in extra.items()}
+            protected = {k:authorization.header_commitment(v) for k,v in extra.items()}
             if v3:
                 if "provider" in step:
                     from shahab_mcp_core.authorization import provider_headers
                     for key in provider_headers(step["provider"]):
                         protected[key]=a["headers"].get(key)
+                    if isinstance(step["provider"],dict) and step["provider"].get("kind")=="Message-Signature":
+                        from shahab_mcp_core.read_signing import content_digest
+                        algorithms=step["provider"]["digest_algorithms"]
+                        if expected is not None:
+                            digest=content_digest(expected,algorithms)
+                        elif algorithms==["sha-256"]:
+                            import base64
+                            digest="sha-256=:"+base64.b64encode(bytes.fromhex(a["body_hash"])).decode()+":"
+                        else:
+                            digest=None
+                        # Static content checked independently by Host;
+                        # dynamic content checked again at actual transport.
+                        if digest is not None and protected["Content-Digest"]!=hashlib.sha256(digest.encode()).hexdigest():
+                            return False
                 for binding in step["bindings"]:
                     if binding["to"] == "header":
                         name = binding["name"]
@@ -382,6 +613,9 @@ class Host:
                 return False
             grant = uuid4().hex
             state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"])
+            if dynamic or get_query:
+                state["resolved_destination"]=destination
+                if dynamic:state.setdefault("destinations",set()).add(destination)
             return grant
         if (method != "reserve" or state["phase"] != "held"
                 or set(a) != set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds grant identity".split())
@@ -433,26 +667,45 @@ class Host:
                     self.log("ambiguous_settlement",index=row["index"])
                     require(False, "ambiguous settlement")
                 require(a["outcome"] in ("response","transport_error","retry","redirect"))
-                self.reserved -= row["left"]
+                # Validate the entire settlement before mutating reservations.
+                # A contradictory raw count or digest must not refund bytes.
+                state=self.flows[owner] if v2 else None
+                step=None
+                step_id=None
+                csrf_until=None
                 if v2:
-                    state = self.flows[owner]
-                    state["phase"] = "closed"
-                    if self.p["version"]==4:
+                    if p["version"]==4:
                         raw=a["raw_bytes"]
                         require(type(raw) is int and 0<=raw<=state["raw_limit"])
+                        if "resource_dispatches" in state:
+                            from shahab_mcp_core.read_plan import at
+                            step=at(state["rule"],state["index"],state.get("resolved_destination"))
+                    if a["outcome"]=="response":
+                        require(re.fullmatch("[a-f0-9]{64}",a["response_sha256"]))
+                        if p["version"] in (3,4):
+                            from shahab_mcp_core.read_plan import at
+                            step_id=(step if step is not None else
+                                     at(state["rule"],state["index"],state.get("resolved_destination")))["id"]
+                        elif not state["index"] and state["rule"]["csrf"]:
+                            csrf_until=min(state["until"],time.time()+state["rule"]["csrf"]["ttl"])
+                self.reserved -= row["left"]
+                if v2:
+                    state["phase"] = "closed"
+                    if p["version"]==4:
                         state["raw"]+=raw
+                        if "resource_dispatches" in state:
+                            state["resource_dispatches"].append(dict(index=state["index"],step=step,
+                                outbound=state["size"],raw=raw,decoded=n,outcome=a["outcome"]))
                         self.log("wire_accounting",index=row["index"],encoded_response=raw,
                                  outbound=state["size"],streams=state["streams"])
-                    if a["outcome"] == "response":
-                        require(re.fullmatch("[0-9a-f]{64}", a["response_sha256"]))
-                        if self.p["version"] in (3, 4):
-                            from shahab_mcp_core.read_plan import at
-                            state["times"][at(state["rule"], state["index"])["id"]] = time.time()
-                        elif not state["index"] and state["rule"]["csrf"]:
-                            state["until"] = min(state["until"], time.time()+state["rule"]["csrf"]["ttl"])
-                        state.update(phase="ready", parent=a["response_sha256"], index=state["index"]+1)
-                        self.log("redacted_response", index=row["index"], sha256=a["response_sha256"],
-                                 request_sha256=state["identity"], redacted=True, replay=False)
+                    if a["outcome"]=="response":
+                        if step_id is not None:
+                            state["times"][step_id]=time.time()
+                            state.pop("resolved_destination",None)
+                        elif csrf_until is not None:state["until"]=csrf_until
+                        state.update(phase="ready",parent=a["response_sha256"],index=state["index"]+1)
+                        self.log("redacted_response",index=row["index"],sha256=a["response_sha256"],
+                                 request_sha256=state["identity"],redacted=True,replay=False)
                 del self.active[token]
                 self.log("settled", index=row["index"], count=n, outcome=a["outcome"])
             return True
@@ -521,8 +774,14 @@ class Host:
 
 
 class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvider)):
+    durable_read_checkpoint_v1 = True
+
     def __init__(self, path):
         self.path = Path(path)
+        grant = json.loads((self.path/"host.deadline.json").read_text(encoding="utf-8"))
+        require(set(grant)=={"until"} and number(grant["until"])
+                and time.monotonic()<grant["until"], "invalid or expired channel deadline")
+        self.deadline = grant["until"]
         self.read_cancel_event = threading.Event()
         self.seq = 0
         self.lock = threading.Lock()
@@ -533,10 +792,11 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
             require(not self.failed, "host channel closed")
             self.failed = True
             self.seq += 1
-            end = time.monotonic()+3
+            end = self.deadline
+            require(time.monotonic() < end, "channel expired")
             publish(self.path/"request.json", dict(seq=self.seq, until=end, method=action, args=args), end)
             reply = self.path/"response.json"
-            while time.monotonic() < end:
+            while time.monotonic() < end and self.path.is_dir():
                 if reply.exists():
                     result = json.loads(mailbox_io(reply.read_bytes, end))
                     mailbox_io(reply.unlink, end)
@@ -551,6 +811,9 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
 
     def close_flow(self, **selection):
         return self.rpc("close_flow", **selection)
+
+    def commit_read_checkpoint(self, **checkpoint):
+        return self.rpc("read_checkpoint", **checkpoint) is True
 
     def bind_step(self, **identity):
         return self.rpc("bind_step", **identity)

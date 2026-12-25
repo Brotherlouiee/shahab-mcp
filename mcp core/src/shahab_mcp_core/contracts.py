@@ -10,7 +10,7 @@ class ToolSpec:
     description: str
     fields: tuple[tuple[str, type, Any, str], ...]
 
-    def json_schema(self) -> dict:
+    def json_schema(self, *, read_contract=False) -> dict:
         props={}; required=[]
         for name,kind,default,description in self.fields:
             args=get_args(kind); nullable=type(None) in args
@@ -18,7 +18,11 @@ class ToolSpec:
             json_type="boolean" if base is bool else "integer" if base is int else "string"
             value={"type":json_type,"description":description}
             if base is int and name in INTEGER_LIMITS:
-                value["minimum"],value["maximum"]=INTEGER_LIMITS[name]
+                value["minimum"]=INTEGER_LIMITS[name][0]
+                # Authorized read contracts already enforce the actual resource
+                # policy in the Host; their result count is not capped at 200.
+                if not (read_contract and name=="limit"):
+                    value["maximum"]=INTEGER_LIMITS[name][1]
             row={"anyOf":[value,{"type":"null"}],"description":description} if nullable else value
             if default is not ...:row["default"]=default
             props[name]=row

@@ -90,7 +90,7 @@ def records(page=None):
 
 
 @contextmanager
-def exercise(respond, *, change=None, **options):
+def exercise(respond, *, change=None, transport=None, **options):
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         p, plan, loaded, path, profile = fixture(root, **options)
@@ -104,7 +104,7 @@ def exercise(respond, *, change=None, **options):
         def observe(req):
             sent.append(req)
             return respond(req)
-        client = SourceClient(loaded, transport=httpx.MockTransport(observe))
+        client = SourceClient(loaded, transport=transport if transport is not None else httpx.MockTransport(observe))
         adapter = GenericBankAdapter(loaded, client=client, authorization_provider=provider)
         try:
             yield adapter, h, sent
@@ -429,6 +429,55 @@ class ReadTests(unittest.TestCase):
             launch.assert_not_called()
 
 class MailboxTests(unittest.TestCase):
+    def test_channel_inherits_authorized_deadline_not_fixed_rpc_cap(self):
+        import time
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); p,plan,loaded,pp,profile=fixture(root)
+            h=host.Host(p,root/"audit.jsonl",20,loaded=loaded)
+            calls=[]
+            def slow(owner,method,args):
+                calls.append(method); time.sleep(3.2); return {"checked":True}
+            try:
+                with patch.object(h,"handle",side_effect=slow):
+                    provider=host.Provider(h.channel())
+                    self.assertEqual(provider.deadline,h.end)
+                    start=time.monotonic()
+                    self.assertEqual(provider.rpc("controlled-verification"),{"checked":True})
+                    self.assertGreaterEqual(time.monotonic()-start,3.2)
+                self.assertEqual(calls,["controlled-verification"])
+                self.assertEqual(h.requests,0)
+                self.assertIsNone(h.failure)
+            finally:h.close()
+    def test_channel_expiry_and_forged_longer_deadline_fail_closed(self):
+        import time
+        for forged in (False,True):
+            with self.subTest(forged=forged), tempfile.TemporaryDirectory() as td:
+                root=Path(td);p,plan,loaded,pp,profile=fixture(root)
+                h=host.Host(p,root/"audit.jsonl",1,loaded=loaded)
+                calls=[]
+                def slow(owner,method,args):
+                    calls.append(method);time.sleep(1.2);return {"checked":True}
+                try:
+                    with patch.object(h,"handle",side_effect=slow):
+                        folder=h.channel();provider=host.Provider(folder)
+                        if forged:provider.deadline=h.end+10
+                        try:
+                            if forged:
+                                # Send a forged horizon once; Host rejects it
+                                # immediately, even though worker advertises more.
+                                host.publish(folder/"request.json",dict(seq=1,until=provider.deadline,
+                                    method="controlled-verification",args={}),provider.deadline)
+                                end=time.monotonic()+1
+                                while not h.failure and time.monotonic()<end:time.sleep(.01)
+                                self.assertIsNotNone(h.failure)
+                            else:
+                                with self.assertRaises(TimeoutError):provider.rpc("controlled-verification")
+                        finally:h.close()
+                    self.assertEqual(calls,[] if forged else ["controlled-verification"])
+                    self.assertEqual(h.requests,0)
+                    self.assertIsNotNone(h.failure)
+                finally:
+                    if not h.stopped.is_set():h.close()
     def test_windows_sharing_and_timeout(self):
         from unittest.mock import Mock
         error = PermissionError()

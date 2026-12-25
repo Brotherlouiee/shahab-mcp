@@ -1,10 +1,13 @@
-"""Explicit synthetic test identity only. Never used by installation selectors."""
+"""Explicit development candidate identity. Never used by stable installation selectors."""
 from hashlib import sha256
 from pathlib import Path
 import tomllib
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.7.dev12"
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+\.dev[0-9]+", VERSION):
+    raise ValueError("explicit development candidate required")
 MANIFEST = ROOT / "reports/POST-READ-UNIFIED" / f"wheel-{VERSION}-manifest.json"
 WHEEL = ROOT / "dist" / f"shahab_mcp_core-{VERSION}-py3-none-any.whl"
 LOCK = ROOT / f"requirements-{VERSION}.lock"
@@ -20,7 +23,10 @@ def describe(path):
 
 def inputs():
     source = ROOT / "src/shahab_mcp_core"
-    return [ROOT / "pyproject.toml", ROOT / "LICENSE", *sorted(
+    runtime_scripts = [ROOT / "scripts" / name for name in ("post_candidate.py", "build_core_wheel.py",
+        "run_post_candidate.py", "test_host_authority.py", "resource_runtime.py",
+        "resource_gate.py", "resource_verify.py", "resource_reconcile.py")]
+    return [ROOT / "pyproject.toml", ROOT / "LICENSE", *runtime_scripts, *sorted(
         (p for p in source.rglob("*") if p.is_file() and p.suffix in {".py", ".json"}),
         key=lambda p: p.as_posix())]
 

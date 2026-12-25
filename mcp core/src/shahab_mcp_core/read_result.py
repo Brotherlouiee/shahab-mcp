@@ -119,23 +119,36 @@ def locate(node, path):
     return node
 
 
-def document(result):
+def _document_text(result):
+    encoding = getattr(result, "response_charset", None)
+    if encoding is None:
+        return result.body.decode("utf8")
+    # The explicitly approved response encoding is carried from the same
+    # host-bound step; BOM and strict decoding use the existing text codec.
+    from .read_payload import text_value
+    return text_value("html" if result.content_type=="text/html" else "text",
+                      result.body, {"charset": encoding})
+
+
+def document(result, profile=None):
+    explicit = bool(profile and profile.get("version")==2)
     mime = result.content_type
     if mime == "application/json":
         data = strict_loads(result.body)
-        if isinstance(data, dict) and ("error" in data or "errors" in data or data.get("ok") is False):
+        if not explicit and isinstance(data, dict) and ("error" in data or "errors" in data or data.get("ok") is False):
             raise ValueError("application_error")
         return data
     if mime == "text/html":
         from bs4 import BeautifulSoup
-        raw = result.body.decode("utf8")
+        raw = _document_text(result)
         dom = BeautifulSoup(raw, "html.parser")
         dom._read_exact = raw
+        dom._read_origin = getattr(result,"final_url",None)
         return dom
     if mime == "text/plain":
-        return result.body.decode("utf8").strip()
+        return _document_text(result).strip()
     root = safe_xml(result.body)
-    if any(n.tag.rsplit("}", 1)[-1].lower() in ("fault", "error", "errors") for n in root.iter()):
+    if not explicit and any(n.tag.rsplit("}", 1)[-1].lower() in ("fault", "error", "errors") for n in root.iter()):
         raise ValueError("application_error")
     return root
 
@@ -149,6 +162,9 @@ def scalar(node):
 
 
 def validate_profile(profile, mime, caps=None):
+    if profile.get("version")==2:
+        from .read_projection import validate
+        return validate(profile,mime,caps)
     import re
     fields = profile["fields"]
     public = _PUBLIC
@@ -161,6 +177,10 @@ def validate_profile(profile, mime, caps=None):
         validate_schema(schema,caps["depth"])
         public=set(schema["properties"])
     options = set()
+    if "cardinality" in profile:
+        if mime!="application/json" or not caps or profile.get("version")!=1 or "schema" not in profile or profile["cardinality"]!="one":
+            raise ValueError("invalid_cardinality")
+        options.add("cardinality")
     if caps and "unique" in profile:
         options.add("unique")
         keys = profile["unique"]
@@ -198,10 +218,17 @@ def validate_profile(profile, mime, caps=None):
 
 def project(doc, profile, mime, caps=None):
     """An empty result needs a positively identified collection."""
+    if profile.get("version")==2:
+        from .read_projection import project as explicit_project
+        return explicit_project(doc,profile,mime,caps)
     path, fields = profile["path"], profile["fields"]
     rows = []
     if mime == "application/json":
         rows = locate(doc, path)
+        if profile.get("cardinality")=="one":
+            if type(rows) is not dict:
+                return "error", []
+            rows=[rows]
     elif mime == "text/plain":
         rows = [{"text": doc}] if doc else []
     elif mime == "text/html":
@@ -245,8 +272,8 @@ def project(doc, profile, mime, caps=None):
         if len(identities)!=len(mapped):
             raise ValueError("duplicate_record")
     if "schema" in profile:
-        from jsonschema import Draft202012Validator
-        validator=Draft202012Validator(profile["schema"])
+        from .read_fields import schema_validator
+        validator=schema_validator(profile["schema"])
         if any(not validator.is_valid(row) or any(
                 type(v) not in (str,int,float,bool,type(None)) for v in row.values()) for row in mapped):
             return "error", []

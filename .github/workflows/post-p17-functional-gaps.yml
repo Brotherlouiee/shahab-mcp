@@ -1,0 +1,139 @@
+name: P17 functional gaps (fixed source)
+on:
+  push:
+    branches: [mission/p17-functional-gaps]
+    paths:
+      - '.github/workflows/post-p17-functional-gaps.yml'
+      - 'mcp core/src/**'
+      - 'mcp core/tests_candidate/**'
+      - 'mcp core/tests/**'
+      - 'mcp core/scripts/**'
+      - 'mcp core/pyproject.toml'
+      - 'mcp core/requirements-*.lock'
+permissions:
+  contents: read
+jobs:
+  fixed-source:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned dependencies
+        run: |
+          set -euo pipefail
+          LOCK=$(python -I -B -c "import sys; sys.path.insert(0, 'scripts'); from post_candidate import LOCK; print(LOCK.name)")
+          test -f "$LOCK"
+          python -m pip install -r "$LOCK" -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Prove immutable candidate and source import for test children
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          git rev-parse HEAD HEAD:'mcp core/src' HEAD:'mcp core/tests_candidate'
+          python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p17_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('','src','scripts','tests_candidate','tests'))+'\n',encoding='utf-8')"
+          python -I -c "import shahab_mcp_core,pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src'); print(shahab_mcp_core.__file__)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing pinned independent GraphQL oracle
+        run: npm ci
+        working-directory: mcp core/tests_candidate/reference
+      - name: Verify existing independent GraphQL reference fixtures
+        run: npm test
+        working-directory: mcp core/tests_candidate/reference
+      - name: P17 and directly affected source regressions
+        run: |
+          set -euo pipefail
+          python -I -B -m unittest -v \
+            test_p17_base_encoding test_p17_arrow_ipc test_p17_internal_filters test_p17_protobuf \
+            test_p17_transport_diagnostics test_p17_get_page_count test_p17_get_documents.GetDocumentPolicy test_p17_get_documents.TerminalCookieScope test_p17_archives.ArchiveDiagnostics test_p17_negotiation test_p17_repeated_headers test_p17_signing test_p17_message_signing test_p17_connect test_p17_documents test_p17_projection_mime test_p17_post_documents.DocumentParserDiagnostics test_p17_post_documents.PostDocuments.test_authority test_p17_docx_image.DocxImageDiagnostics \
+            test_payload test_read_codec test_r17_codec_domain test_r17_projection test_r17_paging \
+            test_read_flow test_read_result test_rpc_stream test_v2_protocol test_v2_stream test_v2_transport \
+            test_r17_protocol_stream test_p13_trusted_extensions test_composition \
+            test_core test_core_r02 test_step02_content_documents_systems \
+            test_p08_resource_candidate test_p08_payload_run_candidate test_p08_r2_policy test_p08_r2_reconcile test_p08_managed_lifetime \
+            2>&1 | tee "$RUNNER_TEMP/p17-fixed-source.log"
+      - name: Prepare isolated existing P08 Linux native memory scope
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          parent="/sys/fs/cgroup/shahab-p17-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          grep -qw memory /sys/fs/cgroup/cgroup.controllers
+          echo +memory | sudo tee /sys/fs/cgroup/cgroup.subtree_control >/dev/null
+          sudo mkdir "$parent"
+          trap 'sudo rmdir "$parent" 2>/dev/null || true' ERR
+          echo +memory | sudo tee "$parent/cgroup.subtree_control" >/dev/null
+          available=$(awk '$1=="MemAvailable:" {print $2*1024}' /proc/meminfo)
+          test -n "$available" && test "$available" -gt 0
+          printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
+          printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
+          test -f "$parent/cgroup.kill" && test -f "$parent/memory.events"
+          echo "SHAHAB_R2_CGROUP_ROOT=$parent" >> "$GITHUB_ENV"
+      - name: Targeted real P08 native accounting gates
+        run: |
+          set -euo pipefail
+          tests=(test_p08_r2_e2e.GatedR2.test_guarded_processing_and_verified_settlement test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic test_p08_r2_e2e.GatedR2.test_independent_representation_and_encode_limits test_p08_r2_e2e.GatedR2.test_interrupted_flow_has_no_unauthorized_dispatch test_p17_post_documents.PostDocuments.test_pdf test_p17_post_documents.PostDocuments.test_xlsx test_p17_post_documents.PostDocuments.test_mismatch_and_corruption test_p17_post_documents.PostDocuments.test_budget test_p17_docx_image.NativeDocxImage test_p17_get_documents.NativeGetDocuments test_p17_archives.ArchiveNative.test_native_zip test_p17_archives.ArchiveNative.test_native_rar_stored)
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            python_exe=$(python -c 'import sys;print(sys.executable)')
+            sudo -n env SHAHAB_R2_CGROUP_ROOT="$SHAHAB_R2_CGROUP_ROOT" "$python_exe" -I -B -m unittest -v "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/p17-native.log"
+          else
+            python -I -B -m unittest -v "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/p17-native.log"
+          fi
+          if grep -E 'skipped=|skipped ' "$RUNNER_TEMP/p17-native.log"; then exit 1; fi
+      - name: Installed candidate Runner and Windows verifier diagnostics
+        run: |
+          set -euo pipefail
+          VENV="$RUNNER_TEMP/p17-installed-venv"
+          python -m venv "$VENV"
+          PY="$VENV/bin/python"
+          if [[ "$RUNNER_OS" == Windows ]]; then PY="$VENV/Scripts/python.exe"; fi
+          LOCK=$("$PY" -I -B -c "import sys; sys.path.insert(0, 'scripts'); from post_candidate import LOCK; print(LOCK.name)")
+          test -f "$LOCK"
+          "$PY" -m pip install -r "$LOCK" -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -I -B scripts/build_core_wheel.py --candidate
+          WHEEL=$("$PY" -I -B -c "import sys; sys.path.insert(0, 'scripts'); from post_candidate import ROOT,WHEEL; print(WHEEL.relative_to(ROOT).as_posix())")
+          test -f "$WHEEL"
+          "$PY" -m pip install --no-deps "$WHEEL"
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys,pathlib; sys.path[:0]=['scripts','tests_candidate']; import shahab_mcp_core; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; p=pathlib.Path(shahab_mcp_core.__file__).resolve(); assert p.is_relative_to(pathlib.Path(sys.prefix).resolve()),p; assert not p.is_relative_to(pathlib.Path.cwd()/'src'),p; print(p,artifact()); verify(**artifact())"
+          TEST='import sys,unittest; sys.path[:0]=["scripts","tests_candidate","tests"]; suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:]); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful() or bool(result.skipped))'
+          NATIVE=test_p17_candidate_runtime.CandidateRuntime.test_native_candidate_runner_reconciles_real_gate
+          LEGACY=test_p17_candidate_runtime.CandidateRuntime.test_legacy_candidate_runner_unchanged
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            sudo -n env SHAHAB_R2_CGROUP_ROOT="$SHAHAB_R2_CGROUP_ROOT" "$PY" -I -B -c "$TEST" "$NATIVE" "$LEGACY" 2>&1 | tee "$RUNNER_TEMP/p17-installed-native.log"
+          else
+            "$PY" -I -B -c "$TEST" "$NATIVE" "$LEGACY" test_p17_candidate_runtime.CandidateRuntime.test_native_candidate_cancel_before_admission test_p17_candidate_runtime.CandidateRuntime.test_native_candidate_cancel_before_dispatch test_p17_windows_verifier_identity 2>&1 | tee "$RUNNER_TEMP/p17-installed-native.log"
+          fi
+      - name: Verify native scope cleaned up (Linux)
+        if: always() && runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          parent="${SHAHAB_R2_CGROUP_ROOT:-}"
+          if [[ -n "$parent" ]]; then
+            test "$parent" = "/sys/fs/cgroup/shahab-p17-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            sudo rmdir "$parent"
+          fi
+      - name: Preserve raw source and native logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p17-fixed-source-${{ runner.os }}
+          path: |
+            ${{ runner.temp }}/p17-fixed-source.log
+            ${{ runner.temp }}/p17-native.log
+            ${{ runner.temp }}/p17-installed-native.log
+          if-no-files-found: warn

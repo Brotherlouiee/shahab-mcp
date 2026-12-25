@@ -1,0 +1,303 @@
+name: POST R17 canonical wheel cross-platform verification (P03 installed composites)
+on:
+  push:
+    branches: [mission/post-r17-valid-domain-implementation]
+    paths: ['.github/workflows/post-r17-canonical-wheel.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-canonical:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Reuse completed 104-test evidence: Linux 49801146766; Windows 49865112245.
+        # Row 147 passed on both OS in 49873673166. Only rows 63, 64, 73 run here.
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-dev13-wheel-Linux
+          run-id: 49660971297
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/canonical-dev13
+      - name: Verify and install the same canonical bytes
+        run: |
+          set -euo pipefail
+          python -B -c "from pathlib import Path; import os,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev13'; w,=root.rglob('shahab_mcp_core-0.2.7.dev13-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev13-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099'; shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
+          python -m venv .r17-canonical-venv
+          if [[ -f .r17-canonical-venv/Scripts/python.exe ]]; then PY=.r17-canonical-venv/Scripts/python.exe; else PY=.r17-canonical-venv/bin/python; fi
+          test "$(git rev-parse HEAD^)" = "04c5b492931ccfaa953519b368c01f3a2cc67a09"
+          test "$(git diff --name-only b10a291168afc481257dd569fa8634912aa539b4 HEAD)" = ".github/workflows/post-r17-canonical-wheel.yml"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/post-r17-canonical-wheel.yml"
+          # Provision locked dependencies online before isolation. Only synthetic bank wrapper wheels are built; never a new Core Wheel.
+          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/p03-wheelhouse" -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/p03-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
+      - name: Prepare temporary test-only selector and three installed composite tests
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/p03-run.py" <<'PY'
+          import hashlib, importlib.metadata as md, json, os, shutil, socket, sys, tempfile, unittest, zipfile, difflib
+          from pathlib import Path
+          ROOT = Path.cwd().resolve()
+          OUT = Path(__file__).resolve().parent
+          VERSION = "0.2.7.dev13"
+          WHEEL = ROOT / f"dist/shahab_mcp_core-{VERSION}-py3-none-any.whl"
+          WHEEL_SHA = "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13"
+          MANIFEST = ROOT / f"reports/POST-READ-UNIFIED/wheel-{VERSION}-manifest.json"
+          LOCK = ROOT / f"requirements-{VERSION}.lock"
+          SELECTOR = ROOT / "scripts/current_wheel_manifest.py"
+          P3 = ROOT / "tests/test_package3_template_reuse.py"
+          HA = ROOT / "tests/test_harness_host.py"
+          SYNTHETIC = ROOT / "reports/POST-READ-UNIFIED/P03-test-only-dev13-selector.json"
+          IDS = ["test_harness_host.Installed.test_alpha", "test_harness_host.Installed.test_beta", "test_package3_template_reuse.Package3TemplateReuseTests.test_two_independent_installed_generated_projects_reuse_all_15_core_tools"]
+          def digest(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          def blob(data):
+              return hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()
+          def exact(data, a, b):
+              assert data.count(a)==1, a
+              return data.replace(a,b,1)
+          def file_bytes(package):
+              return {p.relative_to(package.parent).as_posix():p.read_bytes() for p in package.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+          def main():
+              assert sys.flags.isolated and not sys.flags.optimize and sys.version_info[:2]==(3,12)
+              assert sys.prefix!=sys.base_prefix
+              assert not any(os.environ.get(k) for k in ("PYTHONPATH","PYTHONHOME","LD_PRELOAD"))
+              assert digest(WHEEL)==WHEEL_SHA
+              assert digest(MANIFEST)=="7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099"
+              assert digest(LOCK)=="dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df"
+              assert md.version("mcp")=="2.3.0" and md.version("setuptools")=="84.2.1"
+              originals={SELECTOR:SELECTOR.read_bytes(),P3:P3.read_bytes()}
+              assert blob(originals[SELECTOR])=="17b76dad71607e821ebd35547bad2e508c6da707"
+              assert blob(originals[P3])=="19b0f37bf1a8fb2efe513caa13e886dbfdb038d2"
+              assert blob(HA.read_bytes())=="3805010c1886eeeb0e0e5e8ebcb27b836e8c5ded"
+              assert blob((ROOT/"scripts/run_20q_acceptance.py").read_bytes())=="1b182dfe4776002319ac7ff5f718bfbb15d3818b"
+              assert blob((ROOT/"scripts/test_host_authority.py").read_bytes())=="4220d98e038fbef4d87f96630923d4400836ff81"
+              stable=ROOT/"reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json"
+              stable_bytes=stable.read_bytes()
+              assert blob(stable_bytes)=="590dfed982b1f3595ccca512cb8a198018dc4f4b"
+              assert not SYNTHETIC.exists()
+              canonical=json.loads(MANIFEST.read_bytes())
+              # This file is an ephemeral fixture for the existing selector's verification logic.
+              # It does NOT approve/promote dev13, nor alter the actual approved stable manifest.
+              fixture={"status":"SYNTHETIC_TEST_ONLY_NOT_OWNER_APPROVAL","distribution":canonical["distribution"],"version":VERSION,
+                       "wheel":dict(canonical["wheel"],filename=WHEEL.name),"lock":canonical["lock"],"dependencies":canonical["dependencies"],
+                       "accepted_candidate":{"version":VERSION,"wheel_path":canonical["wheel"]["path"],"wheel_sha256":WHEEL_SHA,"mcp_sdk":"2.3.0"}}
+              assert fixture["wheel"]["path"]=="mcp core/dist/"+WHEEL.name and fixture["wheel"]["sha256"]==WHEEL_SHA
+              assert fixture["lock"]["sha256"]==digest(LOCK) and fixture["lock"]["path"]=="mcp core/"+LOCK.name
+              sel=originals[SELECTOR]
+              sel=exact(sel,b'CURRENT_VERSION = "0.2.6"',b'CURRENT_VERSION = "0.2.7.dev13"')
+              sel=exact(sel,b'MANIFEST = ROOT / "reports" / "G05-CORE-026-STABILIZATION" / f"wheel-{CURRENT_VERSION}-manifest.json"',b'MANIFEST = ROOT / "reports" / "POST-READ-UNIFIED" / "P03-test-only-dev13-selector.json"')
+              sel=exact(sel,b'e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00',WHEEL_SHA.encode())
+              sel=exact(sel,b'b8f3ec9803a244e29698049b90a88b81fe13cd25062710c7e2734380350c42c0',digest(LOCK).encode())
+              # Only the six version literals and one identity hash change in row 73.
+              p3=originals[P3]
+              assert p3.count(b"0.2.6")==6 and p3.count(b"e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00")==1
+              p3=p3.replace(b"0.2.6",VERSION.encode()).replace(b"e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00",WHEEL_SHA.encode())
+              adapted={SELECTOR:sel,P3:p3}
+              with socket.socket() as listener:
+                  listener.bind(("127.0.0.1",0)); listener.listen(1)
+                  with socket.create_connection(listener.getsockname(),timeout=2):
+                      peer,_=listener.accept(); peer.close()
+              with socket.socket() as sock:
+                  sock.settimeout(1)
+                  try:
+                      code=sock.connect_ex(("192.0.2.1",443))
+                  except OSError:
+                      code=-1
+                  assert code!=0, "external network reachable"
+              print("P03_OFFLINE_PREFLIGHT_OK",flush=True)
+              src=ROOT/"src/shahab_mcp_core"
+              stash=OUT/"p03-source-quarantine"
+              assert src.is_dir() and not stash.exists()
+              artifacts=OUT/"p03-composite"
+              artifacts.mkdir()
+              (artifacts/"host").mkdir()
+              (artifacts/"package3").mkdir()
+              shutil.move(str(src),str(stash))
+              try:
+                  # Preserve auditable exact original/adapted sources and diff, in this synthetic run only.
+                  edits=[]
+                  for path,data in adapted.items():
+                      before=originals[path]
+                      (artifacts/(path.name+".original")).write_bytes(before)
+                      (artifacts/(path.name+".adapted")).write_bytes(data)
+                      (artifacts/(path.name+".diff")).write_text("".join(difflib.unified_diff(before.decode().splitlines(True),data.decode().splitlines(True),fromfile=str(path.relative_to(ROOT)),tofile=str(path.relative_to(ROOT))+" [TEST ONLY]")),encoding="utf-8")
+                      edits.append({"path":str(path.relative_to(ROOT)),"original_sha256":hashlib.sha256(before).hexdigest(),"adapted_sha256":hashlib.sha256(data).hexdigest()})
+                      path.write_bytes(data)
+                  SYNTHETIC.write_text(json.dumps(fixture,indent=2),encoding="utf-8")
+                  shutil.copyfile(SYNTHETIC,artifacts/"test-only-selector-fixture.json")
+                  sys.path[:0]=[str(ROOT/"tests"),str(ROOT),str(ROOT/"scripts")]
+                  os.environ.update(SHAHAB_TEST_POST_WHEEL=VERSION,SHAHAB_TEST_USE_INSTALLED_CORE="1",PYTHONNOUSERSITE="1",
+                                    PYTHONDONTWRITEBYTECODE="1",PIP_NO_INDEX="1",PIP_FIND_LINKS=(OUT/"p03-wheelhouse").as_uri(),
+                                    PIP_DISABLE_PIP_VERSION_CHECK="1",HA_TEST_OUTPUT=str(artifacts/"host"),
+                                    SHAHAB_PACKAGE3_REPORT_DIR=str(artifacts/"package3"))
+                  import shahab_mcp_core as core
+                  package=Path(core.__file__).resolve().parent
+                  assert package.is_relative_to(Path(sys.prefix).resolve())
+                  assert md.version("shahab-mcp-core")==core.__version__==VERSION
+                  with zipfile.ZipFile(WHEEL) as z:
+                      expected={n:z.read(n) for n in z.namelist() if n.startswith("shahab_mcp_core/") and not n.endswith("/")}
+                  assert file_bytes(package)==expected
+                  from scripts.current_wheel_manifest import approved_wheel, CURRENT_VERSION
+                  assert CURRENT_VERSION==VERSION and approved_wheel()[0]==WHEEL
+                  # The original package3 probe output is independently inspected, without replacing any assertion.
+                  import test_package3_template_reuse as mod
+                  real_run=mod.run
+                  probes=[]
+                  def checked_run(command,*,cwd,env=None):
+                      output=real_run(command,cwd=cwd,env=env)
+                      if "-c" in command and any("core_origin" in str(x) and "bank_origin" in str(x) for x in command):
+                          info=json.loads(output.strip())
+                          assert info["core"]==VERSION
+                          origin=Path(info["core_origin"]).resolve().parent
+                          assert file_bytes(origin)==expected
+                          assert origin!=package
+                          info["core_files_verified"]=len(expected)
+                          info["core_wheel_sha256"]=WHEEL_SHA
+                          probes.append(info)
+                          (artifacts/"package3"/"child-probes.json").write_text(json.dumps(probes,indent=2),encoding="utf-8")
+                      return output
+                  mod.run=checked_run
+                  identity={"rows":[63,64,73],"ids":IDS,"version":VERSION,"wheel":WHEEL_SHA,"manifest":digest(MANIFEST),"lock":digest(LOCK),
+                            "parent_origin":str(package),"parent_files_verified":len(expected),"test_only_selector":True,
+                            "stable_manifest_unchanged":True,"adaptations":edits,"os":sys.platform,
+                            "prior_active_runs":[49801146766,49865112245,49873673166]}
+                  print("P03_IDENTITY",json.dumps(identity),flush=True)
+                  (OUT/"p03-composite-inventory.json").write_text(json.dumps(identity,indent=2),encoding="utf-8")
+                  suite=unittest.defaultTestLoader.loadTestsFromNames(IDS)
+                  def flatten(suite):
+                      for t in suite:
+                          if isinstance(t,unittest.TestSuite): yield from flatten(t)
+                          else: yield t.id()
+                  assert list(flatten(suite))==IDS and not unittest.defaultTestLoader.errors
+                  print("P03_BEGIN rows 63,64,73 only",flush=True)
+                  result=unittest.TextTestRunner(verbosity=2).run(suite)
+                  print("P03_END",result.testsRun,flush=True)
+                  extra={}
+                  # Verify retained raw host receipts, and actual two independent child installations.
+                  if result.wasSuccessful() and not result.skipped:
+                      for name in ("alpha","beta"):
+                          raw=json.loads((artifacts/"host"/name/"raw.json").read_bytes())
+                          i=raw["installed"]
+                          assert i["core_version"]==VERSION and i["core_wheel_sha256"]==WHEEL_SHA and i["core_files_verified"]==len(expected)
+                          assert i["bank_files_verified"]>0 and i["bank_wheel_sha256"]
+                          extra[name]=i
+                      assert len(probes)==2 and len({p["core_origin"] for p in probes})==2
+                      summary=json.loads((artifacts/"package3"/"synthetic-reuse-summary.json").read_bytes())
+                      assert len(summary["bank_projects"])==2 and all(r["core_version"]==VERSION and r["core_wheel_sha256"]==WHEEL_SHA and r["tools_listed"]==15 and r["tool_calls"]==15 for r in summary["bank_projects"])
+                      extra["package3_child_probes"]=probes
+                  (OUT/"p03-result.json").write_text(json.dumps(dict(rows=[63,64,73],tests_run=result.testsRun,failures=[str(t) for t,_ in result.failures],errors=[str(t) for t,_ in result.errors],skipped=[str(t) for t,_ in result.skipped],expected_failures=[str(t) for t,_ in result.expectedFailures],unexpected_successes=[str(t) for t in result.unexpectedSuccesses],success=result.wasSuccessful(),verified_installations=extra),indent=2),encoding="utf-8")
+                  return int(not(result.wasSuccessful() and result.testsRun==3 and not result.skipped and not result.expectedFailures))
+              finally:
+                  for path,data in originals.items():
+                      path.write_bytes(data)
+                      assert path.read_bytes()==data
+                  if SYNTHETIC.exists(): SYNTHETIC.unlink()
+                  shutil.move(str(stash),str(src))
+                  assert stable.read_bytes()==stable_bytes
+                  print("P03_TEMP_ADAPTATIONS_RESTORED",flush=True)
+          if __name__=="__main__":
+              sys.exit(main())
+          PY
+      - name: P03 installed historical regression (Linux, isolated network namespace)
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          PY="$(pwd)/.r17-canonical-venv/bin/python"
+          sudo unshare --net -- bash -c 'set -e; ip link set lo up; exec runuser -u "$1" -- env -u PYTHONPATH -u PYTHONHOME timeout -k 5s 300s "$2" -I -B "$3"' _ "$(id -un)" "$PY" "$RUNNER_TEMP/p03-run.py" 2>&1 | tee "$RUNNER_TEMP/p03-Linux.log"
+      - name: P03 installed historical regression (Windows, temporary outbound firewall)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rule = 'SHAHAB-P03-Offline-' + $env:GITHUB_RUN_ID
+          $profiles = Get-NetFirewallProfile
+          $py = (Resolve-Path '.r17-canonical-venv/Scripts/python.exe').Path
+          $script = Join-Path $env:RUNNER_TEMP 'p03-run.py'
+          $stdout = Join-Path $env:RUNNER_TEMP 'p03-Windows.stdout.log'
+          $stderr = Join-Path $env:RUNNER_TEMP 'p03-Windows.stderr.log'
+          try {
+            Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True
+            New-NetFirewallRule -Name $rule -DisplayName $rule -Direction Outbound -Action Block -Profile Any -RemoteAddress @('0.0.0.0-126.255.255.255','128.0.0.0-255.255.255.255','::/128','::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff') | Out-Null
+            $active = Get-NetFirewallRule -Name $rule -PolicyStore ActiveStore
+            if ($active.Enabled -ne 'True' -or $active.Action -ne 'Block') { throw 'offline rule not active' }
+            if (Get-NetFirewallProfile -PolicyStore ActiveStore | Where-Object { $_.Enabled -ne 'True' }) { throw 'firewall profile not enabled' }
+            Remove-Item Env:PYTHONPATH,Env:PYTHONHOME -ErrorAction SilentlyContinue
+            $process = Start-Process -FilePath $py -ArgumentList @('-I','-B',('"' + $script + '"')) -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+            if (-not $process.WaitForExit(300000)) {
+              & taskkill /PID $process.Id /T /F | Out-Null
+              throw 'P03 execution budget exceeded'
+            }
+            $process.Refresh()
+            if ($process.ExitCode -ne 0) { throw "P03 exit $($process.ExitCode)" }
+          } finally {
+            if (Get-NetFirewallRule -Name $rule -ErrorAction SilentlyContinue) { Remove-NetFirewallRule -Name $rule -ErrorAction Stop }
+            foreach ($profile in $profiles) { Set-NetFirewallProfile -Profile $profile.Name -Enabled $profile.Enabled -ErrorAction Stop }
+            if (Get-NetFirewallRule -Name $rule -PolicyStore ActiveStore -ErrorAction SilentlyContinue) { throw 'temporary outbound block remains active' }
+            # Clear negative DNS cache entries created while the runner was deliberately offline.
+            Clear-DnsClientCache -ErrorAction Stop
+            if (Test-Path $stdout) { Get-Content $stdout }
+            if (Test-Path $stderr) { Get-Content $stderr }
+            $result = Join-Path $env:RUNNER_TEMP 'p03-result.json'
+            if (Test-Path $result) { Write-Output 'P03_RAW_RESULT_JSON'; Get-Content $result -Raw }
+          }
+      - name: Verify Windows DNS recovery after offline window
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rule = 'SHAHAB-P03-Offline-' + $env:GITHUB_RUN_ID
+          if (Get-NetFirewallRule -Name $rule -PolicyStore ActiveStore -ErrorAction SilentlyContinue) { throw 'offline rule remains active' }
+          $hostsToCheck = @('github.com')
+          if ($env:ACTIONS_RESULTS_URL) { $hostsToCheck += ([uri]$env:ACTIONS_RESULTS_URL).DnsSafeHost }
+          if ($env:ACTIONS_RUNTIME_URL) { $hostsToCheck += ([uri]$env:ACTIONS_RUNTIME_URL).DnsSafeHost }
+          foreach ($hostname in ($hostsToCheck | Select-Object -Unique)) {
+            $resolved = $false
+            for ($attempt=0; $attempt -lt 6; $attempt++) {
+              Clear-DnsClientCache -ErrorAction Stop
+              try { Resolve-DnsName -Name $hostname -DnsOnly -ErrorAction Stop | Out-Null; $resolved = $true; break }
+              catch { if ($attempt -lt 5) { Start-Sleep -Seconds 2 } }
+            }
+            if (-not $resolved) { throw "DNS recovery failed: $hostname" }
+          }
+          Write-Output 'P03_NETWORK_RESTORED'
+      - name: Preserve P03 evidence
+        id: p03_upload
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-dev13-p03-composites-${{ runner.os }}
+          path: |
+            ${{ runner.temp }}/p03-*.log
+            ${{ runner.temp }}/p03-*.json
+            ${{ runner.temp }}/p03-composite/**
+          if-no-files-found: error
+      - name: Retry artifact upload after transient network failure
+        if: always() && steps.p03_upload.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-dev13-p03-composites-${{ runner.os }}-retry
+          path: |
+            ${{ runner.temp }}/p03-*.log
+            ${{ runner.temp }}/p03-*.json
+            ${{ runner.temp }}/p03-composite/**
+          if-no-files-found: error

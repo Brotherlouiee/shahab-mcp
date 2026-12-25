@@ -11,7 +11,58 @@ from .source import _PublicAddressBackend, SourceError
 CODES={"gzip","deflate","raw-deflate","br","zstd"}
 
 
-def validate(wire):
+_HTTP_TOKEN = re.compile(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", re.ASCII)
+# Trailer fields must not change routing, authentication, framing, caching,
+# payload interpretation, or connection state after the headers are processed.
+_FORBIDDEN_TRAILERS = frozenset("""
+    host connection keep-alive proxy-connection transfer-encoding te trailer upgrade
+    authorization www-authenticate proxy-authenticate proxy-authorization
+    authentication-info proxy-authentication-info cookie set-cookie set-cookie2
+    location retry-after vary cache-control age date expires etag last-modified
+    accept-ranges range if-match if-none-match if-modified-since if-unmodified-since
+    if-range strict-transport-security alt-svc
+""".split())
+
+
+def trailer_fields(wire):
+    """Legacy one-value name, or explicit field/cardinality mapping."""
+    spec = wire.get("trailer")
+    if spec is None:
+        return {}
+    if isinstance(spec, str):
+        check(spec in ("X-Next-Page","X-Cursor","X-Request-Token"))
+        return {spec: "single"}
+    check(type(spec) is dict and bool(spec))
+    seen = set()
+    for name, cardinality in spec.items():
+        check(isinstance(name, str) and _HTTP_TOKEN.fullmatch(name))
+        key = name.lower()
+        check(key not in seen and key not in _FORBIDDEN_TRAILERS
+              and not key.startswith(("content-", "proxy-", "sec-", "x-forwarded-", "grpc-"))
+              and cardinality in ("single", "multiple"))
+        seen.add(key)
+    return spec
+
+
+def merge_approved_trailers(parsed, trailers, wire):
+    """Expose only independently declared trailer fields; preserve value order."""
+    fields = trailer_fields(wire)
+    if not fields:
+        return
+    check(not trailers.defects)
+    connection_fields = {value.strip().lower()
+                         for line in parsed.get_all("Connection", [])
+                         for value in line.split(",")}
+    for name, cardinality in fields.items():
+        values = trailers.get_all(name, [])
+        check(name.lower() not in connection_fields and not parsed.get_all(name)
+              and bool(values) and (cardinality == "multiple" or len(values) == 1))
+        for value in values:
+            check(isinstance(value, str) and all(ch == "\t" or "\x20" <= ch <= "\x7e" for ch in value))
+            parsed[name] = value
+
+
+def validate(wire,r2_capacity=None):
     check(set(wire)-{"chunked","continue","trailer","network","reuse"}=={"version","request","response","ratio","raw_limit"})
     check(wire["version"] in ("1.0","1.1","2","3"))
     if "reuse" in wire:
@@ -26,10 +77,12 @@ def validate(wire):
         if flag in wire:
             check(wire[flag] is True and wire["version"]=="1.1")
     if "trailer" in wire:
-        check(wire["version"]!="1.0" and wire["trailer"] in ("X-Next-Page","X-Cursor","X-Request-Token"))
+        check(wire["version"]!="1.0" and bool(trailer_fields(wire)))
+    layers_max=4 if r2_capacity is None else r2_capacity["layers"]
+    ratio_max=1000 if r2_capacity is None else r2_capacity["ratio_max"]
     for k in ("request","response"):
-        check(isinstance(wire[k],list) and len(wire[k])<=4 and set(wire[k])<=CODES)
-    for k,n in (("ratio",1000),("raw_limit",20_000_000)):
+        check(isinstance(wire[k],list) and len(wire[k])<=layers_max and set(wire[k])<=CODES)
+    for k,n in (("ratio",ratio_max),("raw_limit",20_000_000)):
         check(type(wire[k]) is int and 0<wire[k]<=n)
 
 
@@ -37,9 +90,79 @@ def coding(codes):
     return ", ".join("deflate" if c=="raw-deflate" else c for c in codes) or "identity"
 
 
-def encode(raw,codes):
-    for code in codes:
-        if code=="gzip":
+def _encode_bounded(raw,code,limit,checkpoint=None,stage_budget=None):
+    """Apply the approved final wire-size limit while collecting output.
+
+    Native compressor scratch allocations are separate from the byte sink;
+    no claim is made that the logical output bound equals a process RSS limit.
+    """
+    from .read_resources import BoundedBytes
+    out=BoundedBytes(limit)
+    if code in ("gzip","deflate","raw-deflate"):
+        wbits={"gzip":31,"deflate":15,"raw-deflate":-15}[code]
+        compressor=zlib.compressobj(9 if code=="gzip" else -1,wbits=wbits)
+        process,finish=compressor.compress,compressor.flush
+    elif code=="br":
+        import brotli
+        compressor=brotli.Compressor()
+        process,finish=compressor.process,compressor.finish
+    else:
+        # Preserve native zstd one-shot framing until a bounded writer has
+        # been verified against the existing independent wire contract.
+        check(code=="zstd")
+        import zstandard
+        raw=zstandard.ZstdCompressor().compress(raw)
+        if stage_budget is not None:stage_budget.stage_output(len(raw))
+        check(len(raw)<=limit)
+        if stage_budget is not None:stage_budget.observe_returned(raw,"zstd encoder")
+        return raw
+    first=True
+    def append(chunk):
+        nonlocal first
+        if not chunk:
+            return
+        if stage_budget is not None:
+            stage_budget.stage_output(len(chunk))
+            stage_budget.observe_returned(chunk,"native encoder "+code)
+        if first and code=="gzip":
+            # gzip.compress(mtime=0) has platform/Python-version-specific
+            # header bytes. Preserve those exact bytes without recompressing
+            # the entire input.
+            check(len(chunk)>=10)
+            out.extend(gzip.compress(b"",mtime=0)[:10])
+            out.extend(memoryview(chunk)[10:])
+        else:
+            out.extend(chunk)
+        first=False
+    for start in range(0,len(raw),16384):
+        if checkpoint is not None:
+            checkpoint()
+        append(process(memoryview(raw)[start:start+16384] if stage_budget is not None else raw[start:start+16384]))
+    if checkpoint is not None:
+        checkpoint()
+    append(finish())
+    return out.finish()
+
+
+def encode(raw,codes,*,limit=None,checkpoint=None,stage_limits=None,stage_budget=None):
+    if stage_limits is not None:
+        check(limit is not None and len(stage_limits)==max(len(codes)-1,0) and stage_budget is not None)
+    for i,code in enumerate(codes):
+        if checkpoint is not None:
+            checkpoint()
+        # The final wire bound is not automatically an intermediate bound:
+        # a valid multi-layer result can be smaller than an earlier stage.
+        if stage_limits is not None:
+            stage_budget.start_stage("encode",i,code,len(raw))
+            success=False
+            try:
+                bound=limit if i==len(codes)-1 else stage_limits[i]
+                raw=_encode_bounded(raw,code,stage_budget.stage_remaining(bound),checkpoint,stage_budget)
+                success=True
+            finally:stage_budget.end_stage(success)
+        elif limit is not None and i==len(codes)-1:
+            raw=_encode_bounded(raw,code,limit,checkpoint)
+        elif code=="gzip":
             raw=gzip.compress(raw,mtime=0)
         elif code in ("deflate","raw-deflate"):
             raw=zlib.compress(raw,wbits=-15 if code=="raw-deflate" else 15)
@@ -51,48 +174,185 @@ def encode(raw,codes):
             raw=zstandard.ZstdCompressor().compress(raw)
         else:
             raise ValueError("invalid_encoding")
+    if limit is not None:
+        check(len(raw)<=limit)
     return raw
 
 
-def _gzip_members(raw, ceiling):
-    # RFC 1952 members share one output budget. Limit the amount copied
-    # into zlib.unused_data for streams containing many small members.
-    out = bytearray()
-    offset = 0
-    while True:
-        decoder = zlib.decompressobj(31)
-        while not decoder.eof:
-            check(offset < len(raw))
-            chunk = raw[offset:offset + 16384]
-            out.extend(decoder.decompress(chunk, ceiling - len(out) + 1))
-            check(len(out) <= ceiling)
-            offset += len(chunk) - len(decoder.unused_data)
-        if offset == len(raw):
-            return bytes(out)
-
-
-def decode(raw,codes,limit,ratio):
-    ceiling=min(limit,ratio*len(raw))
-    for code in reversed(codes):
-        if code=="gzip":
-            raw=_gzip_members(raw,ceiling)
-        elif code in ("deflate","raw-deflate"):
-            decoder=zlib.decompressobj({"deflate":15,"raw-deflate":-15}[code])
-            raw=decoder.decompress(raw,ceiling+1)
-            check(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail)
-        elif code=="br":
-            import brotli
-            decoder=brotli.Decompressor()
-            raw=decoder.process(raw,output_buffer_limit=ceiling+1)
-            check(decoder.is_finished())
-        elif code=="zstd":
-            import zstandard as zstd
-            check(zstd.frame_content_size(raw)<=ceiling)
-            raw=zstd.ZstdDecompressor(max_window_size=32768).decompress(
-                raw,max_output_size=ceiling+1,allow_extra_data=False)
+def _record_decoded_output(budget,n,admitted):
+    if budget is not None:
+        if hasattr(budget,"stage_output"):
+            budget.stage_output(n)
         else:
-            raise ValueError("invalid_encoding")
-        check(len(raw)<=ceiling)
+            budget.charge("decoded_stage_bytes",admitted)
+            if n>admitted:
+                budget.charge("decode_overflow_probe_bytes",n-admitted)
+
+
+def _inflate(raw, ceiling, wbits, members=False, checkpoint=None, budget=None):
+    """Bound each zlib output call; a one-byte sentinel detects overflow.
+
+    The sentinel is never retained. Input slices and output chunks are bounded
+    implementation buffers, not limits on the accepted entity length.
+    """
+    from .read_resources import BoundedBytes
+    out=BoundedBytes(ceiling)
+    offset=0
+    while True:
+        decoder=zlib.decompressobj(wbits)
+        while not decoder.eof:
+            if checkpoint is not None:
+                checkpoint()
+            piece=memoryview(raw)[offset:offset+16384] if hasattr(budget,"observe_returned") else raw[offset:offset+16384]
+            decoded=decoder.decompress(piece,min(16384,out.remaining+1))
+            _record_decoded_output(budget,len(decoded),min(len(decoded),out.remaining))
+            if hasattr(budget,"observe_returned"):budget.observe_returned(decoded,"zlib decoder")
+            out.extend(decoded)
+            consumed=len(piece)-max(len(decoder.unconsumed_tail),len(decoder.unused_data))
+            check(consumed>=0 and (consumed or decoded or decoder.eof))
+            offset+=consumed
+        if offset==len(raw):
+            return out.finish()
+        check(members)
+
+
+def _gzip_members(raw, ceiling, checkpoint=None, budget=None):
+    return _inflate(raw,ceiling,31,True,checkpoint,budget)
+
+
+# RFC 9659 section 3: zstd HTTP content coding uses windows up to 8 MiB.
+# python-zstandard 0.26.0 passes max_window_size directly to libzstd's
+# ZSTD_DCtx_setMaxWindowSize (bytes), despite documentation saying KiB.
+# Keep the independent decoded byte budget and expansion ratio as well.
+_ZSTD_WINDOW_BYTES = 8 * 1024 * 1024
+
+
+def _zstd_frames(raw, ceiling, checkpoint=None, budget=None):
+    """RFC 8878 frame sequences; feed whole bounded blocks to native zstd.
+
+    The framing walk only determines byte boundaries. Native libzstd still
+    validates and decodes each block, dictionary requirement, and checksum.
+    No allocation based on unknown content size and no silent truncated EOF.
+    """
+    import zstandard as zstd
+
+    from .read_resources import BoundedBytes
+    out = BoundedBytes(ceiling) if hasattr(budget,"observe_returned") else bytearray()
+    offset = 0
+
+    def append(decoded):
+        _record_decoded_output(budget,len(decoded),min(len(decoded),ceiling-len(out)))
+        check(len(decoded) <= ceiling - len(out))
+        if hasattr(budget,"observe_returned"):budget.observe_returned(decoded,"zstd decoder")
+        out.extend(decoded)
+
+    check(bool(raw))
+    try:
+        while offset < len(raw):
+            if checkpoint is not None:
+                checkpoint()
+            check(len(raw) - offset >= 4)
+            magic = int.from_bytes(raw[offset:offset + 4], "little")
+            if 0x184D2A50 <= magic <= 0x184D2A5F:
+                # The bytes in a skippable frame are not decoded content.
+                check(len(raw) - offset >= 8)
+                size = int.from_bytes(raw[offset + 4:offset + 8], "little")
+                check(size <= len(raw) - offset - 8)
+                offset += 8 + size
+                continue
+            check(magic == 0xFD2FB528)
+            head = raw[offset:offset + 18]  # maximum complete frame header, including magic
+            header_size = zstd.frame_header_size(head)
+            check(header_size <= len(raw) - offset)
+            params = zstd.get_frame_parameters(head)
+            check(params.window_size <= _ZSTD_WINDOW_BYTES)
+            # Dictionary bytes are not supplied by this wire policy.
+            check(params.dict_id == 0)
+            if params.content_size != zstd.CONTENTSIZE_UNKNOWN:
+                check(0 <= params.content_size <= ceiling - len(out))
+            decoder = zstd.ZstdDecompressor(max_window_size=_ZSTD_WINDOW_BYTES).decompressobj()
+            before = len(out)
+            append(decoder.decompress(raw[offset:offset + header_size]))
+            offset += header_size
+            while True:
+                if checkpoint is not None:
+                    checkpoint()
+                check(len(raw) - offset >= 3 and not decoder.eof)
+                block = int.from_bytes(raw[offset:offset + 3], "little")
+                last, kind, size = bool(block & 1), (block >> 1) & 3, block >> 3
+                # RFC block maximum is 128 KiB, not a product-specific cap.
+                check(kind != 3 and size <= 128 * 1024)
+                if kind in (0,1):
+                    check(size <= ceiling - len(out))
+                end = offset + 3 + (1 if kind == 1 else size)
+                check(end <= len(raw))
+                append(decoder.decompress(raw[offset:end]))
+                offset = end
+                check(not decoder.unused_data)
+                if last:
+                    break
+            if params.has_checksum:
+                check(not decoder.eof and len(raw) - offset >= 4)
+                append(decoder.decompress(raw[offset:offset + 4]))
+                offset += 4
+            check(decoder.eof and not decoder.unused_data)
+            if params.content_size != zstd.CONTENTSIZE_UNKNOWN:
+                check(len(out) - before == params.content_size)
+    except zstd.ZstdError:
+        raise ValueError("invalid_read_contract") from None
+    return out.finish() if hasattr(budget,"observe_returned") else bytes(out)
+
+
+def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None,stage_limits=None):
+    """Keep existing per-stage/ratio policy; optionally account shared work.
+
+    decoded_stage_bytes counts every stage output, not just the final entity.
+    decode_input_bytes counts each stage input. Limits for these dimensions
+    are optional, explicitly supplied by the caller, never invented here.
+    """
+    from .read_resources import ResourceBudget
+    if budget is None:
+        budget=ResourceBudget()
+    if stage_limits is not None:
+        check(len(stage_limits)==max(len(codes)-1,0) and hasattr(budget,"stage_input"))
+    if not codes:
+        check(len(raw)<=limit)
+        return raw
+    ratio_ceiling=ratio*len(raw)
+    ceiling=min(limit,ratio_ceiling)
+    for i,code in enumerate(reversed(codes)):
+        if checkpoint is not None:
+            checkpoint()
+        if stage_limits is not None:
+            budget.start_stage("decode",i,code,len(raw))
+            stage_ceiling=limit if i==len(codes)-1 else stage_limits[i]
+            available=budget.stage_remaining(min(stage_ceiling,ratio_ceiling))
+        else:
+            budget.charge("decode_input_bytes",len(raw))
+            available=budget.remaining("decoded_stage_bytes",ceiling)
+        success=False
+        try:
+            if code=="gzip":
+                raw=_gzip_members(raw,available,checkpoint,budget)
+            elif code in ("deflate","raw-deflate"):
+                raw=_inflate(raw,available,15 if code=="deflate" else -15,checkpoint=checkpoint,budget=budget)
+            elif code=="br":
+                import brotli
+                decoder=brotli.Decompressor()
+                raw=decoder.process(raw,output_buffer_limit=available+1)
+                _record_decoded_output(budget,len(raw),min(len(raw),available))
+                if stage_limits is not None:budget.observe_returned(raw,"Brotli decoder")
+                check(decoder.is_finished())
+            elif code=="zstd":
+                raw=_zstd_frames(raw,available,checkpoint,budget)
+            else:
+                raise ValueError("invalid_encoding")
+            check(len(raw)<=available)
+            if checkpoint is not None:
+                checkpoint()
+            success=True
+        finally:
+            if stage_limits is not None:budget.end_stage(success)
     return raw
 
 
@@ -194,7 +454,9 @@ def perform(request,address,port,ca):
             opts.update({O.POST:1,O.POSTFIELDSIZE:len(request.content),O.POSTFIELDS:request.content})
         else:
             check(request.method=="GET")
-        lines=[k+b": "+v for k,v in request.headers.raw if k.lower() not in
+        # libcurl treats "Name:" as header suppression; its documented
+        # "Name;" spelling sends a physical empty field line instead.
+        lines=[k+b": "+v if v else k+b";" for k,v in request.headers.raw if k.lower() not in
                (b"host",b"connection",b"content-length",b"transfer-encoding")]
         lines.append(b"Expect: 100-continue" if wire.get("continue") else b"Expect:")
         if wire.get("chunked"):
@@ -223,10 +485,7 @@ def perform(request,address,port,ca):
         check(not parsed.defects)
         end=bytes(headers).split(b"\r\n\r\n")[-1]
         trailers=BytesParser().parsebytes(end)
-        if "trailer" in wire:
-            key=wire["trailer"]
-            check(not trailers.defects and not parsed.get_all(key) and len(trailers.get_all(key,[]))==1)
-            parsed[key]=trailers[key]
+        merge_approved_trailers(parsed, trailers, wire)
         if request.headers.get("content-type")=="application/grpc":
             if (parsed.get_all("grpc-status",[])+trailers.get_all("grpc-status",[]))!=["0"]:
                 raise SourceError("grpc_status_error")

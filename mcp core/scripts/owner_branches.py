@@ -38,37 +38,57 @@ def page(url):
 
 
 def har_pairs(post):
-    """Use one representation for the entire ordered form, never per field."""
+    """Use one representation for the entire ordered form, never per field.
+
+    A missing param value is unknown, not empty. When canonical raw text is
+    present it can establish that value, but all observed param names, values
+    and order must agree under one coherent representation.
+    """
     text = post.get("text")
     params = post.get("params")
+    missing = object()
     try:
         if text is not None:
             require(isinstance(text, str) and not re.search(r"%(?![0-9a-fA-F]{2})", text),
                     "HAR_ENCODING")
             text.encode("utf-8")
-            raw = parse_qsl(text, keep_blank_values=True, strict_parsing=True, errors="strict")
+            try:
+                raw = parse_qsl(text, keep_blank_values=True, strict_parsing=True, errors="strict")
+            except (ValueError, UnicodeError):
+                raise ValueError("HAR_ENCODING") from None
             if params is None:
                 return raw
         require(isinstance(params, list), "HAR_ENCODING")
         pairs = []
         for field in params:
-            require(isinstance(field, dict), "HAR_ENCODING")
-            pair = (field.get("name"), field.get("value", ""))
+            require(isinstance(field, dict) and "name" in field, "HAR_ENCODING")
+            pair = (field["name"], field.get("value", missing))
             for part in pair:
+                if part is missing:
+                    continue
                 require(isinstance(part, str), "HAR_ENCODING")
                 part.encode("utf-8")
             pairs.append(pair)
-        if text is not None and pairs == raw:
+
+        def consistent(observed):
+            return len(observed) == len(raw) and all(
+                k == rk and (v is missing or v == rv)
+                for (k,v),(rk,rv) in zip(observed,raw))
+
+        if text is not None and consistent(pairs):
             return raw
+        if text is None:
+            require(all(v is not missing for _,v in pairs), "HAR_INCOMPLETE")
         for pair in pairs:
             for part in pair:
-                require(not re.search(r"%(?![0-9a-fA-F]{2})", part), "HAR_ENCODING")
-        decoded = [(unquote_plus(k, errors="strict"), unquote_plus(v, errors="strict"))
-                   for k, v in pairs]
+                if part is not missing:
+                    require(not re.search(r"%(?![0-9a-fA-F]{2})", part), "HAR_ENCODING")
+        decoded = [(unquote_plus(k, errors="strict"),
+                    v if v is missing else unquote_plus(v, errors="strict")) for k,v in pairs]
         if text is None:
             require(decoded == pairs, "HAR_AMBIGUOUS")
             return pairs
-        require(decoded == raw, "HAR_CONFLICT")
+        require(consistent(decoded), "HAR_CONFLICT")
         return raw
     except UnicodeError:
         raise ValueError("HAR_ENCODING") from None
@@ -181,19 +201,24 @@ def build(initial, target, labels, nonce_query, evidence, run_id, seconds=600):
     return bank,plan,policy
 
 
-def configure_session(docs, strategy):
+def configure_session(docs, strategy, modes=None):
     """Apply the exact reviewed slots to the existing generic step policy."""
-    require(strategy in ("selective","full"), "COOKIE_STRATEGY")
+    require(strategy in ("selective","full","explicit","observed-v1"), "COOKIE_STRATEGY")
     rule = docs[2]["reads"][0]
     host = urlsplit(rule["steps"][0]["url"]).hostname
     initial, nonce, post = rule["steps"]
     slots = {}
     profiles = strict_loads((TEMPLATES/"tourism"/"session-slots.json").read_bytes())
+    if strategy=="explicit":
+        require(type(modes) is dict and set(modes)==set(profiles) and
+                all(v in ("required","optional","ignore") for v in modes.values()),"COOKIE_MODES")
+    else:
+        require(modes is None,"COOKIE_MODES")
     for name,attrs in profiles.items():
         path = attrs["path"]
         domain = None if attrs["host_only"] else host
         secure, http_only, persistent = attrs["secure"], attrs["http_only"], attrs["persistent"]
-        mode = "required" if secure or strategy == "full" else "ignore"
+        mode = modes[name] if strategy=="explicit" else ("required" if secure or strategy == "full" else "ignore")
         spec = dict(name=name, origin=host, domain=domain, path=path, http_only=http_only,
                     policy_v2=dict(mode=mode, secure=secure, persistent=persistent))
         if "same_site" in attrs:
@@ -201,9 +226,30 @@ def configure_session(docs, strategy):
         slots[name] = spec
     rule["cookies"] = slots
     initial["set"] = list(slots)
-    post["send"] = [k for k,v in slots.items() if v["policy_v2"]["mode"]=="required"]
+    post["send"] = [k for k,v in slots.items() if v["policy_v2"]["mode"]!="ignore"]
     nonce["send"] = [k for k in post["send"] if slots[k]["path"]=="/"]
+    if strategy=="observed-v1":
+        apply_observed_session(rule,host)
     return docs
+
+
+def apply_observed_session(rule,host):
+    """Load exact live-observed receipt/send policy; retain historical strategies."""
+    observed=template("session-observed-v1")
+    require(observed["version"]==1 and bool(observed["evidence"]), "COOKIE_PROFILE")
+    slots=rule["cookies"]
+    for key,attrs in observed["additional_slots"].items():
+        require(key not in slots and attrs["mode"]=="ignore", "COOKIE_PROFILE")
+        slots[key]=dict(name=attrs["name"],origin=host,domain=None if attrs["host_only"] else host,
+            path=attrs["path"],http_only=attrs["http_only"],same_site=attrs["same_site"],
+            policy_v2=dict(mode="ignore",secure=attrs["secure"],persistent=attrs["persistent"]))
+    require([s["id"] for s in rule["steps"]]==["initial","nonce","lookup"],"COOKIE_PROFILE")
+    for step in rule["steps"]:
+        name=step["id"]
+        step["set"]=observed["receive"][name]
+        step["send"]=observed["send"][name]
+        require(all(k in slots for k in step["set"]+step["send"]), "COOKIE_PROFILE")
+        require(all(slots[k]["policy_v2"]["mode"]!="ignore" for k in step["send"]), "COOKIE_PROFILE")
 
 
 def encoded(doc):
@@ -328,8 +374,14 @@ def main():
         docs=build(start,target,labels,str(int(datetime.now(timezone.utc).timestamp()*1000)),evidence,run_id)
         print("selective = retain two Secure slots, drop two non-Secure slots")
         print("full = retain all four slots for this HTTPS run only")
-        strategy=input("Type selective or full: ").strip()
-        configure_session(docs,strategy)
+        print("explicit = independently choose required, optional or ignore for every observed slot")
+        print("observed-v1 = successful live selective policy, including exact nonce and lookup receipts; no new outbound cookies")
+        strategy=input("Type observed-v1, selective, full or explicit: ").strip()
+        modes=None
+        if strategy=="explicit":
+            profiles=strict_loads((TEMPLATES/"tourism"/"session-slots.json").read_bytes())
+            modes={name:input(name+" (required/optional/ignore): ").strip() for name in profiles}
+        configure_session(docs,strategy,modes)
         stage="owner_review"
         folder,pin=review(docs,artifact,root)
         put(root/"historical-check.json",checks)

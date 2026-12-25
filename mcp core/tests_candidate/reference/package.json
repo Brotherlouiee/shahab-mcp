@@ -1,0 +1,11 @@
+{
+  "name": "p15-reference-oracle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node graphql_oracle.mjs"
+  },
+  "devDependencies": {
+    "graphql": "16.11.0"
+  }
+}

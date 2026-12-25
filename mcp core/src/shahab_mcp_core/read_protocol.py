@@ -11,7 +11,8 @@ def graphql(request, approval):
     from graphql import parse, get_operation_ast, OperationType
     check(request.keys() <= {"query","variables","operationName","extensions"})
     query=request.get("query",approval["document"])
-    check(query==approval["document"] and isinstance(request.get("variables",{}),dict))
+    variables=request.get("variables",{})
+    check(query==approval["document"] and isinstance(variables,dict))
     ast=parse(query,max_tokens=8192)
     op=get_operation_ast(ast,request.get("operationName"))
     expected=OperationType.SUBSCRIPTION if approval.get("subscription") is True else OperationType.QUERY
@@ -19,6 +20,17 @@ def graphql(request, approval):
     check(all(getattr(d,"operation",None) in (None,expected) for d in ast.definitions))
     name=op.name.value if op.name else None
     check(name==approval["name"])
+    if "schema" in approval:
+        from graphql import build_schema, validate, get_variable_values, GraphQLError
+        schema_source=approval["schema"]
+        check(isinstance(schema_source,str) and 0<len(schema_source)<=65536)
+        schema=build_schema(schema_source)
+        check(not validate(schema,ast))
+        try:
+            coerced=get_variable_values(schema,op.variable_definitions,variables)
+        except GraphQLError:
+            check(False)
+        check(not isinstance(coerced,list))
     ext=request.get("extensions",{})
     check(set(ext)<= {"persistedQuery"})
     if ext or "query" not in request:
@@ -26,7 +38,9 @@ def graphql(request, approval):
         check(ext=={"persistedQuery":{"version":1,"sha256Hash":hashlib.sha256(query.encode()).hexdigest()}})
 
 
-def query(kind,text):
+def query(kind,text,profile=None):
+    if profile is not None:
+        return _read_query_profile(kind,text,profile)
     if kind=="sql":
         import sqlglot
         from sqlglot import exp
@@ -52,6 +66,45 @@ def query(kind,text):
         visit(tree)
 
 
+def _read_query_profile(kind,text,profile):
+    """Pinned read-only expression profile, not a database execution sandbox."""
+    if kind=="sql":
+        import sqlglot
+        from sqlglot import exp
+        check(set(profile)=={"dialect","tables","evidence"} and profile["dialect"] in ("postgres","sqlite")
+              and type(profile["tables"]) is list and all(type(t) is str and t for t in profile["tables"])
+              and type(profile["evidence"]) is str and bool(profile["evidence"].strip()))
+        parsed=sqlglot.parse(text,read=profile["dialect"])
+        check(len(parsed)==1 and isinstance(parsed[0],(exp.Select,exp.Union,exp.Intersect,exp.Except)))
+        allowed=set("""Select Union Intersect Except Column From Table Identifier Star Literal Null Boolean
+            Where EQ NEQ GT GTE LT LTE And Or Not Is In Between Like ILike Limit Offset Order Ordered
+            Alias TableAlias Join Group Having Distinct Paren Subquery With CTE
+            Add Sub Mul Div Mod Neg Case If Count Sum Avg Min Max Coalesce Lower Upper Length""".split())
+        for node in parsed[0].walk():
+            check(type(node).__name__ in allowed)
+            if isinstance(node,exp.Table):
+                check(isinstance(node.this,exp.Identifier) and not node.db and not node.catalog
+                      and node.name in profile["tables"])
+            # No SELECT INTO, locks, hints, external functions, DML CTEs,
+            # or unsupported dialect options can hide in node arguments.
+            if isinstance(node,exp.Select):
+                check(not any(node.args.get(key) for key in ("into","locks","hint","operation_modifiers")))
+        return
+    check(kind=="sparql" and set(profile)=={"evidence"}
+          and type(profile["evidence"]) is str and bool(profile["evidence"].strip()))
+    from rdflib.plugins.sparql.parser import parseQuery
+    from pyparsing import ParseResults
+    tree=parseQuery(text)
+    check(tree[1].name in ("SelectQuery","AskQuery","ConstructQuery","DescribeQuery"))
+    def visit(obj):
+        if isinstance(obj,dict):
+            check(getattr(obj,"name",None) not in ("ServiceGraphPattern","DatasetClause","Function"))
+            for val in obj.values(): visit(val)
+        elif isinstance(obj,(list,tuple,ParseResults)):
+            for val in obj: visit(val)
+    visit(tree)
+
+
 def validate_request(value, spec):
     kind=spec["kind"]
     if kind=="flight-get":
@@ -62,7 +115,7 @@ def validate_request(value, spec):
         return
     if kind in ("sql","sparql"):
         check(value==spec["document"])
-        query(kind,value)
+        query(kind,value,spec.get("query_profile"))
         return
     if kind=="xmlrpc":
         safe_xml(value.encode())
@@ -81,8 +134,23 @@ def validate_request(value, spec):
         check(params and all(k in ("$filter","$orderby","$select","$expand","$top","$skip") for k,v in params))
         return
     if kind=="odata-batch":
-        check(set(value)=={"requests"})
-        value=value["requests"]
+        check(spec.get("version")=="4.01")
+        if isinstance(value,dict):
+            check(set(value)=={"requests"})
+            value=value["requests"]
+        else:
+            # OData multipart subset: independent GET members only, each with
+            # one unique Content-ID and an exact origin-form request line.
+            check(type(value) is list)
+            converted=[]
+            for part in value:
+                check(isinstance(part,dict) and set(part)=={"media","format","headers","value"}
+                      and part["media"]=="application/http" and part["format"]=="text"
+                      and set(part["headers"])=={"Content-ID"})
+                match=re.fullmatch(r"GET ([^\s]+) HTTP/1\.1\r\nHost: ([^\r\n]+)\r\n\r\n",part["value"])
+                check(match is not None)
+                converted.append({"id":part["headers"]["Content-ID"],"method":"GET","url":match.group(1)})
+            value=converted
     batch=isinstance(value,list)
     if kind=="msearch":
         check(batch and len(value)%2==0 and len(value)>0)
@@ -92,6 +160,18 @@ def validate_request(value, spec):
     items=value if batch else [value]
     check(type(spec["max_items"]) is int and 0<len(items)<=spec["max_items"])
     seen=set()
+    notifications = spec.get("notifications",[])
+    if "notifications" in spec:
+        check(kind=="rpc2" and type(notifications) is list and
+              all(type(m) is str and m in spec["methods"] for m in notifications)
+              and len(notifications)==len(set(notifications)))
+        # Notification-only calls are an explicit no-content contract.
+        # They never receive or synthesize per-item results.
+        has_request = any(isinstance(x,dict) and "id" in x for x in items)
+        if not has_request:
+            check(kind=="rpc2" and spec.get("notification_only") is True
+                  and all(isinstance(x,dict) and "id" not in x
+                          and x.get("method") in notifications for x in items))
     for item in items:
         if kind=="graphql":
             graphql({"query":item} if isinstance(item,str) else item,spec)
@@ -109,6 +189,9 @@ def validate_request(value, spec):
             check(isinstance(item.get("params",[]),(dict,list)))
             if kind=="rpc2":
                 check(item.keys() <= {"id","method","params","jsonrpc"} and item["jsonrpc"]=="2.0")
+                if "id" not in item:
+                    check(item["method"] in notifications)
+                    continue
             else:
                 check(not batch and set(item)=={"id","method","params"} and isinstance(item["params"],list))
         key=item["id"]
@@ -131,7 +214,7 @@ def graphql_errors(errors):
             check(isinstance(error["extensions"],dict))
 
 
-def reply(kind,doc,request):
+def reply(kind,doc,request,spec=None):
     if kind=="xmlrpc":
         safe_xml(doc.encode())
         args,method=xmlrpc.client.loads(doc)
@@ -154,14 +237,48 @@ def reply(kind,doc,request):
         successes=[x["data"] for x in entries if isinstance(x.get("data"),dict)]
         check(successes)
         return (successes if batch else successes[0]),any("errors" in x for x in entries)
+    if kind=="rpc2" and spec is not None and spec.get("notification_only") is True:
+        validate_request(request,spec)
+        entries=request if isinstance(request,list) else [request]
+        if entries and all("id" not in x for x in entries):
+            check(doc==[])
+            return [],False
     if kind in ("rpc1","rpc2","odata-batch"):
         if kind=="odata-batch":
+            check(spec is not None and spec.get("version")=="4.01")
+            if isinstance(request,list) and isinstance(doc,list):
+                def members(parts, response=False):
+                    result=[]
+                    for part in parts:
+                        check(isinstance(part,dict) and set(part)=={"media","format","headers","value"}
+                              and part["media"]=="application/http" and part["format"]=="text"
+                              and set(part["headers"])=={"Content-ID"})
+                        identifier=part["headers"]["Content-ID"]
+                        if response:
+                            match=re.fullmatch(r"HTTP/1\.1 ([1-5][0-9][0-9]) [^\r\n]+\r\n(?:Content-Type: application/json\r\n)?(?:Content-Length: [0-9]+\r\n)?\r\n(.*)",part["value"],re.S)
+                            check(match is not None)
+                            from .read_codec import strict_loads
+                            body=strict_loads(match.group(2).encode())
+                            result.append({"id":identifier,"status":int(match.group(1)),"body":body})
+                        else:
+                            match=re.fullmatch(r"GET ([^\s]+) HTTP/1\.1\r\nHost: ([^\r\n]+)\r\n\r\n",part["value"])
+                            check(match is not None)
+                            result.append({"id":identifier,"method":"GET","url":match.group(1)})
+                    return result
+                request={"requests":members(request)}
+                doc={"responses":members(doc,True)}
+            check(isinstance(request,dict) and set(request)=={"requests"}
+                  and isinstance(doc,dict) and set(doc)=={"responses"})
             request=request["requests"]
             doc=doc["responses"]
         batch=isinstance(request,list)
         check(isinstance(doc,list)==batch)
         values=doc if batch else [doc]
-        order=[x["id"] for x in (request if batch else [request])]
+        entries=request if batch else [request]
+        if kind=="rpc2" and spec is not None and "notifications" in spec:
+            validate_request(request,spec)
+            entries=[x for x in entries if "id" in x]
+        order=[x["id"] for x in entries]
         check(len(values)==len(order))
         found={}
         for obj in values:
@@ -272,8 +389,94 @@ def flight_rows(messages,max_rows):
     return rows
 
 
-def incremental_graphql(parts):
-    """Bounded @stream append profile. An explicit final hasNext=false is required."""
+
+class IncrementalGraphQLConsumer:
+    """Validate path-v2 multipart patches before exposing provisional events."""
+    def __init__(self, callback):
+        check(callable(callback))
+        self.callback=callback
+        self.data=None
+        self.errors=[]
+        self.pending={}
+        self.started=False
+        self.done=False
+        self.parts=0
+
+    def feed(self, part):
+        from copy import deepcopy
+        from .read_result import locate
+        check(not self.done and type(part) is dict)
+        if not self.started:
+            check(set(part)-{"errors","extensions"}=={"data","hasNext"}
+                  and type(part["data"]) is dict and type(part["hasNext"]) is bool)
+            self.data=deepcopy(part["data"])
+            self.started=True
+            self.parts=1
+            if "errors" in part:
+                graphql_errors(part["errors"]);self.errors.extend(deepcopy(part["errors"]))
+            self.callback({"type":"initial","data":deepcopy(self.data),"provisional":part["hasNext"]})
+            if not part["hasNext"]:
+                self.done=True
+            return
+        check(part.get("hasNext") is True or part.get("hasNext") is False)
+        check(set(part)<={"hasNext","incremental","errors"} and
+              ("incremental" in part or part["hasNext"] is False))
+        if "errors" in part:
+            graphql_errors(part["errors"]);self.errors.extend(deepcopy(part["errors"]))
+        patches=part.get("incremental",[])
+        check(type(patches) is list and (patches or not part["hasNext"]))
+        for patch in patches:
+            check(type(patch) is dict and set(patch)<={"path","data","items","errors","label"}
+                  and "path" in patch and ("data" in patch)!=( "items" in patch))
+            path=patch["path"]
+            check(type(path) is list and all(type(k) is str or type(k) is int and k>=0 for k in path))
+            if "label" in patch:check(type(patch["label"]) is str)
+            if "errors" in patch:
+                graphql_errors(patch["errors"]);self.errors.extend(deepcopy(patch["errors"]))
+            if "data" in patch:
+                target=locate(self.data,path) if path else self.data
+                check(type(target) is dict and type(patch["data"]) is dict
+                      and not (target.keys() & patch["data"].keys()))
+                target.update(deepcopy(patch["data"]))
+                self.callback({"type":"patch","path":deepcopy(path),"data":deepcopy(patch["data"]),"provisional":True})
+            else:
+                check(bool(path) and type(path[-1]) is int and type(patch["items"]) is list and bool(patch["items"]))
+                parent=locate(self.data,path[:-1])
+                check(type(parent) is list)
+                index=path[-1]
+                key=tuple(path[:-1])
+                queue=self.pending.setdefault(key,{})
+                check(index>=len(parent) and index not in queue)
+                queue[index]=deepcopy(patch["items"])
+                applied=[]
+                while len(parent) in queue:
+                    start=len(parent);items=queue.pop(start)
+                    parent.extend(items);applied.append((start,items))
+                if not queue:del self.pending[key]
+                for start,items in applied:
+                    self.callback({"type":"patch","path":[*deepcopy(path[:-1]),start],
+                                   "items":deepcopy(items),"provisional":True})
+        self.parts+=1
+        if not part["hasNext"]:
+            check(not self.pending)
+            self.done=True
+
+    def finish(self):
+        from copy import deepcopy
+        check(self.started and self.done)
+        result={"data":deepcopy(self.data)}
+        if self.errors:result["errors"]=deepcopy(self.errors)
+        self.callback({"type":"partial" if self.errors else "complete",
+                       "data":deepcopy(self.data),"errors":deepcopy(self.errors)})
+        return result
+
+
+def incremental_graphql(parts, profile=True):
+    """Legacy append profile or explicitly selected path-based defer/stream."""
+    if profile=="path-v2":
+        return _incremental_path(parts)
+    check(profile is True)
+    # Legacy @stream append profile. An explicit final hasNext=false is required.
     from .read_result import locate
     from copy import deepcopy
     check(type(parts) is list and parts and set(parts[0])-{"errors","extensions"}=={"data","hasNext"})
@@ -305,6 +508,86 @@ def incremental_graphql(parts):
             array.extend(patch["items"])
     if errors:
         result["errors"]=deepcopy(errors)
+    return result
+
+
+def _incremental_path(parts):
+    """Explicit path-based incremental response format, no version guessing.
+
+    Merge deferred object fields at an existing object path; stream items
+    may arrive out of index order but must eventually form a contiguous,
+    non-overlapping sequence. Unresolved paths/gaps or conflicts fail closed.
+    """
+    from .read_result import locate
+    from copy import deepcopy
+    from heapq import heappush, heappop
+    check(type(parts) is list and bool(parts))
+    first=parts[0]
+    check(type(first) is dict and set(first)-{"errors","extensions"}=={"data","hasNext"}
+          and type(first["data"]) is dict)
+    data=deepcopy(first["data"])
+    result={"data":data}
+    errors=[]
+    pending={}
+    def add_errors(obj):
+        if "errors" in obj:
+            graphql_errors(obj["errors"])
+            errors.extend(deepcopy(obj["errors"]))
+    add_errors(first)
+    if "extensions" in first:
+        check(type(first["extensions"]) is dict)
+        result["extensions"]=deepcopy(first["extensions"])
+
+    def apply(patch):
+        path=patch["path"]
+        if "data" in patch:
+            obj=locate(data,path) if path else data
+            check(type(obj) is dict and type(patch["data"]) is dict
+                  and not (obj.keys() & patch["data"].keys()))
+            obj.update(deepcopy(patch["data"]))
+            return True
+        array=locate(data,path[:-1])
+        index=path[-1]
+        check(type(array) is list and index>=len(array))
+        # One min-heap per resolved array, not repeated scans of all pending
+        # patches. Every patch is queued and drained at most once.
+        key=tuple(path[:-1])
+        heap,queued=pending.setdefault(key,([],{}))
+        check(index not in queued)
+        queued[index]=patch["items"]
+        heappush(heap,index)
+        while heap and heap[0]<=len(array):
+            start=heappop(heap)
+            check(start==len(array))
+            array.extend(deepcopy(queued.pop(start)))
+        if not heap:
+            del pending[key]
+        return True
+
+    for i,part in enumerate(parts):
+        check(type(part) is dict and part.get("hasNext") is (i<len(parts)-1))
+        if i==0:
+            continue
+        check(set(part)<={"hasNext","incremental","errors"} and
+              ("incremental" in part or part["hasNext"] is False))
+        add_errors(part)
+        patches=part.get("incremental",[])
+        check(type(patches) is list and (patches or not part["hasNext"]))
+        for patch in patches:
+            check(type(patch) is dict and set(patch)<={"path","data","items","errors","label"}
+                  and "path" in patch and ("data" in patch)!=("items" in patch))
+            if "label" in patch:
+                check(type(patch["label"]) is str)
+            path=patch["path"]
+            check(type(path) is list and all(type(k) is str or type(k) is int and k>=0 for k in path))
+            if "items" in patch:
+                check(bool(path) and type(path[-1]) is int and type(patch["items"]) is list
+                      and bool(patch["items"]))
+            add_errors(patch)
+            apply(patch)
+    check(not pending)
+    if errors:
+        result["errors"]=errors
     return result
 
 
