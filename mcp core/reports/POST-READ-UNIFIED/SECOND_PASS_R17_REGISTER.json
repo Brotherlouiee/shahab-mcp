@@ -26866,6 +26866,42 @@
         },
         "pending": "Domestic sources only; Saman/BSI forms PDF and XLSX public GET links are not POST evidence. No verified compatible bank service for remaining binary POST, signature or Connect/Arrow yet. No promotion, no new code, no further dispatch.",
         "no_acceptance_promotion": true
+      },
+      "domestic_live_retry_403": {
+        "source_commit": "e42416d21c8f7271ee726af12d5532006aeac0a5",
+        "ci_run": "51784529048",
+        "controlled_ci": {
+          "windows": "275/275",
+          "linux": "270/270"
+        },
+        "candidate_version": "0.2.7.dev13",
+        "owner_approval_sha256": "b77694a4023d403e31330e72d513fbc3fdf451bd2fca3a90f3b7afde08cf98b0",
+        "wheel_sha256": "29b0459dd84610beb0cc25aaf82fdbbd7340b32112d876589587fa76ddd7f99e",
+        "manifest_sha256": "a4885af874e64fb19178573c5a5c358944d1d09f550494c4400f60719e0fb4c5",
+        "readiness": "READY_FOR_APPROVED_LIVE",
+        "execution": {
+          "status": "BLOCKED",
+          "http_status": 403,
+          "primary_error_code": "http_error",
+          "public_error": "request_budget_authority_error",
+          "flow_close_denied": true,
+          "requests_reserved": 1,
+          "outbound_bytes": 119,
+          "encoded_response_bytes": 0,
+          "resource_receipt_outcome": "failed",
+          "evidence_complete": false,
+          "reconciliation_consistent": false,
+          "unsettled_request_reservations": 0,
+          "active_processes_after_close": 0,
+          "audit_sha256": "0d917f3f552e5fad8fd9db02eea9bb87918817512470f319c6175c2b1df43a8a",
+          "live_log_sha256": "8c1c7cdb623d8eec5dda17b4f77656b847e73addbad3e3d406255d6341445847"
+        },
+        "diagnosis": {
+          "direct_boundary": "CONFIRMED: current real POST received HTTP 403 via source.py:814-815; reserve and network dispatch occurred; close_flow denial is subsequent",
+          "root_cause": "PARTIAL: remote refusal is directly observed; reason for refusal, including differences from independent prior HTTP 200, UNKNOWN. Empty explicitly configured headers, HTTP client defaults and prior reference are not causal proof. No replay or access-control workaround.",
+          "scope": "Isolated native L1, not product Backend/Launcher autonomy or semantic acceptance."
+        },
+        "no_acceptance_promotion": true
       }
     }
   }
