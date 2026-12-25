@@ -7,7 +7,83 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
 import zipfile
+
+def _worker():
+    import sys, socket, hashlib, json, logging
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    from pathlib import Path
+    scripts, mailbox, profile, pins, mode, scenario = sys.argv[2:]
+    if mode=="fixture":
+        def offline(event,args):
+            if (event=="socket.connect" and args[1][0] in ("127.0.0.1","::1")
+                    and sys._getframe(1).f_code is socket._fallback_socketpair.__code__):
+                return
+            if event in ("socket.connect","socket.getaddrinfo","socket.sendto"):
+                raise PermissionError("offline")
+        sys.addaudithook(offline)
+    for path,pin in json.loads(pins).items():
+        if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=pin:
+            raise ValueError("pin mismatch")
+    sys.path.insert(0,scripts)
+    from shahab_mcp_core.adapter import GenericBankAdapter
+    from shahab_mcp_core.server import run_stdio
+    from shahab_mcp_core.source import SourceClient
+    from shahab_mcp_core.profile import load_profile
+    from test_host_authority import Provider
+    provider=Provider(mailbox)
+    loaded=load_profile(profile)
+    from shahab_mcp_core.models import response
+    from shahab_mcp_core.source import SourceError
+    from run_post_candidate import selection
+    rule=json.loads((Path(profile).parent/"policy.json").read_bytes())["reads"][0]
+    expected=selection(rule)
+    class Sample(GenericBankAdapter):
+        def call(self,tool_name,arguments):
+            if tool_name!=rule["operation"] or tool_name not in self.tool_names:
+                return response("blocked")
+            spec,=[x for x in self.tool_specs if x.name==tool_name]
+            defaults={k:v for k,_,v,_ in spec.fields if v is not ...}
+            if (defaults|arguments)!=(defaults|expected):
+                return response("blocked")
+            try:
+                return self._read_contract(tool_name,rule["filters"],limit=arguments.get("limit",1024))
+            except SourceError as exc:
+                error={"code":exc.code,"message":"read rejected","diagnostic_json":json.dumps(getattr(exc,"diagnostic",{}))}
+                if type(exc.status_code) is int:error["http_status"]=str(exc.status_code)
+                return response("blocked",error=error)
+    transport=None
+    if mode=="fixture":
+        import httpx
+        sys.path.insert(0,str(Path(scripts).parent/"tests_candidate"))
+        from r01_fixture import reply
+        page=0
+        def observe(req):
+            nonlocal page
+            if scenario=="owner-branches":
+                from owner_branch_peer import respond
+                return respond(req)
+            if scenario.startswith("legacy-"):
+                from legacy_peer import respond
+                return respond(scenario[7:], req)
+            if scenario:
+                from unified_stdio import observe_case
+                return observe_case(scenario,req)
+            if req.url.path=="/search":
+                page+=1
+            return reply(req,page)
+        transport=httpx.MockTransport(observe)
+    elif mode!="approved":
+        raise ValueError("mode")
+    source=SourceClient(loaded,transport=transport)
+    run_stdio(loaded,adapter=Sample(loaded,client=source,authorization_provider=provider),authorization_provider=provider)
+
+
+if __name__=="__main__" and sys.argv[1:2]==["--worker"]:
+    _worker()
+    raise SystemExit(0)
+
 
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parent))
@@ -113,73 +189,6 @@ def inputs(folder, policy, wheel):
     return loaded, profile, rule
 
 
-WORKER = r'''
-import sys, socket, hashlib, json, logging
-logging.getLogger("httpx").setLevel(logging.WARNING)
-from pathlib import Path
-scripts, mailbox, profile, pins, mode, scenario = sys.argv[1:]
-if mode=="fixture":
-    def offline(event,args):
-        if (event=="socket.connect" and args[1][0] in ("127.0.0.1","::1")
-                and sys._getframe(1).f_code is socket._fallback_socketpair.__code__):
-            return
-        if event in ("socket.connect","socket.getaddrinfo","socket.sendto"):
-            raise PermissionError("offline")
-    sys.addaudithook(offline)
-for path,pin in json.loads(pins).items():
-    if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=pin:
-        raise ValueError("pin mismatch")
-sys.path.insert(0,scripts)
-from shahab_mcp_core.adapter import GenericBankAdapter
-from shahab_mcp_core.server import run_stdio
-from shahab_mcp_core.source import SourceClient
-from shahab_mcp_core.profile import load_profile
-from test_host_authority import Provider
-provider=Provider(mailbox)
-loaded=load_profile(profile)
-from shahab_mcp_core.models import response
-from shahab_mcp_core.source import SourceError
-from run_post_candidate import selection
-rule=json.loads((Path(profile).parent/"policy.json").read_bytes())["reads"][0]
-expected=selection(rule)
-class Sample(GenericBankAdapter):
-    def call(self,tool_name,arguments):
-        if tool_name!=rule["operation"] or tool_name not in self.tool_names:
-            return response("blocked")
-        spec,=[x for x in self.tool_specs if x.name==tool_name]
-        defaults={k:v for k,_,v,_ in spec.fields if v is not ...}
-        if (defaults|arguments)!=(defaults|expected):
-            return response("blocked")
-        try:
-            return self._read_contract(tool_name,rule["filters"],limit=arguments.get("limit",1024))
-        except SourceError as exc:
-            return response("blocked",error={"code":exc.code,"message":"read rejected","diagnostic_json":json.dumps(getattr(exc,"diagnostic",{}))})
-transport=None
-if mode=="fixture":
-    import httpx
-    sys.path.insert(0,str(Path(scripts).parent/"tests_candidate"))
-    from r01_fixture import reply
-    page=0
-    def observe(req):
-        global page
-        if scenario=="owner-branches":
-            from owner_branch_peer import respond
-            return respond(req)
-        if scenario.startswith("legacy-"):
-            from legacy_peer import respond
-            return respond(scenario[7:], req)
-        if scenario:
-            from unified_stdio import observe_case
-            return observe_case(scenario,req)
-        if req.url.path=="/search":
-            page+=1
-        return reply(req,page)
-    transport=httpx.MockTransport(observe)
-elif mode!="approved":
-    raise ValueError("mode")
-source=SourceClient(loaded,transport=transport)
-run_stdio(loaded,adapter=Sample(loaded,client=source,authorization_provider=provider),authorization_provider=provider)
-'''
 
 
 def mark_dispatch(folder, pin):
@@ -189,15 +198,17 @@ def mark_dispatch(folder, pin):
 
 
 class OwnerReadFailure(Exception):
-    def __init__(self, requests, code, diagnostic=None):
+    def __init__(self, requests, code, diagnostic=None, http_status=None):
         self.diagnostic = diagnostic
         self.requests = requests
+        self.http_status = int(http_status) if isinstance(http_status,str) and http_status.isdecimal() and len(http_status)==3 else None
         self.code = code if code in {"tls_error","timeout","invalid_read_flow","invalid_read_response",
             "network_error","response_too_large","read_denied","invalid_projection","invalid_content_type",
             "http_error","invalid_response","invalid_read_result","access_denied",
             "unsupported_charset","unsupported_content_encoding","unsupported_content_type",
             "empty_response","read_wire_mismatch","deadline_exceeded","redirect_unauthorized",
-            "unexpected_http_status","blocked","request_budget_authority_error","dns_error"} else "read_rejected"
+            "unexpected_http_status","blocked","request_budget_authority_error","dns_error",
+            "protocol_version_mismatch","resource_runtime_unverified","connect_stream_error"} else "read_rejected"
         super().__init__(self.code)
 
 
@@ -235,27 +246,50 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
         require(pins[folder/"approval.json"]==approval_pin and approved(folder,approval_pin,artifact)==policy)
         require(rule["evidence"]!="synthetic-search-reviewed" and
                 all(not d.endswith(".test") for d in policy["domains"]))
-        require(not (folder/"dispatch.started").exists() and not scenario)
+        require(not (folder/"dispatch.started").exists() and not (folder/"audit.jsonl").exists() and not scenario)
         if ready:
             return dict(status="READY_FOR_APPROVED_LIVE")
         # A reviewed plan cannot be silently retried by restarting this launcher.
         mark_dispatch(folder, pins[folder/"approval.json"])
-    audit = work/"audit.jsonl"
-    h = host.Host(policy,audit,policy["seconds"],loaded=loaded)
-    h.pins = pins
+    # The approved private bundle is already a one-use run. Preserve its real
+    # audit even when the temporary worker directory is removed after failure.
+    audit = (folder if live else work)/"audit.jsonl"
+    audit.touch(mode=0o600,exist_ok=False)
+    # Reuse the same native P08 controller and the Host's startup challenge
+    # used in run_20q_acceptance; the rule, not this runner, supplies the limits.
+    from resource_runtime import RuntimeController
+    deadline=time.monotonic()+min(policy["seconds"],host.expiry(policy["expires"])-time.time())
+    if "resource_policy_v1" in rule:
+        for name in ("resource_runtime.py","resource_gate.py","resource_verify.py","resource_reconcile.py"):
+            script=HERE.parent/name
+            pins[script]=digest(script)
+    runtime=RuntimeController.from_rules(policy,sys.executable,deadline,
+        cgroup_parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT"))
     try:
-        params = StdioServerParameters(command=sys.executable,cwd=str(work),args=["-I","-B","-c",WORKER,
-            str(HERE.parent),str(h.channel()),str(profile),json.dumps({str(k):v for k,v in pins.items()}),
-            "approved" if live else "fixture",scenario])
-        async with asyncio.timeout(policy["seconds"]), Client(params,read_timeout_seconds=policy["seconds"]) as client:
+        h=host.Host(policy,audit,deadline-time.monotonic(),loaded=loaded,resource_runtime=runtime)
+    except BaseException:
+        if runtime is not None:runtime.close()
+        raise
+    h.pins=pins
+    failure=None
+    try:
+        channel=h.channel()
+        worker_args=[str(HERE),"--worker",str(HERE.parent),str(channel),str(profile),
+                     json.dumps({str(k):v for k,v in pins.items()}),"approved" if live else "fixture",scenario]
+        if runtime is not None:
+            worker_args=[str(HERE.parent/"resource_gate.py"),str(channel),*worker_args]
+        params=StdioServerParameters(command=sys.executable,cwd=str(work),args=["-I","-B",*worker_args])
+        async with asyncio.timeout(max(0,deadline-time.monotonic())), Client(params,read_timeout_seconds=policy["seconds"]) as client:
             require(len((await client.list_tools()).tools)==15)
             result = (await client.call_tool(loaded.profile.tool_prefix+"_"+rule["operation"],args)).structured_content
             if live and result["status"] not in ("ok","not_found","partial"):
                 error = result.get("error") or {}
-                raise OwnerReadFailure(h.requests,error.get("code"),json.loads(error.get("diagnostic_json","{}")))
-            require(result["status"] in ("ok","not_found") or live and result["status"]=="partial")
+                failure=OwnerReadFailure(h.requests,error.get("code"),json.loads(error.get("diagnostic_json","{}")),error.get("http_status"))
+            else:
+                require(result["status"] in ("ok","not_found") or live and result["status"]=="partial")
     finally:
         h.close()
+    if failure is not None:raise failure
     require(not h.failure and not h.active and not h.flows and h.reserved==0 and h.requests==len(result["sources"])>0)
     rows = result["data"]["items"]
     if not live:
@@ -270,6 +304,8 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     require(len(pairs)==h.requests)
     evidence=dict(status="PENDING_OWNER_REVIEW" if live else "PREFLIGHT_PASS",requests=h.requests,
                   decoded_bytes=h.used,records=len(rows),policy=pins[folder/"policy.json"],receipts=pairs)
+    if live:
+        evidence["audit_sha256"]=digest(audit)
     if live or scenario=="owner-branches":
         return owner_result(result, evidence)
     return evidence
@@ -318,6 +354,11 @@ def main():
 if __name__=="__main__":
     try:
         main()
+    except OwnerReadFailure as exc:
+        # Only the existing classified error, status and dispatch count.
+        # Full audit stays in the one-use private bundle.
+        print(json.dumps(dict(status="BLOCKED",reason=exc.code,http_status=exc.http_status,requests=exc.requests)))
+        sys.exit(1)
     except Exception:
         print('{"status":"BLOCKED"}')
         sys.exit(1)
