@@ -1,0 +1,77 @@
+{
+  "status": "OWNER_EXECUTED_LOCAL_LIVE_TECHNICAL_PASS_PENDING_INDEPENDENT_CONTENT_REVIEW",
+  "provenance": "Sanitized aggregate report and console output supplied by owner in chat; raw private response, audit and official current comparison have not been independently inspected. No additional network call performed by reviewer.",
+  "tested_commit": "a7a5b8ff11bf88ffb2c5ff1390b7861cc8ca03b2",
+  "launcher_sha256": "d1179ebf300bd23c1c4ee64687f4903075e42d72853b1ee4fb7c4650abaa7648",
+  "artifact": {
+    "version": "0.2.7.dev13",
+    "wheel": "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+    "manifest": "7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099",
+    "lock": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df"
+  },
+  "scope": {
+    "bank": "tourism",
+    "operation": "tourism_branches",
+    "arguments": {
+      "province": "8",
+      "city": "1110"
+    },
+    "one_response_page": true,
+    "approved_methods": [
+      "GET",
+      "GET",
+      "POST"
+    ],
+    "max_requests": 3,
+    "max_decoded_bytes": 3000000,
+    "host_seconds": 60,
+    "session_strategy": "observed-v1"
+  },
+  "results": {
+    "discovered_tools": [
+      "tourism_sitemap",
+      "tourism_categories",
+      "tourism_list_pages",
+      "tourism_read_page",
+      "tourism_services",
+      "tourism_service_details",
+      "tourism_search",
+      "tourism_documents",
+      "tourism_read_document",
+      "tourism_digital_systems",
+      "tourism_contact",
+      "tourism_branches",
+      "tourism_news",
+      "tourism_rss",
+      "tourism_faq"
+    ],
+    "selected_by": "local_human_operator_after_tools_list",
+    "tool_call_attempted": true,
+    "launcher_status": "STDIO_CLOSED",
+    "stop_reason": "worker_exit",
+    "requests": 3,
+    "decoded_bytes": 524128,
+    "outstanding": 0,
+    "result_status": "ok",
+    "freshness": "live",
+    "records": 20,
+    "source_count": 3,
+    "receipts_match": true,
+    "audit_sha256": "9980a60ca88cd04ca1e2bb1744bc79b28113e687185cbd2c84b7028a6bd1d292"
+  },
+  "prior_attempt": {
+    "status": "BLOCKED_OR_INCOMPLETE",
+    "stage": "external_mcp_call",
+    "discovered_tool_count": 15,
+    "tool_call_attempted": false,
+    "reason": "ExceptionGroup",
+    "observed_operator_input": "send ONE instead of numeric tool index",
+    "assessment": "No tool call reported. The raw audit and consumed marker were not independently inspected. A separate fresh owner-reviewed bundle was used for the successful run; no automatic retry."
+  },
+  "limits": [
+    "Owner-reported technical checks passed, including HTTP 2xx, TLS verified, matching response receipts and settled budget according to inspected local client script. Raw evidence has not been independently examined.",
+    "Historical HAR is not current official content validation.",
+    "IL06 remains NOT_EVALUATED: human selected one permitted tool in an external local SDK Client, not an external AI Agent over an authorized remote connection.",
+    "No new live requests, no automatic retry, no merge."
+  ]
+}

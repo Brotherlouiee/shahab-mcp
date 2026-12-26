@@ -1,0 +1,655 @@
+{
+  "mission_id": "G05-INDEPENDENT-LAUNCHER-P01",
+  "status": "OWNER_LOCAL_LIVE_TECHNICAL_PASS_PENDING_CONTENT_AND_IL06",
+  "authorization": "Owner approved independent launcher mission and new PR; no merge until launcher tests succeed AND PRs 20,21,22 are closed with dependencies resolved; owner final approval required.",
+  "base": {
+    "branch": "mission/post-r17-valid-domain-implementation",
+    "commit": "07f0a095c21c11f0911d4335f679c0543535a052",
+    "pr": 22
+  },
+  "branch": "mission/independent-mcp-launcher",
+  "dependencies": [
+    20,
+    21,
+    22
+  ],
+  "reference_candidate": {
+    "version": "0.2.7.dev13",
+    "wheel_sha256": "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+    "status": "historical owner technical evidence; verify exact installed artifact before execution; not a new approval"
+  },
+  "scope": "Extract/reuse existing lifecycle setup for MCP Server and Host Authority independently of the test harness's MCP Client and predetermined Tool Calls. External MCP Client owns tool selection/calls; agent owns semantic decisions. First increment offline synthetic; a subsequent explicitly authorized live run may use the same launcher in a permitted environment. No product remote-execution interface implementation in this mission.",
+  "source_review": {
+    "skill": ".agents/skills/bank-mcp-builder/SKILL.md",
+    "commit": "07f0a095c21c11f0911d4335f679c0543535a052",
+    "files": [
+      {
+        "path": "mcp core/src/shahab_mcp_core/server.py",
+        "lines": "36-56",
+        "finding": "build_server and run_stdio support authorization_provider"
+      },
+      {
+        "path": "mcp core/scripts/test_host_authority.py",
+        "lines": "172-246,549-607,632-650",
+        "finding": "Host, private file IPC, Provider and worker entrypoint already exist"
+      },
+      {
+        "path": "mcp core/scripts/run_post_candidate.py",
+        "lines": "27-58,80-113,116-188,215-275,297-323",
+        "finding": "candidate verification and policy binding; worker restricts tool/arguments; runner owns host lifetime and a single predetermined tool call"
+      },
+      {
+        "path": "mcp core/scripts/run_20q_acceptance.py",
+        "lines": "133-255",
+        "finding": "stable runner hosts a bank entrypoint and a fixed tool plan; current pin must not be bypassed"
+      },
+      {
+        "path": "tourism-mcp-g05/src/bank_project/__main__.py",
+        "lines": "17-37",
+        "finding": "live CLI rejects missing host-owned dispatch provider"
+      }
+    ],
+    "rea_index": "mcp core/docs/rea-audit/README.md",
+    "policy": "mcp core/docs/CONTROLLED_SOURCE_DISCOVERY_POLICY.md",
+    "knowledge_lookup_cli": "Stage4 workflow 49914893193 both OS returned FALLBACK_TO_TEXT; relevant direct source previously read; no graph claim.",
+    "direct_text": [
+      {
+        "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "lines": "70-95",
+        "finding": "Reuse actual API; test SDK/STDIO; source text fallback and no generation of graph."
+      },
+      {
+        "path": "mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "lines": "110-143,272-281",
+        "finding": "Host-owned reservations, transport separation, installed-wheel proof, no semantic logic in adapter."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_r01_launcher.py",
+        "finding": "Existing artifact and approval identity tests reused in CI."
+      },
+      {
+        "path": "mcp core/scripts/HOST_AUTHORITY.md",
+        "lines": "1-13,85-109",
+        "finding": "Run marker is single-use; process loss does not preserve Host state; IPC uncertainty invalidates worker, no automatic recovery."
+      },
+      {
+        "path": "mcp core/scripts/test_host_authority.py",
+        "lines": "172-246,549-607",
+        "finding": "Host exceptions stop IPC loop and audit reason; Provider fails closed on uncertain RPC; existing tests exercise mailbox failure."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_read_flow.py",
+        "lines": "407-464",
+        "finding": "Existing mailbox sharing/retry tests retained, reused without edits."
+      }
+    ]
+  },
+  "design_constraints": [
+    "Reuse Host/Provider/IPC and approved input validation; no parallel authorization engine, no semantic planner, no automatic selection or Tool Call.",
+    "No weakening of approval digest, version/file pins, exact scope, quotas, TTL, TLS, redirects, single-use markers, or settled accounting; never allow MCP caller to grant itself authority.",
+    "The existing candidate worker exposes 15 tools but restricts executable operation and arguments to the approved read; discovery must not be confused with authorization. Any general multi-call policy/lifetime change requires explicit review; do not broaden permissions just to demonstrate tool discovery.",
+    "Preserve existing STDIO transport and tool schemas; STDOUT is protocol only; logs separate; secrets never enter MCP response, repo or audit.",
+    "Bound lifecycle, fail closed on IPC failure, expired/mutated inputs, exhausted quota, restart or cancellation; cleanup child/host resources; no implicit renewal/retry or reuse of spent approval.",
+    "Do not change toolkit wheel, bank adapters, canonical docs/skill/graph, fixed historical questions/rubric, other PR branches or main in this initial scope. No generic shell execution or new arbitrary HTTP tools.",
+    "Provider-independent launcher: OpenAI tunnel is an optional test consumer, not a runtime dependency. No tunnel activation or bank dispatch without separately valid authorization and permitted environment."
+  ],
+  "acceptance": [
+    {
+      "id": "IL01",
+      "criterion": "External standard MCP SDK client initializes and lists expected 15 tools via launcher; compare exact inventory/schema against pinned baseline.",
+      "status": "PASS_ON_FINAL_OFFLINE_CANDIDATE",
+      "implemented_test": "Exact tool model comparison offline; local owner-reported live tools/list 15/15",
+      "evidence": "Exact 15 SDK models passed both OS in stage8. Live local SDK discovery 15 tools per owner report."
+    },
+    {
+      "id": "IL02",
+      "criterion": "External client selects and calls approved synthetic public read; structured result and source receipts match independent fixture oracle; launcher makes no tool call itself.",
+      "status": "PASS_ON_FINAL_OFFLINE_CANDIDATE",
+      "implemented_test": "test_external_client_owns_tool_calls asserts fixture data, one reservation and receipt hashes",
+      "evidence": "Real local approved entrypoint, external MCP Client, synthetic response and receipts passed on both OS; no network. Owner-reported actual local MCP call tourism_branches returned 20 live records, 3 matching receipts; independent content review pending."
+    },
+    {
+      "id": "IL03",
+      "criterion": "No host/invalid or changed approval/pin/profile/plan, unauthorized operation/arguments/destination, expiry, quota exhaustion and replay all fail closed; denied cases cause zero unauthorized HTTP dispatch.",
+      "status": "BOUNDED_OFFLINE_PASS",
+      "implemented_test": "wrong artifact, existing work directory, unauthorized operation/arguments, repeat; remaining negatives pending",
+      "evidence": "Integrated approved read and owner-only preparation passed 26/26 per OS, including declined approval, modified input, repeat denial and no dispatch during preparation. Real live scope requires fresh owner consent. Owner-reported actual fresh approval and scope-bound live read; exactly 3 requests within budget. First aborted selection reported no tool call."
+    },
+    {
+      "id": "IL04",
+      "criterion": "Protocol framing, bounded timeout, disconnect, cancellation, child failure/restart and IPC loss; no leaked resources, consumed approvals not reusable, audit and reservations reconcile.",
+      "status": "BOUNDED_OFFLINE_PASS_LIMITATIONS_REMAIN",
+      "implemented_test": "normal SDK disconnect and audit settlement; fault-injection remaining",
+      "evidence": "Direct worker hard-stop and unsettled accounting passed both OS. Linux descendant containment and actual network hard-kill cleanup remain unverified; no promise of recalling already-dispatched HTTP. Preserve consumed marker and evidence; manual inspection if forced loss. Successful local live run: STDIO_CLOSED, worker_exit, outstanding=0 per owner report. Hard-kill limitations unchanged."
+    },
+    {
+      "id": "IL05",
+      "criterion": "Relevant existing regression suite passes on pinned artifact, preserving all historical assertions; identify affected tests and record independent evidence; no new parallel quality gate.",
+      "status": "TARGETED_REGRESSIONS_PASS_FINAL_OFFLINE_CANDIDATE",
+      "implemented_test": "two existing targeted candidate launcher regressions scheduled; full impact suite pending",
+      "evidence": "26/26 per OS on eaabc62f, includes 11 unchanged regression methods; upstream reconciled candidate retest required."
+    },
+    {
+      "id": "IL06",
+      "criterion": "External agent through an authorized remote MCP connection selects one permitted tourism read; actual live origin and structured response corroborated by host audit and source evidence; no canned Tool Call or owner performing call. Local/offline PASS is not live PASS.",
+      "status": "NOT_EVALUATED",
+      "evidence": "Local live technical check passed per owner report; local human chose tool number after tools/list, not external AI Agent. Independent official content review and authorized external-agent connection remain open."
+    }
+  ],
+  "merge_gate": {
+    "draft": true,
+    "all_acceptance_required": true,
+    "dependencies_resolved_and_prs_closed": [
+      20,
+      21,
+      22
+    ],
+    "owner_explicit_final_approval": true,
+    "main_merge": "FORBIDDEN_UNTIL_ALL_GATES",
+    "dependency_reconciliation": "Rebase or retarget only after upstream integration strategy is reviewed; rerun affected tests against exact final merge candidate."
+  },
+  "implementation": {
+    "stage": "Bounded offline acceptance frozen: 26/26 per OS including owner preparation. No new code or tests proposed before live local acceptance.",
+    "files": [
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "5f391e6487a997b2e2c4ff01907bb05e8813b66d",
+        "reuse": "runner.verify, runner.inputs, runner.WORKER, authority.Host, private Provider/IPC; external client owns protocol and tool calls"
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "57cd7fbfefe2fd13e4002bacf821d5a8aa410151",
+        "tests": 3
+      },
+      {
+        "path": ".github/workflows/independent-mcp-launcher.yml",
+        "commit": "a1f1e59e0c237e61226401b7430bc75ef4757f59",
+        "scope": "Only mission branch; existing canonical DEV13 artifact; synthetic Windows and Ubuntu tests; not a new global quality gate"
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "e2506e1aee7fbc19076d3e492a393ca2c8d5bdff",
+        "scope": "Bound synthetic host deadline; classify termination; no live mode."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "75e1756da2d5a27b4bc7ebf3cdc216019e37135e",
+        "scope": "Compare exact SDK schemas; add idle deadline, invalid deadline, changed-policy denial with attempted call and host audit evidence. Six new tests total."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "638e600d5779b5e5c05a852d6334f8c9addae177",
+        "scope": "Two new cases: terminate actual child after MCP tools/list, ensure no automatic restart or consumed-directory reuse; inject Host.handle failure during first RPC, require zero reservations and closed audit."
+      },
+      {
+        "path": ".github/workflows/independent-mcp-launcher.yml",
+        "commit": "f0bbbdf5d06912b67bca5e0e179d2ee46aa674eb",
+        "scope": "Reuse unchanged candidate launcher and eight host/flow/mailbox regression methods; no selector override, no core change."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "d107549d64ee7fe2ce0601420d9da7f3b5606d16",
+        "scope": "Read-only preflight reuses existing verify/approved/inputs; independently binds launcher approval, fresh directory and runtime paths; no live dispatch mode."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "43dca1b9bf1314a9cb11d51f785f804209cc575f",
+        "scope": "Preflight test for independent approval, mutated inputs and stale state, no Host/Worker/dispatch/DNS; syntax corrected."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "bb42f64db46a61ca21054f4028fc4c14c5a0f68c",
+        "scope": "Windows kill-on-close Job Object (existing locked pywin32); Linux parent-death signal; private start gate; unsupported platform denied. Synthetic only, existing Worker reused."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "1ae8fa6ed521b27824bf0444e639e5f7f6e82841",
+        "scope": "Raw STDIO initialize then kill supervisor while caller remains connected; observe real direct worker exit independently of SDK process cleanup. Reuse actual atomic dispatch marker in four concurrent synthetic attempts; no live dispatch."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "3a9113fbce94d259079f70ae9d2d24c9b03abe04",
+        "scope": "Replace None Job name with empty string per pywin32 contract; add sanitized function/line and numeric winerror diagnostics."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "2d12ca96b688c09298e1cddd611ea0d9c4924950",
+        "scope": "Private startup identity marker written by real interpreter; assign and verify redirector and worker in job before gate; bound startup by Host deadline."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "0823efa13ad5b688fff499f70ba9f83a1cfd6071",
+        "scope": "Strengthen existing crash tests to kill actual interpreter, not merely venv redirector; no new test count or weakened criteria."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "43d85ff42d55ecc68657032ce497fe5a59b9e7aa",
+        "scope": "Common supervisor reused for synthetic and local approved read. Independent execution-purpose approval bound to canonical bundle path, candidate approval, exact launcher and artifact; existing atomic marker consumed before worker startup. No remote transport or connector setup."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "54dc6aefd1af4c9d080d8454d1e09c939e0c2aa2",
+        "scope": "Preserve all stage4 approval assertions; new test checks preflight-only approval rejection, copied execution bundle rejection, invalid pin, marker-before-worker, failure-after-consumption and no restart. Mock only at supervisor boundary; no real DNS, HTTP, Host or Worker in this execution-entrypoint test. Existing fixture exercises common supervisor."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "e9fe9d3b012999f555463afaa3418310eb29b197",
+        "scope": "Follow CPython multiprocessing Windows venv launch: direct base interpreter with parent-derived __PYVENV_LAUNCHER__, verify venv prefix, isolated Python 3.12 and direct PID/parent before gate; assign once and recheck same job membership. No bypass of outer Job, no privilege elevation."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "93d575c2333096288f86a99d3aaa22479c1b951c",
+        "scope": "Use existing real SDK/STDIO and Host/Provider; test-only fixture transport stall after actual reservation, terminate actual Worker, require preserved outstanding ceiling, one unsettled request, no fabricated settlement, no retry. Offline only."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "4a83d670033d5796c2d4911afa7edca915f983ef",
+        "scope": "Run actual serve_local and contained Worker with real SDK and installed Core, real approval consumption and audit, test-only in-memory transport replacement plus network-denying audit hook. Verify wrong tool denial, exact request, fixture record, one source/receipt and repeat denial. No live dispatch or remote connector."
+      },
+      {
+        "path": "mcp core/scripts/owner_branches.py",
+        "commit": "b55d92d4811abd98234d6f2318e7de8fc41c81dd",
+        "scope": "Opt-in --prepare-independent reuses owner review, validates fresh inputs, requests a distinct explicit execution-purpose approval bound to the exact launcher and bundle path, then exits without calling legacy live runner or launching a Worker."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "eaabc62f2de61f0b383bcd3441db470228093810",
+        "scope": "One targeted owner preparation method: consent refusal, mutation during review, valid path-bound approval, repeat preparation denial; no Host, Worker, DNS, HTTP or marker consumption."
+      },
+      {
+        "path": "mcp core/reports/INDEPENDENT-MCP-LAUNCHER/LOCAL_LIVE_ACCEPTANCE.md",
+        "commit": "54cd25fa6ad064a208fd937615f772551f0c98cf",
+        "scope": "Exact artifact identity, no-dispatch preparation, permitted local external MCP Client acceptance, independent evidence and explicit limitations. No remote activation."
+      }
+    ],
+    "limitations": [
+      "Trusted local operator, exact single approved operation and arguments only; not a multi-tool dynamic authorization service or remote authentication.",
+      "Local approved read entrypoint implemented, not yet tested on any live site; CI must not dispatch live traffic.",
+      "Direct Worker containment verified on Windows/Linux in stage5; hard-kill during active dispatch and Linux descendant cleanup remain unverified. Already-sent request cannot be recalled by killing local worker.",
+      "Owner protects private bundle and marker; path binding rejects copied bundle in this launcher, not a distributed or adversarial filesystem replay guarantee.",
+      "Exact installed SDK integration uses GitHub Actions; no local machine or bank MCP connection in this chat."
+    ]
+  },
+  "timer": "NOT_MEASURED; existing timer not initialized before connector-only implementation; no fabricated elapsed time.",
+  "execution": {
+    "workflow": {
+      "id": 49924013480,
+      "event": "push",
+      "tested_commit": "eaabc62f2de61f0b383bcd3441db470228093810",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": "Stage8 25 methods plus targeted owner preparation method (26 expected per OS, not verified).",
+      "jobs": [
+        {
+          "os": "Windows",
+          "id": 153869903502,
+          "tests_passed": 26,
+          "tests_total": 26,
+          "evidence": "Actual job log: Ran 26 tests in 42.929s; OK"
+        },
+        {
+          "os": "Ubuntu",
+          "id": 153869904155,
+          "tests_passed": 26,
+          "tests_total": 26,
+          "evidence": "Actual job log: Ran 26 tests in 44.493s; OK"
+        }
+      ]
+    },
+    "local_execution": "NOT_RUN",
+    "bank_dispatch": "NONE",
+    "tunnel_activation": "NONE",
+    "main_merge": "NONE",
+    "prior_branches_modified": false,
+    "first_workflow": {
+      "id": 49909510283,
+      "event": "push",
+      "tested_commit": "a1f1e59e0c237e61226401b7430bc75ef4757f59",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "os": "Windows",
+          "id": 153818560581,
+          "tests_passed": 5,
+          "tests_total": 5
+        },
+        {
+          "os": "Ubuntu",
+          "id": 153818561318,
+          "tests_passed": 5,
+          "tests_total": 5
+        }
+      ],
+      "evidence": "Read actual job steps and logs; all three new tests and two existing identity regressions passed per OS."
+    },
+    "superseded_run": {
+      "id": 49910383394,
+      "tested_commit": "645c9bbc757e66699cdd51831b29f5c52f24b282",
+      "status": "in_progress at last observation; superseded by stronger mutation assertion; no final acceptance credit"
+    },
+    "second_workflow": {
+      "id": 49910510376,
+      "event": "push",
+      "tested_commit": "75e1756da2d5a27b4bc7ebf3cdc216019e37135e",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "os": "Windows",
+          "id": 153822123411,
+          "tests_passed": 8,
+          "tests_total": 8
+        },
+        {
+          "os": "Ubuntu",
+          "id": 153822124098,
+          "tests_passed": 8,
+          "tests_total": 8
+        }
+      ],
+      "evidence": "Read real logs; exact inventory incl schemas/annotations, zero-dispatch discovery, fixture response+receipt, invalid artifact/workdir/deadline, idle expiration, policy mutation and two identity regressions passed."
+    },
+    "stage3_intermediate": {
+      "id": 49913813522,
+      "tested_commit": "638e600d5779b5e5c05a852d6334f8c9addae177",
+      "status": "in_progress at last observation",
+      "note": "Superseded by broader regression workflow; do not aggregate counts."
+    },
+    "third_workflow": {
+      "id": 49913845218,
+      "event": "push",
+      "tested_commit": "f0bbbdf5d06912b67bca5e0e179d2ee46aa674eb",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": "8 independent launcher cases + 3 existing candidate launcher cases + 8 selected existing read-flow/mailbox cases per OS (19 expected, not yet verified).",
+      "jobs": [
+        {
+          "os": "Ubuntu",
+          "id": 153834074623,
+          "status": "completed",
+          "conclusion": "success",
+          "tests_passed": 19,
+          "tests_total": 19
+        },
+        {
+          "os": "Windows",
+          "id": 153834074146,
+          "status": "completed",
+          "conclusion": "success",
+          "tests_passed": 19,
+          "tests_total": 19
+        }
+      ],
+      "evidence": "Actual job logs: 19 tests per OS, all passed. Eight launcher and eleven existing regression methods."
+    },
+    "stage4_prior_attempt": {
+      "id": 49914761202,
+      "commit": "8f6c42d19a124e7a6c0c914da03a7a028b8e7569",
+      "status": "Ubuntu failure verified; Windows pending at last observation",
+      "cause": "SyntaxError: unexpected character after line continuation character in new test file line 368; found by source readback and confirmed CI log. Replaced double backslashes with parenthesized context managers; no security policy change.",
+      "job_id": 153837342043,
+      "correction_commit": "43dca1b9bf1314a9cb11d51f785f804209cc575f",
+      "attempt_count": 2,
+      "validation": "Corrected CI pending; do not count failed or superseded runs as pass."
+    },
+    "fourth_workflow": {
+      "id": 49914893193,
+      "event": "push",
+      "tested_commit": "43dca1b9bf1314a9cb11d51f785f804209cc575f",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": "Stage3 nineteen methods plus one preflight integrity method (20 expected per OS, not verified).",
+      "jobs": [
+        {
+          "os": "Ubuntu",
+          "id": 153837809284,
+          "tests_passed": 20,
+          "tests_total": 20
+        },
+        {
+          "os": "Windows",
+          "id": 153837809798,
+          "tests_passed": 20,
+          "tests_total": 20
+        }
+      ],
+      "evidence": "Read real logs: 20 tests per OS passed including live preflight integrity; zero live calls."
+    },
+    "fifth_workflow": {
+      "event": "push",
+      "tested_commit": "1ae8fa6ed521b27824bf0444e639e5f7f6e82841",
+      "status": "completed",
+      "conclusion": "failure",
+      "checks": "Stage4 twenty methods plus forced supervisor exit and atomic marker methods (22 expected per OS, not verified).",
+      "id": 49919341294,
+      "jobs": [
+        {
+          "os": "Ubuntu",
+          "id": 153853472640,
+          "tests_passed": 22,
+          "tests_total": 22,
+          "conclusion": "success",
+          "evidence": "Actual log: Ran 22 tests in 26.153s; OK"
+        },
+        {
+          "os": "Windows",
+          "id": 153853473963,
+          "tests_passed": 16,
+          "tests_total": 22,
+          "errors": 6,
+          "conclusion": "failure",
+          "evidence": "Actual log: Ran 22 tests in 36.499s; FAILED (errors=6); Independent launcher stopped: TypeError. Atomic marker and all existing regressions passed."
+        }
+      ]
+    },
+    "fifth_corrected_workflow": {
+      "id": 49920360468,
+      "event": "push",
+      "tested_commit": "0823efa13ad5b688fff499f70ba9f83a1cfd6071",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": "Same 22 methods per OS with strengthened process identity assertions; no live dispatch.",
+      "jobs": [
+        {
+          "os": "Windows",
+          "id": 153857027322,
+          "tests_passed": 22,
+          "tests_total": 22
+        },
+        {
+          "os": "Ubuntu",
+          "id": 153857027885,
+          "tests_passed": 22,
+          "tests_total": 22
+        }
+      ],
+      "evidence": "Read real logs: actual worker/supervisor forced-exit and atomic marker methods passed both OS; Windows 41.104s; Ubuntu 31.748s."
+    },
+    "sixth_workflow": {
+      "id": 49921166772,
+      "event": "push",
+      "tested_commit": "54dc6aefd1af4c9d080d8454d1e09c939e0c2aa2",
+      "status": "completed",
+      "conclusion": "failure",
+      "checks": "Stage5 22 methods plus execution-purpose approval/consumption method (23 expected per OS, unverified).",
+      "jobs": [
+        {
+          "os": "Ubuntu",
+          "id": 153859910724,
+          "tests_passed": 23,
+          "tests_total": 23,
+          "conclusion": "success",
+          "evidence": "Actual job log: Ran 23 tests in 37.790s, OK."
+        },
+        {
+          "os": "Windows",
+          "id": 153859911646,
+          "tests_passed": 22,
+          "tests_total": 23,
+          "conclusion": "failure",
+          "evidence": "Execution approval test passed. test_worker_crash_after_handshake_is_not_restarted errored: Independent launcher stopped: error at assign_job_process:113 winerror=5. Ran 23 tests, FAILED(errors=1)."
+        }
+      ]
+    },
+    "seventh_workflow": {
+      "id": 49922223623,
+      "event": "push",
+      "tested_commit": "93d575c2333096288f86a99d3aaa22479c1b951c",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": "Stage6 23 methods plus one in-flight reservation accounting method, 24 expected per OS; no verified result yet.",
+      "jobs": [
+        {
+          "os": "Windows",
+          "id": 153863586264,
+          "tests_passed": 24,
+          "tests_total": 24
+        },
+        {
+          "os": "Ubuntu",
+          "id": 153863586682,
+          "tests_passed": 24,
+          "tests_total": 24
+        }
+      ],
+      "evidence": "Actual job logs: 24 tests per OS; new in-flight reservation accounting, execution approval and hard supervisor exit passed. Windows 50.635s; Ubuntu 39.047s."
+    },
+    "eighth_workflow": {
+      "id": 49923071025,
+      "event": "push",
+      "tested_commit": "4a83d670033d5796c2d4911afa7edca915f983ef",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": "Stage7 24 methods plus approved entrypoint integrated synthetic method (25 expected per OS, not verified).",
+      "jobs": [
+        {
+          "os": "Ubuntu",
+          "id": 153866593393,
+          "tests_passed": 25,
+          "tests_total": 25
+        },
+        {
+          "os": "Windows",
+          "id": 153866594002,
+          "tests_passed": 25,
+          "tests_total": 25
+        }
+      ],
+      "evidence": "Actual job logs: integrated approved entrypoint with real MCP and installed Core, network denied, one synthetic result and receipt; 25 tests passed on each OS. Linux 31.654s, Windows 43.173s."
+    }
+  },
+  "next": "No new live execution required for current technical result. Inspect existing sanitized public branch items and source receipts against an independent official source for the same scope; preserve both attempts and consumed markers. IL06 requires an authorized external AI agent independently selecting and calling the permitted tool, not owner selection or local SDK harness. PR23 stays Draft until upstream closure, reconciliation, final acceptance and owner approval.",
+  "live_design_review": {
+    "status": "OWNER_REPORTED_LOCAL_LIVE_TECHNICAL_PASS",
+    "scope": "A one-use, precisely approved public read PoC may reuse runner.approved, inputs, verify, WORKER and mark_dispatch. The existing Worker intentionally permits exactly one operation and matching arguments even though all 15 tools appear in tools/list. Do not remove this restriction or call it full dynamic multi-tool authorization.",
+    "requirements": [
+      "Fresh owner-reviewed scope for the independent launcher; previous consumed bundle cannot be reused. Bind the exact launcher revision and artifact and approval digest independently; do not derive trust from MCP caller.",
+      "Validate installed identity, complete bundle/plan/profile/policy and optional/legacy lock pins; maintain private state/audit, atomic single-use marker before dispatch, no automatic restart/reapproval. Preserve no-login, public read-only scope and exact method/destination/arguments.",
+      "Separate permitted local execution/remote transport verification from live content acceptance; no provider-specific tunnel dependency. No live traffic in CI; tests of all rejected paths precede any live run.",
+      "No claim of production lifecycle or fully dynamic multi-tool runtime until general policy and process-tree cleanup are separately proven.",
+      "Preflight uses a separate launcher approval with purpose independent-mcp-public-read-preflight; cannot authorize any dispatch. Owner supplies independent digests in a trusted local operator context. No claim of live mode or authenticated remote identity.",
+      "Direct-worker containment stage added. Windows Job Object must be successfully assigned before opening the private startup gate; Linux parent death signal applies to direct child only. No claims of cancellation or audit settlement after hard-kill of Host; consumed state retained. Any future live mode requires valid authorization and permitted execution environment.",
+      "Execution approval has a distinct purpose and canonical bundle_path. It is not interchangeable with preflight approval; existing marker must be created before Host/Worker startup and preserved. Local STDIO only; do not activate any remote connector without separate authorized supported environment. No live acceptance credit from synthetic metadata or clean lifecycle exit."
+    ],
+    "local_evidence": {
+      "path": "mcp core/reports/INDEPENDENT-MCP-LAUNCHER/OWNER_LOCAL_LIVE_EVIDENCE.json",
+      "commit": "4ddf23b6a09ee1a8b5744b6be321b03d45a64758",
+      "tested_commit": "a7a5b8ff11bf88ffb2c5ff1390b7861cc8ca03b2",
+      "status": "OWNER_EXECUTED_LOCAL_LIVE_TECHNICAL_PASS_PENDING_INDEPENDENT_CONTENT_REVIEW",
+      "requests": 3,
+      "decoded_bytes": 524128,
+      "records": 20,
+      "source_count": 3,
+      "receipts_match": true,
+      "outstanding": 0
+    }
+  },
+  "knowledge_failure_review": {
+    "query": "Windows pywin32 CreateJobObject TypeError; venv redirector vs actual worker PID",
+    "internal_sources": [
+      {
+        "path": "mcp core/docs/rea-audit/REA_ANDROID_INSTALLATION_LESSONS_AND_RUNBOOK.md",
+        "lines": "70-83",
+        "finding": "Identify startup step/actual process; do not broaden timeout or permissions by guess."
+      },
+      {
+        "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "lines": "70-95",
+        "finding": "Use existing knowledge and real API contract before retry; graph fallback to source text."
+      }
+    ],
+    "external_sources": [
+      {
+        "url": "https://github.com/mhammond/pywin32/blob/b312/win32/src/win32job.i",
+        "finding": "Pinned b312 declares CreateJobObject name as WCHAR*."
+      },
+      {
+        "url": "https://stackoverflow.com/questions/46800142/in-python-with-pywin32-win32job-the-createjobobject-function-how-do-i-pass-nu",
+        "finding": "Same None TypeError reported, empty string workaround."
+      },
+      {
+        "url": "https://bugs.python.org/issue38905",
+        "finding": "Popen.pid can refer to Windows venv redirector rather than actual interpreter."
+      },
+      {
+        "url": "https://github.com/python/cpython/blob/main/PC/venvlauncher.c",
+        "finding": "Windows venv redirector launches interpreter child."
+      }
+    ],
+    "diagnosis": "Likely constructor mismatch based on TypeError and actual pinned API; exact throw site absent from old sanitized log. Not claimed proven until corrected CI passes. Actual interpreter identity gap independently confirmed by upstream Python documentation.",
+    "action": "Minimal constructor correction and safe diagnostic; strengthen private gate membership checks and reuse existing tests. No permission changes, no retry of bank operations.",
+    "graph": "Previous CI lookup returned FALLBACK_TO_TEXT; direct relevant sections read, no new local Graphify execution.",
+    "validation": "Corrected CI 49920360468 passed all 22 per OS, including actual interpreter termination. Multiple constructor/identity corrections in candidate, so exact prior TypeError throw site still not independently isolated."
+  },
+  "knowledge_failure_review_stage6": {
+    "query": "WinError 5 AssignProcessToJobObject nested job venv redirector race",
+    "internal_sources": [
+      {
+        "path": "mcp core/docs/rea-audit/REA_ANDROID_INSTALLATION_LESSONS_AND_RUNBOOK.md",
+        "lines": "70-83",
+        "finding": "Actual process and precise startup step; no blanket privilege changes."
+      },
+      {
+        "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "lines": "70-95",
+        "finding": "Knowledge gate/source text fallback before retry."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "lines": "104-144 at fb5378b1",
+        "finding": "Exact failing line 113 assignment; old path can assign redirector and real child at different times."
+      },
+      {
+        "path": "mcp core/scripts/test_host_authority.py",
+        "lines": "370-550",
+        "finding": "Unsettled reservation remains charged after Worker loss; no invented settlement."
+      }
+    ],
+    "external_sources": [
+      {
+        "url": "https://learn.microsoft.com/windows/win32/procthread/nested-jobs",
+        "finding": "Nested Job order and parent-chain inheritance."
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject",
+        "finding": "Existing job membership constrains assignment."
+      },
+      {
+        "url": "https://github.com/python/cpython/blob/main/PC/venvlauncher.c",
+        "finding": "CPython current redirector uses its own job; exact 3.12.10 source retrieval unsuccessful."
+      },
+      {
+        "url": "https://github.com/python/cpython/issues/98360",
+        "finding": "CPython multiprocessing uses base executable with __PYVENV_LAUNCHER__ to retain venv identity."
+      },
+      {
+        "url": "https://docs.python.org/3.12/c-api/init_config.html",
+        "finding": "CPython initialization configuration documents __PYVENV_LAUNCHER__."
+      }
+    ],
+    "diagnosis": "Failure site verified; race with redirector job hierarchy is a supported hypothesis, not isolated definitive cause. Remove intervening redirector using CPython standard library pattern and validate effective venv; do not broaden permissions. Exact pinned platform result pending.",
+    "graph": "Previous CI lookup FALLBACK_TO_TEXT; relevant direct sources read. No new local Graphify run.",
+    "validation": "Corrected CI 49922223623 passed both OS, no repeated Windows error. This is bounded test evidence, not proof of indefinite stability or independently isolated prior root cause."
+  }
+}
