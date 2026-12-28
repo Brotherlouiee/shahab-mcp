@@ -42,10 +42,17 @@ def number(n):
     return type(n) in (int, float) and math.isfinite(n) and n > 0
 
 
-def expiry(value):
+def expiry_timestamp(value):
     dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    require(dt.tzinfo is not None and dt.timestamp() > time.time(), "expired grant")
+    require(dt.tzinfo is not None, "expired grant")
     return dt.timestamp()
+
+
+def expiry(value):
+    # Admission and new grants still require future authority.
+    timestamp = expiry_timestamp(value)
+    require(timestamp > time.time(), "expired grant")
+    return timestamp
 
 
 # Optional bounded GET scopes; exact catalog and selected reads remain unchanged.
@@ -342,6 +349,7 @@ class Host:
         self.workers = []
         self.failure = None
         self.ipc_state = None
+        self.expired_idle = False
 
     def log(self, event, **info):
         with self.audit.open("a", encoding="utf8") as f:
@@ -351,7 +359,26 @@ class Host:
                                   **info)), file=f)
 
     def remaining(self):
-        return min(self.end-time.monotonic(), expiry(self.p["expires"])-time.time())
+        # A previously admitted grant can end normally. The live deadline
+        # observer must return zero, not throw the admission-time exception.
+        # Neither the monotonic nor the absolute deadline can be extended.
+        return max(0.0, min(self.end-time.monotonic(),
+                            expiry_timestamp(self.p["expires"])-time.time()))
+
+    def retire_idle_generation(self):
+        """Fence a naturally elapsed GET worker only when no IPC or grant is unresolved."""
+        with self.lock:
+            if (self.p["version"] != 1 or self.resource_runtime is not None
+                    or self.remaining() > 0 or self.failure or self.active
+                    or self.reserved or self.pending or self.flows
+                    or any((Path(folder.name)/name).exists()
+                           for _, folder in self.workers
+                           for name in ("request.json", "response.json"))):
+                return False
+            self.expired_idle = True
+            self.stopped.set()
+            self.log("generation_expired_idle", unsettled=0)
+            return True
 
     def request_read_resume(self, *, bank_id, session_id, operation, contract, filters):
         """Record a fresh, explicit Host decision for one exact continuation context."""
@@ -420,7 +447,10 @@ class Host:
         seq = 0
         try:
             while not self.stopped.wait(.003):
-                require(self.remaining() > 0, "deadline")
+                if self.remaining() <= 0:
+                    if self.retire_idle_generation():
+                        break
+                    require(False, "deadline")
                 if self.resource_runtime is not None:
                     if not self.resource_runtime.attach_ready(owner):
                         continue
@@ -444,10 +474,13 @@ class Host:
                     require(self.remaining() > 0 and time.monotonic() < until, "channel expired")
                     publish(path/"response.json", dict(seq=seq, value=value), until)
         except Exception as e:
-            self.failure = type(e).__name__
-            self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None),
-                              round(self.remaining(), 3))
+            self.failure = self.failure or type(e).__name__
             self.stopped.set()
+            try:
+                remaining = round(self.remaining(), 3)
+            except Exception:
+                remaining = None
+            self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None), remaining)
             self.log("ipc_error_or_expiry", reason=self.failure)
 
     def catalog_allowed(self, url, limit, timeout, *, owner=None, context=None):
