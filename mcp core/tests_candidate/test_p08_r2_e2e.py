@@ -6,6 +6,7 @@ negative with a real outstanding Core-owned backing, not forged flags.
 import gzip
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -15,6 +16,9 @@ import unittest
 import zlib
 
 ROOT=Path(__file__).resolve().parents[1]
+# Isolated child (-I) must resolve only the reviewed checkout test and script helpers.
+# Product imports remain from the installed candidate, not an injected src path.
+for p in (ROOT/"scripts", ROOT/"tests_candidate"):sys.path.insert(0,str(p))
 GATE=ROOT/"scripts/resource_gate.py"
 from resource_runtime import RuntimeController, SharedRuntimeCapacity, RuntimeUnavailable
 from test_read_flow import fixture
@@ -135,7 +139,6 @@ def worker(folder,profile,out,case):
         assert req.headers["content-encoding"]=="gzip, deflate"
         assert gzip.decompress(zlib.decompress(req.content))==(field_vector()[0] if case=="fields" else bson_vector()[0] if case.startswith("bson_") else REQUEST)
         observed["dispatches"].append(len(req.content))
-        if case=="reclaim":pressure()
         if case=="oom_child":
             # Child inherits the dedicated cgroup. Actual OOM, not a forged
             # receipt. Touch the pages; the host is not put under pressure.
@@ -191,6 +194,15 @@ def worker(folder,profile,out,case):
     def observe(*args,**kwargs):
         result=original(*args,**kwargs)
         observed["actual_projection"]=dict(status=result.status,items=result.data["items"])
+        if case=="reclaim":
+            # The real guarded worker reclaims disk page cache while the flow
+            # is still open, before the resource receipt and close_flow.
+            # Do not put fsync/read of 192 MiB inside the artificial HTTP peer:
+            # that tests its unrelated four-second transport deadline instead
+            # of native reclaim versus OOM at settlement.
+            started=time.monotonic()
+            pressure()
+            observed["reclaim_file_seconds"]=time.monotonic()-started
         if case=="invalid":
             # Keep a real Core-created copy alive beyond the flow. This is
             # an external alias, not a forged receipt or changed accounting.
@@ -225,6 +237,27 @@ def worker(folder,profile,out,case):
     finally:
         client.close()
     Path(out).write_text(json.dumps(observed),encoding="utf-8")
+
+def reclaim_fixture_root():
+    """Choose actual disk-backed storage for the Linux page-cache witness.
+
+    /tmp can be tmpfs; a 192 MiB RAM file with 128 MiB/no swap is an OOM
+    test, not disk-cache reclaim. The resource and timeout limits stay fixed.
+    """
+    mounts = []
+    for line in Path("/proc/self/mountinfo").read_text(encoding="utf-8").splitlines():
+        left, right = line.split(" - ", 1)
+        mount = Path(re.sub(r"\\([0-7]{3})", lambda m: chr(int(m.group(1), 8)), left.split()[4]))
+        mounts.append((mount, right.split()[0]))
+    disk_types = {"ext4", "ext3", "xfs", "btrfs", "f2fs", "zfs", "overlay"}
+    for choice in (Path(tempfile.gettempdir()), Path("/var/tmp")):
+        root = choice.resolve()
+        matches = [(len(m.parts), fs) for m, fs in mounts if root.is_relative_to(m)]
+        if (matches and max(matches)[1] in disk_types and root.is_dir()
+                and os.access(root, os.W_OK | os.X_OK)):
+            return str(root)
+    raise RuntimeError("disk-backed reclaim fixture unavailable; native acceptance blocked")
+
 
 class GatedR2(unittest.TestCase):
     def test_guarded_processing_and_verified_settlement(self):
@@ -311,7 +344,8 @@ class GatedR2(unittest.TestCase):
         parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT")
         if sys.platform.startswith("linux") and not parent:
             self.skipTest("No delegated Linux cgroup: native E2E BLOCKED, not PASS")
-        with tempfile.TemporaryDirectory() as td:
+        temp_root = reclaim_fixture_root() if case=="reclaim" else None
+        with tempfile.TemporaryDirectory(dir=temp_root) as td:
             folder=Path(td)
             p,plan,loaded,path,profile=fixture(folder)
             rule=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})

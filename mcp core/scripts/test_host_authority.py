@@ -9,18 +9,24 @@ import re
 import tempfile
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
 from uuid import uuid4
 
 from shahab_mcp_core import authorization
 from shahab_mcp_core.authorization import ReadAuthorization, ReadAuthorizationProvider
-from shahab_mcp_core.source import SourceClient
+from shahab_mcp_core.source import SourceClient, SourceError
 
 SELECTED = "read_selected_destination"
 SEED = "read_source"
 VERSION = 1
+
+
+def _catalog_observation_time():
+    # Match SourceClient's UTC observation clock and timestamp representation.
+    # In particular, do not mix datetime.now with time.time for these bounds.
+    return datetime.now(timezone.utc).timestamp()
 
 
 def digest(path):
@@ -40,6 +46,74 @@ def expiry(value):
     dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
     require(dt.tzinfo is not None and dt.timestamp() > time.time(), "expired grant")
     return dt.timestamp()
+
+
+# Optional bounded GET scopes; exact catalog and selected reads remain unchanged.
+CATALOG_SCOPE_FIELDS = {"scope_id","ref","bank","tool","bucket","id_arg",
+                        "parent","host","path_prefix","query","operation",
+                        "method","parent_evidence","expires","max_bytes"}
+CATALOG_BUCKETS = {"services": ("service", "service_id"),
+                   "documents": ("document", "document_id")}
+SELECTED_SCOPE_FIELDS = {"scope_id","ref","bank","tool","producer","parent","host",
+                         "path","path_kind","query","operation","method",
+                         "parent_evidence","expires","max_bytes"}
+
+
+def _safe_scope_path(path):
+    if not isinstance(path, str) or not path.startswith("/") or path.startswith("//"):
+        return False
+    if (re.search(r"%2f|%5c|%2e|%25|%00", path, re.I)
+            or re.search(r"%(?![0-9a-fA-F]{2})", path) or chr(92) in path):
+        return False
+    try:
+        decoded = unquote(path, errors="strict")
+    except UnicodeError:
+        return False
+    return (not any(x in (".", "..") for x in decoded.split("/"))
+            and "//" not in decoded and not any(c in decoded for c in ("?", "#", ";", chr(92)))
+            and not any(ord(c)<32 or ord(c)==127 for c in decoded))
+
+
+def catalog_redirect_pair(policy, hop):
+    """Exact reviewed hop, between scopes for one observed catalog entity."""
+    scopes = policy.get("catalog_scopes", [])
+    pairs = [(a,b) for a in scopes for b in scopes
+             if catalog_scope_matches(a, hop["from"]) and catalog_scope_matches(b, hop["to"])
+             and all(a[k] == b[k] for k in ("bank","tool","bucket","id_arg","parent","host"))
+             and hop["from"] != hop["to"]]
+    return pairs[0] if len(pairs) == 1 else None
+
+
+def catalog_scope_matches(rule, url):
+    """Match only the bounded URL class; never grants a reserve."""
+    try:
+        p = urlsplit(url)
+        return bool(p.scheme == "https" and p.hostname == rule["host"]
+                    and p.port in (None, 443) and p.username is None and p.password is None
+                    and not p.fragment and not p.query and "?" not in url and "#" not in url
+                    and rule["query"] == "none" and url == SourceClient.canonical_url(url)
+                    and rule["path_prefix"] != "/" and rule["path_prefix"].endswith("/")
+                    and _safe_scope_path(rule["path_prefix"]) and _safe_scope_path(p.path)
+                    and p.path.startswith(rule["path_prefix"]))
+    except (TypeError, ValueError, KeyError):
+        return False
+
+
+def selected_scope_matches(rule, url):
+    """Bounded path match only; no authority without independent witness."""
+    try:
+        p = urlsplit(url)
+        path, kind = rule["path"], rule["path_kind"]
+        return bool(p.scheme == "https" and p.hostname == rule["host"]
+                    and p.port in (None,443) and p.username is None and p.password is None
+                    and not p.fragment and not p.query and "?" not in url and "#" not in url
+                    and rule["query"] == "none" and url == SourceClient.canonical_url(url)
+                    and path != "/" and _safe_scope_path(path) and _safe_scope_path(p.path)
+                    and not any(c in path or c in p.path for c in "*?#")
+                    and ((kind == "exact" and p.path == path) or
+                         (kind == "prefix" and path.endswith("/") and p.path.startswith(path))))
+    except (TypeError, ValueError, KeyError, SourceError):
+        return False
 
 
 def read_grant(rule, bank, session):
@@ -71,7 +145,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
     require(number(plan["deadline_seconds"]) and number(p["seconds"]))
     require(number(plan.get("budgets",{}).get("deadline_seconds",plan["deadline_seconds"])))
     require(type(p.get("reads")) is list)
-    require(set(p) - {"catalog_reads"} == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
+    require(set(p) - {"catalog_reads", "catalog_scopes", "selected_scopes"} == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
     expiry(p["expires"])
     for k in ("requests", "total_bytes", "response_bytes"):
         require(type(p[k]) is int and p[k] > 0, k)
@@ -94,7 +168,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
     destinations = set()
     if p["version"] in (2, 3, 4):
         require(p["mode"] == "live" and p["reads"] and not any(
-            p.get(k) for k in ("catalog_reads","redirects","cache","replay")))
+            p.get(k) for k in ("catalog_reads","catalog_scopes","selected_scopes","redirects","cache","replay")))
     for r in p["reads"]:
         if p["version"] in (2, 3, 4):
             from shahab_mcp_core.read_flow import validate_rule
@@ -133,19 +207,85 @@ def validate(policy, plan, profile, plan_path, profile_path):
     require(type(catalog) is list and (not catalog or p["mode"] == "live"))
     targets = set()
     for r in catalog:
-        require(set(r) == {"operation","method","url","parent","parent_sha256","ref","expires","max_bytes"})
+        fields = {"operation","method","url","parent","ref","expires","max_bytes"}
+        fresh = "parent_evidence" in r
+        if fresh:
+            require(set(r) == fields | {"parent_evidence"}
+                    and r["parent_evidence"] == "same_session"
+                    and p["version"] == 1 and p["module"] == "public_get_session"
+                    and not any(p[k] for k in ("reads","redirects","cache","replay")),
+                    "invalid same-session catalog rule")
+        else:
+            require(set(r) == fields | {"parent_sha256"}, "invalid pinned catalog rule")
         require(r["operation"] == SEED and r["method"] == "GET" and r["ref"].strip())
         url(r["url"])
         require(r["url"] not in seeds and r["url"] not in targets and r["parent"] in p["seeds"])
-        require(re.fullmatch("[a-f0-9]{64}", r["parent_sha256"]))
+        if not fresh:
+            require(re.fullmatch("[a-f0-9]{64}", r["parent_sha256"]))
         require(type(r["max_bytes"]) is int and profile.runtime.max_response_bytes <= r["max_bytes"] <= p["response_bytes"])
         require(expiry(r["expires"]) <= expiry(p["expires"]))
         targets.add(r["url"])
+    scopes = p.get("catalog_scopes", [])
+    require(type(scopes) is list)
+    if scopes:
+        require(p["mode"] == "live" and p["version"] == 1
+                and p["module"] == "public_get_session"
+                and not any(p[k] for k in ("reads","cache","replay")))
+    scope_ids = set()
+    for r in scopes:
+        require(type(r) is dict and set(r) == CATALOG_SCOPE_FIELDS, "invalid catalog scope fields")
+        require(all(isinstance(r[k], str) and r[k].strip() for k in
+                    ("scope_id","ref","tool","id_arg","parent","host","path_prefix")))
+        require(r["scope_id"] not in scope_ids and r["bank"] == p["bank_id"]
+                and r["bucket"] in CATALOG_BUCKETS and r["operation"] == SEED
+                and r["method"] == "GET" and r["parent_evidence"] == "same_session"
+                and r["parent"] in p["seeds"] and r["host"] in p["domains"]
+                and urlsplit(r["parent"]).hostname == r["host"] and r["query"] == "none")
+        prefix = r["path_prefix"]
+        require(prefix != "/" and prefix.endswith("/") and _safe_scope_path(prefix)
+                and not any(c in prefix for c in "*?#") and
+                SourceClient.canonical_url("https://"+r["host"]+prefix) == "https://"+r["host"]+prefix,
+                "catalog scope must be a non-root canonical path prefix")
+        require(type(r["max_bytes"]) is int and profile.runtime.max_response_bytes <= r["max_bytes"] <= p["response_bytes"]
+                and expiry(r["expires"]) <= expiry(p["expires"]))
+        scope_ids.add(r["scope_id"])
+    selected = p.get("selected_scopes", [])
+    require(type(selected) is list)
+    if selected:
+        require(p["mode"] == "live" and p["version"] == 1 and p["module"] == "public_get_session"
+                and not any(p[k] for k in ("reads","cache","replay"))
+                and (not p["redirects"] or bool(scopes)))
+    selected_ids = set()
+    for r in selected:
+        require(type(r) is dict and set(r) == SELECTED_SCOPE_FIELDS, "invalid selected scope fields")
+        require(all(isinstance(r[k], str) and r[k].strip() for k in
+                    ("scope_id","ref","parent","host","path","path_kind")))
+        require(r["scope_id"] not in selected_ids and r["bank"] == p["bank_id"]
+                and r["tool"] == "read_page" and r["producer"] == "digital_systems"
+                and r["operation"] == SELECTED and r["method"] == "GET"
+                and r["parent_evidence"] == "same_session" and r["query"] == "none"
+                and r["parent"] in p["seeds"] and r["host"] in p["domains"]
+                and urlsplit(r["parent"]).hostname == r["host"]
+                and r["parent"] in {SourceClient.canonical_url(u) for u in profile.source_routes.get(r["producer"], [])})
+        prefix = r["path"]
+        require(prefix != "/" and _safe_scope_path(prefix) and not any(c in prefix for c in "*?#")
+                and (r["path_kind"] == "exact" or (r["path_kind"] == "prefix" and prefix.endswith("/")))
+                and SourceClient.canonical_url("https://"+r["host"]+prefix) == "https://"+r["host"]+prefix)
+        require(type(r["max_bytes"]) is int and 0 < r["max_bytes"] <= min(p["response_bytes"], 20_000_000)
+                and expiry(r["expires"]) <= expiry(p["expires"]))
+        selected_ids.add(r["scope_id"])
+    redirect_origins = set()
     for r in p["redirects"]:
         require(set(r)=={"from","to","status"} and type(r["status"]) is int)
         url(r["from"])
         url(r["to"])
-        require(r["from"] in p["seeds"] and r["status"] in (301,302,303,307,308))
+        require(r["status"] in (301,302,303,307,308))
+        if scopes:
+            require(r["from"] not in p["seeds"] and r["from"] not in redirect_origins
+                    and catalog_redirect_pair(p, r) is not None, "invalid catalog redirect")
+            redirect_origins.add(r["from"])
+        else:
+            require(r["from"] in p["seeds"])
     for r in p["cache"] + p["replay"]:
         require(set(r)=={"url","sha256","request_sha256"})
         require(r["url"] in p["seeds"] and re.fullmatch("[a-f0-9]{64}", r["sha256"])
@@ -192,6 +332,8 @@ class Host:
         # Private Host-owned continuation records. Never exported through MCP.
         self.read_checkpoints = {}
         self.resume_intents = set()
+        # Only successful parent reads by this Host/worker can support a fresh rule.
+        self.catalog_parents = {}
         self.spent = set()
         self.requests = self.used = self.reserved = 0
         self.stopped = threading.Event()
@@ -268,6 +410,10 @@ class Host:
                 self.log("resource_flow_unresolved",contract=state["rule"]["contract"],
                          phase=state["phase"],codec_consumption="unknown_or_unreconciled",
                          known_dispatches=len(state.get("resource_dispatches",[])))
+        for owner, pending in list(self.pending.items()):
+            if len(pending) == 7:  # R3 one-use selected grant; never carry it to another generation.
+                self.pending.pop(owner, None)
+                self.log("selected_pending_discarded", worker=owner)
         self.log("closed", failure=self.failure, unsettled=len(self.active))
 
     def serve(self, path, owner):
@@ -304,17 +450,34 @@ class Host:
             self.stopped.set()
             self.log("ipc_error_or_expiry", reason=self.failure)
 
-    def catalog_allowed(self, url, limit, timeout):
+    def catalog_allowed(self, url, limit, timeout, *, owner=None, context=None):
         # Core reports a URL, not a tool ID. Verify its stored discovery witness
         # and the parent observation in the fresh, plan-bound run directory.
         if self.loaded is None:
             return False
         rule = next((r for r in self.p.get("catalog_reads", []) if r["url"] == url), None)
-        if not rule or limit > rule["max_bytes"]:
+        entity = None
+        if not rule:
+            # Supplied only by trusted in-process Backend, never mailbox IPC.
+            if not isinstance(context, tuple) or len(context) != 6:
+                return False
+            scope_id, bank, tool, identifier, parent, generation = context
+            scope = next((r for r in self.p.get("catalog_scopes", []) if r["scope_id"] == scope_id), None)
+            if (not scope or bank != self.p["bank_id"] or generation != self.p["run_id"]
+                    or scope["tool"] != tool or scope["parent"] != parent
+                    or not isinstance(identifier, str) or not re.fullmatch(r"[a-f0-9]{24}", identifier)
+                    or not catalog_scope_matches(scope, url)):
+                return False
+            entity = (scope["bucket"], identifier)
+            # Transient exact check; never write the pinned policy.
+            rule = dict(scope, url=url)
+        if limit > rule["max_bytes"]:
             return False
         cfg = self.loaded.profile.runtime
         state = self.loaded.resolve_project_path(cfg.state_dir) / "public-catalog.json"
         raw = self.loaded.resolve_project_path(cfg.evidence_dir) / "raw"
+        if rule.get("parent_evidence") == "same_session":
+            return self.fresh_catalog_allowed(rule, state, raw, timeout, owner, entity=entity)
         sha = rule["parent_sha256"]
         parent = rule["parent"]
         bank = self.p["bank_id"]
@@ -336,6 +499,161 @@ class Host:
         except (OSError, KeyError, TypeError, ValueError):
             return False
         return False
+
+    def fresh_catalog_allowed(self, rule, state, raw, timeout, owner, *, entity=None):
+        """Check the exact reviewed destination against this run's settled parent.
+
+        V1 accounting cannot cryptographically bind a response receipt to its
+        bytes. Do not claim that: this checks trusted private Worker evidence,
+        actual raw bytes, matching registry/HTML link and Host accounting.
+        """
+        parent, url = rule["parent"], rule["url"]
+        bank = self.p["bank_id"]
+        settled = self.catalog_parents.get((owner, parent))
+        if not settled:
+            return False
+        try:
+            if time.time()+timeout > expiry(rule["expires"]) or timeout > self.remaining():
+                return False
+            if state.is_symlink() or raw.is_symlink():
+                return False
+            catalog = json.loads(state.read_bytes())
+            if catalog["bank_id"] != bank:
+                return False
+            for bucket in ((entity[0],) if entity else ("services", "documents")):
+                for key, row in catalog[bucket].items():
+                    if entity is not None:
+                        from shahab_mcp_core.parsers import entity_id
+                        kind, id_field = CATALOG_BUCKETS[bucket]
+                        if (key != entity[1] or row.get(id_field) != key
+                                or entity_id(bank, kind, row.get("url", "")) != key):
+                            continue
+                    sha = row.get("source_sha256")
+                    if (row.get("bank_id") != bank or row.get("source_url") != parent
+                            or not isinstance(sha, str) or not re.fullmatch("[a-f0-9]{64}", sha)
+                            or SourceClient.canonical_url(row["url"]) != url):
+                        continue
+                    body_path, meta_path = raw / (sha+".body"), raw / (sha+".json")
+                    if (body_path.is_symlink() or meta_path.is_symlink()
+                            or not body_path.is_file() or not meta_path.is_file()
+                            or body_path.stat().st_size != settled["count"]):
+                        continue
+                    body = body_path.read_bytes()
+                    if len(body) != settled["count"] or hashlib.sha256(body).hexdigest() != sha:
+                        continue
+                    metadata = json.loads(meta_path.read_bytes())
+                    for o in metadata["observations"]:
+                        if not (o["bank_id"] == bank and o["sha256"] == sha and o["status_code"] == 200
+                                and o["method"] == "GET" and o["operation"] == SEED
+                                and o["freshness"] == "live" and o["cache_origin"] == "network"
+                                and o["tls_verification"] == "verified" and not o["redirect_chain"]
+                                and o["response_bytes"] == len(body)
+                                and o["requested_url"] == o["url"] == parent
+                                and o["observed_at"] == row.get("observed_at")):
+                            continue
+                        observed = datetime.fromisoformat(o["observed_at"])
+                        if observed.tzinfo is None or not settled["started"] <= observed.timestamp() <= settled["ended"]:
+                            continue
+                        # Independently confirm the destination actually occurs in
+                        # the fresh HTML, not merely in a registry row.
+                        if not o["content_type"].startswith(("text/html","application/xhtml+xml")):
+                            continue
+                        from bs4 import BeautifulSoup
+                        from shahab_mcp_core.parsers import safe_link
+                        for anchor in BeautifulSoup(body,"html.parser").select("a[href]"):
+                            link = safe_link(parent, anchor.get("href"), set(self.p["domains"]))
+                            if link and SourceClient.canonical_url(link) == url:
+                                if time.time()+timeout > expiry(rule["expires"]) or timeout > self.remaining():
+                                    return False
+                                self.log("catalog_witness_verified", worker=owner,
+                                         parent_index=settled["index"], source_sha256=sha,
+                                         parent=hashlib.sha256(parent.encode()).hexdigest(),
+                                         destination=hashlib.sha256(url.encode()).hexdigest(),
+                                         receipt_binding="GET_V1_ACCOUNTING_ONLY",
+                                         **({"scope_id": rule["scope_id"], "entity_id": entity[1]} if entity else {}))
+                                return True
+        except (OSError, KeyError, TypeError, ValueError, AttributeError):
+            return False
+        return False
+
+    def selected_allowed(self, owner, args, context):
+        """Independent selected reference validation; only a transient exact rule."""
+        if self.loaded is None or not isinstance(context, dict) or not self.p.get("selected_scopes"):
+            return None
+        try:
+            ref = args["reference"]
+            session = args["session_id"]
+            url, raw_url = args["exact_url"], ref["url"]
+            scope = next((r for r in self.p["selected_scopes"] if r["scope_id"] == context["scope_id"]), None)
+            if (not scope or context["generation"] != self.p["run_id"]
+                    or context["bank"] != self.p["bank_id"] or context["tool"] != "read_page"
+                    or context["producer"] != scope["producer"] or context["parent"] != scope["parent"]
+                    or context["target"] != url or context["raw_url"] != raw_url
+                    or context["session"] != session or not re.fullmatch(r"[a-f0-9]{32}", session)
+                    or ref["bank_id"] != self.p["bank_id"] or ref["session_id"] != session
+                    or ref["reference_id"] != context["reference_id"]
+                    or ref["parent_source_url"] != context["parent"]
+                    or ref["parent_source_sha256"] != context["parent_sha256"]
+                    or ref["observed_at"] != context["observed_at"]
+                    or ref["occurrence_id"] != context["occurrence_id"]
+                    or ref["href_raw"] != context["href_raw"]
+                    or SourceClient.canonical_url(raw_url) != url or not selected_scope_matches(scope, url)
+                    or url in self.spent or owner in self.pending):
+                return None
+            parent, sha, observed_at = context["parent"], context["parent_sha256"], context["observed_at"]
+            settled = self.catalog_parents.get((owner,parent))
+            if (not settled or not re.fullmatch(r"[a-f0-9]{64}", sha)
+                    or not re.fullmatch(r"[a-f0-9]{24}", context["occurrence_id"])
+                    or not re.fullmatch(r"[a-f0-9]{24}", context["reference_id"])):
+                return None
+            raw = self.loaded.resolve_project_path(self.loaded.profile.runtime.evidence_dir) / "raw"
+            body_path, meta_path = raw / (sha+".body"), raw / (sha+".json")
+            if (raw.is_symlink() or body_path.is_symlink() or meta_path.is_symlink()
+                    or not body_path.is_file() or not meta_path.is_file()
+                    or body_path.stat().st_size != settled["count"]):
+                return None
+            body = body_path.read_bytes()
+            if len(body) != settled["count"] or hashlib.sha256(body).hexdigest() != sha:
+                return None
+            metadata = json.loads(meta_path.read_bytes())
+            observed = datetime.fromisoformat(observed_at)
+            if observed.tzinfo is None or not settled["started"] <= observed.timestamp() <= settled["ended"]:
+                return None
+            if not any(o["bank_id"] == self.p["bank_id"] and o["sha256"] == sha and o["status_code"] == 200
+                       and o["method"] == "GET" and o["operation"] == SEED and o["freshness"] == "live"
+                       and o["cache_origin"] == "network" and o["tls_verification"] == "verified"
+                       and not o["redirect_chain"] and o["response_bytes"] == len(body)
+                       and o["requested_url"] == o["url"] == parent and o["observed_at"] == observed_at
+                       and o["content_type"].startswith(("text/html","application/xhtml+xml"))
+                       for o in metadata["observations"]):
+                return None
+            # Reuse the Core parser's untouched-DOM occurrence identity. Do not
+            # authorize from a worker assertion or an arbitrary same-domain link.
+            from shahab_mcp_core.parsers import parse_html
+            page = parse_html(body, url=parent, allowed_domains=set(self.p["domains"]))
+            occurrences = [link for link in page["link_occurrences"] if
+                           link["classification"] == "internal_allowed"
+                           and link["occurrence_id"] == context["occurrence_id"]
+                           and link["href_raw"] == context["href_raw"] and link["url"] == raw_url]
+            identity = hashlib.sha256("\0".join((self.p["bank_id"],session,sha,
+                                                context["occurrence_id"],raw_url)).encode("utf-8")).hexdigest()[:24]
+            if len(occurrences) != 1 or identity != context["reference_id"]:
+                return None
+            until = min(expiry(scope["expires"]), time.time()+self.remaining())
+            if (until <= time.time() or self.stopped.is_set() or self.requests >= self.p["requests"]
+                    or self.used+self.reserved+scope["max_bytes"] > self.p["total_bytes"]):
+                return None
+            rule = dict(operation=SELECTED,method="GET",url=url,parent=parent,parent_sha256=sha,
+                        ref=scope["ref"],expires=datetime.fromtimestamp(until,timezone.utc).isoformat(),
+                        max_bytes=scope["max_bytes"])
+            read_grant(rule,self.p["bank_id"],session)
+            self.log("selected_witness_verified",worker=owner,parent_index=settled["index"],
+                     source_sha256=sha,scope_id=scope["scope_id"],reference_id=identity,
+                     occurrence_id=context["occurrence_id"],destination=hashlib.sha256(url.encode()).hexdigest(),
+                     receipt_binding="GET_V1_ACCOUNTING_ONLY")
+            return rule
+        except (OSError, KeyError, TypeError, ValueError, AttributeError, SourceError):
+            return None
 
     def _flow(self, owner, method, a):
         from shahab_mcp_core.read_flow import (mapped, first_page, scope_for,
@@ -635,11 +953,11 @@ class Host:
         self.pending[owner] = (rule["operation"],url,verb,state["size"],rule["max_bytes"],state["until"])
         return True
 
-    def handle(self, owner, method, a):
+    def handle(self, owner, method, a, *, catalog_context=None, selected_context=None):
         with self.lock:
-            return self._handle(owner, method, a)
+            return self._handle(owner, method, a, catalog_context=catalog_context, selected_context=selected_context)
 
-    def _handle(self, owner, method, a):
+    def _handle(self, owner, method, a, *, catalog_context=None, selected_context=None):
         v2 = self.p.get("version") in (2, 3, 4)
         if v2 and method not in ("record","settle"):
             decision = self._flow(owner, method, a)
@@ -706,6 +1024,24 @@ class Host:
                         state.update(phase="ready",parent=a["response_sha256"],index=state["index"]+1)
                         self.log("redacted_response",index=row["index"],sha256=a["response_sha256"],
                                  request_sha256=state["identity"],redacted=True,replay=False)
+                if row.get("catalog_parent"):
+                    key = (owner,row["catalog_parent"])
+                    if a["outcome"] == "response":
+                        self.catalog_parents[key] = dict(index=row["index"], count=n,
+                                                         started=row["started"], ended=_catalog_observation_time())
+                    else:
+                        self.catalog_parents.pop(key, None)
+                # A catalog hop is usable only after the actual source
+                # reservation settles as a redirect. Never grant a second hop
+                # on a failed or ambiguous source dispatch.
+                expected = self.pending.get(owner)
+                if expected and len(expected) == 7 and isinstance(expected[6], dict):
+                    hop = expected[6]
+                    if hop.get("kind") == "catalog_redirect" and hop["source_token"] == token:
+                        if a["outcome"] == "redirect":
+                            hop["source_token"] = None
+                        else:
+                            self.pending.pop(owner, None)
                 del self.active[token]
                 self.log("settled", index=row["index"], count=n, outcome=a["outcome"])
             return True
@@ -723,9 +1059,19 @@ class Host:
                     and number(timeout) and timeout <= self.remaining()
                     and self.requests < p["requests"] and self.used+self.reserved+limit <= p["total_bytes"]):
                 return False
-            if v2 or not (op == SEED and verb == "GET" and size == 0 and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout))):
+            expected = self.pending.get(owner)
+            hop = (expected[6] if expected and len(expected) == 7
+                   and isinstance(expected[6], dict) and expected[6].get("kind") == "catalog_redirect" else None)
+            direct = (not v2 and op == SEED and verb == "GET" and size == 0
+                      and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner, context=catalog_context)))
+            if hop is not None or not direct:
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
+                    return False
+                if hop is not None:
+                    if hop["source_token"] is not None or hop["context"] != catalog_context:
+                        return False
+                elif len(expected) == 7 and expected[6] != selected_context:
                     return False
                 if time.time() + (0 if v2 else timeout) > expected[5]:
                     return False
@@ -740,6 +1086,17 @@ class Host:
             self.requests += 1
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
+            if not v2 and op == SEED and catalog_context is not None:
+                self.active[token].update(catalog_url=url, catalog_context=catalog_context)
+            if hop is not None:
+                self.log("catalog_redirect_followed", worker=owner, index=self.requests,
+                         source_index=hop["source_index"], source=hop["source"],
+                         destination=hashlib.sha256(url.encode()).hexdigest(), http_status=hop["http_status"])
+            if (not v2 and op == SEED and verb == "GET" and size == 0 and url in p["seeds"]
+                    and any(r.get("parent_evidence") == "same_session" and r["parent"] == url
+                            for r in (*p.get("catalog_reads", []), *p.get("catalog_scopes", []), *p.get("selected_scopes", [])))):
+                self.catalog_parents.pop((owner,url), None)
+                self.active[token].update(catalog_parent=url, started=_catalog_observation_time())
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
                      destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit)
             return token
@@ -758,11 +1115,45 @@ class Host:
                     self.spent.add(url)
                     self.pending[owner] = (op,url,g.method,len(g.request_body or b""),g.max_bytes,expiry(r["expires"]))
                     return r
+            if not v2 and p.get("selected_scopes"):
+                rule = self.selected_allowed(owner,a,selected_context)
+                if rule:
+                    g = read_grant(rule,p["bank_id"],session)
+                    self.spent.add(rule["url"])
+                    self.pending[owner] = (op,rule["url"],"GET",0,g.max_bytes,expiry(rule["expires"]),dict(selected_context))
+                    return rule
         if op != SEED or a.get("method") != "GET":
             return False
         if method == "redirect":
             for r in p["redirects"]:
-                if (r["from"],r["to"],r["status"]) == (a["current_url"],a["target_url"],a["status_code"]):
+                if (r["from"],r["to"],r["status"]) != (a["current_url"],a["target_url"],a["status_code"]):
+                    continue
+                pair = catalog_redirect_pair(p,r)
+                if pair:
+                    source_scope, target_scope = pair
+                    active = [(token,row) for token,row in self.active.items()
+                              if row["owner"] == owner and row.get("catalog_url") == r["from"]]
+                    if len(active) != 1 or owner in self.pending:
+                        return False
+                    token,row = active[0]
+                    context = row.get("catalog_context")
+                    if (not isinstance(context, tuple) or len(context) != 6
+                            or context[0] != source_scope["scope_id"]
+                            or context[1] != p["bank_id"] or context[2] != source_scope["tool"]
+                            or context[4] != source_scope["parent"] or context[5] != p["run_id"]):
+                        return False
+                    target_context = (target_scope["scope_id"], *context[1:])
+                    until = min(expiry(source_scope["expires"]), expiry(target_scope["expires"]), expiry(p["expires"]))
+                    if time.time() >= until:
+                        return False
+                    source = hashlib.sha256(r["from"].encode()).hexdigest()
+                    self.pending[owner] = (op,r["to"],"GET",0,target_scope["max_bytes"],until,
+                        dict(kind="catalog_redirect",context=target_context,source_token=token,
+                             source_index=row["index"],source=source,http_status=r["status"]))
+                    self.log("catalog_redirect_authorized",worker=owner,index=row["index"],source=source,
+                             destination=hashlib.sha256(r["to"].encode()).hexdigest(),http_status=r["status"])
+                    return True
+                if r["from"] in p["seeds"]:
                     self.pending[owner] = (op,r["to"],"GET",0,p["response_bytes"],expiry(p["expires"]))
                     return True
         if method in ("cache","replay"):

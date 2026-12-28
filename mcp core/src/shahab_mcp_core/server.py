@@ -25,7 +25,11 @@ def _handler_for(adapter, spec):
         if actual is int and name in INTEGER_LIMITS:
             low,high=INTEGER_LIMITS[name]
             if read_contract and name=="limit":
-                actual=Annotated[int,Field(ge=low,description=description)]
+                # Explicit null/omission retains authority-derived record
+                # delivery. A supplied integer still follows the read contract.
+                description += " Omit or null to use the approved record budget."
+                actual=Annotated[int | None,Field(ge=low,description=description)]
+                default=None
             else:
                 actual=Annotated[int,Field(ge=low,le=high,description=description)]
         elif actual is bool:

@@ -308,8 +308,11 @@ class DurableHost(Host):
             accounting[k+"_limit"]=min(prior[k+"_limit"],quota[k])
         return accounting
 
-    def _handle(self, owner, method, a):
-        result = super()._handle(owner, method, a)
+    def _handle(self, owner, method, a, *, catalog_context=None, selected_context=None):
+        # Match the inherited Host contract after R2/R3 integration; the
+        # existing versioned authority validator still owns scope decisions.
+        result = super()._handle(owner, method, a, catalog_context=catalog_context,
+                                 selected_context=selected_context)
         if method in ("reserve","settle") and result:
             # Persist an uncertainty ceiling before publishing a reservation.
             # After independently validated settlement, refine to observed cost
