@@ -1,0 +1,33 @@
+name: G49 shared Launcher routing
+on:
+  pull_request:
+    paths:
+      - 'mcp core/scripts/unified_local_runtime.py'
+      - 'mcp core/tests_candidate/test_g49_launcher_routing.py'
+      - '.github/workflows/g49-session-routing.yml'
+permissions:
+  contents: read
+jobs:
+  offline-routing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: mcp core
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing DEV19 pinned dependencies
+        run: |
+          python -m pip install -r requirements-0.2.7.dev19.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock
+          python -m pip check
+      - name: Actual MCP SDK routing with controlled Backend boundary (not live acceptance)
+        run: python -I -B -c "import sys,unittest; sys.path[:0]=['scripts','src','tests_candidate']; s=unittest.defaultTestLoader.loadTestsFromName('test_g49_launcher_routing'); r=unittest.TextTestRunner(verbosity=2).run(s); sys.exit(not r.wasSuccessful() or bool(r.skipped))"
