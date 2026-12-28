@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 
 from test_host_authority import Host, expiry
@@ -45,6 +46,13 @@ class GenerationExpiryTests(unittest.TestCase):
             self.assertEqual(host.remaining(),0)
             self.assertTrue(host.expired_idle)
             self.assertIsNone(host.failure)
+            # Monotonic and wall clocks may differ by a Windows scheduler tick.
+            # Admission must reject after the actual absolute expiry, not before.
+            wall = datetime.fromisoformat(host.p["expires"]).timestamp()
+            deadline = time.monotonic() + 2
+            while time.time() < wall and time.monotonic() < deadline:
+                time.sleep(0.01)
+            self.assertGreaterEqual(time.time(), wall)
             with self.assertRaises(ValueError):
                 expiry(host.p["expires"])
             host.close()
