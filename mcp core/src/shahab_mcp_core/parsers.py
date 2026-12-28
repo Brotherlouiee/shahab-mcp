@@ -80,7 +80,7 @@ def searchable_content(value, *, max_chars: int = 40000) -> str:
     return " ".join(parts)[:max_chars]
 
 
-def parse_contact_channels(raw: bytes) -> list[dict]:
+def parse_contact_channels(raw: bytes, *, address_selector: str | None = None) -> list[dict]:
     """Extract phone, fax, email, and address values only when marked as contact data."""
     soup = BeautifulSoup(raw, "html.parser")
     for node in soup.select("script,style,noscript,template"):
@@ -117,6 +117,26 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
         rows.append({"channel_type": kind, "value": normalized,
                      "label": normalize(label or "") or None, "evidence_type": evidence_type})
 
+    # Addresses require a locally bounded semantic/label/selector witness.
+    # A page title or navigation label "نشانی" is not an address field.
+    address_label = re.compile(r"(?:آدرس|نشانی|address)", re.I)
+    address_inline = re.compile(r"^(?:آدرس|نشانی|address)\s*[:：]\s*(.+)$", re.I)
+
+    def address_value(value: str, label: str, evidence_type: str) -> None:
+        candidate = normalize(value).strip(" :?;-")
+        if candidate and not re.search(r"(?:https?://|www\.)", candidate, re.I):
+            add("address", candidate, label, evidence_type)
+
+    def visible_address_node(node: Tag) -> bool:
+        for parent in (node, *node.parents):
+            if not isinstance(parent, Tag):
+                continue
+            if (parent.name in {"head", "nav", "script", "style", "noscript", "template"}
+                    or parent.has_attr("hidden") or str(parent.get("aria-hidden", "")).casefold() == "true"
+                    or re.search(r"(?:display\s*:\s*none|visibility\s*:\s*hidden)", str(parent.get("style", "")), re.I)):
+                return False
+        return True
+
     def scan_labeled(text: str, evidence_type: str = "visible_text") -> None:
         text = normalize(text)
         labels = list(label_pattern.finditer(text))
@@ -139,11 +159,7 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
             elif kind == "email":
                 match = email_pattern.search(segment)
                 if match: add(kind, match.group(0), label, evidence_type)
-            else:
-                value = re.split(r"(?:\u06a9\u062f\s*\u067e\u0633\u062a\u06cc|\u062a\u0644\u0641\u0646|\u0646\u0645\u0627\u0628\u0631|email)", segment, maxsplit=1, flags=re.I)[0]
-                candidate = value.strip(" :?;-")
-                if candidate and not re.search(r"(?:https?://|www\.)", candidate, re.I):
-                    add(kind, candidate, label, evidence_type)
+            # Deliberately do not infer addresses from the flattened page text.
         for match in email_pattern.finditer(text):
             prefix = text[max(0, match.start()-40):match.start()]
             if re.search(r"(?:email|\u067e\u0633\u062a\s*\u0627\u0644\u06a9\u062a\u0631\u0648\u0646\u06cc\u06a9|\u0631\u0627\u06cc\u0627\u0646\u0627\u0645\u0647)\s*[:?]?\s*$", prefix, re.I):
@@ -161,10 +177,27 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
     scan_labeled(visible_text)
     for match in contact_center_short_pattern.finditer(normalize(visible_text)):
         add("phone", match.group("value"), match.group("label"), "contact_center_short_number")
+    for node in soup.select("address,[itemprop='streetAddress']"):
+        if visible_address_node(node):
+            address_value(node.get_text(" ", strip=True), "نشانی", "semantic_address")
+    if address_selector:
+        for node in soup.select(address_selector):
+            if visible_address_node(node):
+                address_value(node.get_text(" ", strip=True), "نشانی", "profile_address_selector")
+    for node in soup.select("p,li,div,span,dd"):
+        # A labelled value stays inside its own local block, not across the
+        # title/menu or another block on the page.
+        if (not visible_address_node(node) or node.find(["p","div","li","table","section","nav","ul","ol","dl","a"])):
+            continue
+        match = address_inline.fullmatch(normalize(node.get_text(" ", strip=True)))
+        if match:
+            address_value(match.group(1), "نشانی", "local_address_label")
     for row in soup.select("tr"):
         cells = [normalize(cell.get_text(" ", strip=True)) for cell in row.find_all(["th", "td"], recursive=False)]
         for index, label in enumerate(cells[:-1]):
             if label_pattern.search(label): scan_labeled(f"{label}: {cells[index+1]}", "table_header_value")
+            if visible_address_node(row) and address_label.fullmatch(label.strip(" :：")):
+                address_value(cells[index+1], label, "table_header_value")
     return rows
 
 def safe_link(base_url: str, href: str | None, domains: set[str] | frozenset[str]) -> str | None:

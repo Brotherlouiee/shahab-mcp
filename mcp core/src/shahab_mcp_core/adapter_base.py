@@ -160,6 +160,8 @@ class AdapterBase:
              "source_urls":[{"url":url,"source_url":source.final_url if source else url,
                  "source_sha256":source.sha256 if source else None,"observed_at":source.observed_at if source else None,
                  "evidence_status":"observed" if source else "configured_not_fetched"}]}
+        aliases=self.bank.category_aliases.get(key)
+        if aliases:row["category_aliases"]=aliases
         return self.registry.put("categories","category",url,row,"category_id",identity_key=key)
     def _fetch_html_route(self,route,*,refresh=False):
         urls=self._urls(route);results=RouteResults();records=[]
