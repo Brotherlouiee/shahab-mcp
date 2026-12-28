@@ -16,7 +16,7 @@ import os
 from pathlib import Path
 import sys
 import time
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 from jsonschema import Draft202012Validator
@@ -326,6 +326,16 @@ class GetActor:
             return dict(status="blocked",reason="GET_evidence_incomplete",session_id=self.name)
 
 
+class ParallelRead(BaseModel):
+    """One independently selected, already-authorized bank/session operation."""
+    model_config=ConfigDict(extra="forbid")
+    session_id:str
+    bank_id:str
+    mode:Literal["get","post"]
+    tool:str
+    arguments:dict[str,Any]
+
+
 class Result(BaseModel):
     model_config=ConfigDict(extra="forbid")
     status:str
@@ -353,6 +363,8 @@ def build_server(runtime):
 
     guidance=("Use session_id and bank_id to open, call or close each approved GET session; "
               "separate banks may remain active together. Select the matching POST action and session. "
+              "For independent operations use call_parallel to dispatch them together within one request; "
+              "each operation must name its own approved session, bank, mode, tool and arguments. "
               if concurrent else "Close GET before switching banks or calling POST. ")
     server=MCPServer("Shahab unified local public reads",lifespan=lifespan,
         instructions="Select an independently approved GET session or exact POST read. "
@@ -403,10 +415,32 @@ def build_server(runtime):
             return await invoke(runtime.call_post,bank_id,tool,arguments)
         return await invoke(runtime.call_post,bank_id,tool,arguments,session_id)
 
-    for fn in (list_routes,open_get,call_get,close_get,call_post):
+    async def call_parallel(operations:list[ParallelRead])->Result:
+        """Submit independent authorized GET/POST-read calls together. Each result carries its own session and status."""
+        if not concurrent or not operations:
+            return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
+
+        async def dispatch(op):
+            if op.mode=="get":
+                result=await invoke(runtime.call_get,op.session_id,op.bank_id,op.tool,op.arguments)
+            else:
+                result=await invoke(runtime.call_post,op.bank_id,op.tool,op.arguments,op.session_id)
+            return dict(session_id=op.session_id,bank_id=op.bank_id,mode=op.mode,tool=op.tool,
+                        status=result.status,data=result.data)
+
+        # One carrier request is enough; the existing Backend checks and
+        # serializes each session independently. Do not retry failed operations,
+        # cancel unrelated banks on failure, or infer authority from a batch.
+        results=await asyncio.gather(*(dispatch(op) for op in operations))
+        return Result(status="ok",data={"results":results})
+
+    fns=(list_routes,open_get,call_get,close_get,call_post)
+    if concurrent:
+        fns=(*fns,call_parallel)
+    for fn in fns:
         server.add_tool(fn,structured_output=True,annotations=ToolAnnotations(
             readOnlyHint=True,destructiveHint=False,idempotentHint=fn==list_routes,
-            openWorldHint=fn in (call_get,call_post)))
+            openWorldHint=fn in (call_get,call_post,call_parallel)))
     return server
 
 

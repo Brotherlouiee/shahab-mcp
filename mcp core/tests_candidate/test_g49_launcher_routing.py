@@ -70,5 +70,41 @@ class LauncherRouting(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(runtime.shutdown_calls, 1)
 
 
+    async def test_one_carrier_request_dispatches_independent_operations_and_preserves_failure(self):
+        runtime = BackendBoundary()
+        fast_done = asyncio.Event()
+        original_get = runtime.call_get
+
+        async def observed_get(handle, bank, tool, args):
+            value = await original_get(handle, bank, tool, args)
+            if handle == "b":
+                fast_done.set()
+            return value
+
+        async def failed_post(bank, tool, args, handle=None):
+            raise ValueError("controlled failure in one bank")
+
+        runtime.call_get, runtime.call_post = observed_get, failed_post
+        async with Client(InMemoryTransport(build_server(runtime))) as client:
+            operations = [
+                {"session_id": "a", "bank_id": "alpha", "mode": "get", "tool": "a_index", "arguments": {}},
+                {"session_id": "b", "bank_id": "beta", "mode": "get", "tool": "b_index", "arguments": {}},
+                {"session_id": "c", "bank_id": "gamma", "mode": "post", "tool": "branches", "arguments": {"city": 4}},
+            ]
+            carrier = asyncio.create_task(client.call_tool("call_parallel", {"operations": operations}))
+            try:
+                await asyncio.wait_for(runtime.entered.wait(), 2)
+                await asyncio.wait_for(fast_done.wait(), 2)
+                self.assertFalse(carrier.done())
+            finally:
+                runtime.release.set()
+                response = await carrier
+            self.assertFalse(response.is_error)
+            rows = response.structured_content["data"]["results"]
+            self.assertEqual([(r["session_id"], r["bank_id"], r["status"]) for r in rows], [("a", "alpha", "ok"), ("b", "beta", "ok"), ("c", "gamma", "blocked")])
+            self.assertEqual(rows[1]["data"]["session_id"], "b")
+            self.assertEqual(rows[2]["data"]["reason"], "scope_or_execution_denied")
+
+
 if __name__ == "__main__":
     unittest.main()
