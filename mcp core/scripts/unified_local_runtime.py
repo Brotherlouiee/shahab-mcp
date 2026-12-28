@@ -16,7 +16,7 @@ import os
 from pathlib import Path
 import sys
 import time
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 from jsonschema import Draft202012Validator
@@ -175,14 +175,19 @@ class Runtime:
                 "no matching active session")
         return await a.call(tool,args)
 
-    async def close(self):
-        a,self.active=self.active,None
+    async def close(self,name=None,bank=None):
+        a=self.active
+        if name is not None or bank is not None:
+            require(a is not None and name==a.name and bank==a.row["bank_id"],
+                    "no matching active session")
+        self.active=None
         if a is None:
             return dict(status="no_active_get")
         return await a.close()
 
-    async def call_post(self,bank,tool,args):
+    async def call_post(self,bank,tool,args,session_id=None):
         self.check()
+        require(session_id is None,"standalone POST publication has no session handle")
         require(self.active is None and self.post is not None,"close GET or no POST mission")
         a=self.post.claim(bank,tool,args)
         return await execute_local(self.post,a)
@@ -321,6 +326,16 @@ class GetActor:
             return dict(status="blocked",reason="GET_evidence_incomplete",session_id=self.name)
 
 
+class ParallelRead(BaseModel):
+    """One independently selected, already-authorized bank/session operation."""
+    model_config=ConfigDict(extra="forbid")
+    session_id:str
+    bank_id:str
+    mode:Literal["get","post"]
+    tool:str
+    arguments:dict[str,Any]
+
+
 class Result(BaseModel):
     model_config=ConfigDict(extra="forbid")
     status:str
@@ -330,63 +345,116 @@ class Result(BaseModel):
 def build_server(runtime):
     from mcp.server.mcpserver import MCPServer
     from mcp.types import ToolAnnotations
+    # The Backend owns request-scoped locks and lifetimes. The existing
+    # standalone Runtime still uses its single reviewed local worker; preserve
+    # its serialization without imposing that restriction on Backend sessions.
+    concurrent=getattr(runtime,"concurrent_sessions",False) is True
+    lock=None if concurrent else asyncio.Lock()
+
     @asynccontextmanager
     async def lifespan(server):
         try:
             yield {}
         finally:
-            await runtime.close()
+            if concurrent:
+                await runtime.shutdown()
+            else:
+                await runtime.close()
+
+    guidance=("Use session_id and bank_id to open, call or close each approved GET session; "
+              "separate banks may remain active together. Select the matching POST action and session. "
+              "For independent operations use call_parallel to dispatch them together within one request; "
+              "each operation must name its own approved session, bank, mode, tool and arguments. "
+              if concurrent else "Close GET before switching banks or calling POST. ")
     server=MCPServer("Shahab unified local public reads",lifespan=lifespan,
         instructions="Select an independently approved GET session or exact POST read. "
-        "Close GET before switching banks or calling POST. No automatic retry. "
-        "No tool grants authorization. Results are not semantic acceptance.")
-    lock=asyncio.Lock()
+        +guidance+"No automatic retry. No tool grants authorization. Results are not semantic acceptance.")
 
     async def invoke(fn,*args):
-        async with lock:
-            try:
-                return Result(status="ok",data=await fn(*args))
-            except Exception:
-                return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
+        try:
+            if lock is None:
+                data=await fn(*args)
+            else:
+                async with lock:
+                    data=await fn(*args)
+            return Result(status="ok",data=data)
+        except Exception:
+            return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
 
     async def list_routes()->Result:
         """Discover approved banks and tool schemas without starting workers."""
-        async with lock:
-            try:
-                return Result(status="ok",data=runtime.inventory())
-            except Exception:
-                return Result(status="blocked",data={})
+        try:
+            if lock is None:
+                data=runtime.inventory()
+            else:
+                async with lock:
+                    data=runtime.inventory()
+            return Result(status="ok",data=data)
+        except Exception:
+            return Result(status="blocked",data={})
 
     async def open_get(session_id:str,bank_id:str)->Result:
-        """Start a reviewed bank GET session; consume its one-use approval."""
+        """Start the selected reviewed bank GET session; consume its approval."""
         return await invoke(runtime.start,session_id,bank_id)
 
     async def call_get(session_id:str,bank_id:str,tool:str,arguments:dict[str,Any])->Result:
-        """Call a selected standard tool within the active GET session."""
+        """Call a selected standard tool in the matching bank and GET session."""
         return await invoke(runtime.call_get,session_id,bank_id,tool,arguments)
 
-    async def close_get()->Result:
-        """Close the active GET worker and check its accounting evidence."""
-        return await invoke(runtime.close)
+    async def close_get(session_id:str|None=None,bank_id:str|None=None)->Result:
+        """Close the matching GET worker and verify its own settlement. Omit both only for one active GET."""
+        if (session_id is None)!=(bank_id is None):
+            return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
+        if session_id is None:
+            return await invoke(runtime.close)
+        return await invoke(runtime.close,session_id,bank_id)
 
-    async def call_post(bank_id:str,tool:str,arguments:dict[str,Any])->Result:
-        """Invoke an exact independently approved POST/read-contract action."""
-        return await invoke(runtime.call_post,bank_id,tool,arguments)
+    async def call_post(bank_id:str,tool:str,arguments:dict[str,Any],session_id:str|None=None)->Result:
+        """Invoke the selected independently approved POST/read-contract action, bound to its bank/session."""
+        if session_id is None:
+            return await invoke(runtime.call_post,bank_id,tool,arguments)
+        return await invoke(runtime.call_post,bank_id,tool,arguments,session_id)
 
-    for fn in (list_routes,open_get,call_get,close_get,call_post):
+    async def call_parallel(operations:list[ParallelRead])->Result:
+        """Submit independent authorized GET/POST-read calls together. Each result carries its own session and status."""
+        if not concurrent or not operations:
+            return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
+
+        async def dispatch(op):
+            if op.mode=="get":
+                result=await invoke(runtime.call_get,op.session_id,op.bank_id,op.tool,op.arguments)
+            else:
+                result=await invoke(runtime.call_post,op.bank_id,op.tool,op.arguments,op.session_id)
+            return dict(session_id=op.session_id,bank_id=op.bank_id,mode=op.mode,tool=op.tool,
+                        status=result.status,data=result.data)
+
+        # One carrier request is enough; the existing Backend checks and
+        # serializes each session independently. Do not retry failed operations,
+        # cancel unrelated banks on failure, or infer authority from a batch.
+        results=await asyncio.gather(*(dispatch(op) for op in operations))
+        return Result(status="ok",data={"results":results})
+
+    fns=(list_routes,open_get,call_get,close_get,call_post)
+    if concurrent:
+        fns=(*fns,call_parallel)
+    for fn in fns:
         server.add_tool(fn,structured_output=True,annotations=ToolAnnotations(
             readOnlyHint=True,destructiveHint=False,idempotentHint=fn==list_routes,
-            openWorldHint=fn in (call_get,call_post)))
+            openWorldHint=fn in (call_get,call_post,call_parallel)))
     return server
 
 
 class DiscoveryOnly:
     """Same public tool surface; no approvals, process launch or bank calls."""
     def __init__(self):
-        launcher.runner.verify(version="0.2.7.dev17",
-            wheel="a76ea5ca8fdeff451937c393f246f54e20caf27fd24079be59910e5c3ef12b91",
-            manifest="e6a9a0b8c590c70dcae189a0fe275aae78633064316b91fddb815139cd5e03f7",
-            lock="849c141d58a184baf5b4786ad3b8efdc25566ef8be3d0062fa11f91e5fc597a3")
+        # No-dispatch discovery verifies the same installed candidate and complete
+        # manifest, not an obsolete hardcoded release. It grants no C02 authority.
+        candidate=launcher.runner.candidate
+        raw=candidate.MANIFEST.read_bytes()
+        identity=parse(raw)
+        launcher.runner.verify(version=candidate.VERSION,
+            wheel=identity["wheel"]["sha256"],manifest=digest(raw),
+            lock=identity["lock"]["sha256"])
 
     def inventory(self):
         return dict(mode="DISCOVERY_ONLY", bank_dispatch_enabled=False,
@@ -399,7 +467,9 @@ class DiscoveryOnly:
     call_get=start
     call_post=start
 
-    async def close(self):
+    async def close(self,*args):
+        if args:
+            raise ValueError("discovery only")
         return dict(status="no_active_get")
 
 
