@@ -78,6 +78,8 @@ class BankProfile(BaseModel):
     base_url: str
     source_routes: dict[str, list[str]] = Field(default_factory=dict)
     category_routes: dict[str, list[str]] = Field(default_factory=dict)
+    # Optional language aliases of configured categories, never new destinations.
+    category_aliases: dict[str, list[str]] = Field(default_factory=dict)
     read_contracts: dict[str, str] = Field(default_factory=dict)
     selectors: dict[str, str] = Field(default_factory=dict)
     content_extraction: ContentExtractionConfig = Field(default_factory=ContentExtractionConfig)
@@ -126,6 +128,11 @@ class BankProfile(BaseModel):
                 if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", key): raise ValueError(f"invalid_{mapping_name}_key")
                 if not isinstance(urls, list): raise ValueError(f"{mapping_name}_values_must_be_lists")
                 for url in urls: check_url(url, mapping_name)
+        for key, aliases in self.category_aliases.items():
+            if not self.category_routes.get(key) or not aliases or any(not item.strip() for item in aliases):
+                raise ValueError("category_aliases_require_configured_category")
+            if len(set(aliases)) != len(aliases):
+                raise ValueError("duplicate_category_alias")
         for rule in self.banking.service_classification_rules:
             if set(rule.source_routes) - set(self.source_routes):
                 raise ValueError("service_classification_source_route_not_configured")

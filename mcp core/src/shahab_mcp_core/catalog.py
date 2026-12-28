@@ -90,7 +90,10 @@ class CatalogMixin:
         rows=self.registry.values('categories')
         rows += [r for r in self.registry.values('pages') if r.get('node_type') in {'category','root'}]
         if parent_id: rows=[r for r in rows if parent_id in r.get('parent_ids',[])]
-        if query: rows=[r for r in rows if query.casefold() in r.get('title','').casefold()]
+        if query:
+            needle=normalize_search(query).casefold()
+            rows=[r for r in rows if needle and any(needle in normalize_search(x).casefold()
+                  for x in [r.get('title',''),r.get('category_key',''),*r.get('category_aliases',[])])]
         # A category_id on a page expresses membership, not page identity.
         unique={('page',r['page_id']) if r.get('page_id') else ('category',r['category_id']):r for r in rows}
         return response('ok' if unique else 'not_found',{'items':list(unique.values())[:self._limit(limit,200)]},freshness='cached',coverage={'automatic_discovery':False},warnings=['only configured or previously observed categories are returned'])

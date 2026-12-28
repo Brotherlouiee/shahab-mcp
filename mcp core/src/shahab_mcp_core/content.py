@@ -163,7 +163,7 @@ class ContentMixin:
         results,records=self._fetch_html_route('contact');items=[]
         for rec in records:
             if not rec['parsed']:continue
-            for contact in parse_contact_channels(rec['result'].body):
+            for contact in parse_contact_channels(rec['result'].body,address_selector=self.bank.selectors.get('contact_address')):
                 items.append({**contact,'source_url':rec['result'].final_url,'source_sha256':rec['result'].sha256,'observed_at':rec['result'].observed_at})
         if channel_type:items=[x for x in items if channel_type.casefold()==str(x.get('channel_type','')).casefold()]
         if department:items=[x for x in items if department.casefold() in str(x.get('label') or '').casefold()]
