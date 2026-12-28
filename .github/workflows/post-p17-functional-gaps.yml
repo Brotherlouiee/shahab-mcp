@@ -118,6 +118,19 @@ jobs:
           else
             "$PY" -I -B -c "$TEST" "$NATIVE" "$LEGACY" test_p17_candidate_runtime.CandidateRuntime.test_native_candidate_cancel_before_admission test_p17_candidate_runtime.CandidateRuntime.test_native_candidate_cancel_before_dispatch test_p17_windows_verifier_identity 2>&1 | tee "$RUNNER_TEMP/p17-installed-native.log"
           fi
+      - name: Unified DEV17 affected GET and launcher regressions (installed candidate)
+        shell: bash
+        working-directory: mcp core
+        run: |
+          set -euo pipefail
+          VENV="$RUNNER_TEMP/p17-installed-venv"
+          PY="$VENV/bin/python"
+          if [[ "$RUNNER_OS" == Windows ]]; then PY="$VENV/Scripts/python.exe"; fi
+          test -f "$PY"
+          "$PY" -I -B -c 'import sys,pathlib,unittest,importlib.metadata as md; sys.path[:0]=["scripts","tests_candidate","tests"]; import shahab_mcp_core; from post_candidate import VERSION; assert md.version("shahab-mcp-core")==VERSION; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path(sys.prefix).resolve()); suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:]); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful() or bool(result.skipped))' \
+            test_catalog_category_identity test_public_content_extraction test_mission_public_get \
+            test_mission_catalog test_mission_unified test_mission_catalog_integration \
+            test_mission_offline_development test_independent_mcp_launcher test_p04_read_contract_default 2>&1 | tee "$RUNNER_TEMP/p04-installed-get.log"
       - name: Verify native scope cleaned up (Linux)
         if: always() && runner.os == 'Linux'
         run: |
@@ -136,4 +149,5 @@ jobs:
             ${{ runner.temp }}/p17-fixed-source.log
             ${{ runner.temp }}/p17-native.log
             ${{ runner.temp }}/p17-installed-native.log
+            ${{ runner.temp }}/p04-installed-get.log
           if-no-files-found: warn

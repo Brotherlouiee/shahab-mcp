@@ -15,6 +15,12 @@ class ToolSpec:
         for name,kind,default,description in self.fields:
             args=get_args(kind); nullable=type(None) in args
             base=next((item for item in args if item is not type(None)),str) if nullable else kind
+            if read_contract and name=="limit":
+                # A reviewed read derives its omitted delivery limit from the
+                # approved contract, not the generic GET presentation default.
+                nullable=True
+                default=None
+                description += " Omit or null to use the approved record budget."
             json_type="boolean" if base is bool else "integer" if base is int else "string"
             value={"type":json_type,"description":description}
             if base is int and name in INTEGER_LIMITS:
@@ -30,7 +36,7 @@ class ToolSpec:
         return {"type":"object","properties":props,"required":required,"additionalProperties":False}
 
 TOOLS=(
- ToolSpec("sitemap","Return configured or previously registered public nodes; automatic link traversal is disabled.",(("refresh",bool,False,"Force a fresh GET."),("limit",int,100,"Maximum returned nodes."),("page_token",str|None,None,"Opaque offset token."))),
+ ToolSpec("sitemap","Return configured or previously registered public nodes; automatic link traversal is disabled.",(("refresh",bool,False,"Refresh configured public category source URLs with fresh authorized GETs; no automatic link traversal."),("limit",int,100,"Maximum returned nodes."),("page_token",str|None,None,"Opaque offset token."))),
  ToolSpec("categories","List configured or observed public categories.",(("parent_id",str|None,None,"Optional parent category."),("query",str|None,None,"Filter category title."),("limit",int,50,"Maximum results."))),
  ToolSpec("list_pages","List pages in an observed category.",(("category_id",str,...,"Category identifier."),("include_descendants",bool,False,"Include descendants when known."),("limit",int,50,"Maximum results."),("page_token",str|None,None,"Opaque offset token."))),
  ToolSpec("read_page","Fetch a registered page, or read one explicit destination only by a reference_id issued during this session and separately authorized by the host.",(("page_id",str|None,None,"Registered page identifier."),("reference_id",str|None,None,"Opaque reference_id returned by digital_systems; requires separate host authorization."),("max_chars",int,12000,"Maximum extracted characters."))),

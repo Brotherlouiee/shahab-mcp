@@ -333,11 +333,61 @@ def review(docs,artifact,root,ask=input):
     return folder,pin
 
 
+
+def review_independent(folder, artifact, pin, ask=input):
+    """Owner-only preparation. No Host, Worker, Tool Call or live dispatch."""
+    import independent_mcp_launcher as launcher
+
+    folder = Path(folder).resolve(strict=True)
+    runner.verify(**artifact)
+    names = ("bank.json", "plan.json", "policy.json", "approval.json")
+    require({p.name for p in folder.iterdir()} == set(names))
+    require(all((folder / n).is_file() and not (folder / n).is_symlink()
+                for n in names))
+    snapshot = {n: digest(folder / n) for n in names}
+    policy = runner.approved(folder, pin, artifact)
+    runner.inputs(folder, policy, artifact["wheel"])
+    launcher.authority.expiry(policy["expires"])
+    launcher.authority.expiry(policy["reads"][0]["expires"])
+    require(snapshot["approval.json"] == pin)
+    source_pin = digest(launcher.HERE)
+    extra = encoded(dict(
+        status="APPROVED", purpose="independent-mcp-public-read-execute",
+        candidate_approval_sha256=pin, launcher_sha256=source_pin,
+        artifact=artifact, authorization_ref=policy["approval_ref"],
+        bundle_path=str(folder)))
+    extra_pin = sha256(extra).hexdigest()
+    print("Independent local read preparation only. No requests will be sent.")
+    print("Exact reviewed bundle:", folder)
+    print("Candidate approval SHA256:", pin)
+    print("Launcher SHA256:", source_pin)
+    print("Proposed execution approval SHA256:", extra_pin)
+    if ask("Owner only. Type APPROVE LAUNCHER " + extra_pin[:12] + " : ").strip() != (
+            "APPROVE LAUNCHER " + extra_pin[:12]):
+        raise PermissionError("independent approval declined")
+    require({p.name for p in folder.iterdir()} == set(names))
+    require(all(digest(folder / n) == value for n, value in snapshot.items()))
+    require(digest(launcher.HERE) == source_pin)
+    launcher.authority.expiry(policy["expires"])
+    launcher.authority.expiry(policy["reads"][0]["expires"])
+    with (folder / "launcher-approval.json").open("xb") as stream:
+        stream.write(extra)
+    # Check the exact execution-purpose inputs without consuming the marker.
+    launcher.reviewed_bundle(folder, artifact, pin, extra_pin, execution=True)
+    require(not (folder / "dispatch.started").exists())
+    return dict(status="REVIEWED_LOCAL_INPUTS_ONLY", artifact=artifact,
+                bundle=str(folder), approval_sha256=pin,
+                launcher_approval_sha256=extra_pin, expires=policy["expires"],
+                dispatch_started=False)
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--har",type=Path)
     parser.add_argument("--out",type=Path,required=True)
-    parser.add_argument("--offline",action="store_true")
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--offline",action="store_true")
+    modes.add_argument("--prepare-independent",action="store_true",
+                       help="Review fresh local launcher inputs and exit without dispatch")
     ns=parser.parse_args()
     stage="identity"
     try:
@@ -385,6 +435,12 @@ def main():
         stage="owner_review"
         folder,pin=review(docs,artifact,root)
         put(root/"historical-check.json",checks)
+        if ns.prepare_independent:
+            stage="independent_review"
+            result=review_independent(folder,artifact,pin)
+            put(root/"independent-readiness.json",result)
+            print(json.dumps(result,ensure_ascii=False))
+            return
         stage="ready"
         require(asyncio.run(execute(folder,artifact,pin,True))["status"]=="READY_FOR_APPROVED_LIVE")
         print("READY_FOR_APPROVED_LIVE. Output folder:",root)

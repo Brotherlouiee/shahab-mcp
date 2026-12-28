@@ -2,7 +2,7 @@ from __future__ import annotations
 from urllib.parse import urlsplit
 from .models import response
 from .banking import classify_digital_system_candidate
-from .parsers import parse_contact_channels, parse_document, parse_faq, parse_html, parse_rss, safe_link, searchable_content, parse_public_date, parse_public_news, sort_public_news
+from .parsers import document_url_claim, parse_contact_channels, parse_document, parse_faq, parse_html, parse_rss, safe_link, searchable_content, parse_public_date, parse_public_news, sort_public_news
 
 class ContentMixin:
     def _documents(self,category_id=None,service_id=None,page_id=None,document_type=None,limit=50):
@@ -30,8 +30,8 @@ class ContentMixin:
         return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
 
     def _document_candidate(self,link,rec,*,route):
-        url=link.get('url') or '';path=urlsplit(url).path.lower();ext=path.rsplit('.',1)[-1] if '.' in path else ''
-        claimed=ext if ext in {'pdf','xlsx','csv','txt'} else None;rule_ids=[]
+        url=link.get('url') or '';path=urlsplit(url).path.lower()
+        claimed=document_url_claim(url);rule_ids=[]
         label=(link.get('text') or '').casefold()
         for rule in self.bank.banking.document_discovery_rules:
             if route not in rule.source_routes:continue

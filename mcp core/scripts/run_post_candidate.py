@@ -53,10 +53,17 @@ def _worker():
                 return response("blocked")
             spec,=[x for x in self.tool_specs if x.name==tool_name]
             defaults={k:v for k,_,v,_ in spec.fields if v is not ...}
-            if (defaults|arguments)!=(defaults|expected):
+            actual=defaults|arguments
+            # MCP SDK materializes defaults. Only an omitted/null delivery
+            # count resolves to the already approved full record budget.
+            # An explicitly different count/argument is still outside this
+            # exact reviewed action; do not broaden that authority.
+            if "limit" in expected and arguments.get("limit") is None:
+                actual["limit"]=expected["limit"]
+            if actual!=(defaults|expected):
                 return response("blocked")
             try:
-                return self._read_contract(tool_name,rule["filters"],limit=arguments.get("limit",full_record_limit(rule)))
+                return self._read_contract(tool_name,rule["filters"],limit=actual.get("limit",full_record_limit(rule)))
             except SourceError as exc:
                 error={"code":exc.code,"message":"read rejected","diagnostic_json":json.dumps(getattr(exc,"diagnostic",{}))}
                 if type(exc.status_code) is int:error["http_status"]=str(exc.status_code)

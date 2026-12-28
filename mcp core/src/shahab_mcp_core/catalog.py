@@ -9,19 +9,79 @@ from .authorization import ReadAuthorization
 
 class CatalogMixin:
     def _sitemap(self, refresh=False, limit=100, page_token=None):
-        """Return only already registered nodes and configured categories; never crawl."""
+        """Refresh exact configured public roots, never traverse links automatically."""
+        from .adapter_base import RouteResults
+
         for key, route_urls in self.bank.category_routes.items():
             for route_url in route_urls:
                 self._category(key, route_url, title=key.replace("_", " "))
+
+        results=RouteResults()
+        refresh_targets={}
+        skipped=0
+        if refresh:
+            # Publication/Host still owns the request budget and authorization.
+            # Only exact configured source routes qualify; do not turn an observed
+            # href into a new request or widen the current published destination.
+            seeds={self.client.canonical_url(url)
+                   for urls in self.bank.source_routes.values() for url in urls}
+            roots=self.bank.category_routes or {key:urls for key,urls in self.bank.source_routes.items()
+                                                if key!="rss"}
+            for key, urls in roots.items():
+                for url in urls:
+                    canonical=self.client.canonical_url(url)
+                    if canonical not in seeds:
+                        skipped+=1
+                        continue
+                    refresh_targets.setdefault(canonical,[]).append((key,url))
+            for canonical, memberships in refresh_targets.items():
+                try:
+                    result=self._fetch(canonical,force_refresh=True)
+                except SourceError as exc:
+                    results.failures.append({"requested_url":canonical,"url":canonical,
+                        "status":"error","error_code":exc.code,"status_code":exc.status_code,
+                        "freshness":"offline","observed_at":None,"sha256":None,
+                        "network_attempts":exc.network_attempts,"response_body_bytes":exc.response_body_bytes})
+                    if exc.code in {"request_budget_exhausted","request_budget_authority_error",
+                                    "request_budget_authority_unavailable","deadline_exceeded"}:
+                        break
+                    continue
+                results.append(result)
+                for key,url in memberships:
+                    category=self._category(key,url,title=key.replace("_"," "),source=result)
+                    if result.content_type in {"text/html","application/xhtml+xml","application/xml","text/xml",""}:
+                        parsed=self._parse_html(result.body,url=result.final_url,route=key,operation="sitemap")
+                        self._register_page(url,parsed,category["category_id"],result,
+                            node_type="category" if key in {"services","news","documents","faq","branches","contact","digital_systems"} else "page",
+                            source_route=key)
+
         rows = self.registry.values("pages") + self.registry.values("categories")
         rows.sort(key=lambda item: (item.get("node_type", ""), item.get("title", ""),
                                     item.get("page_id", item.get("category_id", ""))))
         selected, next_token = self._page_slice(rows, page_token, self._limit(limit, 200))
         status = "partial" if selected else "not_found"
-        return response(status, {"items": selected, "next_page_token": next_token},
-                        freshness="cached", coverage={"observed_nodes": len(rows),
-                        "automatic_discovery": False},
-                        warnings=["sitemap returns registered observations only; automatic link traversal is disabled"])
+        warnings=["sitemap returns registered observations only; automatic link traversal is disabled"]
+        coverage={"observed_nodes":len(rows),"automatic_discovery":False}
+        if not refresh:
+            return response(status,{"items":selected,"next_page_token":next_token},
+                            freshness="cached",coverage=coverage,warnings=warnings)
+        coverage.update(refresh_requested=True,configured_refresh_targets=len(refresh_targets),
+                        successful_refresh_sources=len(results),failed_refresh_sources=len(results.failures),
+                        skipped_unpublished_category_sources=skipped)
+        warnings.extend(self._route_warnings(results))
+        if skipped:
+            warnings.append("category_source_not_in_configured_public_source_routes")
+        if not refresh_targets:
+            warnings.append("no_configured_public_refresh_sources")
+            status="not_supported"
+        elif not results:
+            status=self._route_status(results,status)
+            if any(f["error_code"] in {"request_budget_exhausted","request_budget_authority_error",
+                                       "request_budget_authority_unavailable"} for f in results.failures):
+                status="blocked"
+        return response(status,{"items":selected,"next_page_token":next_token},
+                        sources=self._source_rows(results),freshness=self._freshness(results),
+                        coverage=coverage,warnings=warnings,error=self._route_error(results))
 
     def _categories(self,parent_id=None,query=None,limit=50):
         for key, route_urls in self.bank.category_routes.items():
@@ -31,7 +91,8 @@ class CatalogMixin:
         rows += [r for r in self.registry.values('pages') if r.get('node_type') in {'category','root'}]
         if parent_id: rows=[r for r in rows if parent_id in r.get('parent_ids',[])]
         if query: rows=[r for r in rows if query.casefold() in r.get('title','').casefold()]
-        unique={r.get('category_id') or r.get('page_id'):r for r in rows}
+        # A category_id on a page expresses membership, not page identity.
+        unique={('page',r['page_id']) if r.get('page_id') else ('category',r['category_id']):r for r in rows}
         return response('ok' if unique else 'not_found',{'items':list(unique.values())[:self._limit(limit,200)]},freshness='cached',coverage={'automatic_discovery':False},warnings=['only configured or previously observed categories are returned'])
 
     def _list_pages(self,category_id,include_descendants=False,limit=50,page_token=None):
@@ -74,8 +135,13 @@ class CatalogMixin:
         if not reference or reference.get('session_id')!=self.session_id or reference.get('bank_id')!=self.bank.bank_id:
             return response('blocked',warnings=['destination_not_observed_in_this_bank_session'],
                 error={'code':'destination_not_observed_in_this_bank_session','origin':'mission_policy'})
-        seed_urls=set(self.bank.source_routes.get('digital_systems',[]))
-        if reference.get('parent_source_url') not in seed_urls or len(reference.get('parent_source_sha256',''))!=64:
+        try:
+            seed_urls={self.client.canonical_url(u) for u in self.bank.source_routes.get('digital_systems',[])}
+            parent=self.client.canonical_url(reference.get('parent_source_url'))
+        except (SourceError, ValueError, TypeError):
+            parent=None
+            seed_urls=set()
+        if parent not in seed_urls or len(reference.get('parent_source_sha256',''))!=64:
             return response('blocked',warnings=['destination_parent_evidence_invalid'],
                 error={'code':'destination_parent_evidence_invalid','origin':'mission_policy'})
         url=reference.get('url')
