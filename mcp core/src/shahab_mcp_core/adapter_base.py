@@ -42,7 +42,7 @@ class AdapterBase:
             return response("error",warnings=["invalid_source_or_argument",type(exc).__name__],error={"code":"invalid_source_or_argument","message":"Source data or arguments could not be validated"})
         except Exception as exc:
             return response("error",warnings=["adapter_unexpected_error",type(exc).__name__],error={"code":"adapter_unexpected_error","message":"Adapter could not safely process the public source"})
-    def _read_contract(self, operation, filters, *, limit=1024, incremental_consumer=None):
+    def _read_contract(self, operation, filters, *, limit=None, incremental_consumer=None):
         from .read_flow import execute
         return execute(self.client, self.session_id, operation, filters, limit=limit,
                        incremental_consumer=incremental_consumer)
@@ -92,7 +92,7 @@ class AdapterBase:
         failures=getattr(results,'failures',[])
         if not failures:return success_status
         if results:return 'partial'
-        blocked={'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','transport_error','dns_error','tls_error','redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error'}
+        blocked={'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','transport_error','dns_error','tls_error','redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error','request_budget_exhausted','request_budget_authority_error','request_budget_authority_unavailable'}
         return 'blocked' if any(x.get('error_code') in blocked or x.get('status_code') in {401,403,429} for x in failures) else 'error'
     @staticmethod
     def _route_warnings(results):
@@ -107,7 +107,10 @@ class AdapterBase:
     def _unconfigured(self, route: str, data=None) -> MCPResponse:
         return response("not_supported",data or {},coverage={"route":route,"configured":False},warnings=["public_route_not_configured"])
     @staticmethod
-    def _limit(value: int, maximum: int=100) -> int:return max(1,min(int(value),maximum))
+    def _limit(value: int) -> int:
+        if type(value) is not int or value < 1:
+            raise ValueError("invalid_delivery_limit")
+        return value
     @staticmethod
     def _page_slice(rows: list, token: str|None, limit: int):
         try:offset=max(0,int(token or 0))
@@ -165,11 +168,15 @@ class AdapterBase:
         return self.registry.put("categories","category",url,row,"category_id",identity_key=key)
     def _fetch_html_route(self,route,*,refresh=False):
         urls=self._urls(route);results=RouteResults();records=[]
-        for url in urls[:50]:
+        for url in urls:
             try:result=self._fetch(url,force_refresh=refresh)
             except SourceError as exc:
                 results.failures.append({'requested_url':url,'url':url,'status':'error','error_code':exc.code,
-                    'status_code':exc.status_code,'freshness':'offline','observed_at':None,'sha256':None})
+                    'status_code':exc.status_code,'freshness':'offline','observed_at':None,'sha256':None,
+                    'network_attempts':exc.network_attempts,'response_body_bytes':exc.response_body_bytes})
+                if exc.code in {"request_budget_exhausted","request_budget_authority_error",
+                                "request_budget_authority_unavailable","deadline_exceeded"}:
+                    break
                 continue
             results.append(result);category=self._category(route,url,title=route.replace("_"," "),source=result)
             if result.content_type in {"application/json","application/ld+json"} or result.content_type.endswith("+json"):

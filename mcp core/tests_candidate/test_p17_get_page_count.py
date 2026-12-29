@@ -155,12 +155,13 @@ class GetPageCount(unittest.TestCase):
         from types import SimpleNamespace
         spec=next(s for s in TOOLS if s.name=="branches")
         self.assertNotIn("maximum",spec.json_schema(read_contract=True)["properties"]["limit"])
-        self.assertEqual(spec.json_schema()["properties"]["limit"]["maximum"],200)
+        self.assertNotIn("maximum",spec.json_schema()["properties"]["limit"])
         adapter=SimpleNamespace(bank=SimpleNamespace(read_contracts={"branches":"search"}))
         actual=signature(_handler_for(adapter,spec)).parameters["limit"].annotation
         self.assertEqual(TypeAdapter(actual).validate_python(1024),1024)
         legacy=signature(_handler_for(SimpleNamespace(bank=SimpleNamespace(read_contracts={})),spec)).parameters["limit"].annotation
-        with self.assertRaises(ValidationError):TypeAdapter(legacy).validate_python(1024)
+        self.assertEqual(TypeAdapter(legacy).validate_python(1024),1024)
+        with self.assertRaises(ValidationError):TypeAdapter(legacy).validate_python(0)
     def test_wrong_reported_page_never_advances(self):
         with exercise(lambda r:rows(r,wrong=True),change=rule_for) as (app,host,sent):
             with self.assertRaises(SourceError):search(app)

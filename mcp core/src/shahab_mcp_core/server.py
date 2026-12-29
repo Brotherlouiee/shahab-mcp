@@ -3,13 +3,12 @@ import inspect
 from typing import Annotated
 from pydantic import Field
 from .adapter import GenericBankAdapter
-from .contracts import TOOLS
+from .contracts import TOOLS, POSITIVE_DELIVERY_FIELDS
 from .models import MCPResponse
 from .profile import LoadedProfile
 from .authorization import ReadAuthorizationProvider
 
 READ_ONLY_ANNOTATIONS={"readOnlyHint":True,"destructiveHint":False,"idempotentHint":True,"openWorldHint":True}
-INTEGER_LIMITS={"limit":(1,200),"max_chars":(1,40000),"max_rows":(1,1000)}
 
 def _handler_for(adapter, spec):
     tool_name, fields = spec.name, spec.fields
@@ -22,16 +21,15 @@ def _handler_for(adapter, spec):
     params=[]; annotations={}
     for name,kind,default,description in fields:
         actual=kind if isinstance(kind,type) else str
-        if actual is int and name in INTEGER_LIMITS:
-            low,high=INTEGER_LIMITS[name]
+        if actual is int and name in POSITIVE_DELIVERY_FIELDS:
             if read_contract and name=="limit":
                 # Explicit null/omission retains authority-derived record
                 # delivery. A supplied integer still follows the read contract.
                 description += " Omit or null to use the approved record budget."
-                actual=Annotated[int | None,Field(ge=low,description=description)]
+                actual=Annotated[int | None,Field(ge=1,description=description)]
                 default=None
             else:
-                actual=Annotated[int,Field(ge=low,le=high,description=description)]
+                actual=Annotated[int,Field(ge=1,description=description)]
         elif actual is bool:
             actual=Annotated[bool,Field(description=description)]
         elif actual is str:

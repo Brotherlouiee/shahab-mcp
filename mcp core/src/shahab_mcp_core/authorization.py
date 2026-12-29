@@ -31,7 +31,7 @@ class ReadAuthorization:
                   now: datetime | None = None) -> bool:
         if (self.bank_id != bank_id or self.session_id != session_id or self.operation != operation
                 or self.exact_url != exact_url or self.method != method or not self.authorization_ref.strip()
-                or not 1 <= self.max_bytes <= 20_000_000 or self.max_requests != 1):
+                or type(self.max_bytes) is not int or self.max_bytes < 1 or self.max_requests != 1):
             return False
         if method == "GET":
             if any(value is not None for value in (self.request_body,self.request_schema,self.request_body_sha256,self.read_only_evidence_ref)):
