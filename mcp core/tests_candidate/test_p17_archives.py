@@ -117,6 +117,16 @@ class ArchiveDiagnostics(unittest.TestCase):
             with self.assertRaises(ValueError):mime(dec)
 
 class ArchiveNative(unittest.TestCase):
+    def test_native_rar_missing_decoder_reports_primary(self):
+        import os
+        from unittest.mock import patch
+        name="unrar.exe" if os.name=="nt" else "unrar"
+        reduced=os.pathsep.join(value for value in os.environ.get("PATH","").split(os.pathsep)
+            if not (Path(value.strip('"')).is_absolute() and
+                    (Path(value.strip('"'))/name).is_file()))
+        with patch.dict("os.environ",{"PATH":reduced}):
+            PostDocuments().actual("rar",COMPRESSED,RAR,setup_rule=archive_setup,
+                method="GET",expected=False,expected_primary_error="rar_decoder_unavailable")
     def test_native_zip(self):
         raw=zip_bytes([('public.txt',TEXT)])
         PostDocuments().actual('zip',raw,ZIP,setup_rule=archive_setup,method='GET',oracle=expected)

@@ -76,12 +76,16 @@ def worker(channel,profile,out,port,cert,method="POST"):
     try:
         result=search(adapter) if method=="POST" else adapter._read_contract("branches",{})
         observed=dict(status=result.status,sources=result.sources,items=result.data['items'])
-    except SourceError as e:observed=dict(error=e.code)
+    except SourceError as e:
+        observed=dict(error=e.code)
+        primary=getattr(e,"diagnostic",{}).get("primary_error_code")
+        if primary in ("rar_decoder_unavailable","rar_decode_failed"):
+            observed["primary_error_code"]=primary
     finally:client.close()
     Path(out).write_text(json.dumps(observed),encoding='utf-8')
 
 class PostDocuments(unittest.TestCase):
-    def actual(self,kind,raw,mime,*,expected=True,options=None,setup_rule=setup,oracle=None,method="POST",response_headers=()):
+    def actual(self,kind,raw,mime,*,expected=True,options=None,setup_rule=setup,oracle=None,method="POST",response_headers=(),expected_primary_error=None):
         with tempfile.TemporaryDirectory() as td:
             cert,key=certificate(Path(td));received=[]
             class Handler(http.server.BaseHTTPRequestHandler):
@@ -135,6 +139,8 @@ class PostDocuments(unittest.TestCase):
                         self.assertEqual(host.reserved,0)
                     else:
                         self.assertIn('error',result)
+                        if expected_primary_error is not None:
+                            self.assertEqual(result.get('primary_error_code',result['error']),expected_primary_error)
                         self.assertEqual(host.requests,1)
                         from shahab_mcp_core.read_extensions import DOCUMENT_MEDIA
                         if mime==DOCUMENT_MEDIA[kind] and len(raw)<=4096:
