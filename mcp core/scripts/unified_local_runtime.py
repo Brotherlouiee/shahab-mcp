@@ -334,6 +334,7 @@ class ParallelRead(BaseModel):
     mode:Literal["get","post"]
     tool:str
     arguments:dict[str,Any]
+    operation_id:str|None=None
 
 
 class Result(BaseModel):
@@ -349,6 +350,7 @@ def build_server(runtime):
     # standalone Runtime still uses its single reviewed local worker; preserve
     # its serialization without imposing that restriction on Backend sessions.
     concurrent=getattr(runtime,"concurrent_sessions",False) is True
+    deferred=concurrent and callable(getattr(runtime,"queue_read",None)) and callable(getattr(runtime,"read_operation",None))
     lock=None if concurrent else asyncio.Lock()
 
     @asynccontextmanager
@@ -366,6 +368,12 @@ def build_server(runtime):
               "For independent operations use call_parallel to dispatch them together within one request; "
               "each operation must name its own approved session, bank, mode, tool and arguments. "
               if concurrent else "Close GET before switching banks or calling POST. ")
+    if deferred:
+        guidance+=("Read calls register one operation and return its handle without waiting for bank traffic. "
+                   "Use read_operation with its operation_id, bank_id and session_id; poll only while pending, "
+                   "then acknowledge receipt after consuming the completed result. If a submission response is lost, "
+                   "inspect list_routes delivery_operations; never repeat an ambiguous dispatch. "
+                   "An optional caller UUID binds a repeated acknowledgement to the same operation, not a new execution. ")
     server=MCPServer("Shahab unified local public reads",lifespan=lifespan,
         instructions="Select an independently approved GET session or exact POST read. "
         +guidance+"No automatic retry. No tool grants authorization. Results are not semantic acceptance.")
@@ -402,8 +410,10 @@ def build_server(runtime):
         """Start the selected reviewed bank GET session; consume its approval."""
         return await invoke(runtime.start,session_id,bank_id)
 
-    async def call_get(session_id:str,bank_id:str,tool:str,arguments:dict[str,Any])->Result:
-        """Call a selected standard tool in the matching bank and GET session."""
+    async def call_get(session_id:str,bank_id:str,tool:str,arguments:dict[str,Any],operation_id:str|None=None)->Result:
+        """Register a selected GET tool; poll its result when deferred, never replay a lost response."""
+        if deferred:
+            return await invoke(runtime.queue_read,session_id,bank_id,"get",tool,arguments,operation_id)
         return await invoke(runtime.call_get,session_id,bank_id,tool,arguments)
 
     async def close_get(session_id:str|None=None,bank_id:str|None=None)->Result:
@@ -414,11 +424,21 @@ def build_server(runtime):
             return await invoke(runtime.close)
         return await invoke(runtime.close,session_id,bank_id)
 
-    async def call_post(bank_id:str,tool:str,arguments:dict[str,Any],session_id:str|None=None)->Result:
-        """Invoke the selected independently approved POST/read-contract action, bound to its bank/session."""
+    async def call_post(bank_id:str,tool:str,arguments:dict[str,Any],session_id:str|None=None,operation_id:str|None=None)->Result:
+        """Register the exact approved POST read and session; poll its result when deferred."""
+        if deferred:
+            if session_id is None:
+                return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
+            return await invoke(runtime.queue_read,session_id,bank_id,"post",tool,arguments,operation_id)
         if session_id is None:
             return await invoke(runtime.call_post,bank_id,tool,arguments)
         return await invoke(runtime.call_post,bank_id,tool,arguments,session_id)
+
+    async def read_operation(operation_id:str,session_id:str,bank_id:str,acknowledge:bool=False)->Result:
+        """Read an existing operation status/result without network dispatch. Acknowledge only after receiving its result."""
+        if not deferred:
+            return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
+        return await invoke(runtime.read_operation,operation_id,session_id,bank_id,acknowledge)
 
     async def call_parallel(operations:list[ParallelRead])->Result:
         """Submit independent authorized GET/POST-read calls together. Each result carries its own session and status."""
@@ -426,7 +446,9 @@ def build_server(runtime):
             return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
 
         async def dispatch(op):
-            if op.mode=="get":
+            if deferred:
+                result=await invoke(runtime.queue_read,op.session_id,op.bank_id,op.mode,op.tool,op.arguments,op.operation_id)
+            elif op.mode=="get":
                 result=await invoke(runtime.call_get,op.session_id,op.bank_id,op.tool,op.arguments)
             else:
                 result=await invoke(runtime.call_post,op.bank_id,op.tool,op.arguments,op.session_id)
@@ -442,6 +464,8 @@ def build_server(runtime):
     fns=(list_routes,open_get,call_get,close_get,call_post)
     if concurrent:
         fns=(*fns,call_parallel)
+    if deferred:
+        fns=(*fns,read_operation)
     for fn in fns:
         server.add_tool(fn,structured_output=True,annotations=ToolAnnotations(
             readOnlyHint=True,destructiveHint=False,idempotentHint=fn==list_routes,

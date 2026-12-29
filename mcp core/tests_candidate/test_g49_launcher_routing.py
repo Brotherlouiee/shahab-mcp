@@ -106,5 +106,36 @@ class LauncherRouting(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(rows[2]["data"]["reason"], "scope_or_execution_denied")
 
 
+    async def test_deferred_carrier_handles_are_returned_without_waiting(self):
+        class DeferredBoundary(BackendBoundary):
+            async def queue_read(self, handle, bank, mode, tool, args, operation_id=None):
+                return {"status": "pending", "session_id": handle, "bank_id": bank,
+                        "operation_id": operation_id or handle, "tool": tool, "mode": mode}
+
+            async def read_operation(self, operation_id, session_id, bank_id, acknowledge=False):
+                return {"status": "acknowledged" if acknowledge else "completed",
+                        "operation_id": operation_id, "session_id": session_id, "bank_id": bank_id}
+
+        runtime = DeferredBoundary()
+        async with Client(InMemoryTransport(build_server(runtime))) as client:
+            single = await asyncio.wait_for(client.call_tool("call_get", {
+                "session_id": "a", "bank_id": "alpha", "tool": "a_index", "arguments": {}, "operation_id": "explicit"
+            }), 2)
+            self.assertEqual(single.structured_content["data"]["operation_id"], "explicit")
+            self.assertEqual(single.structured_content["data"]["status"], "pending")
+            self.assertFalse(runtime.entered.is_set())  # No synchronous old path.
+            batch = await asyncio.wait_for(client.call_tool("call_parallel", {"operations": [
+                {"session_id": "a", "bank_id": "alpha", "mode": "get", "tool": "a_index", "arguments": {}},
+                {"session_id": "b", "bank_id": "beta", "mode": "post", "tool": "branches", "arguments": {}},
+            ]}), 2)
+            rows = batch.structured_content["data"]["results"]
+            self.assertEqual([x["data"]["status"] for x in rows], ["pending", "pending"])
+            self.assertEqual([x["data"]["operation_id"] for x in rows], ["a", "b"])
+            poll = await client.call_tool("read_operation", {"operation_id": "a", "session_id": "a", "bank_id": "alpha"})
+            self.assertEqual(poll.structured_content["data"]["status"], "completed")
+            ack = await client.call_tool("read_operation", {"operation_id": "a", "session_id": "a", "bank_id": "alpha", "acknowledge": True})
+            self.assertEqual(ack.structured_content["data"]["status"], "acknowledged")
+
+
 if __name__ == "__main__":
     unittest.main()
