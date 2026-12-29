@@ -123,6 +123,94 @@ class Paging(unittest.TestCase):
             self.assertNotIn("opaque:start",str(result)+host.audit.read_text())
             self.assertNotIn("cursor/second!",str(result)+host.audit.read_text())
 
+    def _terminal_cursor(self,p):
+        r=self.config(p,"cursor",None)
+        r["pages"]=4
+        r["paging"].update(duplicates="reject",
+                           terminal=dict(kind="empty_result_total",total_path=["total"]))
+        schema=r["steps"][0]["codec"]["schema"]
+        schema["properties"]["position"]=dict(type="string")
+        schema["required"]=[name for name in schema.get("required",[]) if name!="position"]
+        return r
+
+    def test_reviewed_cursor_empty_page_stops_without_following_terminal_token(self):
+        for terminal_token in ("opaque/terminal-token!",None,"missing"):
+            def respond(req):
+                n=len(sent)
+                body=json.loads(req.content)
+                if n==1:
+                    self.assertNotIn("after",body)
+                    return httpx.Response(200,json=dict(total=2,items=[dict(id="a",name="first")],
+                                                        next="opaque/first-token!"))
+                if n==2:
+                    self.assertEqual(body["after"],"opaque/first-token!")
+                    return httpx.Response(200,json=dict(total=2,items=[dict(id="b",name="second")],
+                                                        next="opaque/second-token!"))
+                self.assertEqual(n,3)
+                self.assertEqual(body["after"],"opaque/second-token!")
+                out=dict(total=2,items=[])
+                if terminal_token!="missing":
+                    out["next"]=terminal_token
+                return httpx.Response(200,json=out)
+            with self.subTest(terminal_token=terminal_token),exercise(respond,change=self._terminal_cursor) as (app,host,sent):
+                result=search(app)
+                self.assertEqual(result.status,"ok")
+                self.assertEqual([x["code"] for x in result.data["items"]],["a","b"])
+                self.assertEqual(len(sent),3)
+                self.assertFalse(host.read_checkpoints)
+                for token in ("opaque/first-token!","opaque/second-token!","opaque/terminal-token!"):
+                    self.assertNotIn(token,str(result)+host.audit.read_text())
+
+    def test_reviewed_cursor_rejects_incomplete_or_invalid_total(self):
+        for terminal_doc in (dict(total=2,items=[],next="unused"),
+                             dict(total=False,items=[],next="unused"),
+                             dict(items=[],next="unused")):
+            def respond(req):
+                if len(sent)==1:
+                    return httpx.Response(200,json=dict(total=2,items=[dict(id="a",name="first")],next="next-token"))
+                return httpx.Response(200,json=terminal_doc)
+            with self.subTest(terminal_doc=terminal_doc),exercise(respond,change=self._terminal_cursor) as (app,host,sent):
+                with self.assertRaises(SourceError):
+                    search(app)
+                self.assertEqual(len(sent),2)
+
+    def test_cursor_without_terminal_policy_can_continue_after_empty_page(self):
+        def setup(p):
+            r=self._terminal_cursor(p)
+            del r["paging"]["terminal"]
+        def respond(req):
+            n=len(sent)
+            return httpx.Response(200,json=dict(items=[] if n==2 else [dict(id=str(n),name="row")],
+                                                next={1:"first-cursor",2:"second-cursor",3:None}[n]))
+        with exercise(respond,change=setup) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"ok")
+            self.assertEqual([x["code"] for x in result.data["items"]],["1","3"])
+            self.assertEqual(len(sent),3)
+
+    def test_restored_cursor_history_cannot_be_projected(self):
+        def setup(p):
+            r=self._terminal_cursor(p)
+            r["pages"]=2
+        def respond(req):
+            n=len(sent)
+            return httpx.Response(200,json=dict(total=3,
+                items=[dict(id=str(n),name="historical-cursor" if n==3 else "row")],
+                next={1:"historical-cursor",2:"current-cursor",3:None}[n]))
+        with exercise(respond,change=setup) as (app,host,sent):
+            self.assertEqual(search(app).status,"partial")
+            self.assertTrue(host.request_read_resume(bank_id="alpha",session_id=app.session_id,
+                operation="branches",contract="search",filters=FILTERS))
+            host.p["run_id"]="fixture_cursor_resume"
+            provider=__import__("test_read_flow").host.Provider(host.channel())
+            client=SourceClient(app.client.profile,transport=app.client._transport,
+                clock=app.client._clock,monotonic_clock=app.client._monotonic,budget_authority=provider)
+            resumed=GenericBankAdapter(app.client.profile,client=client,authorization_provider=provider)
+            resumed.session_id=app.session_id
+            with self.assertRaises(SourceError):
+                search(resumed)
+            self.assertEqual(len(sent),3)
+
     def test_explicit_durable_resume_across_fresh_provider_and_run(self):
         def setup(p):
             r=self.config(p,"page",1)
