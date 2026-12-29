@@ -1247,8 +1247,10 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             identity=read_paging.identity_key(paging,row)
             check(identity not in known)
             known[identity]=index
-        if paging["kind"]=="cursor" and page is not None:
-            secrets.add(page)
+        if paging["kind"]=="cursor":
+            # A resumed generation must also protect all previously observed
+            # cursor positions, not just its current position.
+            secrets.update(value for value in seen_pages if value is not None)
     def verify_rows():
         if rule["result"].get("version")==2:
             from .read_projection import check_no_secrets
@@ -1585,7 +1587,8 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 values = extract(source, doc, headers, changed)
             if values:
                 next_value = one(values)
-            elif paging["kind"]!="next_url" and source["kind"] not in ("header", "html", "link"):
+            elif (paging["kind"]!="next_url" and source["kind"] not in ("header", "html", "link")
+                  and not (modern_paging and paging.get("terminal") and not items)):
                 status = "partial"
                 break
             if next_value == "":
@@ -1594,6 +1597,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 check(type(next_value) is str and (modern_paging or source["kind"]=="page_info" or VALUE.fullmatch(next_value)))
                 secrets.add(next_value)
         if modern_paging:
+            next_value=read_paging.cursor_terminal(paging,doc,items,rows,next_value)
             next_value=read_paging.continuation(paging,page,items,next_value)
             read_paging.merge(paging,rows,known,selected_items)
             if delivery_mode:
