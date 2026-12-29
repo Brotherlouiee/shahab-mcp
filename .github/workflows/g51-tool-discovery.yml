@@ -1,10 +1,11 @@
-name: Unified Core DEV26 G51-G53
+name: Unified Core DEV27 G51-G53
 on:
   pull_request:
     paths:
       - 'mcp core/src/shahab_mcp_core/**'
       - 'mcp core/tests_candidate/test_g51_tool_choice.py'
       - 'mcp core/tests_candidate/test_r17_paging.py'
+      - 'mcp core/tests_candidate/test_p17_archives.py'
       - 'mcp core/scripts/test_host_authority.py'
       - 'mcp core/tests_candidate/test_g52_host_generation_expiry.py'
       - 'mcp core/tests_candidate/test_g53_execution_bounds.py'
@@ -14,9 +15,9 @@ on:
       - 'mcp core/scripts/public_get_session.py'
       - 'mcp core/tests/test_stdio.py'
       - 'mcp core/pyproject.toml'
-      - 'mcp core/requirements-0.2.7.dev26.lock'
-      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev26-py3-none-any.whl'
-      - 'mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev26-manifest.json'
+      - 'mcp core/requirements-0.2.7.dev27.lock'
+      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev27-py3-none-any.whl'
+      - 'mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev27-manifest.json'
       - '.github/workflows/g51-tool-discovery.yml'
 permissions:
   contents: read
@@ -38,15 +39,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install existing lock and one canonical DEV26 wheel
+      - name: Install existing lock and one canonical DEV27 wheel
         run: |
           python -m venv "$RUNNER_TEMP/g51-ci-venv"
           if [[ -f "$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe" ]]; then PY="$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe"; else PY="$RUNNER_TEMP/g51-ci-venv/bin/python"; fi
           echo "G51_PY=$PY" >> "$GITHUB_ENV"
-          "$PY" -m pip install -r requirements-0.2.7.dev26.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
-          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev26-py3-none-any.whl
+          "$PY" -m pip install -r requirements-0.2.7.dev27.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev27-py3-none-any.whl
           "$PY" -m pip check
-          "$PY" -I -B -c "from hashlib import sha256; from pathlib import Path; assert sha256(Path('dist/shahab_mcp_core-0.2.7.dev26-py3-none-any.whl').read_bytes()).hexdigest()=='c6dca38cd11b112a8548669161d08c087afa3ef4d0ddbe02810c8b3eb8898063'; assert sha256(Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev26-manifest.json').read_bytes()).hexdigest()=='d5a2769b129743e577b767ef7edd23057a87ee83364c5cc3f256648c03629eec'; import sys; sys.path[:0]=['scripts','tests_candidate']; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; verify(**artifact())"
+          "$PY" -I -B -c "from hashlib import sha256; from pathlib import Path; assert sha256(Path('dist/shahab_mcp_core-0.2.7.dev27-py3-none-any.whl').read_bytes()).hexdigest()=='f5f4c4d7229e713705518d9ef93089aabfc3cb034793e79e6931962736f3ed0f'; assert sha256(Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev27-manifest.json').read_bytes()).hexdigest()=='ff08bf9be8b980a0c12fbb8c4fda0f5345fc65938184392351a6c6411a19cdb3'; import sys; sys.path[:0]=['scripts','tests_candidate']; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; verify(**artifact())"
       - name: G51/G52/G53 and affected installed toolbox regressions (offline)
         run: |
-          "$G51_PY" -I -B -c "import sys,unittest; sys.path[:0]=['.','scripts','tests_candidate','tests']; s=unittest.defaultTestLoader.loadTestsFromNames(['test_g51_tool_choice','test_g52_host_generation_expiry','test_g53_execution_bounds','test_read_flow','test_p08_r2_policy','test_stdio','test_mission_public_get','test_independent_mcp_launcher','test_public_content_extraction','test_core','test_core_r02','test_step02_content_documents_systems','test_g49_launcher_routing','test_p17_get_page_count','test_r17_paging']); r=unittest.TextTestRunner(verbosity=2).run(s); sys.exit(not r.wasSuccessful())"
+          "$G51_PY" -I -B -c "import sys,unittest; sys.path[:0]=['.','scripts','tests_candidate','tests']; s=unittest.defaultTestLoader.loadTestsFromNames(['test_g51_tool_choice','test_g52_host_generation_expiry','test_g53_execution_bounds','test_read_flow','test_p08_r2_policy','test_stdio','test_mission_public_get','test_independent_mcp_launcher','test_public_content_extraction','test_core','test_core_r02','test_step02_content_documents_systems','test_g49_launcher_routing','test_p17_get_page_count','test_r17_paging','test_p17_archives.ArchiveDiagnostics']); r=unittest.TextTestRunner(verbosity=2).run(s); sys.exit(not r.wasSuccessful())"

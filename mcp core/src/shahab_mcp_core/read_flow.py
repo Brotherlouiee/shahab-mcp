@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 import httpx
 
 from .authorization import wire_digest, header_commitment
+from .read_archive import ArchiveRuntimeError
 from .read_codec import encode_read
 from .read_result import extract_result
 from .source import SourceClient, SourceError, TRANSPORT_ERROR_KINDS
@@ -304,6 +305,9 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resu
             kind=getattr(exc,"diagnostic",{}).get("transport_kind")
             if kind in TRANSPORT_ERROR_KINDS:
                 detail["transport_kind"]=kind
+        except ArchiveRuntimeError as exc:
+            detail.update(component="archive",control=exc.code)
+            failure=SourceError(exc.code)
         except ControlFailure as exc:
             detail.update(control=exc.control, field=exc.field)
             failure = SourceError("invalid_read_flow")
