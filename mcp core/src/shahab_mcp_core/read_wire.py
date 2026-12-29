@@ -385,10 +385,21 @@ def provider_options(authority,profile,host):
 
 
 def resolve(host):
-    addresses=[row[4][0] for row in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)]
-    if not addresses or not all(_PublicAddressBackend._is_public(a) for a in addresses):
+    literal = _PublicAddressBackend._select_public(socket.getaddrinfo(host,443,type=socket.SOCK_STREAM))
+    if literal is None:
         raise SourceError("blocked_destination")
-    return addresses[0]
+    return literal
+
+
+def _verify_direct_peer(address, peer):
+    """The direct libcurl transport must report the pinned literal."""
+    if isinstance(peer, bytes):
+        try:
+            peer = peer.decode("ascii")
+        except UnicodeDecodeError:
+            raise SourceError("blocked_destination") from None
+    if not _PublicAddressBackend._same_literal(address, peer):
+        raise SourceError("blocked_destination")
 
 
 def send(request):
@@ -477,6 +488,10 @@ def perform(request,address,port,ca):
                 raise SourceError("transport_error")
             curl.setopt(O.NOPROGRESS, 0)
         curl.perform()
+        if not proxy:
+            _verify_direct_peer(address, curl.getinfo(I.PRIMARY_IP))
+        # A reviewed proxy intentionally has a different socket peer; the
+        # destination remains the selected literal in CONNECT_TO above.
         if curl.getinfo(I.HTTP_VERSION)!=expected:
             raise SourceError("protocol_version_mismatch")
         status=curl.getinfo(I.RESPONSE_CODE)
