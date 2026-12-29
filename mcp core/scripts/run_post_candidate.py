@@ -476,7 +476,8 @@ class OwnerReadFailure(Exception):
         "unsupported_charset","unsupported_content_encoding","unsupported_content_type",
         "empty_response","read_wire_mismatch","deadline_exceeded","redirect_unauthorized",
         "unexpected_http_status","blocked","request_budget_authority_error","dns_error",
-        "protocol_version_mismatch","resource_runtime_unverified","connect_stream_error"})
+        "protocol_version_mismatch","resource_runtime_unverified","connect_stream_error",
+        "rar_decoder_unavailable","rar_decode_failed"})
 
     def __init__(self, requests, code, diagnostic=None, http_status=None):
         self.diagnostic = diagnostic

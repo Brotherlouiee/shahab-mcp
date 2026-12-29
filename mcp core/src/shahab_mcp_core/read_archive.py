@@ -23,6 +23,16 @@ ZIP_MAGIC=(b"PK\x03\x04",b"PK\x05\x06")
 RAR_MAGIC=(b"Rar!\x1a\x07\x00",b"Rar!\x1a\x07\x01\x00")
 
 
+class ArchiveRuntimeError(ValueError):
+    """Fixed decoder classifications; never expose executable paths or stderr."""
+    CODES=frozenset({"rar_decoder_unavailable","rar_decode_failed"})
+
+    def __init__(self,code):
+        if code not in self.CODES:raise ValueError("invalid_archive_runtime_error")
+        super().__init__(code)
+        self.code=code
+
+
 def _name(value, directory):
     if not isinstance(value,str) or not value or "\x00" in value or "\\" in value or value.startswith("/") or re.match(r"^[A-Za-z]:",value):
         raise ValueError("unsafe_archive_member")
@@ -86,7 +96,7 @@ def _open_rar_member(z,i):
             candidate=root/name
             if candidate.is_file() and os.access(candidate,os.X_OK):
                 executable=str(candidate.resolve(strict=True));break
-        if not executable:raise ValueError("rar_decoder_unavailable")
+        if not executable:raise ArchiveRuntimeError("rar_decoder_unavailable")
         # No model/policy-supplied executable path and no backend fallback.
         # The existing OS Job/cgroup contains the short-lived decompressor.
         rarfile.UNRAR_TOOL=executable
@@ -201,7 +211,16 @@ def _walk(raw,kind,chain,state):
             state.checkpoint();state.use_records(1)
             if directory:data=b""; fmt,status,content="directory","directory",None
             else:
-                with opener(z,entry) as stream:data=state.read(stream,size)
+                try:
+                    with opener(z,entry) as stream:data=state.read(stream,size)
+                except Exception as exc:
+                    if kind=="rar":
+                        import rarfile
+                        if isinstance(exc,rarfile.RarCannotExec):
+                            raise ArchiveRuntimeError("rar_decoder_unavailable") from None
+                        if isinstance(exc,rarfile.RarExecError):
+                            raise ArchiveRuntimeError("rar_decode_failed") from None
+                    raise
                 detected=_kind(name,data)
                 if detected in ("zip","rar"):fmt,status,content=detected,"archive",None
                 else:fmt,status,content=_content(name,data,state,detected)

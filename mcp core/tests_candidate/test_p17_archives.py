@@ -75,6 +75,34 @@ class ArchiveDiagnostics(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unsafe_or_encrypted_archive"):direct(bytes(archive),'zip')
         with patch.dict('os.environ',{'PATH':''}):
             with self.assertRaisesRegex(ValueError,"rar_decoder_unavailable"):direct(COMPRESSED,'rar')
+    def test_archive_runtime_error_keeps_fixed_code_through_read_flow(self):
+        from unittest.mock import patch
+        from shahab_mcp_core.read_archive import ArchiveRuntimeError
+        from shahab_mcp_core.read_flow import _steps
+        from shahab_mcp_core.source import SourceError
+        from run_post_candidate import OwnerReadFailure
+        with patch.dict('os.environ',{'PATH':''}):
+            with self.assertRaises(ArchiveRuntimeError) as missing:
+                direct(COMPRESSED,'rar')
+            self.assertEqual(missing.exception.code,"rar_decoder_unavailable")
+            # A stored archive needs no native decompressor.
+            self.assertEqual(direct(STORED,'rar'),expected(STORED))
+        client=types.SimpleNamespace(profile=types.SimpleNamespace(profile=None))
+        rule={"steps":[],"expires":"2030-01-01T00:00:00+00:00"}
+        for code in ("rar_decoder_unavailable","rar_decode_failed"):
+            with self.subTest(code=code),patch(
+                    "shahab_mcp_core.read_plan.run_plan",side_effect=ArchiveRuntimeError(code)):
+                with self.assertRaises(SourceError) as failure:
+                    _steps(client,"session","run",rule,1)
+                self.assertEqual(failure.exception.code,code)
+                self.assertEqual(failure.exception.diagnostic["control"],code)
+                owner=OwnerReadFailure(1,"request_budget_authority_error",
+                    {"primary_error_code":code,"raw":"must not escape","flow_close_denied":True})
+                self.assertEqual(owner.public_diagnostic(),
+                    {"primary_error_code":code,"flow_close_denied":True})
+        with self.assertRaises(ValueError):
+            ArchiveRuntimeError("arbitrary-value-not-allowed")
+
     def test_rar5_stored(self):self.assertEqual(direct(STORED,'rar'),expected(STORED))
     def test_policy_aliases_and_native_gate(self):
         for kind in ('zip','rar'):
@@ -89,6 +117,16 @@ class ArchiveDiagnostics(unittest.TestCase):
             with self.assertRaises(ValueError):mime(dec)
 
 class ArchiveNative(unittest.TestCase):
+    def test_native_rar_missing_decoder_reports_primary(self):
+        import os
+        from unittest.mock import patch
+        name="unrar.exe" if os.name=="nt" else "unrar"
+        reduced=os.pathsep.join(value for value in os.environ.get("PATH","").split(os.pathsep)
+            if not (Path(value.strip('"')).is_absolute() and
+                    (Path(value.strip('"'))/name).is_file()))
+        with patch.dict("os.environ",{"PATH":reduced}):
+            PostDocuments().actual("rar",COMPRESSED,RAR,setup_rule=archive_setup,
+                method="GET",expected=False,expected_primary_error="rar_decoder_unavailable")
     def test_native_zip(self):
         raw=zip_bytes([('public.txt',TEXT)])
         PostDocuments().actual('zip',raw,ZIP,setup_rule=archive_setup,method='GET',oracle=expected)
