@@ -88,11 +88,24 @@ def slot(rule,key):
     return spec
 
 
+def _discard_parent_domain(spec):
+    """Recognize only a declared, discard-only immediate-parent cookie.
+
+    No ancestor scope is granted for storage, binding or outbound replay.
+    """
+    policy = spec.get("policy_v2")
+    origin = spec.get("origin")
+    parent = origin.partition(".")[2] if isinstance(origin, str) else ""
+    return (type(policy) is dict and policy.get("mode") == "ignore"
+            and bool(parent) and "." in parent and spec.get("domain") == parent)
+
+
 def validate(rule,key,origins):
     spec=slot(rule,key)
     check(ID.fullmatch(key) and set(spec)-{"partition","same_site","legacy_tls_session","policy_v2"}=={"name","path","domain","origin","http_only"}
           and spec["origin"] in origins
-          and spec["domain"] in (None,spec["origin"]) and type(spec["http_only"]) is bool)
+          and (spec["domain"] in (None,spec["origin"]) or _discard_parent_domain(spec))
+          and type(spec["http_only"]) is bool)
     if "policy_v2" in spec:
         check(isinstance(spec["name"], str) and COOKIE_NAME.fullmatch(spec["name"])
               and isinstance(spec["path"], str) and COOKIE_PATH.fullmatch(spec["path"]))
@@ -131,7 +144,7 @@ def mode(spec):
 
 def identity(spec, item):
     return (item.name == spec["name"] and item.path == spec["path"]
-            and item.domain.lstrip(".") == spec["origin"]
+            and item.domain.lstrip(".") == (spec["domain"] if _discard_parent_domain(spec) else spec["origin"])
             and item.domain_specified == (spec["domain"] is not None))
 
 
@@ -175,12 +188,12 @@ def discard_terminal(jar,headers,detail,secrets):
     return {}
 
 
-def receive(rule,step,jar,headers,detail=None):
+def receive(rule,step,jar,headers,detail=None,*,secrets=None):
     if detail is None:
         detail = {}
     detail.update(received=len(headers.get_list("set-cookie")), accepted=0, ignored=0, rejected=0)
     try:
-        return classify(rule, step, jar, headers, detail)
+        return classify(rule, step, jar, headers, detail, secrets=secrets)
     except Exception:
         # HTTPX has already extracted the response into this flow's private jar.
         detail["rejected"] = detail["received"] - detail["accepted"] - detail["ignored"]
@@ -188,7 +201,7 @@ def receive(rule,step,jar,headers,detail=None):
         raise
 
 
-def classify(rule, step, jar, headers, detail):
+def classify(rule, step, jar, headers, detail, *, secrets=None):
     changed={}
     for raw in headers.get_list("set-cookie"):
         check(len(raw)<=4096)
@@ -235,6 +248,10 @@ def classify(rule, step, jar, headers, detail):
             if name.lower().startswith("__host-"):
                 check(m["path"] == "/")
             items = [c for c in jar.jar if identity(spec, c)]
+            if mode(spec) == "ignore" and secrets is not None and cookie_value:
+                secrets.add(cookie_value)
+                if len(cookie_value) > 2 and cookie_value.startswith('"') and cookie_value.endswith('"'):
+                    secrets.add(cookie_value[1:-1])
             deleted = False
             if "max-age" in names:
                 check(re.fullmatch(r"-?[0-9]+", m["max-age"]))
@@ -293,7 +310,7 @@ def outgoing(rule,step,jar,expires):
     parts=[]
     for key in step["send"]:
         spec=slot(rule,key)
-        check(req.url.scheme == "https" and spec["origin"]==req.url.host)
+        check(req.url.scheme == "https" and spec["origin"]==req.url.host and mode(spec) != "ignore")
         candidates=[c for c in jar.jar if matches(spec,c)]
         if not candidates and mode(spec) == "optional":
             continue

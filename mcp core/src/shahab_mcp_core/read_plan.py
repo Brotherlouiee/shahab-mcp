@@ -1398,7 +1398,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             # confer no authority. HTTPX has no automatic redirects here.
             changed = read_cookies.discard_terminal(jar,headers,detail,secrets)
         else:
-            changed = read_cookies.receive(rule, step, jar, headers, detail)
+            changed = read_cookies.receive(rule, step, jar, headers, detail, secrets=secrets)
         detail["component"] = "binding"
         if "on_status" in step:
             follow(step,at(rule,i+1),headers,expires-now())

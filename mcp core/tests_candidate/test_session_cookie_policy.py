@@ -29,7 +29,7 @@ class Probe(unittest.TestCase):
         self.addCleanup(clock.stop)
         self.value = secrets.token_hex(16)
 
-    def start(self, slots, headers, url=START):
+    def start(self, slots, headers, url=START, *, private_values=None):
         self.jar = httpx.Cookies()
         self.rule = dict(resources={}, steps=[dict(url=url)], cookies=slots)
         for key in slots:
@@ -38,7 +38,8 @@ class Probe(unittest.TestCase):
             headers=[("Set-Cookie", h.replace("<fresh>", self.value)) for h in headers])
         self.jar.extract_cookies(response)
         self.before = len(self.jar.jar)
-        return receive(self.rule, dict(url=url, set=list(slots)), self.jar, response.headers)
+        return receive(self.rule, dict(url=url, set=list(slots)), self.jar, response.headers,
+                       secrets=private_values)
 
     def send(self, *keys, url=START):
         return outgoing(self.rule, dict(method="POST", url=url, send=list(keys)),
@@ -88,6 +89,33 @@ class Policy(Probe):
             self.assertEqual(self.before,2)
             self.assertEqual([c.name for c in self.jar.jar],["sid"])
             self.exact()
+
+    def test_G60_discard_parent_cookie_without_ancestral_authority(self):
+        private_values = set()
+        noise = slot("noise", domain="fixture.invalid", mode="ignore",
+                     secure=False, http_only=False)
+        changed = self.start({"sid":slot(), "noise":noise},
+                             ["sid=<fresh>; Secure; Path=/; HttpOnly",
+                              'noise="discard-value"; Domain=.fixture.invalid; Path=/'],
+                             private_values=private_values)
+        self.assertEqual(changed, {"sid":self.value})
+        self.assertEqual(private_values, {'"discard-value"', 'discard-value'})
+        self.assertEqual(self.before, 2)
+        self.assertEqual([c.name for c in self.jar.jar], ["sid"])
+        self.exact()
+        for key, url in (("noise", START), ("sid", "https://fixture.invalid/"),
+                         ("sid", "https://other.fixture.invalid/")):
+            with self.subTest(key=key,url=url), self.assertRaises(ValueError):
+                self.send(key, url=url)
+        for domain, mode in (("fixture.invalid","required"),
+                             ("fixture.invalid","optional"),
+                             ("invalid","ignore"), ("other.invalid","ignore")):
+            with self.subTest(domain=domain,mode=mode), self.assertRaises(ValueError):
+                self.start({"noise":slot("noise",domain=domain,mode=mode,
+                                         secure=False,http_only=False)}, [])
+        with self.assertRaises(ValueError):
+            self.start({"sid":slot()}, ["sid=<fresh>; Secure; Path=/; HttpOnly",
+                                         "noise=discard-value; Domain=.fixture.invalid; Path=/"])
 
     def test_A11(self):
         with self.subTest(id="required_absent"), self.assertRaisesRegex(ValueError,"^invalid_read_flow$"):
