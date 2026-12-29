@@ -174,8 +174,17 @@ class AdapterBase:
                 results.failures.append({'requested_url':url,'url':url,'status':'error','error_code':exc.code,
                     'status_code':exc.status_code,'freshness':'offline','observed_at':None,'sha256':None,
                     'network_attempts':exc.network_attempts,'response_body_bytes':exc.response_body_bytes})
+                if exc.code in {"deadline_exceeded","timeout"}:
+                    kind=getattr(exc,"diagnostic",{}).get("transport_kind")
+                    if kind is not None:
+                        results.failures[-1]["transport_kind"]=kind
+                # A spent per-source timeout is not the Host/request deadline.
+                # Never repeat that source; the next distinct source must reserve
+                # its own dispatch under the same authoritative remaining budget.
                 if exc.code in {"request_budget_exhausted","request_budget_authority_error",
-                                "request_budget_authority_unavailable","deadline_exceeded"}:
+                                "request_budget_authority_unavailable"}:
+                    break
+                if exc.code=="deadline_exceeded" and exc.network_attempts==0:
                     break
                 continue
             results.append(result);category=self._category(route,url,title=route.replace("_"," "),source=result)

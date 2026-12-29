@@ -71,6 +71,32 @@ class ExecutionBounds(unittest.TestCase):
                 self.assertEqual(result.sources[0]["error_code"],"request_budget_exhausted")
             adapter.client.close()
 
+    def test_per_source_deadline_does_not_end_the_mission(self):
+        with tempfile.TemporaryDirectory() as td:
+            urls=["https://bank.example.test/services/slow","https://bank.example.test/services/ok"]
+            p=profile(Path(td),source_routes={"services":urls},selectors={"service_card":".service"})
+            clock=[0.0]
+            calls=[]
+            def respond(req):
+                calls.append(str(req.url))
+                if str(req.url)==urls[0]:
+                    clock[0]+=p.profile.runtime.timeout_seconds+1
+                    raise httpx.ReadTimeout("controlled source timeout",request=req)
+                return httpx.Response(200,headers={"content-type":"text/html"},
+                    text='<main><div class="service"><a href="/loan">Loan</a></div></main>')
+            client=SourceClient(p,transport=httpx.MockTransport(respond),monotonic_clock=lambda:clock[0])
+            try:
+                result=GenericBankAdapter(p,client=client).call("services",{})
+                self.assertEqual(calls,urls)
+                self.assertEqual(result.status,"partial")
+                self.assertEqual(result.freshness,"live")
+                self.assertEqual(result.sources[-1]["error_code"],"deadline_exceeded")
+                self.assertEqual(result.sources[-1]["transport_kind"],"ReadTimeout")
+                self.assertEqual(result.sources[-1]["network_attempts"],1)
+                self.assertEqual(result.sources[-1]["response_body_bytes"],0)
+                self.assertEqual(len(result.data["items"]),1)
+            finally:client.close()
+
     def test_no_hidden_result_or_news_candidate_cap(self):
         with tempfile.TemporaryDirectory() as td:
             p=profile(Path(td),category_routes={

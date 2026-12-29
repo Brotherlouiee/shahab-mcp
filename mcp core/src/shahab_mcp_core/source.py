@@ -624,7 +624,9 @@ class SourceClient:
             raise
         except httpx.TimeoutException as exc:
             code="deadline_exceeded" if self._monotonic()>=deadline else "timeout"
-            raise SourceError(code,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain) from exc
+            failure=SourceError(code,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain)
+            failure.diagnostic={"transport_kind":_classified_transport_error(exc)}
+            raise failure from None
         except httpx.ConnectError as exc:
             chain=[];seen=set();cause=exc
             while cause is not None and id(cause) not in seen:

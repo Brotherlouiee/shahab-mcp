@@ -296,7 +296,7 @@ class CatalogMixin:
             return response(self._route_status(results,'not_supported'),{'items':[]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=['service_card_selector_not_configured',*self._route_warnings(results)],error=self._route_error(results))
         if category_id:rows=[x for x in rows if category_id in self._category_ids_for('services',x)]
         selected,next_token=self._page_slice(rows,page_token,self._limit(limit))
-        return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected,'services':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
+        return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected,'services':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results),error=self._route_error(results))
 
     def _service_details(self,service_id):
         row=self.registry.get('services',service_id)
