@@ -144,6 +144,21 @@ def validate(paging,rule,result,step):
         required|={"key","key_types","order"}
     if kind=="offset":
         required.add("stride")
+    # Some real cursor APIs return a fresh token even on their terminal empty
+    # page. Only an explicit, reviewed source contract may interpret it as
+    # terminal; legacy cursor and offset semantics remain unchanged.
+    if "terminal" in paging:
+        terminal=paging["terminal"]
+        check(kind=="cursor" and type(terminal) is dict
+              and set(terminal)=={"kind","total_path"}
+              and terminal["kind"]=="empty_result_total"
+              and paging["source"]["kind"]=="json"
+              and step["accept"]=="application/json"
+              and result["empty"] is True and result.get("cardinality")!="one"
+              and paging["duplicates"]=="reject" and not rule.get("internal_filters"))
+        from .read_plan import validate_source
+        validate_source({"kind":"json","path":terminal["total_path"]},step)
+        required.add("terminal")
     check(set(paging)==required)
     fields=set(result["fields"].values())
     identity=paging["identity"]
@@ -210,6 +225,25 @@ def continuation(paging,page,items,value):
     elif value is not None:
         check(type(value) is str and bool(value))
     return value
+
+def cursor_terminal(paging,doc,items,rows,next_value):
+    """Honor only the reviewed terminal rule; never follow an empty-page token.
+
+    The declared total is the source's record count, not a local cap. Verify
+    completeness against the accumulated unique projection, including any
+    restored checkpoint. A missing, invalid or contradictory total fails closed.
+    """
+    terminal=paging.get("terminal")
+    if terminal is None:
+        return next_value
+    from .read_result import locate
+    total=locate(doc,terminal["total_path"])
+    count=len(rows)+len(items)
+    check(type(total) is int and total>=0 and count<=total)
+    if not items or next_value is None:
+        check(count==total)
+        return None
+    return next_value
 
 def marker(paging,value):
     return key_value(paging,value) if paging["kind"]=="keyset" else (type(value),value)
