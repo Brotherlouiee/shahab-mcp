@@ -278,7 +278,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
         require(prefix != "/" and _safe_scope_path(prefix) and not any(c in prefix for c in "*?#")
                 and (r["path_kind"] == "exact" or (r["path_kind"] == "prefix" and prefix.endswith("/")))
                 and SourceClient.canonical_url("https://"+r["host"]+prefix) == "https://"+r["host"]+prefix)
-        require(type(r["max_bytes"]) is int and 0 < r["max_bytes"] <= min(p["response_bytes"], 20_000_000)
+        require(type(r["max_bytes"]) is int and 0 < r["max_bytes"] <= p["response_bytes"]
                 and expiry(r["expires"]) <= expiry(p["expires"]))
         selected_ids.add(r["scope_id"])
     redirect_origins = set()
@@ -724,8 +724,11 @@ class Host:
                                        policy_sha256=resource_policy_digest(policy),
                                        backend=policy["runtime_memory"]["backend"],deadline_seconds=remaining)
                     self.spent.add(r["contract"])
+                    flow_until=expiry(r["expires"])
+                    if "ttl" in r:
+                        flow_until=min(flow_until,time.time()+r["ttl"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
-                                             until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
+                                             until=flow_until, times={},outbound=0,raw=0,streams=0)
                     from shahab_mcp_core.read_paging import get_page_enabled
                     if get_page_enabled(r):
                         self.flows[owner].update(get_page_start=r["paging"]["start"],get_prior_pages=0)

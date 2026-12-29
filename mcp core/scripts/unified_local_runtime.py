@@ -378,7 +378,12 @@ def build_server(runtime):
                 async with lock:
                     data=await fn(*args)
             return Result(status="ok",data=data)
-        except Exception:
+        except Exception as error:
+            # Only fixed, verified source timeout classifications from the
+            # Backend may reach the caller. Never return arbitrary exception text.
+            reason=str(error)
+            if type(error).__name__=="Denied" and reason in {"public_source_timeout","public_source_deadline_exceeded"}:
+                return Result(status="blocked",data={"reason":reason})
             return Result(status="blocked",data={"reason":"scope_or_execution_denied"})
 
     async def list_routes()->Result:

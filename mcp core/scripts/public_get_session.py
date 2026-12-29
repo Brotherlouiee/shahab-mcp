@@ -175,7 +175,7 @@ def serve(folder, approval_pin):
         job=launcher.containment_job()
         exe,env=launcher.worker_program()
         args=[exe,"-I","-B","-c",launcher.WORKER_BOOTSTRAP+WORKER_ENTRY,
-              str(os.getpid()),str(gate),str(Path(sys.prefix).resolve()),
+              str(os.getpid()),str(gate),str(Path(sys.prefix).resolve()),str(host.end),
               str(HERE.parent),str(folder),str(mailbox),json.dumps({str(p):v for p,v in pins.items()})]
         child=subprocess.Popen(args,cwd=folder,env=env,shell=False)
         launcher.release_worker(job,child,gate,host.end)

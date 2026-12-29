@@ -54,10 +54,10 @@ class RuntimeConfig(BaseModel):
     state_dir: str = "state"
     evidence_dir: str = "evidence"
     cache_ttl_seconds: int = Field(default=300, ge=0, le=86400)
-    max_response_bytes: int = Field(default=4_000_000, ge=1024, le=20_000_000)
-    timeout_seconds: float = Field(default=12.0, gt=0, le=60)
-    connect_timeout_seconds: float = Field(default=5.0, gt=0, le=20)
-    max_redirects: int = Field(default=4, ge=0, le=8)
+    max_response_bytes: int = Field(default=4_000_000, ge=1024)
+    timeout_seconds: float = Field(default=12.0, gt=0, allow_inf_nan=False)
+    connect_timeout_seconds: float = Field(default=5.0, gt=0, allow_inf_nan=False)
+    max_redirects: int = Field(default=4, ge=0)
     replay_directory: str | None = None
     @field_validator("state_dir", "evidence_dir", "replay_directory")
     @classmethod

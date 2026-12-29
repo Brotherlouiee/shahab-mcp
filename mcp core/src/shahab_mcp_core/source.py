@@ -624,7 +624,9 @@ class SourceClient:
             raise
         except httpx.TimeoutException as exc:
             code="deadline_exceeded" if self._monotonic()>=deadline else "timeout"
-            raise SourceError(code,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain) from exc
+            failure=SourceError(code,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain)
+            failure.diagnostic={"transport_kind":_classified_transport_error(exc)}
+            raise failure from None
         except httpx.ConnectError as exc:
             chain=[];seen=set();cause=exc
             while cause is not None and id(cause) not in seen:
@@ -674,9 +676,9 @@ class SourceClient:
                    identity, *, grant=None, expires=None, scope=None, stream_sink=None, signature_commitment=None):
         """One dispatch for both legacy grants and host-bound v2 steps."""
         self.validate_url(url)
-        if self.budget_authority is None or not 0 < limit <= 20_000_000:
-            raise SourceError("invalid_read_budget")
         cfg = self.profile.profile.runtime
+        if self.budget_authority is None or type(limit) is not int or not 0 < limit <= cfg.max_response_bytes:
+            raise SourceError("invalid_read_budget")
         started = self._monotonic()
         remaining = cfg.timeout_seconds
         if expires is not None:

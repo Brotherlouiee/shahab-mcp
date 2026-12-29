@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from typing import Any,get_args
 
-INTEGER_LIMITS={"limit":(1,200),"max_chars":(1,40000),"max_rows":(1,1000)}
+POSITIVE_DELIVERY_FIELDS=frozenset({"limit","max_chars","max_rows"})
 
 @dataclass(frozen=True)
 class ToolSpec:
@@ -23,12 +23,10 @@ class ToolSpec:
                 description += " Omit or null to use the approved record budget."
             json_type="boolean" if base is bool else "integer" if base is int else "string"
             value={"type":json_type,"description":description}
-            if base is int and name in INTEGER_LIMITS:
-                value["minimum"]=INTEGER_LIMITS[name][0]
-                # Authorized read contracts already enforce the actual resource
-                # policy in the Host; their result count is not capped at 200.
-                if not (read_contract and name=="limit"):
-                    value["maximum"]=INTEGER_LIMITS[name][1]
+            if base is int and name in POSITIVE_DELIVERY_FIELDS:
+                # Presentation requests are agent-selected. The actual Host
+                # and read contract enforce the approved execution budgets.
+                value["minimum"]=1
             row={"anyOf":[value,{"type":"null"}],"description":description} if nullable else value
             if default is not ...:row["default"]=default
             props[name]=row

@@ -63,11 +63,14 @@ def stop_child(child):
 # SIGKILL when its parent dies; on Windows the parent's non-inherited
 # Job handle owns the worker's lifetime. Fail closed on other platforms.
 WORKER_BOOTSTRAP = r'''
-import os, sys, time
+import math, os, sys, time
 from pathlib import Path
 parent = int(sys.argv.pop(1))
 gate = Path(sys.argv.pop(1))
 expected_venv = Path(sys.argv.pop(1)).resolve()
+until = float(sys.argv.pop(1))
+if not math.isfinite(until) or time.monotonic() >= until:
+    raise SystemExit(125)
 if (Path(sys.prefix).resolve() != expected_venv or sys.prefix == sys.base_prefix
         or not sys.flags.isolated or sys.flags.optimize
         or sys.version_info[:2] != (3, 12)):
@@ -87,12 +90,11 @@ temporary = gate.with_name("worker-identity.tmp")
 with temporary.open("x", encoding="ascii") as f:
     f.write(f"{os.getpid()} {os.getppid()}")
 os.replace(temporary, identity)
-until = time.monotonic() + 5
 while not gate.is_file():
     if time.monotonic() >= until:
         raise SystemExit(125)
     time.sleep(0.01)
-if sys.platform == "linux" and os.getppid() != parent:
+if time.monotonic() >= until or (sys.platform == "linux" and os.getppid() != parent):
     raise SystemExit(125)
 '''
 
@@ -152,7 +154,7 @@ def release_worker(job, child, gate, deadline):
     # Require the actual interpreter to be our direct child. Do not assign
     # a second process into a potentially incompatible nested job hierarchy.
     identity = gate.with_name("worker-identity")
-    until = min(deadline, time.monotonic() + 5)
+    until = deadline
     while not identity.is_file():
         authority.require(child.poll() is None and time.monotonic() < until,
                           "worker identity unavailable")
@@ -241,7 +243,7 @@ def supervise(work, artifact, policy, loaded, pins, *, fixture):
         executable, env = worker_program()
         args = [
             executable, "-I", "-B", "-c", WORKER_BOOTSTRAP + RUNNER_ENTRY,
-            str(os.getpid()), str(gate), str(Path(sys.prefix).resolve()),
+            str(os.getpid()), str(gate), str(Path(sys.prefix).resolve()), str(host.end),
             str(HERE.parent), str(mailbox), str(profile),
             json.dumps({str(k): v for k, v in pins.items()}),
             "fixture" if fixture else "approved", "",

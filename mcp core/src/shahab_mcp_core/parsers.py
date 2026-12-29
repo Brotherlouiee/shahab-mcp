@@ -388,7 +388,7 @@ class _ParsedHTML(dict):
     index_text: str
 
 
-def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
+def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int | None = 40000,
                content_root_selector: str | None = None,
                remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
                extraction_rule_id: str | None = None) -> dict:
@@ -444,7 +444,9 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
         for selector,nodes in selected_removals:
             removal_counts.append({"selector":selector,"matched_nodes":len(nodes)})
             for node in nodes: node.decompose()
-    text=normalize(root.get_text(" ",strip=True))[:max_text]
+    visible_text=normalize(root.get_text(" ",strip=True))
+    text=visible_text[:max_text]
+    truncated_chars=len(visible_text)-len(text)
     heading_nodes=[x for x in root.select("h1,h2,h3,h4") if normalize(x.get_text(" ",strip=True))]
     headings=[normalize(x.get_text(" ",strip=True)) for x in heading_nodes]
     heading_rows=[{"level":int(x.name[1]),"text":normalize(x.get_text(" ",strip=True))} for x in heading_nodes]
@@ -526,13 +528,13 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
             "links":links,"external_references":external,"link_occurrences":link_occurrences,
             "invalid_links":invalid_links,"tables":tables,"lists":lists,
             "key_values":key_values,"structured_data":structured,"contact_channels":parse_contact_channels(contact_html),
-            "truncated":len(normalize(root.get_text(" ",strip=True)))>max_text,
+            "truncated":truncated_chars>0,
             "extraction_status":"partial" if warnings else "complete","extraction_warnings":warnings,
             "extraction_rule_id":extraction_rule_id,"content_root_selector":content_root_selector,
             "remove_selectors":list(remove_selectors),
             "removal_report":{"selectors":removal_counts,"invalid_selector_present":invalid_removal,
                 "link_occurrence_count":len(link_occurrences),"invalid_link_count":len(invalid_links),
-                "truncated_text_characters":max(0,len(normalize(root.get_text(" ",strip=True)))-max_text)}})
+                "truncated_text_characters":truncated_chars}})
     for node in root.select('nav, footer, [role="navigation"], [role="menu"], [role="contentinfo"], .menu, .navbar, .footer, [class*="-menu"], [class*="menu-"]'):
         node.decompose()
     parsed.index_text = normalize(root.get_text(" ",strip=True))[:max_text]
@@ -620,7 +622,7 @@ def sort_public_news(items: list[dict]) -> list[dict]:
 
 
 def parse_public_news(raw: bytes, *, url: str, profile, source_sha256: str,
-                      observed_at: str, limit: int=500) -> list[dict]:
+                      observed_at: str, limit: int | None=None) -> list[dict]:
     """Extract only article/card structures with title, official link, and optional observed date."""
     soup=BeautifulSoup(raw,"html.parser")
     item_selector=profile.selectors.get("news_item")
@@ -633,7 +635,9 @@ def parse_public_news(raw: bytes, *, url: str, profile, source_sha256: str,
         except Exception as exc:raise ValueError("invalid_news_item_selector") from exc
     else:nodes=soup.select("article,[itemtype*=NewsArticle],[data-news-item]")
     output=[];seen=set()
-    for node in nodes[:max(1,min(limit,1000))]:
+    if limit is not None and (type(limit) is not int or limit < 1):
+        raise ValueError("invalid_delivery_limit")
+    for node in nodes if limit is None else nodes[:limit]:
         title_node=node.select_one(title_selector) if title_selector else None
         # A configured news title selector is an explicit content contract.
         # An unmatched card is not a news article; do not broaden it to arbitrary links.
@@ -746,6 +750,7 @@ def parse_faq(raw: bytes, *, url: str, profile: BankProfile, source_sha256: str,
              "source_url":url,"source_sha256":source_sha256,"observed_at":observed_at} for i,(q,a) in enumerate(pairs)]
 
 def parse_rss(raw: bytes, *, feed_url: str, profile: BankProfile, source_sha256: str, observed_at: str, limit: int) -> list[dict]:
+    if type(limit) is not int or limit < 1: raise ValueError("invalid_delivery_limit")
     if len(raw)>profile.runtime.max_response_bytes: raise ValueError("feed_too_large")
     root=ElementTree.fromstring(raw); items=[]
     def child_text(node, names):
@@ -760,7 +765,7 @@ def parse_rss(raw: bytes, *, feed_url: str, profile: BankProfile, source_sha256:
         if title or link:
             items.append({"title":title,"url":safe_link(feed_url,link,set(profile.official_domains)) if link else None,
                           "summary":summary,"published_at":date,"source_url":feed_url,"source_sha256":source_sha256,"observed_at":observed_at})
-        if len(items)>=max(1,min(limit,100)):break
+        if len(items)>=limit:break
     return items
 
 # PDFium is not thread-safe, including across different documents.
@@ -1210,7 +1215,7 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
                 return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":False}
             for row in ws.iter_rows(values_only=True):
                 rows.append([str(v) if v is not None else None for v in row])
-                if len(rows)>=max(1,min(max_rows,1000)):break
+                if len(rows)>=max_rows:break
             return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":ws.max_row>len(rows)}
         finally:book.close()
     if mime.startswith("text/") or effective_claim in {"txt","csv"}:
@@ -1225,7 +1230,7 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
         except UnicodeDecodeError as exc: raise ValueError("text_encoding_invalid") from exc
         if "\x00" in text: raise ValueError("text_content_not_readable")
         if effective_claim=="csv" or mime=="text/csv":
-            rows=list(csv.reader(text.splitlines()))[:max(1,min(max_rows,1000))]
+            rows=list(csv.reader(text.splitlines()))[:max_rows]
             return {"document_type":"csv","rows":rows,"truncated":len(text.splitlines())>len(rows)}
         return {"document_type":"text","text":text[:max_chars],"truncated":len(text)>max_chars}
     return {"document_type":"unsupported","text":None,"warning":"document_type_not_supported_no_ocr"}

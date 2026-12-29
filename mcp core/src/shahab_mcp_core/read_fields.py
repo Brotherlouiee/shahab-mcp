@@ -6,7 +6,7 @@ from jsonschema import Draft202012Validator
 
 from .read_codec import _require as check
 
-CAPACITY = dict(steps=256, cookies=256, bindings=4096, pages=2048, fields=8192,
+CAPACITY = dict(steps=None, cookies=256, bindings=4096, pages=None, fields=8192,
                 request=16_777_216, depth=48, records=100_000)
 DEFAULT = dict(steps=12, cookies=12, bindings=32, pages=20, fields=128,
                request=65536, depth=12, records=1024)
@@ -14,7 +14,9 @@ DEFAULT = dict(steps=12, cookies=12, bindings=32, pages=20, fields=128,
 
 def limits(rule):
     if "resources" not in rule:
-        return DEFAULT
+        # Legacy contracts already specify the exact steps and pages. Retain
+        # their parser/resource safeguards, not an extra traversal ceiling.
+        return DEFAULT | {"steps":max(1,len(rule.get("steps",[]))),"pages":rule["pages"]}
     caps = rule["resources"]
     check(isinstance(caps, dict) and caps.keys() == CAPACITY.keys())
     policy=rule.get("resource_policy_v1")
@@ -22,7 +24,7 @@ def limits(rule):
     dynamic_fields=capacity.get("fields",CAPACITY["fields"]) if type(capacity) is dict else CAPACITY["fields"]
     for name,value in caps.items():
         maximum=dynamic_fields if name=="fields" else CAPACITY[name]
-        check(type(value) is int and 0 < value <= maximum)
+        check(type(value) is int and value > 0 and (maximum is None or value <= maximum))
     return caps
 
 

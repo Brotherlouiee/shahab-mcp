@@ -58,7 +58,7 @@ class CatalogMixin:
         rows = self.registry.values("pages") + self.registry.values("categories")
         rows.sort(key=lambda item: (item.get("node_type", ""), item.get("title", ""),
                                     item.get("page_id", item.get("category_id", ""))))
-        selected, next_token = self._page_slice(rows, page_token, self._limit(limit, 200))
+        selected, next_token = self._page_slice(rows, page_token, self._limit(limit))
         status = "partial" if selected else "not_found"
         warnings=["sitemap returns registered observations only; automatic link traversal is disabled"]
         coverage={"observed_nodes":len(rows),"automatic_discovery":False}
@@ -96,12 +96,12 @@ class CatalogMixin:
                   for x in [r.get('title',''),r.get('category_key',''),*r.get('category_aliases',[])])]
         # A category_id on a page expresses membership, not page identity.
         unique={('page',r['page_id']) if r.get('page_id') else ('category',r['category_id']):r for r in rows}
-        return response('ok' if unique else 'not_found',{'items':list(unique.values())[:self._limit(limit,200)]},freshness='cached',coverage={'automatic_discovery':False},warnings=['only configured or previously observed categories are returned'])
+        return response('ok' if unique else 'not_found',{'items':list(unique.values())[:self._limit(limit)]},freshness='cached',coverage={'automatic_discovery':False},warnings=['only configured or previously observed categories are returned'])
 
     def _list_pages(self,category_id,include_descendants=False,limit=50,page_token=None):
         rows=[r for r in self.registry.values('pages') if category_id in self._category_ids_for('pages',r)
               or (include_descendants and category_id in r.get('parent_ids',[]))]
-        page,next_token=self._page_slice(rows,page_token,self._limit(limit,200))
+        page,next_token=self._page_slice(rows,page_token,self._limit(limit))
         return response('ok' if page else 'not_found',{'items':page,'next_page_token':next_token},freshness='cached',coverage={'registered_pages':len(rows)})
 
     def _read_page(self,page_id=None,reference_id=None,max_chars=12000):
@@ -123,9 +123,10 @@ class CatalogMixin:
             return response('ok',{'page_id':page_id,'title':row.get('title'),'structured_data':structured,
                 'lists':[],'key_values':[]},sources=[result.source_ref()],freshness=result.freshness)
         if not result.content_type.startswith(('text/','application/xhtml+xml','application/xml')):return response('error',sources=[result.source_ref()],freshness=result.freshness,warnings=['source_not_html'])
-        parsed=self._parse_html(result.body,url=result.final_url,route=row.get('source_route'),operation='read_page',max_text=self._limit(max_chars,40000))
+        parsed=self._parse_html(result.body,url=result.final_url,route=row.get('source_route'),operation='read_page',max_text=self._limit(max_chars))
         self._register_page(url,parsed,row.get('category_id'),result,node_type=row.get('node_type','page'),source_route=row.get('source_route'))
         data={'page_id':page_id,'title':parsed['title'],'text':parsed['text'],'headings':parsed['headings'],
+            'text_truncated':parsed['truncated'],'truncated_text_characters':parsed['removal_report']['truncated_text_characters'],
             'links':parsed['links'],'tables':parsed['tables'],'lists':parsed.get('lists',[]),
             'key_values':parsed.get('key_values',[]),'structured_data':parsed.get('structured_data',[]),
             'extraction':{'status':parsed['extraction_status'],'rule_id':parsed.get('extraction_rule_id'),
@@ -204,8 +205,9 @@ class CatalogMixin:
             return response('not_supported',sources=[result.source_ref()],freshness=result.freshness,
                 warnings=['selected_destination_not_html'])
         parsed=self._parse_html(result.body,url=result.final_url,route='digital_systems',
-            operation='read_page',max_text=self._limit(max_chars,40000))
+            operation='read_page',max_text=self._limit(max_chars))
         data={'reference_id':reference_id,'title':parsed.get('title'),'text':parsed.get('text',''),
+            'text_truncated':parsed['truncated'],'truncated_text_characters':parsed['removal_report']['truncated_text_characters'],
             'headings':parsed.get('headings',[]),'links':parsed.get('links',[]),
             'external_references':parsed.get('external_references',[]),
             'link_occurrences':parsed.get('link_occurrences',[]),'tables':parsed.get('tables',[]),
@@ -293,15 +295,15 @@ class CatalogMixin:
         if not self.bank.selectors.get('service_card'):
             return response(self._route_status(results,'not_supported'),{'items':[]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=['service_card_selector_not_configured',*self._route_warnings(results)],error=self._route_error(results))
         if category_id:rows=[x for x in rows if category_id in self._category_ids_for('services',x)]
-        selected,next_token=self._page_slice(rows,page_token,self._limit(limit,200))
-        return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected,'services':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
+        selected,next_token=self._page_slice(rows,page_token,self._limit(limit))
+        return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected,'services':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results),error=self._route_error(results))
 
     def _service_details(self,service_id):
         row=self.registry.get('services',service_id)
         if not row:return response('not_found',warnings=['service_id_not_observed'])
         result=self._fetch(row['url'])
         parsed=self._parse_html(result.body,url=result.final_url,route=row.get('source_route','services'),
-                                operation='service_details')
+                                operation='service_details',max_text=None)
         stored=self.registry.put("services","service",row["url"],{**row,
             "search_content":searchable_content(parsed),"content_source_url":result.final_url,
             "content_source_sha256":result.sha256,"content_observed_at":result.observed_at},"service_id")
@@ -319,6 +321,7 @@ class CatalogMixin:
                 'evidence_type':'service_detail_document_link','details':{'document_url':doc['url'],'anchor_text':link.get('text')}})
         data={'service_id':stored["service_id"],'title':parsed['title'] or row.get('title'),
             'text':parsed['text'],'headings':parsed['headings'],'tables':parsed['tables'],
+            'text_truncated':parsed['truncated'],'truncated_text_characters':parsed['removal_report']['truncated_text_characters'],
             'lists':parsed.get('lists',[]),'key_values':parsed.get('key_values',[]),
             'structured_data':parsed.get('structured_data',[]),'links':parsed['links'],
             'completeness':'observed_structure_only','extraction':{'status':parsed['extraction_status'],
@@ -340,7 +343,7 @@ class CatalogMixin:
         return identifiers
 
     def _search(self,query,category_id=None,content_type=None,limit=20):
-        normalized=normalize_search(query)[:500]
+        normalized=normalize_search(query)
         if not normalized:raise ValueError('query_required')
         terms=normalized.split();rows=[];indexed=0;legacy=0
         for bucket in ('pages','services','documents'):
@@ -383,7 +386,7 @@ class CatalogMixin:
                 stable_id=str(item.get('page_id') or item.get('service_id') or item.get('document_id') or item.get('url') or '')
                 rows.append((row,score,stable_id))
         rows.sort(key=lambda pair:(-pair[1],pair[2]))
-        selected=[row for row,_,_ in rows[:self._limit(limit,100)]]
+        selected=[row for row,_,_ in rows[:self._limit(limit)]]
         return response('ok' if rows else 'not_found',{'items':selected,
             'search_scope':'registered_and_previously_read_content','whole_site_search':False},
             freshness='offline',warnings=['legacy_search_content_requires_reread'] if legacy else [],

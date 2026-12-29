@@ -61,9 +61,9 @@ def validate_rule(r, domains, limit):
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip()
           and r["accept"] in MEDIA)
-    check(type(r["max_bytes"]) is int and 0 < r["max_bytes"] <= min(20_000_000, limit)
+    check(type(r["max_bytes"]) is int and 0 < r["max_bytes"] <= limit
           and type(r["max_request_bytes"]) is int and 0 < r["max_request_bytes"] <= 65536
-          and type(r["pages"]) is int and 1 <= r["pages"] <= 20)
+          and type(r["pages"]) is int and r["pages"] >= 1)
     target = endpoint(r["url"], domains)
     fields = list(r["mapping"].values())
     check(r["mapping"].keys() == r["filters"].keys()
@@ -169,7 +169,7 @@ def _cookie(rule, client, headers):
     return morsel.value
 
 
-def execute(client, session, operation, filters, *, limit=1024, incremental_consumer=None):
+def execute(client, session, operation, filters, *, limit=None, incremental_consumer=None):
     bank = client.profile.profile
     provider = client.budget_authority
     if not hasattr(provider, "open_flow") or bank.runtime.replay_directory:
@@ -188,6 +188,9 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
     primary_failure=None
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
+        if "steps" in rule and limit is None:
+            from .read_fields import limits
+            limit=limits(rule)["records"]
         resume_checkpoint=opened.get("read_resume_v1")
         rebuild_steps=opened.get("read_rebuild_v1")
         if opened.get("read_resume_required") is True and resume_checkpoint is None:
@@ -282,8 +285,7 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
 
 def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resume_checkpoint=None, rebuild_steps=None, delivery_mode=False):
     bank = client.profile.profile
-    expires = min(datetime.fromisoformat(rule["expires"]).timestamp(),
-                  client._clock().timestamp() + 300)
+    expires = datetime.fromisoformat(rule["expires"]).timestamp()
     if "steps" in rule:
         from .read_plan import run_plan
         detail = dict(component="plan", step=None, attempts=0, http_status=None,
@@ -339,7 +341,6 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resu
         check(not headers.get_list("set-cookie"))
         status, items, continuation = extract_result(result, bank.official_domains)
         public = json.dumps(items, ensure_ascii=False)
-        check(sum(s["response_bytes"] for s in sources) <= 20_000_000)
         check(not any(secret and secret in public for secret in (token, cookie)))
         if rule["paging"] and rule["paging"]["kind"] == "cursor":
             check(not any(v and str(v) in public for v in (page, continuation)))

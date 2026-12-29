@@ -19,14 +19,16 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
     tools=(await client.list_tools()).tools
     self.assertEqual(len(tools),15)
     names={x.name for x in tools};self.assertIn('sample_sitemap',names);self.assertIn('sample_read_document',names)
-    schemas={x.name:x.input_schema for x in tools};self.assertEqual(schemas['sample_sitemap']['properties']['limit']['minimum'],1);self.assertEqual(schemas['sample_sitemap']['properties']['limit']['maximum'],200);self.assertEqual(schemas['sample_services']['properties']['limit']['maximum'],200)
+    schemas={x.name:x.input_schema for x in tools};self.assertEqual(schemas['sample_sitemap']['properties']['limit']['minimum'],1);self.assertNotIn('maximum',schemas['sample_sitemap']['properties']['limit']);self.assertNotIn('maximum',schemas['sample_services']['properties']['limit'])
     self.assertTrue(all(x.annotations.read_only_hint and x.annotations.destructive_hint is False for x in tools))
     result=await client.call_tool('sample_services',{})
     self.assertFalse(getattr(result,'isError',False))
     structured=getattr(result,'structuredContent',None) or getattr(result,'structured_content',None)
     self.assertTrue(structured)
     self.assertEqual(structured.get('status'),'not_supported')
-    invalid=await client.call_tool('sample_sitemap',{'limit':201})
+    large=await client.call_tool('sample_sitemap',{'limit':201})
+    self.assertFalse(large.is_error)
+    invalid=await client.call_tool('sample_sitemap',{'limit':0})
     self.assertTrue(invalid.is_error)
  async def test_neutral_contract_is_injected_without_changing_bank_contract(self):
   from shahab_mcp_core.adapter import GenericBankAdapter

@@ -360,7 +360,8 @@ def validate_plan(r, domains, limit):
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
-    for key, maximum in (("ttl", 300), ("max_bytes", min(20_000_000, limit)),
+    check(type(r["ttl"]) is int and r["ttl"] > 0)
+    for key, maximum in (("max_bytes", limit),
                          ("max_request_bytes", cap["request"]), ("pages", cap["pages"])):
         check(type(r[key]) is int and 1 <= r[key] <= maximum)
     if "quota" in r:
@@ -370,8 +371,7 @@ def validate_plan(r, domains, limit):
             check(type(quota[key]) is int and 0<quota[key]<=maximum)
     steps, cookies = r["steps"], r["cookies"]
     check(type(cookies) is dict and type(r["pairs"]) is list)
-    check(type(steps) is list and 1 <= len(steps) <= cap["steps"] and len(cookies) <= cap["cookies"]
-          and count(r) * r["max_bytes"] <= 20_000_000)
+    check(type(steps) is list and 1 <= len(steps) <= cap["steps"] and len(cookies) <= cap["cookies"])
     if "resources" in r:
         steps = [at(r, index) for index in range(len(steps))]
     origin = endpoint(steps[0]["url"], domains)
@@ -1177,8 +1177,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
     from .models import response
     from . import read_checkpoint
 
-    check(type(limit) is int and limit > 0)
-    limit = min(limit, read_fields.limits(rule)["records"])
+    check(type(limit) is int and 0 < limit <= read_fields.limits(rule)["records"])
     def now():
         return client._clock().timestamp()
 
