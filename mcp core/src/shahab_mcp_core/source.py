@@ -132,7 +132,7 @@ def _classified_transport_error(exc):
 
 
 class _UnsafeDestinationError(RuntimeError):
-    """Raised before dialing when DNS yields a non-public address."""
+    """Raised when no validated public destination or matching peer exists."""
 
 
 @contextmanager
@@ -160,7 +160,7 @@ _UNSAFE_DESTINATION_MARKER = "shahab_unsafe_destination:"
 
 
 class _PublicAddressBackend:
-    """Resolve once, reject non-public answers, then dial the chosen IP literal.
+    """Resolve once, discard non-public answers, then dial one validated public literal.
 
     HTTPX/httpcore retain the original request authority for Host and TLS SNI;
     the TCP socket is opened to the validated literal so a second DNS lookup
@@ -172,10 +172,20 @@ class _PublicAddressBackend:
         self._resolver = resolver or socket.getaddrinfo
 
     @staticmethod
-    def _is_public(value: str) -> bool:
+    def _literal(value):
+        # Scope identifiers are not public destinations. Reject malformed or
+        # non-string DNS records rather than passing them to a system dialer.
+        if not isinstance(value, str) or "%" in value:
+            return None
         try:
-            address = ipaddress.ip_address(value.split("%", 1)[0])
+            return ipaddress.ip_address(value)
         except ValueError:
+            return None
+
+    @classmethod
+    def _is_public(cls, value: str) -> bool:
+        address = cls._literal(value)
+        if address is None:
             return False
         if address.version == 6 and address.ipv4_mapped is not None:
             address = address.ipv4_mapped
@@ -183,20 +193,33 @@ class _PublicAddressBackend:
                 or address.is_link_local or address.is_multicast or address.is_reserved
                 or address.is_unspecified))
 
+    @classmethod
+    def _select_public(cls, answers):
+        """One resolver result, one public literal; never pass private answers onward."""
+        for row in answers:
+            value = row[4][0]
+            if cls._is_public(value):
+                return str(cls._literal(value))
+        return None
+
+    @classmethod
+    def _same_literal(cls, first, second):
+        a, b = cls._literal(first), cls._literal(second)
+        return a is not None and b is not None and a == b
+
     def connect_tcp(self, host, port, timeout=None, local_address=None, socket_options=None):
         try:
             answers = self._resolver(host, port, type=socket.SOCK_STREAM)
         except OSError:
             raise
-        addresses = list(dict.fromkeys(row[4][0] for row in answers))
-        if not addresses or any(not self._is_public(value) for value in addresses):
+        literal = self._select_public(answers)
+        if literal is None:
             import httpcore
             raise httpcore.ConnectError(_UNSAFE_DESTINATION_MARKER + "destination_resolves_to_non_public_address") from _UnsafeDestinationError(host)
-        literal = addresses[0]
         stream = self._delegate.connect_tcp(literal, port, timeout=timeout,
             local_address=local_address, socket_options=socket_options)
         peer = stream.get_extra_info("server_addr")
-        if not peer or not self._is_public(peer[0]) or ipaddress.ip_address(peer[0].split("%", 1)[0]) != ipaddress.ip_address(literal.split("%", 1)[0]):
+        if not peer or not self._is_public(peer[0]) or not self._same_literal(peer[0], literal):
             stream.close()
             import httpcore
             raise httpcore.ConnectError(_UNSAFE_DESTINATION_MARKER + "connected_peer_did_not_match_pinned_address") from _UnsafeDestinationError(host)
