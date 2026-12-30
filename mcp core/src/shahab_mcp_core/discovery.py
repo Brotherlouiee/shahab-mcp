@@ -214,7 +214,7 @@ class SiteDiscoveryAdapter(AdapterBase):
     def _list_pages(self, category_id=None, include_descendants=False, limit=50, page_token=None):
         if category_id is not None and self.registry.get("categories", category_id) is None:
             return response("not_found", {"items":[]}, warnings=["category_id_not_observed"])
-        rows = [r for r in self.registry.values("pages") if category_id is None or r.get("category_id") == category_id]
+        rows = sorted((r for r in self.registry.values("pages") if category_id is None or r.get("category_id") == category_id), key=lambda r:r["page_id"])
         rows = [{k:v for k,v in r.items() if k != "search_content"} for r in rows]
         page, token = self._page_slice(rows, page_token, self._limit(limit))
         return response("ok" if page else "not_found", {"items":page, "next_page_token":token},
@@ -225,7 +225,7 @@ class SiteDiscoveryAdapter(AdapterBase):
         if not q:
             raise ValueError("empty_search")
         rows = []
-        for r in self.registry.values("pages"):
+        for r in sorted(self.registry.values("pages"),key=lambda r:r["page_id"]):
             if category_id is not None and r.get("category_id") != category_id:
                 continue
             if content_type is not None and r.get("actual_content_type") != content_type:

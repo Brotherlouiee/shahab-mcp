@@ -28,9 +28,10 @@ import independent_mcp_launcher as launcher
 from mission_catalog import (digest, expiry, identifier, open_catalog, parse,
                              pin, positive, require, safe_bundle)
 from local_mission_server import execute_local, private_save
-from shahab_mcp_core.contracts import TOOLS
+from shahab_mcp_core.contracts import TOOLS, GENERIC_TOOLS
 
 SPECS = {s.name:s for s in TOOLS}
+DISCOVERY_SPECS = {s.name:s for s in GENERIC_TOOLS}
 
 
 def regular(path):
