@@ -1217,10 +1217,10 @@ class Host:
                 self.log("catalog_redirect_followed", worker=owner, index=self.requests,
                          source_index=hop["source_index"], source=hop["source"],
                          destination=hashlib.sha256(url.encode()).hexdigest(), http_status=hop["http_status"])
-            if (not v2 and op == SEED and verb == "GET" and size == 0
-                    and (p.get("discovery_scope") or (url in p["seeds"] and
-                         any(r.get("parent_evidence") == "same_session" and r["parent"] == url
-                             for r in (*p.get("catalog_reads", []), *p.get("catalog_scopes", []), *p.get("selected_scopes", []))))):
+            legacy_parent = (url in p["seeds"] and any(
+                r.get("parent_evidence") == "same_session" and r["parent"] == url
+                for r in (*p.get("catalog_reads", []), *p.get("catalog_scopes", []), *p.get("selected_scopes", []))))
+            if not v2 and op == SEED and verb == "GET" and size == 0 and (p.get("discovery_scope") or legacy_parent):
                 self.catalog_parents.pop((owner,url), None)
                 self.active[token].update(catalog_parent=url, started=_catalog_observation_time())
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
