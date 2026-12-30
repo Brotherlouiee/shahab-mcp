@@ -1,0 +1,225 @@
+"""Agent-directed, read-only public site discovery using the existing Core.
+
+A SiteProfile is an ephemeral source identity, not a published BankProfile.
+Observation is not authorization: every network dispatch still uses the
+existing SourceClient and Host budget/redirect authority.
+"""
+from __future__ import annotations
+
+from urllib.parse import parse_qsl, urljoin, urlsplit
+from bs4 import BeautifulSoup
+
+from .adapter_base import AdapterBase
+from .contracts import GENERIC_TOOLS
+from .models import response
+from .parsers import (
+    entity_id, normalize, normalize_search, parse_html, parse_structured_json,
+    parse_document, parse_sitemap_xml, searchable_content,
+)
+from .profile import LoadedSiteProfile
+from .source import SourceClient
+
+# These names identify credential-like fields, not product-specific filters.
+# Observations report the existence of a form or link, never raw hidden values.
+_SENSITIVE = frozenset({
+    "password", "passwd", "access_token", "refresh_token", "auth_token",
+    "token", "session_id", "sessionid", "api_key", "apikey", "authorization",
+    "secret", "otp", "csrf", "csrf_token", "xsrf", "signature",
+})
+
+
+def _sensitive(name):
+    return str(name).lower().replace("-", "_") in _SENSITIVE
+
+
+def _safe_observation(value, base, domains):
+    """Report a URL only when it has no credentials or credential-like query."""
+    try:
+        target = urlsplit(urljoin(base, value))
+        if (target.scheme not in ("http", "https") or not target.hostname
+                or target.username or target.password
+                or any(_sensitive(k) for k, _ in parse_qsl(target.query, keep_blank_values=True))):
+            return None, False
+        url = SourceClient.canonical_url(target._replace(fragment="").geturl())
+        eligible = (target.scheme == "https" and target.hostname in domains
+                    and target.port in (None, 443))
+        return url, eligible
+    except (ValueError, TypeError):
+        return None, False
+
+
+def _form_observations(body, url, domains):
+    """Observe actual form metadata without submitting, inventing, or leaking values."""
+    soup = BeautifulSoup(body, "html.parser")
+    result = []
+    for form in soup.find_all("form"):
+        action, internal = _safe_observation(form.get("action") or url, url, domains)
+        fields = []
+        for field in form.find_all(["input", "select", "textarea", "button"]):
+            name = field.get("name")
+            if not name:
+                continue
+            kind = (field.get("type") or field.name).lower()
+            fields.append({"name": name, "type": kind, "required": field.has_attr("required"),
+                           "disabled": field.has_attr("disabled"),
+                           "sensitive_value_withheld": _sensitive(name) or kind in ("hidden", "password")})
+        result.append({"method": (form.get("method") or "get").upper(),
+                       "action": action, "same_scope_https": internal,
+                       "encoding": form.get("enctype") or "application/x-www-form-urlencoded",
+                       "fields": fields, "effect": "unverified",
+                       "submission_authorized": False, "status": "observed_not_submitted"})
+    return result
+
+
+def _redact_structured(value):
+    if isinstance(value, dict):
+        return {k: ("[WITHHELD]" if _sensitive(k) else _redact_structured(v)) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_redact_structured(v) for v in value]
+    return value
+
+
+class SiteDiscoveryAdapter(AdapterBase):
+    """Public-site tools backed by the same Core parser, registry and transport."""
+
+    def __init__(self, profile: LoadedSiteProfile, client=None, registry=None,
+                 tool_specs=GENERIC_TOOLS, *, authorization_provider=None):
+        if not isinstance(profile, LoadedSiteProfile):
+            raise TypeError("discovery_requires_site_profile")
+        # A SiteProfile alone never grants network access.
+        if authorization_provider is None:
+            raise ValueError("discovery_requires_host_authority")
+        super().__init__(profile, client, registry, tool_specs,
+                         authorization_provider=authorization_provider)
+
+    def _open_site(self):
+        return self._read_url(self.bank.base_url, max_chars=None)
+
+    def _read_page(self, page_id, max_chars=None):
+        row = self.registry.get("pages", page_id)
+        if not row:
+            return response("not_found", warnings=["page_id_not_observed"])
+        if max_chars is not None:
+            self._limit(max_chars)
+        return self._read_url(row["url"], max_chars=max_chars, prior=row)
+
+    def _read_url(self, url, *, max_chars, prior=None):
+        result = self._fetch(url, accept="text/html, application/xhtml+xml, application/json, application/xml, text/xml, application/pdf, text/plain, */*")
+        src = result.source_ref()
+        mime = result.content_type.split(";", 1)[0].strip().lower()
+        body, final = result.body, result.final_url
+        data = {"url": final, "content_type": mime, "bytes": len(body), "sha256": result.sha256}
+        warnings, candidates = [], []
+        status = "ok"
+        domains = set(self.bank.official_domains)
+        if mime in ("text/html", "application/xhtml+xml"):
+            parsed = parse_html(body, url=final, allowed_domains=domains, max_text=max_chars)
+            data.update(title=parsed["title"], text=parsed["text"], headings=parsed["heading_rows"],
+                        tables=parsed["tables"], lists=parsed["lists"], key_values=parsed["key_values"],
+                        contact_channels=parsed["contact_channels"],
+                        structured_data=_redact_structured(parsed["structured_data"]),
+                        forms=_form_observations(body, final, domains),
+                        truncated=parsed["truncated"])
+            warnings.extend(parsed["extraction_warnings"])
+            for link in parsed["link_occurrences"]:
+                target, eligible = _safe_observation(link.get("url") or "", final, domains) if link.get("url") else (None, False)
+                visible = link.get("visibility_status") != "hidden_or_nonvisible_markup"
+                item = {"url": target, "label": link.get("text"), "occurrence_id": link["occurrence_id"],
+                        "source_url": final, "source_sha256": result.sha256, "observed_at": result.observed_at,
+                        "classification": link["classification"], "visible": visible,
+                        "destination_fetched": False, "authorization": "not_granted_by_observation"}
+                # Record only actual same-scope links as read-page candidates;
+                # Host must independently validate a selected candidate.
+                if eligible and visible and target != final:
+                    existing = self.registry.get("pages", entity_id(self.scope_id, "page", target))
+                    if existing is None:
+                        stored = self.registry.put("pages", "page", target,
+                            {"title": link.get("text"), "source_url": final,
+                             "source_sha256": result.sha256, "observed_at": result.observed_at,
+                             "link_occurrence_id": link["occurrence_id"], "evidence_status": "observed_link"},
+                            "page_id")
+                    else:
+                        stored = existing
+                    item["page_id"] = stored["page_id"]
+                    item["destination_fetched"] = stored.get("evidence_status") == "fetched"
+                candidates.append(item)
+            data["links"] = candidates
+            if data["truncated"]:
+                status = "partial"
+                warnings.append("agent_selected_text_presentation_limit")
+        elif mime in ("application/json",) or mime.endswith("+json"):
+            data["structured_data"] = _redact_structured(parse_structured_json(body, max_bytes=len(body)))
+        elif mime in ("application/xml", "text/xml"):
+            # Existing sitemap parser returns observed URLs only. No traversal.
+            urls = parse_sitemap_xml(body, base_url=final, allowed_domains=domains, limit=len(body))
+            for target in urls:
+                target, eligible = _safe_observation(target, final, domains)
+                if eligible:
+                    stored = self.registry.get("pages", entity_id(self.scope_id, "page", target))
+                    if stored is None:
+                        stored = self.registry.put("pages", "page", target,
+                            {"source_url": final, "source_sha256": result.sha256,
+                             "observed_at": result.observed_at, "evidence_status": "observed_sitemap"},
+                            "page_id")
+                    candidates.append({"url": target, "page_id": stored["page_id"],
+                        "source_url": final, "source_sha256": result.sha256,
+                        "observed_at": result.observed_at, "authorization": "not_granted_by_observation"})
+            data["links"] = candidates
+            if not candidates:
+                data["text"] = body.decode("utf-8", errors="replace")[:max_chars]
+                if max_chars is not None and len(body.decode("utf-8", errors="replace")) > max_chars:
+                    status = "partial"
+                    warnings.append("agent_selected_text_presentation_limit")
+        elif mime.startswith("text/"):
+            decoded = body.decode("utf-8-sig", errors="replace")
+            data["text"] = decoded[:max_chars]
+            if max_chars is not None and len(decoded) > max_chars:
+                status = "partial"
+                warnings.append("agent_selected_text_presentation_limit")
+        elif mime in ("application/pdf", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"):
+            if max_chars is None:
+                status = "partial"
+                warnings.append("document_observed_choose_extraction_presentation_limit")
+            else:
+                data["document"] = parse_document(body, url=final, content_type=mime, max_chars=max_chars)
+                warnings.extend(data["document"].get("extraction_warnings", []))
+        else:
+            status = "partial"
+            warnings.append("observed_media_requires_reviewed_specialized_decoder")
+        if warnings and status == "ok":
+            status = "partial"
+        # Preserve observed parent provenance for a selected linked destination.
+        record = {**(prior or {}), "title": data.get("title"), "actual_content_type": mime,
+                  "content_source_url": final, "content_source_sha256": result.sha256,
+                  "content_observed_at": result.observed_at, "evidence_status": "fetched",
+                  "search_content": searchable_content({k:v for k,v in data.items() if k != "links"})}
+        if prior is None:
+            record.update(source_url=final, source_sha256=result.sha256, observed_at=result.observed_at)
+        page = self.registry.put("pages", "page", url, record, "page_id")
+        data["page_id"] = page["page_id"]
+        return response(status, data, sources=[src], freshness=result.freshness,
+            warnings=warnings, coverage={"scope": "agent_selected_source_only", "automatic_traversal": False})
+
+    def _list_pages(self, category_id=None, include_descendants=False, limit=50, page_token=None):
+        if category_id is not None and self.registry.get("categories", category_id) is None:
+            return response("not_found", {"items":[]}, warnings=["category_id_not_observed"])
+        rows = [r for r in self.registry.values("pages") if category_id is None or r.get("category_id") == category_id]
+        rows = [{k:v for k,v in r.items() if k != "search_content"} for r in rows]
+        page, token = self._page_slice(rows, page_token, self._limit(limit))
+        return response("ok" if page else "not_found", {"items":page, "next_page_token":token},
+            coverage={"observed_only":True,"network_dispatches":0,"total_observed":len(rows)})
+
+    def _search(self, query, category_id=None, content_type=None, limit=20):
+        q = normalize_search(query)
+        if not q:
+            raise ValueError("empty_search")
+        rows = []
+        for r in self.registry.values("pages"):
+            if category_id is not None and r.get("category_id") != category_id:
+                continue
+            if content_type is not None and r.get("actual_content_type") != content_type:
+                continue
+            if q in normalize_search(str(r.get("title") or "") + " " + str(r.get("search_content") or "")):
+                rows.append({k:v for k,v in r.items() if k != "search_content"})
+        return response("ok" if rows else "not_found", {"items":rows[:self._limit(limit)]},
+            coverage={"observed_only":True,"network_dispatches":0,"total_observed_matches":len(rows)})
