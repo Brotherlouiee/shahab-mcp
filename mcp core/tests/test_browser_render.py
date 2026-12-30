@@ -30,6 +30,103 @@ def make_policy(executable, sha):
 
 
 class BrowserPolicyTests(unittest.TestCase):
+    def test_cancelled_subresource_is_terminal_but_unrelated_protocol_errors_fail_closed(self):
+        import collections
+        import io
+        import json
+        import tempfile
+        from unittest.mock import patch
+        from shahab_mcp_core.source import SourceError
+
+        class Process:
+            def __init__(self, args, **kwargs):
+                folder = Path(next(a.split("=", 1)[1] for a in args if a.startswith("--user-data-dir=")))
+                (folder/"DevToolsActivePort").write_text("12345\n", encoding="ascii")
+                self.done = False
+            def poll(self):
+                return 0 if self.done else None
+            def terminate(self):
+                self.done = True
+            def wait(self, timeout):
+                self.done = True
+            def kill(self):
+                self.done = True
+
+        class Socket:
+            def __init__(self, error, document=False):
+                self.queue = collections.deque()
+                self.error = error
+                self.document = document
+                self.actions = []
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return None
+            def paused(self, rid, url, kind):
+                return {"method":"Fetch.requestPaused","params":{"requestId":rid,
+                    "resourceType":kind,"request":{"url":url,"method":"GET","headers":{}}}}
+            def send(self, raw):
+                d=json.loads(raw)
+                method=d["method"]
+                params=d["params"]
+                response={"id":d["id"],"result":{}}
+                if method=="Page.navigate":
+                    self.queue.extend([self.paused("root",ROOT,"Document"),
+                        self.paused("denied",ROOT+"unapproved.png","Image"),
+                        self.paused("allowed",ROOT+"public.json","Fetch"),
+                        self.paused("allowed",ROOT+"public.json","Fetch"),
+                        {"method":"Page.lifecycleEvent","params":{"loaderId":"L","name":"networkIdle"}}])
+                    response["result"]={"loaderId":"L"}
+                if method.startswith("Fetch.") and "requestId" in params:
+                    rid=params["requestId"]
+                    self.actions.append((method,rid))
+                    if rid==("root" if self.document else "denied"):
+                        response={"id":d["id"],"error":self.error}
+                if method=="Runtime.evaluate":
+                    response["result"]={"result":{"value":json.dumps({"url":ROOT,"text":"retained projection","links":[]})}}
+                self.queue.append(response)
+            def recv(self, timeout):
+                return json.dumps(self.queue.popleft())
+
+        class Opener:
+            def open(self, *args, **kwargs):
+                return io.BytesIO(b'[{"type":"page","webSocketDebuggerUrl":"ws://127.0.0.1:12345/devtools/page/test"}]')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            exe=(Path(tmp)/"fake-browser.exe").resolve()
+            exe.write_bytes(b"fake-binary")
+            policy=make_policy(exe,hashlib.sha256(exe.read_bytes()).hexdigest())
+            for error,document,accepted in [
+                ({"code":-32602,"message":"Invalid InterceptionId."},False,True),
+                ({"code":-32602,"message":"Invalid parameters"},False,False),
+                ({"code":-32602,"message":"Invalid InterceptionId."},True,False),
+            ]:
+                with self.subTest(error=error, document=document):
+                    ws=Socket(error,document)
+                    calls=[]
+                    def loader(url,kind):
+                        calls.append(url)
+                        return RenderResource(200,b"<html><body>test</body></html>",
+                                              (("content-type","text/html"),))
+                    with patch("shahab_mcp_core.browser_render.subprocess.Popen",Process), \
+                         patch("shahab_mcp_core.browser_render.urllib.request.build_opener",return_value=Opener()), \
+                         patch("websockets.sync.client.connect",return_value=ws):
+                        if accepted:
+                            x=render_public_page(ROOT,policy,root=ROOT,domains=DOMAINS,
+                                deadline=time.monotonic()+30,max_bytes=1000000,loader=loader)
+                            self.assertEqual(x.text,"retained projection")
+                            self.assertFalse(x.complete)
+                            self.assertEqual(calls,[ROOT,ROOT+"public.json"])
+                            self.assertIn({"url":ROOT+"unapproved.png","resource_type":"Image",
+                                "reason":"browser_request_cancelled","count":1},x.denied_public)
+                            self.assertEqual(ws.actions.count(("Fetch.failRequest","denied")),1)
+                            self.assertEqual(ws.actions.count(("Fetch.fulfillRequest","allowed")),1)
+                        else:
+                            with self.assertRaises(SourceError) as cm:
+                                render_public_page(ROOT,policy,root=ROOT,domains=DOMAINS,
+                                    deadline=time.monotonic()+30,max_bytes=1000000,loader=loader)
+                            self.assertEqual(cm.exception.code,"browser_protocol_error")
+
     def test_exact_and_timestamp_only(self):
         now = time.time()
         rules = [{"url": ROOT, "query": "exact"}, {"url": ROOT+"api/home", "query": "epoch_millis"}]

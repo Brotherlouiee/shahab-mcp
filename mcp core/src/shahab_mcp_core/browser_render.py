@@ -253,79 +253,116 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                             denied_public[k]=denied_public.get(k,0)+1
                     except (ValueError,TypeError):
                         pass
-                def rpc(method, params=None):
-                    nonlocal seq, denied, document_final
+                # CDP responses to Fetch decisions are asynchronous. Waiting for
+                # each one recursively makes unrelated canceled requests abort
+                # an outer RPC and can re-fail an already fulfilled request.
+                pending_interceptions = {}
+                seen_request_ids = set()
+                def send(method, params=None):
+                    nonlocal seq
                     remaining()
                     seq += 1
-                    ident = seq
-                    ws.send(json.dumps({"id": ident, "method": method, "params": params or {}}))
-                    while ident not in replies:
-                        message = json.loads(ws.recv(timeout=remaining()))
-                        if "id" in message:
-                            replies[message["id"]] = message
-                            continue
-                        event = message.get("method")
-                        if event == "Fetch.requestPaused":
-                            request = message["params"]
-                            req = request["request"]
-                            rid = request["requestId"]
-                            exact = req.get("url", "")
-                            headers = {str(k).lower() for k in req.get("headers", {})}
-                            document = request.get("resourceType") == "Document"
-                            # Only exact, or independently observed typed static
-                            # edges from a settled page resource. Never authorize XHR by a static edge.
-                            kind = request.get("resourceType", "Other")
-                            exact_allowed = policy_allows(policy, exact, root, domains)
-                            static_allowed = kind in observed_static.get(exact,set()) and not document
-                            reason = ("method_not_get" if req.get("method") != "GET" or req.get("hasPostData") else
-                                      "credential_header" if headers & {"authorization", "proxy-authorization", "cookie"} else
-                                      "document_navigation" if document and exact not in allowed_document_targets else
-                                      "failed_no_replay" if exact in failed_urls else
-                                      "not_authorized_resource" if not (exact_allowed or static_allowed) else None)
-                            if reason is not None:
-                                denied += 1
-                                record_denial(exact,kind,reason)
-                                rpc("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"})
-                                continue
-                            if document:
-                                allowed_document_targets.discard(exact)
-                            try:
-                                resource = loader(exact, request.get("resourceType", "Other"))
-                                if not isinstance(resource, RenderResource) or len(resource.body) > max_bytes:
-                                    raise SourceError("browser_response_invalid")
-                                # Redirects are supplied only if the caller
-                                # has an authentic, accounted redirect hop.
-                                if resource.status in (301, 302, 303, 307, 308):
-                                    location = next((v for k, v in resource.headers if k.lower() == "location"), None)
-                                    if not location or not policy_allows(policy, location, root, domains):
-                                        raise SourceError("browser_redirect_not_authorized")
-                                    if document:
-                                        allowed_document_targets.add(location)
-                                if 200 <= resource.status < 300:
-                                    content_type=next((v for k,v in resource.headers if k.lower()=="content-type"),"")
-                                    if document: document_final=exact
-                                    html_mime=content_type.split(";",1)[0].strip().lower() in ("text/html","application/xhtml+xml")
-                                    edges=static_edges(resource.body,content_type,exact,policy,domains) if (document or not html_mime) else {}
-                                    for target,kinds in edges.items():
-                                        observed_static.setdefault(target,set()).update(kinds)
-                                rpc("Fetch.fulfillRequest", {"requestId": rid, "responseCode": resource.status,
-                                    "responseHeaders": [{"name": k, "value": v} for k, v in safe_response_headers(resource.headers)],
-                                    "body": base64.b64encode(resource.body).decode("ascii")})
-                            except SourceError as error:
-                                denied += 1
-                                errors.append(error.code)
-                                failed_urls.add(exact)
-                                rpc("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"})
-                        elif event == "Fetch.authRequired":
+                    ws.send(json.dumps({"id": seq, "method": method, "params": params or {}}))
+                    return seq
+                def intercept(method, params, exact, kind):
+                    ident = send(method, params)
+                    pending_interceptions[ident] = (method, exact, kind)
+                def pump():
+                    nonlocal denied, document_final
+                    message = json.loads(ws.recv(timeout=remaining()))
+                    if "id" in message:
+                        ident = message["id"]
+                        if ident not in pending_interceptions:
+                            replies[ident] = message
+                            return
+                        method, exact, kind = pending_interceptions.pop(ident)
+                        if "error" in message:
+                            error = message["error"]
+                            # Chrome cancels obsolete subresource interceptions
+                            # (e.g. history changes or a canceled preload). It
+                            # is already terminal: never retry, never continue
+                            # it, and never suppress any unrelated CDP failure.
+                            if (kind != "Document" and error.get("code") == -32602
+                                    and error.get("message") in ("Invalid InterceptionId.", "Invalid InterceptionId")):
+                                if method == "Fetch.fulfillRequest":
+                                    denied += 1
+                                    failed_urls.add(exact)
+                                record_denial(exact, kind, "browser_request_cancelled")
+                                return
+                            raise SourceError("browser_protocol_error")
+                        return
+                    event = message.get("method")
+                    if event == "Fetch.requestPaused":
+                        request = message["params"]
+                        req = request["request"]
+                        rid = request["requestId"]
+                        if rid in seen_request_ids:
+                            return
+                        seen_request_ids.add(rid)
+                        exact = req.get("url", "")
+                        headers = {str(k).lower() for k in req.get("headers", {})}
+                        document = request.get("resourceType") == "Document"
+                        # Only exact, or independently observed typed static
+                        # edges from a settled page resource. Never authorize XHR by a static edge.
+                        kind = request.get("resourceType", "Other")
+                        exact_allowed = policy_allows(policy, exact, root, domains)
+                        static_allowed = kind in observed_static.get(exact,set()) and not document
+                        reason = ("method_not_get" if req.get("method") != "GET" or req.get("hasPostData") else
+                                  "credential_header" if headers & {"authorization", "proxy-authorization", "cookie"} else
+                                  "document_navigation" if document and exact not in allowed_document_targets else
+                                  "failed_no_replay" if exact in failed_urls else
+                                  "not_authorized_resource" if not (exact_allowed or static_allowed) else None)
+                        if reason is not None:
                             denied += 1
-                            rpc("Fetch.continueWithAuth", {"requestId":message["params"]["requestId"],
-                                                           "authChallengeResponse":{"response":"CancelAuth"}})
-                        elif event == "Page.lifecycleEvent":
-                            events.append((message["params"].get("loaderId"), message["params"].get("name")))
+                            record_denial(exact,kind,reason)
+                            intercept("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"}, exact, kind)
+                            return
+                        if document:
+                            allowed_document_targets.discard(exact)
+                        try:
+                            resource = loader(exact, request.get("resourceType", "Other"))
+                            if not isinstance(resource, RenderResource) or len(resource.body) > max_bytes:
+                                raise SourceError("browser_response_invalid")
+                            # Redirects are supplied only if the caller
+                            # has an authentic, accounted redirect hop.
+                            if resource.status in (301, 302, 303, 307, 308):
+                                location = next((v for k, v in resource.headers if k.lower() == "location"), None)
+                                if not location or not policy_allows(policy, location, root, domains):
+                                    raise SourceError("browser_redirect_not_authorized")
+                                if document:
+                                    allowed_document_targets.add(location)
+                            if 200 <= resource.status < 300:
+                                content_type=next((v for k,v in resource.headers if k.lower()=="content-type"),"")
+                                if document: document_final=exact
+                                html_mime=content_type.split(";",1)[0].strip().lower() in ("text/html","application/xhtml+xml")
+                                edges=static_edges(resource.body,content_type,exact,policy,domains) if (document or not html_mime) else {}
+                                for target,kinds in edges.items():
+                                    observed_static.setdefault(target,set()).update(kinds)
+                            intercept("Fetch.fulfillRequest", {"requestId": rid, "responseCode": resource.status,
+                                "responseHeaders": [{"name": k, "value": v} for k, v in safe_response_headers(resource.headers)],
+                                "body": base64.b64encode(resource.body).decode("ascii")}, exact, kind)
+                        except SourceError as error:
+                            denied += 1
+                            errors.append(error.code)
+                            failed_urls.add(exact)
+                            intercept("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"}, exact, kind)
+                    elif event == "Fetch.authRequired":
+                        denied += 1
+                        intercept("Fetch.continueWithAuth", {"requestId":message["params"]["requestId"],
+                                                       "authChallengeResponse":{"response":"CancelAuth"}}, message["params"].get("request",{}).get("url",""), message["params"].get("resourceType","Other"))
+                    elif event == "Page.lifecycleEvent":
+                        events.append((message["params"].get("loaderId"), message["params"].get("name")))
+                def rpc(method, params=None):
+                    ident = send(method, params)
+                    while ident not in replies:
+                        pump()
                     response = replies.pop(ident)
                     if "error" in response:
                         raise SourceError("browser_protocol_error")
                     return response.get("result", {})
+                def drain_interceptions():
+                    while pending_interceptions:
+                        pump()
                 rpc("Page.enable")
                 rpc("Runtime.enable")
                 rpc("Network.enable")
@@ -351,7 +388,9 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                 # Only rendered visible text and public links. No DOM HTML,
                 # input values, local/session storage, headers or cookies.
                 expression = "JSON.stringify({url:location.href,text:document.body?document.body.innerText:'',links:Array.from(document.querySelectorAll('a[href]')).filter(a=>a.getClientRects().length).map(a=>({url:a.href,label:(a.innerText||a.getAttribute('aria-label')||'').trim()}))})"
+                drain_interceptions()
                 result = rpc("Runtime.evaluate", {"expression": expression, "returnByValue": True})
+                drain_interceptions()
                 value = result.get("result", {}).get("value")
                 if not isinstance(value, str) or len(value.encode("utf-8")) > max_bytes:
                     raise SourceError("browser_projection_too_large")
