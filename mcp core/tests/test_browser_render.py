@@ -127,6 +127,58 @@ class BrowserPolicyTests(unittest.TestCase):
                                     deadline=time.monotonic()+30,max_bytes=1000000,loader=loader)
                             self.assertEqual(cm.exception.code,"browser_protocol_error")
 
+        # A canceled OPTIONS must not poison an independently authorized
+        # GET to the same exact URL, nor may the failed OPTIONS replay.
+        api="https://api.example.test/guide"
+        domains=DOMAINS|{"api.example.test"}
+        class CorsSocket(Socket):
+            def send(self,raw):
+                d=json.loads(raw);method=d["method"];params=d["params"]
+                response={"id":d["id"],"result":{}}
+                def paused(rid,verb,headers):
+                    return {"method":"Fetch.requestPaused","params":{"requestId":rid,
+                        "resourceType":"XHR","request":{"url":api,"method":verb,"headers":headers}}}
+                origin="https://example.test"
+                options={"origin":origin,"access-control-request-method":"GET",
+                         "access-control-request-headers":"x-language"}
+                if method=="Page.navigate":
+                    self.queue.extend([self.paused("root",ROOT,"Document"),paused("first","OPTIONS",options)])
+                    response["result"]={"loaderId":"L"}
+                if method.startswith("Fetch.") and "requestId" in params:
+                    rid=params["requestId"];self.actions.append((method,rid))
+                    if rid=="first" and method=="Fetch.fulfillRequest":
+                        self.queue.append({"id":d["id"],"error":{"code":-32602,"message":"Invalid InterceptionId."}})
+                        self.queue.extend([paused("independent-get","GET",{"origin":origin,"x-language":"fa"}),
+                            paused("obsolete-options","OPTIONS",options),
+                            {"method":"Page.lifecycleEvent","params":{"loaderId":"L","name":"networkIdle"}}])
+                        return
+                if method=="Runtime.evaluate":
+                    response["result"]={"result":{"value":json.dumps({"url":ROOT,"text":"rendered","links":[]})}}
+                self.queue.append(response)
+        with tempfile.TemporaryDirectory() as tmp:
+            exe=(Path(tmp)/"fake-browser.exe").resolve();exe.write_bytes(b"fake-binary")
+            policy=make_policy(exe,hashlib.sha256(exe.read_bytes()).hexdigest())
+            policy["resources"].append({"url":api,"query":"exact"})
+            policy["cors_rules"]=[{"url":api,"query":"exact","origin":"https://example.test",
+                "header_names":["x-language"],"get_headers":{"x-language":"fa"}}]
+            validate_browser_policy(policy,ROOT,domains)
+            ws=CorsSocket(None);calls=[]
+            def loader(url,kind,binding=None):
+                verb=binding["method"] if binding else "GET";calls.append((verb,url))
+                if verb=="OPTIONS":
+                    return RenderResource(204,b"",(("access-control-allow-origin","https://example.test"),
+                        ("access-control-allow-methods","GET"),("access-control-allow-headers","x-language")))
+                return RenderResource(200,b"<html><body>test</body></html>",(("content-type","text/html"),))
+            with (patch("shahab_mcp_core.browser_render.subprocess.Popen",Process),
+                  patch("shahab_mcp_core.browser_render.urllib.request.build_opener",return_value=Opener()),
+                  patch("websockets.sync.client.connect",return_value=ws)):
+                result=render_public_page(ROOT,policy,root=ROOT,domains=domains,
+                    deadline=time.monotonic()+30,max_bytes=1000000,loader=loader)
+                self.assertEqual(calls,[("GET",ROOT),("OPTIONS",api),("GET",api)])
+                self.assertIn(("Fetch.fulfillRequest","independent-get"),ws.actions)
+                self.assertIn(("Fetch.failRequest","obsolete-options"),ws.actions)
+                self.assertFalse(result.complete)
+
     def test_exact_and_timestamp_only(self):
         now = time.time()
         rules = [{"url": ROOT, "query": "exact"}, {"url": ROOT+"api/home", "query": "epoch_millis"}]

@@ -432,7 +432,7 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                 seq = 0
                 replies = {}
                 denied = 0
-                failed_urls = set()
+                failed_requests = set()
                 allowed_document_targets = {url}
                 document_final = None
                 events = []
@@ -473,9 +473,9 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                     seq += 1
                     ws.send(json.dumps({"id": seq, "method": method, "params": params or {}}))
                     return seq
-                def intercept(method, params, exact, kind):
+                def intercept(method, params, exact, kind, http_method=None):
                     ident = send(method, params)
-                    pending_interceptions[ident] = (method, exact, kind)
+                    pending_interceptions[ident] = (method, exact, kind, http_method)
                 def pump():
                     nonlocal denied, document_final
                     message = json.loads(ws.recv(timeout=remaining()))
@@ -484,7 +484,7 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                         if ident not in pending_interceptions:
                             replies[ident] = message
                             return
-                        method, exact, kind = pending_interceptions.pop(ident)
+                        method, exact, kind, http_method = pending_interceptions.pop(ident)
                         if "error" in message:
                             error = message["error"]
                             # Chrome cancels obsolete subresource interceptions
@@ -494,8 +494,9 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                             if (kind != "Document" and error.get("code") == -32602
                                     and error.get("message") in ("Invalid InterceptionId.", "Invalid InterceptionId")):
                                 if method == "Fetch.fulfillRequest":
+                                    # A canceled CORS preflight cannot poison its separate GET.
                                     denied += 1
-                                    failed_urls.add(exact)
+                                    failed_requests.add((http_method, exact))
                                 record_denial(exact, kind, "browser_request_cancelled")
                                 return
                             raise SourceError("browser_protocol_error")
@@ -525,12 +526,12 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                                   "method_not_get" if method not in ("GET","OPTIONS") or req.get("hasPostData") else
                                   "cors_get_not_authorized" if method=="GET" and rule is not None and binding is None else
                                   "document_navigation" if document and exact not in allowed_document_targets else
-                                  "failed_no_replay" if exact in failed_urls else
+                                  "failed_no_replay" if (method, exact) in failed_requests else
                                   "not_authorized_resource" if not (exact_allowed or static_allowed) else None)
                         if reason is not None:
                             denied += 1
                             record_denial(exact,kind,reason)
-                            intercept("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"}, exact, kind)
+                            intercept("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"}, exact, kind, method)
                             return
                         if document:
                             allowed_document_targets.discard(exact)
@@ -559,12 +560,12 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                                     observed_static.setdefault(target,set()).update(kinds)
                             intercept("Fetch.fulfillRequest", {"requestId": rid, "responseCode": resource.status,
                                 "responseHeaders": [{"name": k, "value": v} for k, v in safe_response_headers(resource.headers)],
-                                "body": base64.b64encode(resource.body).decode("ascii")}, exact, kind)
+                                "body": base64.b64encode(resource.body).decode("ascii")}, exact, kind, method)
                         except SourceError as error:
                             denied += 1
                             errors.append(error.code)
-                            failed_urls.add(exact)
-                            intercept("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"}, exact, kind)
+                            failed_requests.add((method, exact))
+                            intercept("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"}, exact, kind, method)
                     elif event == "Fetch.authRequired":
                         denied += 1
                         intercept("Fetch.continueWithAuth", {"requestId":message["params"]["requestId"],
