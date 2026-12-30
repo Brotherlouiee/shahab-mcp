@@ -22,9 +22,9 @@ import independent_mcp_launcher as launcher
 import run_post_candidate as runner
 import test_host_authority as authority
 from mission_catalog import digest, expiry, parse, pin, positive, require
-from shahab_mcp_core.profile import load_profile
+from shahab_mcp_core.profile import load_profile, load_site_profile
 from shahab_mcp_core.source import SourceClient
-from shahab_mcp_core.contracts import TOOLS
+from shahab_mcp_core.contracts import TOOLS, GENERIC_TOOLS
 
 FILES = {"bank.json", "plan.json", "policy.json", "get-session.json"}
 MAX_CALLS = 200
@@ -32,6 +32,7 @@ MAX_REQUESTS = 200
 MAX_SECONDS = 60
 MAX_BYTES = 100_000_000
 STANDARD = frozenset(s.name for s in TOOLS)
+DISCOVERY = frozenset(s.name for s in GENERIC_TOOLS)
 
 
 def code_pins():
@@ -116,14 +117,23 @@ def worker(folder, mailbox, pins, *, transport=None):
 
     require(all(authority.digest(p)==v for p,v in pins.items()),"input changed")
     doc = parse((folder/"get-session.json").read_bytes())
-    loaded = load_profile(folder/"bank.json")
+    policy = parse((folder/"policy.json").read_bytes())
+    discovery = policy.get("discovery_scope") is not None
+    if discovery:
+        from shahab_mcp_core.discovery import SiteDiscoveryAdapter
+        loaded = load_site_profile(folder/"bank.json")
+        adapter_cls, tool_specs = SiteDiscoveryAdapter, GENERIC_TOOLS
+        require(set(doc["tools"]) <= DISCOVERY, "invalid discovery tool scope")
+    else:
+        loaded = load_profile(folder/"bank.json")
+        adapter_cls, tool_specs = GenericBankAdapter, TOOLS
     provider = authority.Provider(mailbox)
     source = SourceClient(loaded,transport=transport)
-    specs = {s.name:s for s in TOOLS}
+    specs = {s.name:s for s in tool_specs}
     lock = threading.Lock()
     calls = 0
 
-    class ScopedAdapter(GenericBankAdapter):
+    class ScopedAdapter(adapter_cls):
         def call(self, tool_name, arguments):
             nonlocal calls
             with lock:

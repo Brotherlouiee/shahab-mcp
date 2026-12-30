@@ -121,6 +121,17 @@ class SiteDiscoveryAdapter(AdapterBase):
                         forms=_form_observations(body, final, domains),
                         truncated=parsed["truncated"])
             warnings.extend(parsed["extraction_warnings"])
+            # Preserve the original visible Unicode beside the existing normalized
+            # representation so adjudication can distinguish script normalization
+            # from loss of meaning (notably Persian digits).
+            original_soup = BeautifulSoup(body,"html.parser",from_encoding=result.response_charset)
+            original_root = original_soup.find("main") or original_soup.find(id="main") or original_soup.find("article") or original_soup.body or original_soup
+            for node in original_root.select("script,style,noscript,template"):
+                node.decompose()
+            original = " ".join(original_root.get_text(" ",strip=True).split())
+            data["source_text"] = original[:max_chars]
+            if max_chars is not None and len(original) > max_chars:
+                data["truncated"] = True
             for link in parsed["link_occurrences"]:
                 target, eligible = _safe_observation(link.get("url") or "", final, domains) if link.get("url") else (None, False)
                 visible = link.get("visibility_status") != "hidden_or_nonvisible_markup"

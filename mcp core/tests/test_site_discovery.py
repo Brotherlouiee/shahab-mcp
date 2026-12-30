@@ -65,10 +65,54 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(len(self.calls),1)
         detail=self.adapter.call("read_page",{"page_id":by_label["تسهیلات"]["page_id"]})
         self.assertEqual(detail.status,"ok",detail.model_dump())
-        self.assertIn("۲۰۰ میلیون ریال", detail.data["text"])
+        self.assertIn("200 میلیون ریال", detail.data["text"])
+        self.assertIn("۲۰۰ میلیون ریال", detail.data["source_text"])
         self.assertEqual(self.calls,["https://example.test/","https://example.test/loan"])
         self.assertEqual(len(detail.sources),1)
         self.assertEqual(detail.sources[0]["sha256"],detail.data["sha256"])
+
+    def test_actual_host_rejects_guesses_and_verifies_observed_parent(self):
+        from datetime import datetime, timezone, timedelta
+        from test_host_authority import Host
+        from shahab_mcp_core.parsers import entity_id
+        root=self.loaded.project_root
+        site=self.loaded.profile.site_id
+        root_url=self.loaded.profile.base_url
+        policy=dict(version=1,run_id="site-test",mode="live",bank_id=site,
+                    seconds=30,expires=(datetime.now(timezone.utc)+timedelta(seconds=30)).isoformat(),
+                    requests=12,total_bytes=100000000,response_bytes=20000000,
+                    domains=["example.test"],seeds=[root_url],reads=[],redirects=[],cache=[],replay=[],
+                    discovery_scope={"root":root_url,"mode":"observed_public_get"})
+        host=Host(policy,root/"audit.jsonl",30,loaded=self.loaded)
+        owner="worker"
+        context=("site_discovery",site,"open_site",None,"site-test")
+        def reserve(url,ctx):
+            return host.handle(owner,"reserve",dict(bank_id=site,operation="read_source",
+                exact_url=url,method="GET",request_bytes=0,max_response_bytes=1000000,deadline_seconds=1),
+                catalog_context=ctx)
+        self.assertFalse(reserve(root_url,None))
+        self.assertFalse(reserve("https://example.test/guess",context))
+        self.assertFalse(reserve("https://example.test/loan",("site_discovery",site,"read_page",
+            entity_id(site,"page","https://example.test/loan"),"site-test")))
+        # Integrate the same private Host reserve/record/settle mechanics into the
+        # real source adapter in this offline test only; no live claim.
+        provider=self.adapter.authorization_provider
+        provider.reserve_dispatch=lambda **args: host.handle(owner,"reserve",
+            dict(args,deadline_seconds=1),catalog_context=context)
+        provider.record_response_bytes=lambda token,count: host.handle(owner,"record",dict(token=token,count=count))
+        provider.settle_dispatch=lambda token,**kw: host.handle(owner,"settle",dict(token=token,**kw))
+        result=self.adapter.call("open_site",{})
+        self.assertEqual(result.status,"ok",result.model_dump())
+        page=next(row for row in result.data["links"] if row.get("label")=="تسهیلات")
+        context=("site_discovery",site,"read_page",page["page_id"],"site-test")
+        self.assertFalse(reserve("https://outside.test/a",context))
+        self.assertFalse(reserve("https://example.test/guess",context))
+        detail=self.adapter.call("read_page",{"page_id":page["page_id"]})
+        self.assertEqual(detail.status,"ok",detail.model_dump())
+        self.assertEqual(host.requests,2)
+        self.assertEqual(host.reserved,0)
+        self.assertFalse(host.active)
+        self.assertIn("discovery_witness_verified",(root/"audit.jsonl").read_text())
 
     def test_generic_and_bank_contracts_are_distinct(self):
         self.assertEqual({x.name for x in GENERIC_TOOLS},{"open_site","list_pages","read_page","search"})

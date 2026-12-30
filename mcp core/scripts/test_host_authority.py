@@ -144,7 +144,9 @@ def validate(policy, plan, profile, plan_path, profile_path):
         require(isinstance(p[key], str) and p[key].strip() and p[key] == plan[key], key)
     require(p["status"] == plan["status"] == "APPROVED")
     require(re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", p["run_id"]))
-    require(p["mode"] in ("live", "offline") and p["bank_id"] == profile.bank_id)
+    from shahab_mcp_core.profile import SiteProfile
+    discovery = isinstance(profile, SiteProfile)
+    require(p["mode"] in ("live", "offline") and p["bank_id"] == (profile.site_id if discovery else profile.bank_id))
     require(p["plan_sha256"] == digest(plan_path) and p["profile_sha256"] == digest(profile_path))
     require(p["core_sha256"] == plan["core_wheel"]["sha256"])
     require(p["launcher_sha256"] == digest(__file__), "launcher mismatch")
@@ -152,14 +154,26 @@ def validate(policy, plan, profile, plan_path, profile_path):
     require(number(plan["deadline_seconds"]) and number(p["seconds"]))
     require(number(plan.get("budgets",{}).get("deadline_seconds",plan["deadline_seconds"])))
     require(type(p.get("reads")) is list)
-    require(set(p) - {"catalog_reads", "catalog_scopes", "selected_scopes"} == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
+    require(set(p) - {"catalog_reads", "catalog_scopes", "selected_scopes", "discovery_scope"} == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
     expiry(p["expires"])
     for k in ("requests", "total_bytes", "response_bytes"):
         require(type(p[k]) is int and p[k] > 0, k)
     require(profile.runtime.max_response_bytes <= p["response_bytes"] <= p["total_bytes"])
     require(type(p["domains"]) is list and p["domains"] and set(p["domains"]) <= set(profile.official_domains))
-    seeds = {SourceClient.canonical_url(u) for routes in (profile.source_routes, profile.category_routes)
-             for urls in routes.values() for u in urls}
+    if discovery:
+        root = SourceClient.canonical_url(profile.base_url)
+        require(p.get("discovery_scope") == {"root":root,"mode":"observed_public_get"}
+                and p["version"] == 1 and p["mode"] == "live"
+                and p["module"] == "public_get_session"
+                and p["seeds"] == [root] and set(p["domains"]) == set(profile.official_domains)
+                and not profile.source_routes
+                and not any(p.get(k) for k in ("reads","redirects","cache","replay","catalog_reads","catalog_scopes","selected_scopes")),
+                "invalid ephemeral discovery authorization")
+        seeds = {root}
+    else:
+        require("discovery_scope" not in p, "discovery policy requires neutral SiteProfile")
+        seeds = {SourceClient.canonical_url(u) for routes in (profile.source_routes, profile.category_routes)
+                 for urls in routes.values() for u in urls}
 
     def url(u):
         a = urlsplit(u)
@@ -482,6 +496,77 @@ class Host:
                 remaining = None
             self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None), remaining)
             self.log("ipc_error_or_expiry", reason=self.failure)
+
+    def discovery_allowed(self, url, limit, timeout, *, owner, context):
+        """Trust only the in-process Backend's selected tool/ID; recheck raw parent."""
+        scope = self.p.get("discovery_scope")
+        if not scope or self.loaded is None or not isinstance(context, tuple) or len(context) != 5:
+            return False
+        marker, site, tool, identifier, generation = context
+        if marker != "site_discovery" or site != self.p["bank_id"] or generation != self.p["run_id"]:
+            return False
+        if tool == "open_site":
+            return identifier is None and url == scope["root"]
+        if tool != "read_page" or not isinstance(identifier, str) or not re.fullmatch(r"[a-f0-9]{24}", identifier):
+            return False
+        cfg = self.loaded.profile.runtime
+        state = self.loaded.resolve_project_path(cfg.state_dir) / "public-catalog.json"
+        raw = self.loaded.resolve_project_path(cfg.evidence_dir) / "raw"
+        try:
+            from shahab_mcp_core.discovery import _safe_observation
+            from shahab_mcp_core.parsers import entity_id, parse_html, parse_sitemap_xml
+            safe, eligible = _safe_observation(url, scope["root"], set(self.p["domains"]))
+            if not eligible or safe != url or limit > self.p["response_bytes"]:
+                return False
+            if state.is_symlink() or raw.is_symlink():
+                return False
+            catalog = json.loads(state.read_bytes())
+            row = catalog["pages"][identifier]
+            if (catalog["bank_id"] != site or row["bank_id"] != site or row["page_id"] != identifier
+                    or row["url"] != url or entity_id(site,"page",url) != identifier):
+                return False
+            parent, sha = row["source_url"], row["source_sha256"]
+            witness = self.catalog_parents.get((owner,parent))
+            if not witness or not re.fullmatch(r"[a-f0-9]{64}",sha):
+                return False
+            body_path, meta_path = raw/(sha+".body"), raw/(sha+".json")
+            if body_path.is_symlink() or meta_path.is_symlink():
+                return False
+            body = body_path.read_bytes()
+            if len(body) != witness["count"] or hashlib.sha256(body).hexdigest() != sha:
+                return False
+            meta = json.loads(meta_path.read_bytes())
+            for obs in meta["observations"]:
+                if not (obs["bank_id"]==site and obs["sha256"]==sha and obs["observed_at"]==row["observed_at"]
+                        and obs["status_code"]==200 and obs["method"]=="GET" and obs["operation"]==SEED
+                        and obs["freshness"]=="live" and obs["cache_origin"]=="network"
+                        and obs["tls_verification"]=="verified" and not obs["redirect_chain"]
+                        and obs["response_bytes"]==len(body) and obs["requested_url"]==obs["url"]==parent):
+                    continue
+                stamp = datetime.fromisoformat(obs["observed_at"])
+                if stamp.tzinfo is None or not witness["started"] <= stamp.timestamp() <= witness["ended"]:
+                    continue
+                mime=obs["content_type"].split(";",1)[0].strip().lower()
+                if mime in ("text/html","application/xhtml+xml"):
+                    links = parse_html(body,url=parent,allowed_domains=set(self.p["domains"]),max_text=0)["link_occurrences"]
+                    exact = any(link["occurrence_id"] == row.get("link_occurrence_id")
+                                and link["visibility_status"] != "hidden_or_nonvisible_markup"
+                                and link["url"] and _safe_observation(link["url"],parent,set(self.p["domains"])) == (url,True)
+                                for link in links)
+                elif mime in ("application/xml","text/xml"):
+                    exact = any(_safe_observation(link,parent,set(self.p["domains"])) == (url,True)
+                                for link in parse_sitemap_xml(body,base_url=parent,allowed_domains=set(self.p["domains"]),limit=len(body)))
+                else:
+                    exact = False
+                # Previously read root may be revisited through its explicit root tool,
+                # not by inventing a linked page or bypassing the actual observation.
+                if exact and time.time()+timeout <= expiry(self.p["expires"]) and timeout <= self.remaining():
+                    self.log("discovery_witness_verified",worker=owner,parent_index=witness["index"],
+                             source_sha256=sha,entity_id=identifier,receipt_binding="GET_V1_ACCOUNTING_ONLY")
+                    return True
+        except (OSError, KeyError, TypeError, ValueError, AttributeError):
+            return False
+        return False
 
     def catalog_allowed(self, url, limit, timeout, *, owner=None, context=None):
         # Core reports a URL, not a tool ID. Verify its stored discovery witness
@@ -1098,8 +1183,12 @@ class Host:
             expected = self.pending.get(owner)
             hop = (expected[6] if expected and len(expected) == 7
                    and isinstance(expected[6], dict) and expected[6].get("kind") == "catalog_redirect" else None)
-            direct = (not v2 and op == SEED and verb == "GET" and size == 0
-                      and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner, context=catalog_context)))
+            if p.get("discovery_scope"):
+                direct = (not v2 and op == SEED and verb == "GET" and size == 0
+                          and self.discovery_allowed(url,limit,timeout,owner=owner,context=catalog_context))
+            else:
+                direct = (not v2 and op == SEED and verb == "GET" and size == 0
+                          and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner, context=catalog_context)))
             if hop is not None or not direct:
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
@@ -1128,9 +1217,10 @@ class Host:
                 self.log("catalog_redirect_followed", worker=owner, index=self.requests,
                          source_index=hop["source_index"], source=hop["source"],
                          destination=hashlib.sha256(url.encode()).hexdigest(), http_status=hop["http_status"])
-            if (not v2 and op == SEED and verb == "GET" and size == 0 and url in p["seeds"]
-                    and any(r.get("parent_evidence") == "same_session" and r["parent"] == url
-                            for r in (*p.get("catalog_reads", []), *p.get("catalog_scopes", []), *p.get("selected_scopes", [])))):
+            if (not v2 and op == SEED and verb == "GET" and size == 0
+                    and (p.get("discovery_scope") or (url in p["seeds"] and
+                         any(r.get("parent_evidence") == "same_session" and r["parent"] == url
+                             for r in (*p.get("catalog_reads", []), *p.get("catalog_scopes", []), *p.get("selected_scopes", []))))):
                 self.catalog_parents.pop((owner,url), None)
                 self.active[token].update(catalog_parent=url, started=_catalog_observation_time())
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
