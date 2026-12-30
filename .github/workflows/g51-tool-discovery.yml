@@ -1,4 +1,4 @@
-name: Unified Core DEV33 G51-G53
+name: Unified Core DEV34 G51-G53
 on:
   pull_request:
     paths:
@@ -44,7 +44,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install existing lock and one canonical DEV33 wheel
+      - name: Install existing lock and one canonical DEV34 wheel
         run: |
           python -m venv "$RUNNER_TEMP/g51-ci-venv"
           if [[ -f "$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe" ]]; then PY="$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe"; else PY="$RUNNER_TEMP/g51-ci-venv/bin/python"; fi

@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install exact DEV33 lock and canonical wheel
+      - name: Install exact DEV34 lock and canonical wheel
         run: |
           python -m pip install -r requirements-0.2.7.dev34.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock
           python -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev34-py3-none-any.whl
