@@ -27,8 +27,8 @@ jobs:
           python-version: '3.12'
       - name: Install exact DEV33 lock and canonical wheel
         run: |
-          python -m pip install -r requirements-0.2.7.dev33.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock
-          python -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev33-py3-none-any.whl
+          python -m pip install -r requirements-0.2.7.dev34.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock
+          python -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev34-py3-none-any.whl
           python -m pip check
       - name: Actual MCP SDK routing with controlled Backend boundary (not live acceptance)
         run: python -I -B -c "import sys,unittest; sys.path[:0]=['scripts','tests_candidate']; s=unittest.defaultTestLoader.loadTestsFromName('test_g49_launcher_routing'); r=unittest.TextTestRunner(verbosity=2).run(s); sys.exit(not r.wasSuccessful() or bool(r.skipped))"

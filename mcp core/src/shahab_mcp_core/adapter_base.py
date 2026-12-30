@@ -35,6 +35,9 @@ class AdapterBase:
             blocked=exc.code in {"blocked","blocked_destination","deadline_exceeded","timeout","network_unavailable","transport_error","dns_error","tls_error","redirect_limit","redirect_loop","redirect_invalid","redirect_unauthorized","redirect_authorization_error","request_budget_exhausted","request_budget_authority_unavailable","request_budget_authority_error"} or exc.status_code in {401,403,429}
             details={"code":exc.code,"message":"Public source could not be read or validated",
                 "network_attempts":str(exc.network_attempts),"response_body_bytes":str(exc.response_body_bytes)}
+            # Retain only the numeric HTTP status observed from the peer; never expose response bodies or headers.
+            if type(exc.status_code) is int and 100 <= exc.status_code <= 599:
+                details["status_code"] = str(exc.status_code)
             if hasattr(exc,"diagnostic"):
                 details["diagnostic_json"] = json.dumps(exc.diagnostic,separators=(",",":"))
             if exc.redirect_chain:details["redirect_chain_json"]=json.dumps(exc.redirect_chain,ensure_ascii=False,separators=(",",":"))

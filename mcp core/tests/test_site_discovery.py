@@ -82,6 +82,35 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(len(detail.sources),1)
         self.assertEqual(detail.sources[0]["sha256"],detail.data["sha256"])
 
+    def test_selected_public_http_failure_preserves_status_without_replay_or_secrets(self):
+        for code in (401, 403, 429, 404):
+            with self.subTest(code=code):
+                calls = []
+                def dispatch(req):
+                    calls.append(req.url.path)
+                    if req.url.path == "/":
+                        return httpx.Response(200, headers={"content-type": "text/html"},
+                            content=b'<main><a href="/public-details">Details</a></main>')
+                    return httpx.Response(code, headers={"content-type": "text/plain",
+                        "www-authenticate": "private-challenge"}, content=b"private-failure-body")
+                client = SourceClient(self.loaded, transport=httpx.MockTransport(dispatch))
+                try:
+                    adapter = SiteDiscoveryAdapter(self.loaded, client=client,
+                        authorization_provider=self.adapter.authorization_provider)
+                    root = adapter.call("open_site", {})
+                    link = next(x for x in root.data["links"] if x.get("page_id"))
+                    result = adapter.call("read_page", {"page_id": link["page_id"]})
+                    self.assertEqual(result.status, "blocked" if code in (401, 403, 429) else "error")
+                    self.assertEqual(result.error["code"], "http_error")
+                    self.assertEqual(result.error["status_code"], str(code))
+                    self.assertEqual(result.error["network_attempts"], "1")
+                    self.assertEqual(result.error["response_body_bytes"], "0")
+                    self.assertEqual(calls, ["/", "/public-details"])
+                    self.assertNotIn("private-challenge", str(result.model_dump()))
+                    self.assertNotIn("private-failure-body", str(result.model_dump()))
+                finally:
+                    client.close()
+
     def test_actual_host_rejects_guesses_and_verifies_observed_parent(self):
         from datetime import datetime, timezone, timedelta
         from test_host_authority import Host
