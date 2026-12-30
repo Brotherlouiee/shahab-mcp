@@ -1,0 +1,483 @@
+{
+  "revision": "P08-ORACLE-v1",
+  "status": "پیشنهاد تثبیت معیار؛ تا تصویب هش و رفع ابهام سیاست جدید، مجوز پذیرش نیست.",
+  "baseline_commit": "1b90a64fae8f39eb731e498b04159b2e1163e2bb",
+  "design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+  "scope": "فقط بخش منابع P08؛ A05.4/A05.5/D01.1/U05 رفتارهای متاثر؛ U08-P08 زیرمجموعه U08، نه PASS کل U08. B02.1 و C09.1 فقط رابط آینده.",
+  "references": [
+    "V3 D05.1, A05.6, A05.4, A05.5, D01.1, U05, U08",
+    "RFC 9110 §8.4; RFC 1952; RFC 8878; RFC 9659",
+    "Python urllib.parse reference and WHATWG form URL serialization; source baseline independent of candidate",
+    "PR21 5189c8f5e43d963ca02301b9a85ddb4af300cb2a §7 Q01–Q09"
+  ],
+  "vectors": {
+    "status": "DRAFT_NOT_APPROVED_NOT_EXECUTED_AS_ACCEPTANCE",
+    "source": "Independent Python stdlib reference serialization/compression and Brotli; Zstd frame candidates constructed from raw-block framing, pending independent decoder verification.",
+    "ordered": {
+      "pairs": [
+        [
+          "q",
+          "1"
+        ],
+        [
+          "e",
+          ""
+        ],
+        [
+          "q",
+          "سلام"
+        ],
+        [
+          "x[]",
+          "a b"
+        ],
+        [
+          "q",
+          "1"
+        ]
+      ],
+      "expected_ascii": "q=1&e=&q=%D8%B3%D9%84%D8%A7%D9%85&x%5B%5D=a+b&q=1",
+      "count_cases": [
+        4,
+        5,
+        6
+      ],
+      "policy": "These are test fixture counts, not new product ceilings. Byte limits are exact expected length minus one, equal and plus one. Verify no output allocation beyond remaining approved budget; preserve original pair order."
+    },
+    "compression": {
+      "plain_hex": "53484148414200ff0a53484148414200ff0a53484148414200ff0a53484148414200ff0a",
+      "gzip_hex": "1f8b08000000000002ff0bf670f4707462f8cf158c9b0100b32923c224000000",
+      "deflate_hex": "789c0bf670f4707462f8cf158c9b0100c5200ac1",
+      "raw_deflate_hex": "0bf670f4707462f8cf158c9b0100",
+      "brotli_hex": "1b2300f81d09364e72a3bd785322094d95c27f0104053fc1c0ae09",
+      "stack_gzip_deflate_hex": "789c93efe6600001a6ffdcdf0abe149424fd382fda339b9161b3a6f22115a03800a69f0a48",
+      "gzip_concat_hex": "1f8b08000000000002ff0bf670f4707462f8cf158c9b0100b32923c2240000001f8b08000000000002ff0bf670f4707462f8cf158c9b0100b32923c224000000",
+      "zstd_known_hex": "28b52ffd202421010053484148414200ff0a53484148414200ff0a53484148414200ff0a53484148414200ff0a",
+      "zstd_unknown_hex": "28b52ffd000021010053484148414200ff0a53484148414200ff0a53484148414200ff0a53484148414200ff0a",
+      "expected_plain_bytes": 36,
+      "expected_concat_plain_bytes": 72,
+      "expected_stack_intermediate_bytes": 32,
+      "expected_stack_raw_bytes": 37,
+      "policy": "Independently verify all fixture bytes, then test exact and one-below per-stage bounds under approved policy, retain corruption/truncation and valid unknown-size checks; no claim these vectors exhaust required codec coverage."
+    },
+    "remaining": "Freeze complete case inventory and policy authority, actual fixture assertions and approved independent pin; this is additional baseline/oracle evidence, not a machine-validated v4 contract.",
+    "independent_reference_validation": {
+      "python": "3.13.5 Linux diagnostic only",
+      "ordered_bytes": 49,
+      "iso2022jp": "x=%1B%24BF%7CK%5C8l%1B%28B",
+      "utf16": "%FF%FEx%00=%FF%FE3%06D%06%27%06E%06",
+      "gzip": [
+        32,
+        36
+      ],
+      "deflate": [
+        20,
+        36
+      ],
+      "raw_deflate": [
+        14,
+        36
+      ],
+      "brotli": [
+        27,
+        36
+      ],
+      "stack": [
+        37,
+        32,
+        36
+      ],
+      "gzip_concat": [
+        64,
+        72
+      ],
+      "zstd_known": [
+        45,
+        36
+      ],
+      "zstd_unknown": [
+        45,
+        36
+      ],
+      "note": "تمام بردارهای فشرده با decoder مستقل محلی Python stdlib/Brotli/libzstd بازگشایی شدند؛ هر دو Zstd برابر plain بودند. این اعتبار بردار است، نه اجرای نامزد."
+    },
+    "ordered_optional": {
+      "spec": [
+        {
+          "name": "q",
+          "field": "v"
+        },
+        {
+          "name": "e",
+          "field": "empty"
+        },
+        {
+          "name": "o",
+          "field": "missing",
+          "optional": true
+        }
+      ],
+      "values": {
+        "v": "1",
+        "empty": ""
+      },
+      "expected": "q=1&e="
+    },
+    "json": {
+      "value": {
+        "q": "سلام",
+        "items": [
+          1,
+          null,
+          true
+        ]
+      },
+      "expected_utf8": "{\"q\":\"سلام\",\"items\":[1,null,true]}",
+      "rule": "UTF-8 compact, ensure_ascii=false, exact bytes; if actual contract selects other JSON encoding derive exact bytes from independent reference before pin."
+    },
+    "multipart": {
+      "boundary": "P08BOUNDARY",
+      "parts": [
+        [
+          "q",
+          "one"
+        ],
+        [
+          "e",
+          ""
+        ],
+        [
+          "q",
+          "two"
+        ]
+      ],
+      "oracle": "رابط مستقل MIME با نام و ترتیب و body هر part و CRLF؛ قالب دقیق header تابع قرارداد موجود. در پذیرش exact raw capture با مرجع مستقل؛ boundary با payload تصادم ندارد."
+    },
+    "large_policy_cases": [
+      {
+        "resource": "steps",
+        "input": 13,
+        "small": 12,
+        "large": 13,
+        "expected_small": "DENY_BEFORE_OVER",
+        "expected_large": "ACCEPT_EXACT",
+        "note": "fixture values only; actual preconditions and Host authorization must be present; no change to product maximum"
+      },
+      {
+        "resource": "cookies",
+        "input": 13,
+        "small": 12,
+        "large": 13,
+        "expected_small": "DENY_BEFORE_OVER",
+        "expected_large": "ACCEPT_EXACT",
+        "note": "fixture values only; actual preconditions and Host authorization must be present; no change to product maximum"
+      },
+      {
+        "resource": "bindings",
+        "input": 33,
+        "small": 32,
+        "large": 33,
+        "expected_small": "DENY_BEFORE_OVER",
+        "expected_large": "ACCEPT_EXACT",
+        "note": "fixture values only; actual preconditions and Host authorization must be present; no change to product maximum"
+      },
+      {
+        "resource": "pages",
+        "input": 21,
+        "small": 20,
+        "large": 21,
+        "expected_small": "DENY_BEFORE_OVER",
+        "expected_large": "ACCEPT_EXACT",
+        "note": "fixture values only; actual preconditions and Host authorization must be present; no change to product maximum"
+      },
+      {
+        "resource": "fields",
+        "input": 129,
+        "small": 128,
+        "large": 129,
+        "expected_small": "DENY_BEFORE_OVER",
+        "expected_large": "ACCEPT_EXACT",
+        "note": "fixture values only; actual preconditions and Host authorization must be present; no change to product maximum"
+      },
+      {
+        "resource": "request",
+        "input": 65537,
+        "small": 65536,
+        "large": 65537,
+        "expected_small": "DENY_BEFORE_OVER",
+        "expected_large": "ACCEPT_EXACT",
+        "note": "fixture values only; actual preconditions and Host authorization must be present; no change to product maximum"
+      },
+      {
+        "resource": "depth",
+        "input": 13,
+        "small": 12,
+        "large": 13,
+        "expected_small": "DENY_BEFORE_OVER",
+        "expected_large": "ACCEPT_EXACT",
+        "note": "fixture values only; actual preconditions and Host authorization must be present; no change to product maximum"
+      },
+      {
+        "resource": "records",
+        "input": 1025,
+        "small": 1024,
+        "large": 1025,
+        "expected_small": "DENY_BEFORE_OVER",
+        "expected_large": "ACCEPT_EXACT",
+        "note": "fixture values only; actual preconditions and Host authorization must be present; no change to product maximum"
+      }
+    ],
+    "counter_examples": {
+      "two_dispatches": [
+        {
+          "raw": 10,
+          "decoded": 20
+        },
+        {
+          "raw": 15,
+          "decoded": 30
+        }
+      ],
+      "total": {
+        "raw": 25,
+        "decoded": 50,
+        "requests": 2
+      },
+      "small_total": {
+        "raw": 24,
+        "decoded": 49,
+        "requests": 1
+      },
+      "memory_schedule": [
+        {
+          "op": "reserve",
+          "n": 6
+        },
+        {
+          "op": "commit",
+          "n": 6
+        },
+        {
+          "op": "reserve",
+          "n": 4
+        },
+        {
+          "op": "commit",
+          "n": 4
+        },
+        {
+          "op": "release",
+          "n": 6
+        },
+        {
+          "op": "release",
+          "n": 4
+        }
+      ],
+      "expected_peak": 10,
+      "expected_live_end": 0,
+      "work_schedule": [
+        4,
+        3,
+        3
+      ],
+      "expected_work": 10,
+      "work_limit_exact": 10,
+      "work_limit_below": 9,
+      "clock_schedule": [
+        0,
+        4,
+        5
+      ],
+      "deadline": 5,
+      "note": "مصنوعی و مستقل؛ واحد work در محصول نیازمند تعریف مستند و سیاست مصوب؛ عدد ۱۰ سقف عمومی نیست."
+    }
+  },
+  "groups": [
+    {
+      "id": "P08-B01",
+      "req": "D05.1",
+      "description": "تولید و سریال‌سازی تدریجی فیلدها در مسیر واقعی درخواست، حفظ ترتیب و قواعد رمزگذاری و توقف قبل از تخصیص بیش از بودجه.",
+      "source": "read_fields.py",
+      "valid": [
+        "ordered_utf8_exact",
+        "ordered_iso2022jp_exact",
+        "ordered_utf16_exact",
+        "optional_absent",
+        "field_exact",
+        "field_larger_policy",
+        "body_exact",
+        "body_larger_policy"
+      ],
+      "invalid": [
+        "field_one_below",
+        "large_iterable_stops_early",
+        "body_one_below",
+        "large_unicode_stops_early",
+        "invalid_type",
+        "missing_required"
+      ],
+      "accept": "خروجی بایت‌به‌بایت مطابق بردار؛ پذیرش ورودی دقیقاً روی مرز و بالاتر از سقف تاریخی با سیاست مجاز بزرگ‌تر.",
+      "reject": "عدم append/encode/join فراتر از رزرو؛ مشاهده مصرف واقعی با شمارنده مستقل و عدم ارسال نامجاز.",
+      "fa": "انتقال کنترل تعداد یا اندازه به بعد از materialization؛ باید آزمون منفی شکست بخورد.",
+      "fr": "تحمیل سقف پیش‌فرض ثابت به قرارداد بزرگ‌تر یا حذف charset معتبر؛ باید آزمون مثبت شکست بخورد."
+    },
+    {
+      "id": "P08-B02",
+      "req": "D05.1",
+      "description": "حسابداری پیش از ساخت بدنه و تخصیص‌های میانی در مسیرهای متاثر payload/template/multipart و serialization درخواست.",
+      "source": "read_payload.py",
+      "valid": [
+        "json_exact",
+        "nested_template_exact",
+        "multipart_exact",
+        "larger_request",
+        "larger_relationship_table"
+      ],
+      "invalid": [
+        "json_one_below",
+        "nested_one_below",
+        "multipart_one_below",
+        "request_cap_precedes_pack",
+        "invalid_nested_type"
+      ],
+      "accept": "خروجی دقیق یا بازنمایی ساختاری مستقل طبق قرارداد؛ همان ورودی با بودجه مجاز بزرگ‌تر پذیرفته شود.",
+      "reject": "سقف قبل از ساخت بدنه و ساختار میانی اعمال شود؛ buffer یا native allocation بدون اندازه قابل اثبات رد پذیرش است؛ zero dispatch.",
+      "fa": "حذف بررسی بودجه در ساختار تو در تو یا MIME و اتکا به کنترل پس از pack.",
+      "fr": "رد همه ساختارهای تو در تو یا multipart معتبر، یا تحمیل سقف تاریخی 65536."
+    },
+    {
+      "id": "P08-B03",
+      "req": "A05.6",
+      "description": "بودجه raw/intermediate/decoded و حافظه هم‌زمان بازگشایی؛ حفظ بردارهای معتبر و کنترل نسبت/چند فریم/چند لایه.",
+      "source": "read_wire.py",
+      "valid": [
+        "identity_exact",
+        "gzip_exact",
+        "deflate_exact",
+        "raw_deflate_exact",
+        "brotli_exact",
+        "zstd_known_exact",
+        "zstd_unknown_exact",
+        "gzip_concat_exact",
+        "zstd_concat_exact",
+        "stack_exact",
+        "higher_approved_policy"
+      ],
+      "invalid": [
+        "raw_one_below",
+        "intermediate_one_below",
+        "decoded_one_below",
+        "ratio_violation",
+        "gzip_truncated",
+        "gzip_bad_suffix",
+        "zstd_truncated",
+        "zstd_bad_suffix",
+        "zstd_window_violation",
+        "unknown_layer",
+        "wrong_stack_order",
+        "cumulative_work_exceeded"
+      ],
+      "accept": "تطابق با plain_hex و بردارهای ترکیبی و شمارنده‌های مستقل؛ عدم رد پیشاپیش فریم بدون اندازه و داده معتبر مطابق بودجه بزرگ‌تر.",
+      "reject": "عدم تخصیص خروجی بیش از حد باقی‌مانده، توقف در اولین تجاوز یا فساد و cleanup؛ final-only check کافی نیست.",
+      "fa": "حذف کنترل intermediate یا بازنشانی شمارنده در لایه/فریم.",
+      "fr": "الزام همیشگی content size یا سقف ثابت قدیمی برخلاف سیاست."
+    },
+    {
+      "id": "P08-B04",
+      "req": "U08-P08",
+      "description": "حسابداری واحد بین مراحل و dispatchهای یک اجرا با حفظ authority میزبان و چرخه عمر.",
+      "source": "source.py",
+      "valid": [
+        "two_dispatch_exact",
+        "release_unused_once",
+        "concurrent_run_isolation",
+        "empty_body",
+        "exact_deadline_before"
+      ],
+      "invalid": [
+        "second_dispatch_over",
+        "failure_charge_retained",
+        "cancel_between_chunks",
+        "deadline_reached",
+        "double_settle",
+        "unapproved_dispatch"
+      ],
+      "accept": "تعداد رزرو، charge و settle و مجموع raw/decoded مستقل دقیق؛ memory lifetime از شمارنده تجمعی متمایز.",
+      "reject": "مصرف واقعی در شکست حفظ شود، رزرو بدون استفاده فقط یک بار آزاد، هیچ درخواست بعدی نامجاز ارسال نشود.",
+      "fa": "بازنشانی بودجه هر dispatch، دو بار آزاد کردن یا نادیده گرفتن cancel.",
+      "fr": "عدم بازگشت ظرفیت آزادشده یا ترکیب بودجه اجراهای مستقل."
+    },
+    {
+      "id": "P08-B05",
+      "req": "D05.1",
+      "description": "مرز ظرفیت: تفاوت بودجه اجرای مجاز، پیش‌فرض، سقف امنیتی/پروتکلی و ظرفیت واقعی؛ پذیرش witnessهای بزرگ‌تر مصوب.",
+      "source": "read_fields.py",
+      "valid": [
+        "steps_13",
+        "cookies_13",
+        "bindings_33",
+        "pages_21",
+        "fields_129",
+        "request_65537",
+        "depth_13",
+        "records_1025"
+      ],
+      "invalid": [
+        "small_steps",
+        "small_cookies",
+        "small_bindings",
+        "small_pages",
+        "small_fields",
+        "small_request",
+        "small_depth",
+        "small_records",
+        "missing_authority",
+        "invalid_budget",
+        "security_denial_preserved"
+      ],
+      "accept": "همان ورودی بزرگ تحت بودجه معتبر بزرگ‌تر بدون کاهش رفتار معتبر و با خروجی کامل؛ اعداد شاهد هستند نه سقف محصول.",
+      "reject": "رد پیش از اضافه‌مصرف با شاهد actual count/clock/bytes؛ عدم حذف کنترل امنیتی یا محدودیت پروتکل.",
+      "fa": "نادیده گرفتن سقف تاییدشده یا trust budget from caller.",
+      "fr": "اعمال DEFAULT به تمام قراردادها حتی وقتی Host مقدار بالاتر مجاز داده است."
+    },
+    {
+      "id": "P08-B06",
+      "req": "U08-P08",
+      "description": "زیرساخت قابل استفاده مجدد: رزرو، مصرف، آزادسازی، مهلت و لغو؛ سنجش رابط برای P09/P10 بدون ادعای تحقق آن‌ها.",
+      "source": "source.py",
+      "valid": [
+        "reserve_commit_release",
+        "nested_work_exact",
+        "reuse_after_release",
+        "two_contexts_isolated"
+      ],
+      "invalid": [
+        "reserve_over",
+        "nested_work_over",
+        "deadline",
+        "cancel",
+        "leak_on_exception",
+        "negative_charge"
+      ],
+      "accept": "شمارنده‌های مستقل دقیق و استفاده واقعی مسیر P08 از همان قرارداد؛ رابط قابل استفاده برای stream/schema.",
+      "reject": "عدم تجاوز، آزادسازی فقط حافظه واقعاً آزادشده و عدم بازگشت work مصرف‌شده؛ خطای فنی و پایان درست.",
+      "fa": "حذف کنترل قبل از رزرو، بازگرداندن work مصرف‌شده یا نادیده گرفتن لغو.",
+      "fr": "رد رزرو مجاز روی مرز یا عدم استفاده مجدد از حافظه آزادشده."
+    }
+  ],
+  "runner": {
+    "platforms": [
+      "linux-py312",
+      "windows-py312"
+    ],
+    "environment": "Python 3.12; four existing locked dependency files; no live requests; local peer and reference Host only; source import path verified; if building wheel new version, never overwrite dev13; unchanged historical assertions.",
+    "effectiveness": "برای هر دو جهت، یک جهش مستقل مجزا با diff و raw execution لازم است؛ جهش به معیار/runner/test دست نزند؛ مسیر دقیق جهش در فایل واقعی integration ثبت شود. شکست import یا crash نامرتبط شاهد نیست.",
+    "evidence": "هر subtest با شناسه ثابت، expected/actual، exit status، source/runner hash، peer/counter transcript و خطای typed؛ skip/xfail/missing lane قبول نیست."
+  },
+  "open_before_approval": [
+    "تعیین معنای رسمی و مرجع اختیار memory/work و ظرفیت‌های فعلی؛ نمونه‌های جدول فقط داده آزمون‌اند.",
+    "تثبیت fixtureهای دقیق ساختارهای native codec و multipart و مسیر واقعی بزرگ‌تر، فهرست property/compatible affected paths و جزئیات fault patch؛ موارد غیرقابل اندازه‌گیری BLOCKED بمانند.",
+    "این سند پیش‌نویس مستقل است؛ اجرای verifier و تصویب pin لازم است؛ مجری نمی‌تواند آن را خودش تصویب کند."
+  ]
+}

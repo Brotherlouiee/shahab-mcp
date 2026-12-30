@@ -54,9 +54,19 @@ def unframe(kind,raw,opts):
             headers=BytesParser().parsebytes(data)
             check(not headers.defects and headers.get_all("grpc-status")==["0"])
             ended=True
-        elif flag==2 and kind=="connect":
+        elif flag in (2,3) and kind=="connect":
+            if flag&1:
+                check(opts["gzip"])
+                data=decode(data,["gzip"],opts["max_message"],100)
             end=strict_loads(data)
-            check(isinstance(end,dict) and set(end)<={"metadata"})
+            check(isinstance(end,dict) and set(end)<={"metadata","error"})
+            if "error" in end:
+                # Do not expose server-provided error messages or metadata.
+                raise ValueError("connect_stream_error")
+            metadata=end.get("metadata",{})
+            check(type(metadata) is dict and all(type(k) is str and type(v) is list and
+                  all(type(item) is str and "\r" not in item and "\n" not in item for item in v)
+                  for k,v in metadata.items()))
             ended=True
         else:
             check(flag==0 or flag==1 and opts["gzip"])

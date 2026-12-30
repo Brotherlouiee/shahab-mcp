@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "evidence": "LIVE_POST_OK at 49ab4ae2201740379cafde41401d92937338ce77; 2026-12-15 owner transcript",
+  "additional_slots": {
+    "analytics_nonce_fa": {
+      "name": "www_tourismbank_ir_analytic_key",
+      "path": "/fa",
+      "host_only": true,
+      "secure": true,
+      "http_only": true,
+      "persistent": false,
+      "same_site": "Strict",
+      "mode": "ignore"
+    }
+  },
+  "receive": {
+    "initial": [
+      "SAMANPORTALSID",
+      "www_tourismbank_ir_analytic_key",
+      "cookiesession1",
+      "TO01fe85e3"
+    ],
+    "nonce": [
+      "analytics_nonce_fa",
+      "TO01fe85e3"
+    ],
+    "lookup": [
+      "TO01fe85e3"
+    ]
+  },
+  "send": {
+    "initial": [],
+    "nonce": [
+      "SAMANPORTALSID"
+    ],
+    "lookup": [
+      "SAMANPORTALSID",
+      "www_tourismbank_ir_analytic_key"
+    ]
+  }
+}

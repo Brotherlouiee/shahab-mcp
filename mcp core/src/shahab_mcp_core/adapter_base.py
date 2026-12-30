@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 from .contracts import TOOLS
 from .models import MCPResponse, response
 from .parsers import entity_id, parse_html, parse_structured_json, searchable_text, searchable_content
-from .profile import LoadedProfile
+from .profile import LoadedProfile, LoadedSiteProfile
 from .registry import PublicRegistry
 from .source import FetchResult, SourceClient, SourceError
 from .authorization import ReadAuthorizationProvider
@@ -17,9 +17,10 @@ class RouteResults(list):
     def __init__(self):super().__init__();self.failures=[]
 
 class AdapterBase:
-    def __init__(self, profile: LoadedProfile, client: SourceClient | None = None, registry: PublicRegistry | None = None, tool_specs=TOOLS, *, authorization_provider: ReadAuthorizationProvider | None = None):
+    def __init__(self, profile: LoadedProfile | LoadedSiteProfile, client: SourceClient | None = None, registry: PublicRegistry | None = None, tool_specs=TOOLS, *, authorization_provider: ReadAuthorizationProvider | None = None):
         self.profile=profile; self.client=client or SourceClient(profile); self.registry=registry or PublicRegistry(profile); self.bank=profile.profile
         self.authorization_provider=authorization_provider
+        self.scope_id=profile.profile.site_id if isinstance(profile, LoadedSiteProfile) else profile.profile.bank_id
         if authorization_provider is not None and hasattr(self.client,"set_budget_authority"):
             self.client.set_budget_authority(authorization_provider)
         self.session_id=uuid4().hex
@@ -34,6 +35,9 @@ class AdapterBase:
             blocked=exc.code in {"blocked","blocked_destination","deadline_exceeded","timeout","network_unavailable","transport_error","dns_error","tls_error","redirect_limit","redirect_loop","redirect_invalid","redirect_unauthorized","redirect_authorization_error","request_budget_exhausted","request_budget_authority_unavailable","request_budget_authority_error"} or exc.status_code in {401,403,429}
             details={"code":exc.code,"message":"Public source could not be read or validated",
                 "network_attempts":str(exc.network_attempts),"response_body_bytes":str(exc.response_body_bytes)}
+            # Retain only the numeric HTTP status observed from the peer; never expose response bodies or headers.
+            if type(exc.status_code) is int and 100 <= exc.status_code <= 599:
+                details["status_code"] = str(exc.status_code)
             if hasattr(exc,"diagnostic"):
                 details["diagnostic_json"] = json.dumps(exc.diagnostic,separators=(",",":"))
             if exc.redirect_chain:details["redirect_chain_json"]=json.dumps(exc.redirect_chain,ensure_ascii=False,separators=(",",":"))
@@ -42,9 +46,10 @@ class AdapterBase:
             return response("error",warnings=["invalid_source_or_argument",type(exc).__name__],error={"code":"invalid_source_or_argument","message":"Source data or arguments could not be validated"})
         except Exception as exc:
             return response("error",warnings=["adapter_unexpected_error",type(exc).__name__],error={"code":"adapter_unexpected_error","message":"Adapter could not safely process the public source"})
-    def _read_contract(self, operation, filters, *, limit=1024):
+    def _read_contract(self, operation, filters, *, limit=None, incremental_consumer=None):
         from .read_flow import execute
-        return execute(self.client, self.session_id, operation, filters, limit=limit)
+        return execute(self.client, self.session_id, operation, filters, limit=limit,
+                       incremental_consumer=incremental_consumer)
 
     def _urls(self, route: str) -> list[str]:return list(self.bank.source_routes.get(route,[]))
     def _fetch(self,url: str,*,operation="read_source",redirect_authorizer=None,**kwargs):
@@ -55,16 +60,16 @@ class AdapterBase:
             authorizer=redirect_authorizer
         elif provider is not None:
             authorizer=lambda current,target,status,method:provider.authorize_redirect(
-                bank_id=self.bank.bank_id,session_id=self.session_id,operation=operation,
+                bank_id=self.scope_id,session_id=self.session_id,operation=operation,
                 current_url=current,target_url=target,status_code=status,method=method) is True
         else:
             authorizer=lambda current,target,status,method:False
         cache_authorizer=None;replay_authorizer=None
         if provider is not None:
-            cache_authorizer=lambda result:provider.authorize_cache(bank_id=self.bank.bank_id,session_id=self.session_id,
+            cache_authorizer=lambda result:provider.authorize_cache(bank_id=self.scope_id,session_id=self.session_id,
                 operation=operation,method=result.method,exact_url=result.requested_url,
                 request_sha256=result.request_sha256,source=result.source_ref()) is True
-            replay_authorizer=lambda result:provider.authorize_replay(bank_id=self.bank.bank_id,session_id=self.session_id,
+            replay_authorizer=lambda result:provider.authorize_replay(bank_id=self.scope_id,session_id=self.session_id,
                 operation=operation,method=result.method,request_sha256=result.request_sha256,
                 artifact={**result.source_ref(),"replay_metadata":result.replay_metadata}) is True
         return self.client.fetch(url,operation=operation,redirect_authorizer=authorizer,
@@ -91,7 +96,7 @@ class AdapterBase:
         failures=getattr(results,'failures',[])
         if not failures:return success_status
         if results:return 'partial'
-        blocked={'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','transport_error','dns_error','tls_error','redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error'}
+        blocked={'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','transport_error','dns_error','tls_error','redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error','request_budget_exhausted','request_budget_authority_error','request_budget_authority_unavailable'}
         return 'blocked' if any(x.get('error_code') in blocked or x.get('status_code') in {401,403,429} for x in failures) else 'error'
     @staticmethod
     def _route_warnings(results):
@@ -106,7 +111,10 @@ class AdapterBase:
     def _unconfigured(self, route: str, data=None) -> MCPResponse:
         return response("not_supported",data or {},coverage={"route":route,"configured":False},warnings=["public_route_not_configured"])
     @staticmethod
-    def _limit(value: int, maximum: int=100) -> int:return max(1,min(int(value),maximum))
+    def _limit(value: int) -> int:
+        if type(value) is not int or value < 1:
+            raise ValueError("invalid_delivery_limit")
+        return value
     @staticmethod
     def _page_slice(rows: list, token: str|None, limit: int):
         try:offset=max(0,int(token or 0))
@@ -159,14 +167,29 @@ class AdapterBase:
              "source_urls":[{"url":url,"source_url":source.final_url if source else url,
                  "source_sha256":source.sha256 if source else None,"observed_at":source.observed_at if source else None,
                  "evidence_status":"observed" if source else "configured_not_fetched"}]}
+        aliases=self.bank.category_aliases.get(key)
+        if aliases:row["category_aliases"]=aliases
         return self.registry.put("categories","category",url,row,"category_id",identity_key=key)
     def _fetch_html_route(self,route,*,refresh=False):
         urls=self._urls(route);results=RouteResults();records=[]
-        for url in urls[:50]:
+        for url in urls:
             try:result=self._fetch(url,force_refresh=refresh)
             except SourceError as exc:
                 results.failures.append({'requested_url':url,'url':url,'status':'error','error_code':exc.code,
-                    'status_code':exc.status_code,'freshness':'offline','observed_at':None,'sha256':None})
+                    'status_code':exc.status_code,'freshness':'offline','observed_at':None,'sha256':None,
+                    'network_attempts':exc.network_attempts,'response_body_bytes':exc.response_body_bytes})
+                if exc.code in {"deadline_exceeded","timeout"}:
+                    kind=getattr(exc,"diagnostic",{}).get("transport_kind")
+                    if kind is not None:
+                        results.failures[-1]["transport_kind"]=kind
+                # A spent per-source timeout is not the Host/request deadline.
+                # Never repeat that source; the next distinct source must reserve
+                # its own dispatch under the same authoritative remaining budget.
+                if exc.code in {"request_budget_exhausted","request_budget_authority_error",
+                                "request_budget_authority_unavailable"}:
+                    break
+                if exc.code=="deadline_exceeded" and exc.network_attempts==0:
+                    break
                 continue
             results.append(result);category=self._category(route,url,title=route.replace("_"," "),source=result)
             if result.content_type in {"application/json","application/ld+json"} or result.content_type.endswith("+json"):

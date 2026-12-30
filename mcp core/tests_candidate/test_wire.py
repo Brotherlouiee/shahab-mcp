@@ -163,3 +163,35 @@ class WireTests(unittest.TestCase):
         from unittest.mock import patch
         with patch("socket.getaddrinfo",return_value=[(0,0,0,"",("127.0.0.1",443))]),self.assertRaises(SourceError):
             w.resolve("alpha.example.test")
+
+    def test_mixed_dns_wire_uses_only_public_pinned_literal(self):
+        from unittest.mock import patch
+        import httpx
+        req = httpx.Request("GET", "https://alpha.example.test/public")
+        answers = [(2,1,6,"",("10.1.2.3",443)),
+                   (2,1,6,"",("93.184.216.34",443)),
+                   (2,1,6,"",("192.168.1.2",443))]
+        with patch("socket.getaddrinfo",return_value=answers) as dns, \
+             patch.object(w,"perform") as perform:
+            w.send(req)
+        dns.assert_called_once_with("alpha.example.test",443,type=socket.SOCK_STREAM)
+        perform.assert_called_once_with(req,"93.184.216.34",443,None)
+
+    def test_wire_all_nonpublic_has_no_dispatch(self):
+        from unittest.mock import patch
+        import httpx
+        req = httpx.Request("GET", "https://alpha.example.test/public")
+        with patch("socket.getaddrinfo",return_value=[(2,1,6,"",("10.1.2.3",443))]), \
+             patch.object(w,"perform") as perform:
+            with self.assertRaises(SourceError) as raised:
+                w.send(req)
+            self.assertEqual(raised.exception.code,"blocked_destination")
+            perform.assert_not_called()
+
+    def test_wire_peer_must_match_pinned_literal(self):
+        w._verify_direct_peer("93.184.216.34", b"93.184.216.34")
+        w._verify_direct_peer("2606:4700:4700::1111",b"2606:4700:4700:0:0:0:0:1111")
+        for peer in (b"10.1.2.3", b"1.1.1.1", b"", b"not-an-ip", b"\xff"):
+            with self.subTest(peer=peer), self.assertRaises(SourceError) as raised:
+                w._verify_direct_peer("93.184.216.34",peer)
+            self.assertEqual(raised.exception.code,"blocked_destination")

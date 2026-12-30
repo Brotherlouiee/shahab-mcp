@@ -90,7 +90,7 @@ def records(page=None):
 
 
 @contextmanager
-def exercise(respond, *, change=None, **options):
+def exercise(respond, *, change=None, transport=None, **options):
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         p, plan, loaded, path, profile = fixture(root, **options)
@@ -104,7 +104,7 @@ def exercise(respond, *, change=None, **options):
         def observe(req):
             sent.append(req)
             return respond(req)
-        client = SourceClient(loaded, transport=httpx.MockTransport(observe))
+        client = SourceClient(loaded, transport=transport if transport is not None else httpx.MockTransport(observe))
         adapter = GenericBankAdapter(loaded, client=client, authorization_provider=provider)
         try:
             yield adapter, h, sent
@@ -125,6 +125,45 @@ def search(adapter):
 
 
 class ReadTests(unittest.TestCase):
+    def test_exact_public_post_from_transient_discovery_scope(self):
+        from shahab_mcp_core.profile import SiteProfile, load_site_profile
+        from r01_fixture import configure, reply
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            p, plan, old, plan_path, profile_path=fixture(root, kind="json", pages=1)
+            rule=configure(p, kind="json", mode="multi")
+            seed=p["seeds"][0]
+            neutral=SiteProfile(site_id=old.profile.bank_id, site_name=old.profile.bank_name,
+                official_domains=old.profile.official_domains, base_url=old.profile.base_url,
+                source_routes={"public_form":[seed]}, read_contracts={"branches":"search"}, runtime=old.profile.runtime)
+            write(profile_path,neutral.model_dump(mode="json"))
+            loaded=load_site_profile(profile_path)
+            p["module"]=plan["module"]="public_read_contract"
+            write(plan_path,plan)
+            p["profile_sha256"]=host.digest(profile_path)
+            p["plan_sha256"]=host.digest(plan_path)
+            p["discovery_scope"]={"root":neutral.base_url,"mode":"reviewed_public_post","seed":seed}
+            host.validate(p,plan,loaded.profile,plan_path,profile_path)
+            h=host.Host(p,root/"audit.jsonl",60,loaded=loaded)
+            provider=host.Provider(h.channel())
+            sent=[]
+            def observe(req):
+                sent.append(req)
+                return reply(req,sum(q.url.path=="/search" for q in sent))
+            source=SourceClient(loaded,transport=httpx.MockTransport(observe))
+            adapter=GenericBankAdapter(loaded,client=source,authorization_provider=provider)
+            try:
+                result=adapter._read_contract("branches",FILTERS)
+                self.assertEqual(result.status,"ok",result.model_dump())
+                self.assertTrue(any(req.method=="POST" for req in sent))
+                self.assertEqual(h.requests,len(sent))
+                self.assertFalse(h.active)
+                self.assertEqual(h.reserved,0)
+                self.assertFalse(h.flows)
+            finally:
+                source.close()
+                h.close()
+
     def test_wire_and_receipt(self):
         for kind in ("json","form","multipart","xml","soap11","soap12"):
             with self.subTest(kind=kind), exercise(lambda r:records(),kind=kind) as (a,h,sent):
@@ -429,6 +468,55 @@ class ReadTests(unittest.TestCase):
             launch.assert_not_called()
 
 class MailboxTests(unittest.TestCase):
+    def test_channel_inherits_authorized_deadline_not_fixed_rpc_cap(self):
+        import time
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); p,plan,loaded,pp,profile=fixture(root)
+            h=host.Host(p,root/"audit.jsonl",20,loaded=loaded)
+            calls=[]
+            def slow(owner,method,args):
+                calls.append(method); time.sleep(3.2); return {"checked":True}
+            try:
+                with patch.object(h,"handle",side_effect=slow):
+                    provider=host.Provider(h.channel())
+                    self.assertEqual(provider.deadline,h.end)
+                    start=time.monotonic()
+                    self.assertEqual(provider.rpc("controlled-verification"),{"checked":True})
+                    self.assertGreaterEqual(time.monotonic()-start,3.2)
+                self.assertEqual(calls,["controlled-verification"])
+                self.assertEqual(h.requests,0)
+                self.assertIsNone(h.failure)
+            finally:h.close()
+    def test_channel_expiry_and_forged_longer_deadline_fail_closed(self):
+        import time
+        for forged in (False,True):
+            with self.subTest(forged=forged), tempfile.TemporaryDirectory() as td:
+                root=Path(td);p,plan,loaded,pp,profile=fixture(root)
+                h=host.Host(p,root/"audit.jsonl",1,loaded=loaded)
+                calls=[]
+                def slow(owner,method,args):
+                    calls.append(method);time.sleep(1.2);return {"checked":True}
+                try:
+                    with patch.object(h,"handle",side_effect=slow):
+                        folder=h.channel();provider=host.Provider(folder)
+                        if forged:provider.deadline=h.end+10
+                        try:
+                            if forged:
+                                # Send a forged horizon once; Host rejects it
+                                # immediately, even though worker advertises more.
+                                host.publish(folder/"request.json",dict(seq=1,until=provider.deadline,
+                                    method="controlled-verification",args={}),provider.deadline)
+                                end=time.monotonic()+1
+                                while not h.failure and time.monotonic()<end:time.sleep(.01)
+                                self.assertIsNotNone(h.failure)
+                            else:
+                                with self.assertRaises(TimeoutError):provider.rpc("controlled-verification")
+                        finally:h.close()
+                    self.assertEqual(calls,[] if forged else ["controlled-verification"])
+                    self.assertEqual(h.requests,0)
+                    self.assertIsNotNone(h.failure)
+                finally:
+                    if not h.stopped.is_set():h.close()
     def test_windows_sharing_and_timeout(self):
         from unittest.mock import Mock
         error = PermissionError()

@@ -1,0 +1,961 @@
+{
+  "schema_version": 4,
+  "mission_id": "SHAHAB-POST-P08-RESOURCES",
+  "revision": "1-DRAFT",
+  "approval_ref": "PENDING_OWNER_INDEPENDENT_PIN; owner priorities 2026-12-17; no acceptance authorization implied",
+  "frozen_files": {
+    "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json": "3142ba9677983bcef0c3973edaa34dbbc4ca82a1bcc437e3c3cfac8ac573888f"
+  },
+  "runner_files": [
+    "mcp core/scripts/run_p08_resources.py"
+  ],
+  "artifact_ids": [],
+  "requirements": [
+    {
+      "id": "D05.1",
+      "applicability": "REQUIRED",
+      "description": "سقف منابع قابل تنظیم و کنترل پیش از تخصیص.",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "P08-B01",
+          "description": "تولید و سریال‌سازی تدریجی فیلدها در مسیر واقعی درخواست، حفظ ترتیب و قواعد رمزگذاری و توقف قبل از تخصیص بیش از بودجه.",
+          "tests": [
+            "P08-B01-VALID",
+            "P08-B01-INVALID"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "کنترل هر دو جهت پذیرش معتبر و رد نامعتبر طبق Q06 نسخه چهار.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "P08-B01-FA",
+                "description": "انتقال کنترل تعداد یا اندازه به بعد از materialization؛ باید آزمون منفی شکست بخورد.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B01-INVALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_fields.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              },
+              {
+                "id": "P08-B01-FR",
+                "description": "تحمیل سقف پیش‌فرض ثابت به قرارداد بزرگ‌تر یا حذف charset معتبر؛ باید آزمون مثبت شکست بخورد.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B01-VALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_fields.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "P08-B02",
+          "description": "حسابداری پیش از ساخت بدنه و تخصیص‌های میانی در مسیرهای متاثر payload/template/multipart و serialization درخواست.",
+          "tests": [
+            "P08-B02-VALID",
+            "P08-B02-INVALID"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "کنترل هر دو جهت پذیرش معتبر و رد نامعتبر طبق Q06 نسخه چهار.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "P08-B02-FA",
+                "description": "حذف بررسی بودجه در ساختار تو در تو یا MIME و اتکا به کنترل پس از pack.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B02-INVALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_payload.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              },
+              {
+                "id": "P08-B02-FR",
+                "description": "رد همه ساختارهای تو در تو یا multipart معتبر، یا تحمیل سقف تاریخی 65536.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B02-VALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_payload.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "P08-B05",
+          "description": "مرز ظرفیت: تفاوت بودجه اجرای مجاز، پیش‌فرض، سقف امنیتی/پروتکلی و ظرفیت واقعی؛ پذیرش witnessهای بزرگ‌تر مصوب.",
+          "tests": [
+            "P08-B05-VALID",
+            "P08-B05-INVALID"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "کنترل هر دو جهت پذیرش معتبر و رد نامعتبر طبق Q06 نسخه چهار.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "P08-B05-FA",
+                "description": "نادیده گرفتن سقف تاییدشده یا trust budget from caller.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B05-INVALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_fields.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              },
+              {
+                "id": "P08-B05-FR",
+                "description": "اعمال DEFAULT به تمام قراردادها حتی وقتی Host مقدار بالاتر مجاز داده است.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B05-VALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_fields.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A05.6",
+      "applicability": "REQUIRED",
+      "description": "کنترل تخصیص و expansion در دامنه P08.",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "P08-B03",
+          "description": "بودجه raw/intermediate/decoded و حافظه هم‌زمان بازگشایی؛ حفظ بردارهای معتبر و کنترل نسبت/چند فریم/چند لایه.",
+          "tests": [
+            "P08-B03-VALID",
+            "P08-B03-INVALID"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "کنترل هر دو جهت پذیرش معتبر و رد نامعتبر طبق Q06 نسخه چهار.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "P08-B03-FA",
+                "description": "حذف کنترل intermediate یا بازنشانی شمارنده در لایه/فریم.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B03-INVALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_wire.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              },
+              {
+                "id": "P08-B03-FR",
+                "description": "الزام همیشگی content size یا سقف ثابت قدیمی برخلاف سیاست.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B03-VALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_wire.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "U08-P08",
+      "applicability": "REQUIRED",
+      "description": "فقط زیرمجموعه مدیریت منابع U08، بدون پذیرش کل معیار.",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "P08-B04",
+          "description": "حسابداری واحد بین مراحل و dispatchهای یک اجرا با حفظ authority میزبان و چرخه عمر.",
+          "tests": [
+            "P08-B04-VALID",
+            "P08-B04-INVALID"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "کنترل هر دو جهت پذیرش معتبر و رد نامعتبر طبق Q06 نسخه چهار.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "P08-B04-FA",
+                "description": "بازنشانی بودجه هر dispatch، دو بار آزاد کردن یا نادیده گرفتن cancel.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B04-INVALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/source.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              },
+              {
+                "id": "P08-B04-FR",
+                "description": "عدم بازگشت ظرفیت آزادشده یا ترکیب بودجه اجراهای مستقل.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B04-VALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/source.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              }
+            ]
+          }
+        },
+        {
+          "id": "P08-B06",
+          "description": "زیرساخت قابل استفاده مجدد: رزرو، مصرف، آزادسازی، مهلت و لغو؛ سنجش رابط برای P09/P10 بدون ادعای تحقق آن‌ها.",
+          "tests": [
+            "P08-B06-VALID",
+            "P08-B06-INVALID"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "کنترل هر دو جهت پذیرش معتبر و رد نامعتبر طبق Q06 نسخه چهار.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "P08-B06-FA",
+                "description": "حذف کنترل قبل از رزرو، بازگرداندن work مصرف‌شده یا نادیده گرفتن لغو.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B06-INVALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/source.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              },
+              {
+                "id": "P08-B06-FR",
+                "description": "رد رزرو مجاز روی مرز یا عدم استفاده مجدد از حافظه آزادشده.",
+                "lane": "linux-py312",
+                "tests": [
+                  "P08-B06-VALID"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/source.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "P08-B01-VALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "تولید و سریال‌سازی تدریجی فیلدها در مسیر واقعی درخواست، حفظ ترتیب و قواعد رمزگذاری و توقف قبل از تخصیص بیش از بودجه.",
+      "expected": "خروجی بایت‌به‌بایت مطابق بردار؛ پذیرش ورودی دقیقاً روی مرز و بالاتر از سقف تاریخی با سیاست مجاز بزرگ‌تر.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "ordered_utf8_exact",
+          "ordered_iso2022jp_exact",
+          "ordered_utf16_exact",
+          "optional_absent",
+          "field_exact",
+          "field_larger_policy",
+          "body_exact",
+          "body_larger_policy"
+        ],
+        "windows-py312": [
+          "ordered_utf8_exact",
+          "ordered_iso2022jp_exact",
+          "ordered_utf16_exact",
+          "optional_absent",
+          "field_exact",
+          "field_larger_policy",
+          "body_exact",
+          "body_larger_policy"
+        ]
+      }
+    },
+    {
+      "id": "P08-B01-INVALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "تولید و سریال‌سازی تدریجی فیلدها در مسیر واقعی درخواست، حفظ ترتیب و قواعد رمزگذاری و توقف قبل از تخصیص بیش از بودجه.",
+      "expected": "عدم append/encode/join فراتر از رزرو؛ مشاهده مصرف واقعی با شمارنده مستقل و عدم ارسال نامجاز.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "field_one_below",
+          "large_iterable_stops_early",
+          "body_one_below",
+          "large_unicode_stops_early",
+          "invalid_type",
+          "missing_required"
+        ],
+        "windows-py312": [
+          "field_one_below",
+          "large_iterable_stops_early",
+          "body_one_below",
+          "large_unicode_stops_early",
+          "invalid_type",
+          "missing_required"
+        ]
+      }
+    },
+    {
+      "id": "P08-B02-VALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "حسابداری پیش از ساخت بدنه و تخصیص‌های میانی در مسیرهای متاثر payload/template/multipart و serialization درخواست.",
+      "expected": "خروجی دقیق یا بازنمایی ساختاری مستقل طبق قرارداد؛ همان ورودی با بودجه مجاز بزرگ‌تر پذیرفته شود.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "json_exact",
+          "nested_template_exact",
+          "multipart_exact",
+          "larger_request",
+          "larger_relationship_table"
+        ],
+        "windows-py312": [
+          "json_exact",
+          "nested_template_exact",
+          "multipart_exact",
+          "larger_request",
+          "larger_relationship_table"
+        ]
+      }
+    },
+    {
+      "id": "P08-B02-INVALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "حسابداری پیش از ساخت بدنه و تخصیص‌های میانی در مسیرهای متاثر payload/template/multipart و serialization درخواست.",
+      "expected": "سقف قبل از ساخت بدنه و ساختار میانی اعمال شود؛ buffer یا native allocation بدون اندازه قابل اثبات رد پذیرش است؛ zero dispatch.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "json_one_below",
+          "nested_one_below",
+          "multipart_one_below",
+          "request_cap_precedes_pack",
+          "invalid_nested_type"
+        ],
+        "windows-py312": [
+          "json_one_below",
+          "nested_one_below",
+          "multipart_one_below",
+          "request_cap_precedes_pack",
+          "invalid_nested_type"
+        ]
+      }
+    },
+    {
+      "id": "P08-B03-VALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "بودجه raw/intermediate/decoded و حافظه هم‌زمان بازگشایی؛ حفظ بردارهای معتبر و کنترل نسبت/چند فریم/چند لایه.",
+      "expected": "تطابق با plain_hex و بردارهای ترکیبی و شمارنده‌های مستقل؛ عدم رد پیشاپیش فریم بدون اندازه و داده معتبر مطابق بودجه بزرگ‌تر.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "identity_exact",
+          "gzip_exact",
+          "deflate_exact",
+          "raw_deflate_exact",
+          "brotli_exact",
+          "zstd_known_exact",
+          "zstd_unknown_exact",
+          "gzip_concat_exact",
+          "zstd_concat_exact",
+          "stack_exact",
+          "higher_approved_policy"
+        ],
+        "windows-py312": [
+          "identity_exact",
+          "gzip_exact",
+          "deflate_exact",
+          "raw_deflate_exact",
+          "brotli_exact",
+          "zstd_known_exact",
+          "zstd_unknown_exact",
+          "gzip_concat_exact",
+          "zstd_concat_exact",
+          "stack_exact",
+          "higher_approved_policy"
+        ]
+      }
+    },
+    {
+      "id": "P08-B03-INVALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "بودجه raw/intermediate/decoded و حافظه هم‌زمان بازگشایی؛ حفظ بردارهای معتبر و کنترل نسبت/چند فریم/چند لایه.",
+      "expected": "عدم تخصیص خروجی بیش از حد باقی‌مانده، توقف در اولین تجاوز یا فساد و cleanup؛ final-only check کافی نیست.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "raw_one_below",
+          "intermediate_one_below",
+          "decoded_one_below",
+          "ratio_violation",
+          "gzip_truncated",
+          "gzip_bad_suffix",
+          "zstd_truncated",
+          "zstd_bad_suffix",
+          "zstd_window_violation",
+          "unknown_layer",
+          "wrong_stack_order",
+          "cumulative_work_exceeded"
+        ],
+        "windows-py312": [
+          "raw_one_below",
+          "intermediate_one_below",
+          "decoded_one_below",
+          "ratio_violation",
+          "gzip_truncated",
+          "gzip_bad_suffix",
+          "zstd_truncated",
+          "zstd_bad_suffix",
+          "zstd_window_violation",
+          "unknown_layer",
+          "wrong_stack_order",
+          "cumulative_work_exceeded"
+        ]
+      }
+    },
+    {
+      "id": "P08-B04-VALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "حسابداری واحد بین مراحل و dispatchهای یک اجرا با حفظ authority میزبان و چرخه عمر.",
+      "expected": "تعداد رزرو، charge و settle و مجموع raw/decoded مستقل دقیق؛ memory lifetime از شمارنده تجمعی متمایز.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "two_dispatch_exact",
+          "release_unused_once",
+          "concurrent_run_isolation",
+          "empty_body",
+          "exact_deadline_before"
+        ],
+        "windows-py312": [
+          "two_dispatch_exact",
+          "release_unused_once",
+          "concurrent_run_isolation",
+          "empty_body",
+          "exact_deadline_before"
+        ]
+      }
+    },
+    {
+      "id": "P08-B04-INVALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "حسابداری واحد بین مراحل و dispatchهای یک اجرا با حفظ authority میزبان و چرخه عمر.",
+      "expected": "مصرف واقعی در شکست حفظ شود، رزرو بدون استفاده فقط یک بار آزاد، هیچ درخواست بعدی نامجاز ارسال نشود.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "second_dispatch_over",
+          "failure_charge_retained",
+          "cancel_between_chunks",
+          "deadline_reached",
+          "double_settle",
+          "unapproved_dispatch"
+        ],
+        "windows-py312": [
+          "second_dispatch_over",
+          "failure_charge_retained",
+          "cancel_between_chunks",
+          "deadline_reached",
+          "double_settle",
+          "unapproved_dispatch"
+        ]
+      }
+    },
+    {
+      "id": "P08-B05-VALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "مرز ظرفیت: تفاوت بودجه اجرای مجاز، پیش‌فرض، سقف امنیتی/پروتکلی و ظرفیت واقعی؛ پذیرش witnessهای بزرگ‌تر مصوب.",
+      "expected": "همان ورودی بزرگ تحت بودجه معتبر بزرگ‌تر بدون کاهش رفتار معتبر و با خروجی کامل؛ اعداد شاهد هستند نه سقف محصول.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "steps_13",
+          "cookies_13",
+          "bindings_33",
+          "pages_21",
+          "fields_129",
+          "request_65537",
+          "depth_13",
+          "records_1025"
+        ],
+        "windows-py312": [
+          "steps_13",
+          "cookies_13",
+          "bindings_33",
+          "pages_21",
+          "fields_129",
+          "request_65537",
+          "depth_13",
+          "records_1025"
+        ]
+      }
+    },
+    {
+      "id": "P08-B05-INVALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "مرز ظرفیت: تفاوت بودجه اجرای مجاز، پیش‌فرض، سقف امنیتی/پروتکلی و ظرفیت واقعی؛ پذیرش witnessهای بزرگ‌تر مصوب.",
+      "expected": "رد پیش از اضافه‌مصرف با شاهد actual count/clock/bytes؛ عدم حذف کنترل امنیتی یا محدودیت پروتکل.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "small_steps",
+          "small_cookies",
+          "small_bindings",
+          "small_pages",
+          "small_fields",
+          "small_request",
+          "small_depth",
+          "small_records",
+          "missing_authority",
+          "invalid_budget",
+          "security_denial_preserved"
+        ],
+        "windows-py312": [
+          "small_steps",
+          "small_cookies",
+          "small_bindings",
+          "small_pages",
+          "small_fields",
+          "small_request",
+          "small_depth",
+          "small_records",
+          "missing_authority",
+          "invalid_budget",
+          "security_denial_preserved"
+        ]
+      }
+    },
+    {
+      "id": "P08-B06-VALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "زیرساخت قابل استفاده مجدد: رزرو، مصرف، آزادسازی، مهلت و لغو؛ سنجش رابط برای P09/P10 بدون ادعای تحقق آن‌ها.",
+      "expected": "شمارنده‌های مستقل دقیق و استفاده واقعی مسیر P08 از همان قرارداد؛ رابط قابل استفاده برای stream/schema.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "reserve_commit_release",
+          "nested_work_exact",
+          "reuse_after_release",
+          "two_contexts_isolated"
+        ],
+        "windows-py312": [
+          "reserve_commit_release",
+          "nested_work_exact",
+          "reuse_after_release",
+          "two_contexts_isolated"
+        ]
+      }
+    },
+    {
+      "id": "P08-B06-INVALID",
+      "file": "mcp core/tests_candidate/test_p08_resources.py",
+      "assertion": "زیرساخت قابل استفاده مجدد: رزرو، مصرف، آزادسازی، مهلت و لغو؛ سنجش رابط برای P09/P10 بدون ادعای تحقق آن‌ها.",
+      "expected": "عدم تجاوز، آزادسازی فقط حافظه واقعاً آزادشده و عدم بازگشت work مصرف‌شده؛ خطای فنی و پایان درست.",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "required_subtests": {
+        "linux-py312": [
+          "reserve_over",
+          "nested_work_over",
+          "deadline",
+          "cancel",
+          "leak_on_exception",
+          "negative_charge"
+        ],
+        "windows-py312": [
+          "reserve_over",
+          "nested_work_over",
+          "deadline",
+          "cancel",
+          "leak_on_exception",
+          "negative_charge"
+        ]
+      }
+    }
+  ],
+  "validity_audit": {
+    "P08-B01": {
+      "basis_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "directions": {
+        "ACCEPT_VALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B01-VALID"
+          ],
+          "fault_ids": [
+            "P08-B01-FR"
+          ],
+          "alternative_specification": null
+        },
+        "REJECT_INVALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B01-INVALID"
+          ],
+          "fault_ids": [
+            "P08-B01-FA"
+          ],
+          "alternative_specification": null
+        }
+      },
+      "restrictions": [
+        {
+          "id": "P08-B01-R1",
+          "description": "فقط بودجه و حدود مجاز قبلی؛ هر محدودیت تازه نیازمند Q07.",
+          "scope": "تولید و سریال‌سازی تدریجی فیلدها در مسیر واقعی درخواست، حفظ ترتیب و قواعد رمزگذاری و توقف قبل از تخصیص بیش از بودجه.",
+          "category": "OWNER_SCOPE",
+          "rationale": "حفظ دامنه معتبر و منع مصرف بیش از بودجه طبق V3؛ نه سقف خودسرانه.",
+          "authority_files": [
+            "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+          ],
+          "valid_tests": [
+            "P08-B01-VALID"
+          ],
+          "invalid_tests": [
+            "P08-B01-INVALID"
+          ]
+        }
+      ]
+    },
+    "P08-B02": {
+      "basis_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "directions": {
+        "ACCEPT_VALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B02-VALID"
+          ],
+          "fault_ids": [
+            "P08-B02-FR"
+          ],
+          "alternative_specification": null
+        },
+        "REJECT_INVALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B02-INVALID"
+          ],
+          "fault_ids": [
+            "P08-B02-FA"
+          ],
+          "alternative_specification": null
+        }
+      },
+      "restrictions": [
+        {
+          "id": "P08-B02-R1",
+          "description": "فقط بودجه و حدود مجاز قبلی؛ هر محدودیت تازه نیازمند Q07.",
+          "scope": "حسابداری پیش از ساخت بدنه و تخصیص‌های میانی در مسیرهای متاثر payload/template/multipart و serialization درخواست.",
+          "category": "OWNER_SCOPE",
+          "rationale": "حفظ دامنه معتبر و منع مصرف بیش از بودجه طبق V3؛ نه سقف خودسرانه.",
+          "authority_files": [
+            "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+          ],
+          "valid_tests": [
+            "P08-B02-VALID"
+          ],
+          "invalid_tests": [
+            "P08-B02-INVALID"
+          ]
+        }
+      ]
+    },
+    "P08-B03": {
+      "basis_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "directions": {
+        "ACCEPT_VALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B03-VALID"
+          ],
+          "fault_ids": [
+            "P08-B03-FR"
+          ],
+          "alternative_specification": null
+        },
+        "REJECT_INVALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B03-INVALID"
+          ],
+          "fault_ids": [
+            "P08-B03-FA"
+          ],
+          "alternative_specification": null
+        }
+      },
+      "restrictions": [
+        {
+          "id": "P08-B03-R1",
+          "description": "فقط بودجه و حدود مجاز قبلی؛ هر محدودیت تازه نیازمند Q07.",
+          "scope": "بودجه raw/intermediate/decoded و حافظه هم‌زمان بازگشایی؛ حفظ بردارهای معتبر و کنترل نسبت/چند فریم/چند لایه.",
+          "category": "OWNER_SCOPE",
+          "rationale": "حفظ دامنه معتبر و منع مصرف بیش از بودجه طبق V3؛ نه سقف خودسرانه.",
+          "authority_files": [
+            "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+          ],
+          "valid_tests": [
+            "P08-B03-VALID"
+          ],
+          "invalid_tests": [
+            "P08-B03-INVALID"
+          ]
+        }
+      ]
+    },
+    "P08-B04": {
+      "basis_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "directions": {
+        "ACCEPT_VALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B04-VALID"
+          ],
+          "fault_ids": [
+            "P08-B04-FR"
+          ],
+          "alternative_specification": null
+        },
+        "REJECT_INVALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B04-INVALID"
+          ],
+          "fault_ids": [
+            "P08-B04-FA"
+          ],
+          "alternative_specification": null
+        }
+      },
+      "restrictions": [
+        {
+          "id": "P08-B04-R1",
+          "description": "فقط بودجه و حدود مجاز قبلی؛ هر محدودیت تازه نیازمند Q07.",
+          "scope": "حسابداری واحد بین مراحل و dispatchهای یک اجرا با حفظ authority میزبان و چرخه عمر.",
+          "category": "OWNER_SCOPE",
+          "rationale": "حفظ دامنه معتبر و منع مصرف بیش از بودجه طبق V3؛ نه سقف خودسرانه.",
+          "authority_files": [
+            "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+          ],
+          "valid_tests": [
+            "P08-B04-VALID"
+          ],
+          "invalid_tests": [
+            "P08-B04-INVALID"
+          ]
+        }
+      ]
+    },
+    "P08-B05": {
+      "basis_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "directions": {
+        "ACCEPT_VALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B05-VALID"
+          ],
+          "fault_ids": [
+            "P08-B05-FR"
+          ],
+          "alternative_specification": null
+        },
+        "REJECT_INVALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B05-INVALID"
+          ],
+          "fault_ids": [
+            "P08-B05-FA"
+          ],
+          "alternative_specification": null
+        }
+      },
+      "restrictions": [
+        {
+          "id": "P08-B05-R1",
+          "description": "فقط بودجه و حدود مجاز قبلی؛ هر محدودیت تازه نیازمند Q07.",
+          "scope": "مرز ظرفیت: تفاوت بودجه اجرای مجاز، پیش‌فرض، سقف امنیتی/پروتکلی و ظرفیت واقعی؛ پذیرش witnessهای بزرگ‌تر مصوب.",
+          "category": "OWNER_SCOPE",
+          "rationale": "حفظ دامنه معتبر و منع مصرف بیش از بودجه طبق V3؛ نه سقف خودسرانه.",
+          "authority_files": [
+            "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+          ],
+          "valid_tests": [
+            "P08-B05-VALID"
+          ],
+          "invalid_tests": [
+            "P08-B05-INVALID"
+          ]
+        }
+      ]
+    },
+    "P08-B06": {
+      "basis_files": [
+        "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+      ],
+      "directions": {
+        "ACCEPT_VALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B06-VALID"
+          ],
+          "fault_ids": [
+            "P08-B06-FR"
+          ],
+          "alternative_specification": null
+        },
+        "REJECT_INVALID": {
+          "applicability": "REQUIRED",
+          "reason": null,
+          "tests": [
+            "P08-B06-INVALID"
+          ],
+          "fault_ids": [
+            "P08-B06-FA"
+          ],
+          "alternative_specification": null
+        }
+      },
+      "restrictions": [
+        {
+          "id": "P08-B06-R1",
+          "description": "فقط بودجه و حدود مجاز قبلی؛ هر محدودیت تازه نیازمند Q07.",
+          "scope": "زیرساخت قابل استفاده مجدد: رزرو، مصرف، آزادسازی، مهلت و لغو؛ سنجش رابط برای P09/P10 بدون ادعای تحقق آن‌ها.",
+          "category": "OWNER_SCOPE",
+          "rationale": "حفظ دامنه معتبر و منع مصرف بیش از بودجه طبق V3؛ نه سقف خودسرانه.",
+          "authority_files": [
+            "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json"
+          ],
+          "valid_tests": [
+            "P08-B06-VALID"
+          ],
+          "invalid_tests": [
+            "P08-B06-INVALID"
+          ]
+        }
+      ]
+    }
+  }
+}

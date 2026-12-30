@@ -74,6 +74,31 @@ policy retain their original CLI. Use the pinned commits for historical artifact
    than a tool ID. A registered page at the same authorized service URL
    may use the grant again, consuming quota on each dispatch. This does
    not authorize arbitrary pages, selected reads, redirects or cache hits.
+5a. Optional bounded catalog scopes (GET version 1, public_get_session only).
+    An absent or empty catalog_scopes retains the exact catalog rules above.
+    The trusted publication binds the scope to the authenticated policy before
+    startup. The fields are scope_id, ref, bank, tool, bucket, id_arg, parent,
+    host, path_prefix, query, operation, method, parent_evidence, expires,
+    max_bytes. The initial contract permits read_source/GET, a reviewed exact
+    seed parent, same_session evidence, an exact official host equal to the
+    parent host, a non-root canonical slash-terminated path prefix and no query.
+    The scope is not a seed, redirect authorization, selected-read grant, or
+    permission to crawl. The Backend rechecks the exact parent C02 route and
+    supplies only in-process context for the current tool/validated ID/generation;
+    the worker IPC cannot carry this authority. The Host checks that context,
+    exact canonical URL, method, path and registry entity ID/bucket; the existing
+    fresh parent verifier checks the actual settled observation, raw evidence,
+    bank, worker, timestamp, hash and link in the parent's HTML. An ephemeral
+    exact check does not alter policy.json. All reserves, limits and settlements
+    continue through the existing Host. Ambiguous, absent or invalid scope
+    remains denied. Exact catalog and selected-route, POST, redirect, cache and
+    replay rules are unchanged. Only the owner approves a published scope.
+    This optional branch is for known-bank retrieval from an approved initial
+    parent. It is not a universal discovery constraint or a mission budget;
+    site exploration, multi-depth parent grants and continuity across sessions
+    need their own scoped approval and revalidation. No existing discovery
+    or offline profile-development contract is changed.
+
 6. reads are single-use selected destinations observed by Core in this bank
    session. Each has operation read_selected_destination, method GET or POST,
    url, parent (approved seed), parent_sha256, ref, expires and max_bytes.
@@ -82,6 +107,31 @@ policy retain their original CLI. Use the pinned commits for historical artifact
    schema and boolean repeat_safe. The operator verifies the effect independently.
    Never approve login, unknown, transaction or state-changing operations.
    There is no POST retry. Core validates schema and dispatches the grant body.
+6a. Optional selected scopes (GET version 1, public_get_session only).
+    Absent or empty selected_scopes leaves prior contracts unchanged. These are
+    distinct from catalog_scopes; exact reads retain their existing contract.
+    A nonempty selected_scopes is bound to the reviewed policy before issue;
+    no arbitrary exact reads/cache/replay are mixed with this scoped GET mode.
+    An independently reviewed exact catalog redirect hop may coexist with a
+    separate selected scope; the Host validates and settles each approved hop.
+    Fields: scope_id, ref, bank, tool=read_page, producer=digital_systems,
+    parent (exact canonical seed and configured producer route), host (same
+    official host as parent), path, path_kind (exact or slash-terminated prefix),
+    query=none, operation=read_selected_destination, method=GET,
+    parent_evidence=same_session, expires, max_bytes. No root/wildcard,
+    traversal, ambiguous encoding or out-of-scope destination is authorized.
+    The Backend binds an actually returned reference of the accepted producer
+    to its existing current-generation R1 source witness, checks selected tool
+    arguments and both parent C02 routes at read and reserve. Only in-process
+    trusted context is forwarded: the worker cannot add authority via IPC.
+    Host verifies the same worker's settled parent, raw body/metadata, timestamp,
+    canonical URL and actual link occurrence, and recomputes the original Core
+    reference identity. Only then it issues an exact, expiring, single-use GET
+    ReadAuthorization in existing pending; reserve must match trusted context.
+    No policy rewrite, POST or new implicit seed. Unused selected pending grants
+    are discarded on close. Discovery, SiteProfile and mission continuation
+    are not governed by these optional known-profile retrieval scopes.
+
 7. Only the owner approves the policy and supplies its final SHA-256 independently.
    A changed file or a consumed run requires new approval. Keep host.jsonl
    even after crashes. Never resume a lost host by clearing its directory.

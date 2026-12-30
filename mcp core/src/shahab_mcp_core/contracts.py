@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from typing import Any,get_args
 
-INTEGER_LIMITS={"limit":(1,200),"max_chars":(1,40000),"max_rows":(1,1000)}
+POSITIVE_DELIVERY_FIELDS=frozenset({"limit","max_chars","max_rows"})
 
 @dataclass(frozen=True)
 class ToolSpec:
@@ -10,15 +10,23 @@ class ToolSpec:
     description: str
     fields: tuple[tuple[str, type, Any, str], ...]
 
-    def json_schema(self) -> dict:
+    def json_schema(self, *, read_contract=False) -> dict:
         props={}; required=[]
         for name,kind,default,description in self.fields:
             args=get_args(kind); nullable=type(None) in args
             base=next((item for item in args if item is not type(None)),str) if nullable else kind
+            if read_contract and name=="limit":
+                # A reviewed read derives its omitted delivery limit from the
+                # approved contract, not the generic GET presentation default.
+                nullable=True
+                default=None
+                description += " Omit or null to use the approved record budget."
             json_type="boolean" if base is bool else "integer" if base is int else "string"
             value={"type":json_type,"description":description}
-            if base is int and name in INTEGER_LIMITS:
-                value["minimum"],value["maximum"]=INTEGER_LIMITS[name]
+            if base is int and name in POSITIVE_DELIVERY_FIELDS:
+                # Presentation requests are agent-selected. The actual Host
+                # and read contract enforce the approved execution budgets.
+                value["minimum"]=1
             row={"anyOf":[value,{"type":"null"}],"description":description} if nullable else value
             if default is not ...:row["default"]=default
             props[name]=row
@@ -26,7 +34,7 @@ class ToolSpec:
         return {"type":"object","properties":props,"required":required,"additionalProperties":False}
 
 TOOLS=(
- ToolSpec("sitemap","Return configured or previously registered public nodes; automatic link traversal is disabled.",(("refresh",bool,False,"Force a fresh GET."),("limit",int,100,"Maximum returned nodes."),("page_token",str|None,None,"Opaque offset token."))),
+ ToolSpec("sitemap","Return configured or previously registered public nodes; automatic link traversal is disabled.",(("refresh",bool,False,"Refresh configured public category source URLs with fresh authorized GETs; no automatic link traversal."),("limit",int,100,"Maximum returned nodes."),("page_token",str|None,None,"Opaque offset token."))),
  ToolSpec("categories","List configured or observed public categories.",(("parent_id",str|None,None,"Optional parent category."),("query",str|None,None,"Filter category title."),("limit",int,50,"Maximum results."))),
  ToolSpec("list_pages","List pages in an observed category.",(("category_id",str,...,"Category identifier."),("include_descendants",bool,False,"Include descendants when known."),("limit",int,50,"Maximum results."),("page_token",str|None,None,"Opaque offset token."))),
  ToolSpec("read_page","Fetch a registered page, or read one explicit destination only by a reference_id issued during this session and separately authorized by the host.",(("page_id",str|None,None,"Registered page identifier."),("reference_id",str|None,None,"Opaque reference_id returned by digital_systems; requires separate host authorization."),("max_chars",int,12000,"Maximum extracted characters."))),
@@ -49,4 +57,16 @@ GENERIC_TOOLS=(
  ToolSpec("search","Search previously observed public content.",(("query",str,...,"Search terms."),("category_id",str|None,None,"Optional category filter."),("content_type",str|None,None,"Optional content type."),("limit",int,20,"Maximum results."))),
 )
 GENERIC_TOOL_BY_NAME={x.name:x for x in GENERIC_TOOLS}
+
+# Session-bound public discovery extends the legacy neutral contract only for
+# SiteProfile. Existing explicit neutral BankProfile consumers remain unchanged.
+SITE_DISCOVERY_TOOLS=(
+ ToolSpec("open_site","Read the independently authorized public site's entry URL; return observed content and link candidates, without following them.",()),
+ ToolSpec("list_pages","List observed public page candidates; no network dispatch.",(("category_id",str|None,None,"Optional observed category identifier."),("include_descendants",bool,False,"Include descendants already observed; never crawl."),("limit",int,50,"Maximum returned records; presentation only."),("page_token",str|None,None,"Opaque offset token."))),
+ ToolSpec("read_page","Read one observed, agent-selected page or public document by its page_id; Host authorization is required for every request.",(("page_id",str,...,"Identifier from an observed link or page."),("max_chars",int|None,None,"Optional extracted text presentation maximum; omit for full bounded source."))),
+ ToolSpec("search","Search previously observed public content without network dispatch.",(("query",str,...,"Search terms."),("category_id",str|None,None,"Optional observed category filter."),("content_type",str|None,None,"Optional content type."),("limit",int,20,"Maximum presentation results."))),
+)
+BROWSER_RENDER_TOOL=ToolSpec("render_page","Render one independently authorized public page; each browser-induced GET is separately authorized and accounted. No navigation/clicks, login or automatic crawling.",(("page_id",str|None,None,"Observed page identifier; omit for the independently authorized entry URL."),("max_chars",int|None,None,"Optional presentation limit.")))
+BROWSER_DISCOVERY_TOOLS=SITE_DISCOVERY_TOOLS+(BROWSER_RENDER_TOOL,)
+SITE_DISCOVERY_TOOL_BY_NAME={x.name:x for x in SITE_DISCOVERY_TOOLS}
 TOOL_BY_NAME={x.name:x for x in TOOLS}

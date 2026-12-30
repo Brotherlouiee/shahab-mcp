@@ -80,7 +80,7 @@ def searchable_content(value, *, max_chars: int = 40000) -> str:
     return " ".join(parts)[:max_chars]
 
 
-def parse_contact_channels(raw: bytes) -> list[dict]:
+def parse_contact_channels(raw: bytes, *, address_selector: str | None = None) -> list[dict]:
     """Extract phone, fax, email, and address values only when marked as contact data."""
     soup = BeautifulSoup(raw, "html.parser")
     for node in soup.select("script,style,noscript,template"):
@@ -91,11 +91,27 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
     phone_pattern = re.compile(r"(?<!\d)(?:(?:\+?98|0098)[\s().-]*)?0?\d(?:[\s().-]*\d){6,11}(?!\d)")
     email_pattern = re.compile(r"(?<![\w.+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}(?![\w.-])", re.I)
 
+    # A short regional service number is valid only with an explicit contact
+    # centre label immediately before it. Do not relax ordinary phone/fax rules.
+    short_phone_pattern = re.compile(r"0[1-9]\d\s*[-–]\s*\d{4}")
+    contact_center_short_pattern = re.compile(
+        r"(?P<label>مرکز(?:\s+[^\W\d_]+){0,3}\s+ارتباط(?:ات)?(?:\s+با\s+مشتریان)?|مرکز\s+تماس|call\s+center|contact\s+center)"
+        r"\s*[:：]?\s*(?P<value>0[1-9]\d\s*[-–]\s*\d{4})(?!\d|\s*[-–]\s*\d)", re.I)
+
     def add(kind: str, value: str, label: str | None, evidence_type: str) -> None:
         normalized = normalize(value).strip(" \t.,;:??()[]")
         if kind in {"phone", "fax"}:
             digits = re.sub(r"\D", "", normalized)
-            if not 8 <= len(digits) <= 13: return
+            # Flattened numbered navigation is not a telephone number, even
+            # when its digits happen to follow a distant contact label.
+            groups = normalized.split()
+            if len(groups) >= 3 and all(g.isdecimal() for g in groups):
+                numbers = [int(g) for g in groups]
+                if all(after == before + 1 for before, after in zip(numbers, numbers[1:])):
+                    return
+            is_short = (kind == "phone" and evidence_type == "contact_center_short_number"
+                        and short_phone_pattern.fullmatch(normalized) is not None)
+            if not (8 <= len(digits) <= 13 or is_short): return
             key = (kind, digits)
         elif kind == "email":
             if not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", normalized): return
@@ -107,6 +123,26 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
         seen.add(key)
         rows.append({"channel_type": kind, "value": normalized,
                      "label": normalize(label or "") or None, "evidence_type": evidence_type})
+
+    # Addresses require a locally bounded semantic/label/selector witness.
+    # A page title or navigation label "نشانی" is not an address field.
+    address_label = re.compile(r"(?:آدرس|نشانی|address)", re.I)
+    address_inline = re.compile(r"^(?:آدرس|نشانی|address)\s*[:：]\s*(.+)$", re.I)
+
+    def address_value(value: str, label: str, evidence_type: str) -> None:
+        candidate = normalize(value).strip(" :?;-")
+        if candidate and not re.search(r"(?:https?://|www\.)", candidate, re.I):
+            add("address", candidate, label, evidence_type)
+
+    def visible_address_node(node: Tag) -> bool:
+        for parent in (node, *node.parents):
+            if not isinstance(parent, Tag):
+                continue
+            if (parent.name in {"head", "nav", "script", "style", "noscript", "template"}
+                    or parent.has_attr("hidden") or str(parent.get("aria-hidden", "")).casefold() == "true"
+                    or re.search(r"(?:display\s*:\s*none|visibility\s*:\s*hidden)", str(parent.get("style", "")), re.I)):
+                return False
+        return True
 
     def scan_labeled(text: str, evidence_type: str = "visible_text") -> None:
         text = normalize(text)
@@ -130,11 +166,7 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
             elif kind == "email":
                 match = email_pattern.search(segment)
                 if match: add(kind, match.group(0), label, evidence_type)
-            else:
-                value = re.split(r"(?:\u06a9\u062f\s*\u067e\u0633\u062a\u06cc|\u062a\u0644\u0641\u0646|\u0646\u0645\u0627\u0628\u0631|email)", segment, maxsplit=1, flags=re.I)[0]
-                candidate = value.strip(" :?;-")
-                if candidate and not re.search(r"(?:https?://|www\.)", candidate, re.I):
-                    add(kind, candidate, label, evidence_type)
+            # Deliberately do not infer addresses from the flattened page text.
         for match in email_pattern.finditer(text):
             prefix = text[max(0, match.start()-40):match.start()]
             if re.search(r"(?:email|\u067e\u0633\u062a\s*\u0627\u0644\u06a9\u062a\u0631\u0648\u0646\u06cc\u06a9|\u0631\u0627\u06cc\u0627\u0646\u0627\u0645\u0647)\s*[:?]?\s*$", prefix, re.I):
@@ -148,11 +180,31 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
         href = anchor.get("href", "")[7:].split("?", 1)[0].strip()
         label = anchor.get_text(" ", strip=True) or anchor.parent.get_text(" ", strip=True)
         add("email", href, label, "mailto_link")
-    scan_labeled(soup.get_text(" ", strip=True))
+    visible_text = soup.get_text(" ", strip=True)
+    scan_labeled(visible_text)
+    for match in contact_center_short_pattern.finditer(normalize(visible_text)):
+        add("phone", match.group("value"), match.group("label"), "contact_center_short_number")
+    for node in soup.select("address,[itemprop='streetAddress']"):
+        if visible_address_node(node):
+            address_value(node.get_text(" ", strip=True), "نشانی", "semantic_address")
+    if address_selector:
+        for node in soup.select(address_selector):
+            if visible_address_node(node):
+                address_value(node.get_text(" ", strip=True), "نشانی", "profile_address_selector")
+    for node in soup.select("p,li,div,span,dd"):
+        # A labelled value stays inside its own local block, not across the
+        # title/menu or another block on the page.
+        if (not visible_address_node(node) or node.find(["p","div","li","table","section","nav","ul","ol","dl","a"])):
+            continue
+        match = address_inline.fullmatch(normalize(node.get_text(" ", strip=True)))
+        if match:
+            address_value(match.group(1), "نشانی", "local_address_label")
     for row in soup.select("tr"):
         cells = [normalize(cell.get_text(" ", strip=True)) for cell in row.find_all(["th", "td"], recursive=False)]
         for index, label in enumerate(cells[:-1]):
             if label_pattern.search(label): scan_labeled(f"{label}: {cells[index+1]}", "table_header_value")
+            if visible_address_node(row) and address_label.fullmatch(label.strip(" :：")):
+                address_value(cells[index+1], label, "table_header_value")
     return rows
 
 def safe_link(base_url: str, href: str | None, domains: set[str] | frozenset[str]) -> str | None:
@@ -343,16 +395,16 @@ class _ParsedHTML(dict):
     index_text: str
 
 
-def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
+def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int | None = 40000,
                content_root_selector: str | None = None,
                remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
-               extraction_rule_id: str | None = None) -> dict:
+               extraction_rule_id: str | None = None, source_encoding: str | None = None) -> dict:
     """Extract common visible HTML text, lists, tables, links and contact data.
 
     Bank adapters may select an observed content root and add controls to remove;
     selectors remain adapter configuration and no links are fetched here.
     """
-    soup=BeautifulSoup(raw,"html.parser")
+    soup=BeautifulSoup(raw,"html.parser",from_encoding=source_encoding)
     structured=[]
     for script in soup.select('script[type="application/ld+json"]')[:50]:
         try: structured.append(parse_structured_json(script.string.encode('utf-8') if script.string else script.get_text().encode('utf-8'),max_bytes=250_000,max_nodes=2000))
@@ -377,7 +429,7 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
             invalid_removal=True
     # Keep an untouched DOM for link evidence. Content-root and removal rules
     # may shape extracted prose, but must never erase the link inventory.
-    link_soup=BeautifulSoup(raw,"html.parser")
+    link_soup=BeautifulSoup(raw,"html.parser",from_encoding=source_encoding)
     selected_root_missing=False
     if content_root_selector:
         try:link_root=link_soup.select_one(content_root_selector)
@@ -399,7 +451,9 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
         for selector,nodes in selected_removals:
             removal_counts.append({"selector":selector,"matched_nodes":len(nodes)})
             for node in nodes: node.decompose()
-    text=normalize(root.get_text(" ",strip=True))[:max_text]
+    visible_text=normalize(root.get_text(" ",strip=True))
+    text=visible_text[:max_text]
+    truncated_chars=len(visible_text)-len(text)
     heading_nodes=[x for x in root.select("h1,h2,h3,h4") if normalize(x.get_text(" ",strip=True))]
     headings=[normalize(x.get_text(" ",strip=True)) for x in heading_nodes]
     heading_rows=[{"level":int(x.name[1]),"text":normalize(x.get_text(" ",strip=True))} for x in heading_nodes]
@@ -481,13 +535,13 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
             "links":links,"external_references":external,"link_occurrences":link_occurrences,
             "invalid_links":invalid_links,"tables":tables,"lists":lists,
             "key_values":key_values,"structured_data":structured,"contact_channels":parse_contact_channels(contact_html),
-            "truncated":len(normalize(root.get_text(" ",strip=True)))>max_text,
+            "truncated":truncated_chars>0,
             "extraction_status":"partial" if warnings else "complete","extraction_warnings":warnings,
             "extraction_rule_id":extraction_rule_id,"content_root_selector":content_root_selector,
             "remove_selectors":list(remove_selectors),
             "removal_report":{"selectors":removal_counts,"invalid_selector_present":invalid_removal,
                 "link_occurrence_count":len(link_occurrences),"invalid_link_count":len(invalid_links),
-                "truncated_text_characters":max(0,len(normalize(root.get_text(" ",strip=True)))-max_text)}})
+                "truncated_text_characters":truncated_chars}})
     for node in root.select('nav, footer, [role="navigation"], [role="menu"], [role="contentinfo"], .menu, .navbar, .footer, [class*="-menu"], [class*="menu-"]'):
         node.decompose()
     parsed.index_text = normalize(root.get_text(" ",strip=True))[:max_text]
@@ -575,7 +629,7 @@ def sort_public_news(items: list[dict]) -> list[dict]:
 
 
 def parse_public_news(raw: bytes, *, url: str, profile, source_sha256: str,
-                      observed_at: str, limit: int=500) -> list[dict]:
+                      observed_at: str, limit: int | None=None) -> list[dict]:
     """Extract only article/card structures with title, official link, and optional observed date."""
     soup=BeautifulSoup(raw,"html.parser")
     item_selector=profile.selectors.get("news_item")
@@ -588,8 +642,13 @@ def parse_public_news(raw: bytes, *, url: str, profile, source_sha256: str,
         except Exception as exc:raise ValueError("invalid_news_item_selector") from exc
     else:nodes=soup.select("article,[itemtype*=NewsArticle],[data-news-item]")
     output=[];seen=set()
-    for node in nodes[:max(1,min(limit,1000))]:
+    if limit is not None and (type(limit) is not int or limit < 1):
+        raise ValueError("invalid_delivery_limit")
+    for node in nodes if limit is None else nodes[:limit]:
         title_node=node.select_one(title_selector) if title_selector else None
+        # A configured news title selector is an explicit content contract.
+        # An unmatched card is not a news article; do not broaden it to arbitrary links.
+        if title_selector and title_node is None:continue
         if title_node is None:title_node=node.select_one("h1,h2,h3,h4,[itemprop=headline]")
         if title_node is None:title_node=node.select_one("a[href]")
         anchor=title_node if title_node and title_node.name=="a" else (title_node.find("a",href=True) if title_node else None)
@@ -698,6 +757,7 @@ def parse_faq(raw: bytes, *, url: str, profile: BankProfile, source_sha256: str,
              "source_url":url,"source_sha256":source_sha256,"observed_at":observed_at} for i,(q,a) in enumerate(pairs)]
 
 def parse_rss(raw: bytes, *, feed_url: str, profile: BankProfile, source_sha256: str, observed_at: str, limit: int) -> list[dict]:
+    if type(limit) is not int or limit < 1: raise ValueError("invalid_delivery_limit")
     if len(raw)>profile.runtime.max_response_bytes: raise ValueError("feed_too_large")
     root=ElementTree.fromstring(raw); items=[]
     def child_text(node, names):
@@ -712,7 +772,7 @@ def parse_rss(raw: bytes, *, feed_url: str, profile: BankProfile, source_sha256:
         if title or link:
             items.append({"title":title,"url":safe_link(feed_url,link,set(profile.official_domains)) if link else None,
                           "summary":summary,"published_at":date,"source_url":feed_url,"source_sha256":source_sha256,"observed_at":observed_at})
-        if len(items)>=max(1,min(limit,100)):break
+        if len(items)>=limit:break
     return items
 
 # PDFium is not thread-safe, including across different documents.
@@ -933,25 +993,169 @@ def _pdf_text(reader, raw, start, end):
     return "\n".join(pages), warnings
 
 
+def _docx_body(raw, *, max_chars, max_records, max_expanded_bytes):
+    """Existing document consumer's Word SDK path: body paragraphs/tables only."""
+    import zipfile
+    from .read_codec import safe_xml
+    if (type(max_records) is not int or max_records <= 0 or
+            type(max_chars) is not int or max_chars <= 0 or
+            type(max_expanded_bytes) is not int or max_expanded_bytes <= 0):
+        raise ValueError("invalid_docx_consumer_bounds")
+    try:
+        # Validate archive structure and total expansion before the SDK opens it.
+        # The approved R2 native envelope covers actual SDK allocation lifetime.
+        with zipfile.ZipFile(BytesIO(raw)) as archive:
+            names=archive.namelist()
+            info=archive.infolist()
+            if (len(names)!=len(set(names)) or
+                    sum(x.file_size for x in info)>max_expanded_bytes or
+                    any(x.flag_bits & 1 for x in info) or
+                    any(n.startswith(("/", "\\")) or "\\" in n or
+                        ".." in n.split("/") or re.match(r"[A-Za-z]:",n) or
+                        n.lower().endswith("vbaproject.bin") or
+                        n.lower().startswith(("word/activex/","word/embeddings/"))
+                        for n in names) or
+                    not {"[Content_Types].xml","_rels/.rels","word/document.xml"}.issubset(names)):
+                raise ValueError("docx_archive_unsafe")
+            types=safe_xml(archive.read("[Content_Types].xml"))
+            expected="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
+            if ([x.get("ContentType") for x in types if x.get("PartName")=="/word/document.xml"]!=[expected] or
+                    any("macroenabled" in x.get("ContentType","").lower() for x in types)):
+                raise ValueError("docx_document_type_mismatch")
+            # Validate XML with the existing DTD/entity/XInclude guards.
+            for name in names:
+                if not name.lower().endswith((".xml",".rels")):continue
+                root=safe_xml(archive.read(name))
+                if name.lower().endswith(".rels"):
+                    # python-docx's PackageReader skips external parts, and
+                    # Unmarshaller retains only their string target_ref.
+                    # Hyperlink and attached-template references are inert in
+                    # this body-text consumer: never open, fetch, render or
+                    # deliver target references. Other external active
+                    # relationships remain rejected.
+                    rel_ns="http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+                    inert={rel_ns+"hyperlink",rel_ns+"attachedTemplate"}
+                    if any(x.get("TargetMode","").lower()=="external" and
+                           x.get("Type") not in inert for x in root):
+                        raise ValueError("docx_external_active_relationship")
+                if name=="word/document.xml" and any(
+                        x.tag.rsplit("}",1)[-1] in ("altChunk","object","OLEObject") for x in root.iter()):
+                    raise ValueError("docx_active_content")
+            if archive.testzip() is not None:raise ValueError("invalid_docx")
+    except (zipfile.BadZipFile, KeyError) as exc:raise ValueError("invalid_docx") from exc
+    from docx import Document
+    from docx.text.paragraph import Paragraph
+    from docx.table import Table
+    try: document=Document(BytesIO(raw))
+    except Exception as exc:raise ValueError("invalid_docx") from exc
+    rows=[]
+    chars=0
+    def walk(container,prefix="",in_cell=False):
+        nonlocal chars
+        for bi,block in enumerate(container.iter_inner_content(),1):
+            path=f"{prefix}{bi}"
+            if isinstance(block,Paragraph):
+                text=block.text
+                chars+=len(text)
+                if len(rows)>=max_records or chars>max_chars:
+                    raise ValueError("docx_consumer_limits_exceeded")
+                rows.append(dict(kind="cell_paragraph" if in_cell else "paragraph",path=path,text=text))
+            elif isinstance(block,Table):
+                for ri,row in enumerate(block.rows,1):
+                    # Grid coordinates include omitted leading cells. Merged
+                    # cells represent their occupied grid positions in order.
+                    for ci,cell in enumerate(row.cells,1+row.grid_cols_before):
+                        walk(cell,f"{path}/r{ri}/c{ci}/",True)
+    walk(document)
+    return dict(document_type="docx",blocks=rows,scope="main_document_body")
+
+
+def _image_document(raw,kind,*,max_pixels):
+    """Exact format-only Pillow verification+decode, not OCR or pixel analysis."""
+    import warnings
+    from PIL import Image,ImageFile
+    expected={"png":"PNG","jpeg":"JPEG"}[kind]
+    if type(max_pixels) is not int or max_pixels<=0 or ImageFile.LOAD_TRUNCATED_IMAGES:
+        raise ValueError("invalid_image_consumer_bounds")
+    def dimensions(image):
+        width,height=image.size
+        if image.format!=expected or width<=0 or height<=0:
+            raise ValueError("image_type_mismatch")
+        return width,height
+    with warnings.catch_warnings():
+        warnings.simplefilter("error",Image.DecompressionBombWarning)
+        # Exact closed format selection; no TIFF, ImageMath, OCR, EXIF access
+        # or arithmetic. Inspect dimensions before any pixel load.
+        with Image.open(BytesIO(raw),formats=[expected]) as image:
+            width,height=dimensions(image)
+            frames=getattr(image,"n_frames",1)
+            if type(frames) is not int or frames<=0 or width*height*frames>max_pixels:
+                raise ValueError("image_consumer_limits_exceeded")
+            image.verify()
+        with Image.open(BytesIO(raw),formats=[expected]) as image:
+            if dimensions(image)!=(width,height) or getattr(image,"n_frames",1)!=frames:
+                raise ValueError("image_dimension_mismatch")
+            pixels=0
+            for index in range(frames):
+                # APNG seek may load the previous frame; upfront total pixel
+                # capacity was already checked. Recheck actual frame sizes.
+                if index:image.seek(index)
+                w,h=dimensions(image)
+                pixels+=w*h
+                if pixels>max_pixels:raise ValueError("image_consumer_limits_exceeded")
+                image.load()
+    return dict(document_type=kind,format=expected,width=width,height=height,
+                frames=frames,size=len(raw),sha256=sha256(raw).hexdigest())
+
+
+def document_url_claim(url: str) -> str | None:
+    """Infer an unverified type from a filename in an observed public URL.
+
+    Some file portals use a bare query of the form numeric-id/filename.ext
+    instead of a filename in the path. Do not treat arbitrary query parameters
+    or redirect URLs as filenames. The downloaded bytes still need verification.
+    """
+    parts = urlsplit(url)
+    suffix = parts.path.rsplit(".", 1)[-1].lower() if "." in parts.path else ""
+    if suffix in {"pdf", "xlsx", "csv", "txt"}:
+        return suffix
+    if not parts.path.endswith("/"):
+        return None
+    match = re.fullmatch(r"[0-9]+/[^/?#=&\\]+\.(pdf|xlsx|csv|txt)", parts.query, re.I)
+    return match.group(1).lower() if match else None
+
+
 def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str | None=None, sheet: str | None=None,
-                  max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None) -> dict:
-    mime=content_type.split(";",1)[0].strip().lower(); low=url.lower()
+                  max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None,
+                  strict_consumer: bool=False, max_columns: int | None=None,
+                  max_expanded_bytes: int | None=None, max_records: int | None=None,
+                  max_pixels: int | None=None) -> dict:
+    mime=content_type.split(";",1)[0].strip().lower()
     if len(raw)>20_000_000: raise ValueError("document_too_large")
-    extension=low.rsplit(".",1)[-1].split("?",1)[0] if "." in low.rsplit("/",1)[-1] else None
-    url_claim=extension if extension in {"pdf","xlsx","csv","txt"} else None
+    # Only the manifest-selected strict read-plan consumer admits these
+    # types; legacy document claims and parser behavior are unchanged.
+    if strict_consumer and claimed_type in ("docx","png","jpeg"):
+        from .read_extensions import DOCUMENT_MEDIA
+        if mime!=DOCUMENT_MEDIA[claimed_type]:raise ValueError("document_type_mismatch")
+        if claimed_type=="docx":
+            return _docx_body(raw,max_chars=max_chars,max_records=max_records,
+                              max_expanded_bytes=max_expanded_bytes)
+        return _image_document(raw,claimed_type,max_pixels=max_pixels)
+    url_claim=document_url_claim(url)
     mime_claim={"application/pdf":"pdf","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"xlsx","text/csv":"csv","text/plain":"txt"}.get(mime)
     effective_claim=claimed_type or url_claim
     if claimed_type and url_claim and claimed_type!=url_claim: raise ValueError("document_claim_mismatch")
     if mime_claim and effective_claim and mime_claim!=effective_claim: raise ValueError("document_type_mismatch")
     pdf_magic=raw.startswith(b"%PDF-")
     xlsx_mime=mime=="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    xlsx_claim=xlsx_mime or low.endswith(".xlsx") or claimed_type=="xlsx"
-    if pdf_magic or mime=="application/pdf" or low.endswith(".pdf") or claimed_type=="pdf":
+    xlsx_claim=xlsx_mime or effective_claim=="xlsx"
+    if pdf_magic or mime=="application/pdf" or effective_claim=="pdf":
         if not pdf_magic or (mime not in {"application/pdf","application/octet-stream",""}):
             raise ValueError("document_type_mismatch")
         from pypdf import PdfReader
-        try: reader=PdfReader(BytesIO(raw),strict=False)
+        try: reader=PdfReader(BytesIO(raw),strict=strict_consumer)
         except Exception as exc: raise ValueError("invalid_pdf") from exc
+        if strict_consumer and reader.is_encrypted:raise ValueError("invalid_pdf")
         total=len(reader.pages); start,end=0,total
         if page_range:
             match=re.fullmatch(r"(\d+)(?:-(\d+))?",page_range.strip())
@@ -959,6 +1163,8 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
             start=int(match.group(1))-1;end=int(match.group(2) or match.group(1))
             if start<0 or end<start or end>total:raise ValueError("page_range_out_of_bounds")
         text,warnings=_pdf_text(reader,raw,start,end)
+        if strict_consumer and (warnings or len(text)>max_chars):
+            raise ValueError("document_consumer_incomplete")
         return {"document_type":"pdf","pages_total":total,"page_range":{"start":start+1,"end":end},"text":text[:max_chars],"ocr_performed":False,"ocr_available":False,**({"extraction_warnings":warnings} if warnings else {})}
     if xlsx_claim:
         if mime not in {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/octet-stream",""}:
@@ -974,20 +1180,53 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
                     raise ValueError("xlsx_archive_unsafe")
                 if not {"[Content_Types].xml","xl/workbook.xml"}.issubset(names):
                     raise ValueError("invalid_xlsx")
+                if strict_consumer:
+                    if (len(names)!=len(set(names)) or max_expanded_bytes is None or
+                            sum(x.file_size for x in info)>max_expanded_bytes or
+                            any("\\" in n or n.lower().endswith("vbaproject.bin") or
+                                n.lower().startswith("xl/externallinks/") for n in names)):
+                        raise ValueError("xlsx_archive_unsafe")
+                    from .read_codec import safe_xml
+                    types=safe_xml(archive.read("[Content_Types].xml"))
+                    if any("macroenabled" in x.get("ContentType","").lower() for x in types):
+                        raise ValueError("xlsx_archive_unsafe")
+                    if archive.testzip() is not None:raise ValueError("invalid_xlsx")
         except zipfile.BadZipFile as exc: raise ValueError("invalid_xlsx") from exc
         from openpyxl import load_workbook
-        try: book=load_workbook(BytesIO(raw),read_only=True,data_only=True)
+        try: book=load_workbook(BytesIO(raw),read_only=True,data_only=True,**({"keep_links":False} if strict_consumer else {}))
         except Exception as exc: raise ValueError("invalid_xlsx") from exc
-        ws=book[sheet] if sheet and sheet in book.sheetnames else book.active
-        if sheet and sheet not in book.sheetnames:raise ValueError("sheet_not_found")
-        rows=[]
-        for row in ws.iter_rows(values_only=True):
-            rows.append([str(v) if v is not None else None for v in row])
-            if len(rows)>=max(1,min(max_rows,1000)):break
-        book.close()
-        return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":ws.max_row>len(rows)}
-    if mime.startswith("text/") or low.endswith((".txt",".csv")) or claimed_type in {"txt","csv"}:
-        declared_text_type=claimed_type or ("csv" if low.endswith(".csv") else "txt" if low.endswith(".txt") else None)
+        try:
+            ws=book[sheet] if sheet and sheet in book.sheetnames else book.active
+            if sheet and sheet not in book.sheetnames:raise ValueError("sheet_not_found")
+            rows=[]
+            if strict_consumer:
+                import math
+                if (max_columns is None or
+                        ws.max_row is not None and (type(ws.max_row) is not int or ws.max_row>max_rows) or
+                        ws.max_column is not None and (type(ws.max_column) is not int or ws.max_column>max_columns)):
+                    # Streaming OpenXML producers can legitimately omit the dimension hint.
+                    raise ValueError("xlsx_consumer_limits_exceeded")
+                # Ignore unreliable dimension hints; independently parse the
+                # worksheet with the same SDK while limiting materialized rows
+                # and columns. The native worker envelope covers SDK scratch.
+                ws.reset_dimensions()
+                for row in ws.iter_rows(values_only=True):
+                    if len(rows)>=max_rows or len(row)>max_columns:
+                        raise ValueError("xlsx_consumer_limits_exceeded")
+                    if any(type(v) not in (str,int,float,bool,type(None)) or
+                           type(v) is float and not math.isfinite(v) for v in row):
+                        raise ValueError("xlsx_unsupported_cell_type")
+                    rows.append(list(row))
+                width=max((len(row) for row in rows),default=0)
+                for row in rows:row.extend([None]*(width-len(row)))
+                return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":False}
+            for row in ws.iter_rows(values_only=True):
+                rows.append([str(v) if v is not None else None for v in row])
+                if len(rows)>=max_rows:break
+            return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":ws.max_row>len(rows)}
+        finally:book.close()
+    if mime.startswith("text/") or effective_claim in {"txt","csv"}:
+        declared_text_type=effective_claim
         allowed_mimes={"application/octet-stream",""}
         if declared_text_type=="csv":allowed_mimes.add("text/csv")
         elif declared_text_type=="txt":allowed_mimes.add("text/plain")
@@ -997,8 +1236,8 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
         try: text=raw.decode("utf-8-sig",errors="strict")
         except UnicodeDecodeError as exc: raise ValueError("text_encoding_invalid") from exc
         if "\x00" in text: raise ValueError("text_content_not_readable")
-        if low.endswith(".csv") or mime=="text/csv" or claimed_type=="csv":
-            rows=list(csv.reader(text.splitlines()))[:max(1,min(max_rows,1000))]
+        if effective_claim=="csv" or mime=="text/csv":
+            rows=list(csv.reader(text.splitlines()))[:max_rows]
             return {"document_type":"csv","rows":rows,"truncated":len(text.splitlines())>len(rows)}
         return {"document_type":"text","text":text[:max_chars],"truncated":len(text)>max_chars}
     return {"document_type":"unsupported","text":None,"warning":"document_type_not_supported_no_ocr"}

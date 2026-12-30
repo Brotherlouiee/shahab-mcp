@@ -197,10 +197,16 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
    raise ValueError('input changed during probe')
   audit.touch(mode=0o600,exist_ok=False)
   budget=min(p['deadline_seconds'],p.get('budgets',{}).get('deadline_seconds',p['deadline_seconds']),rules['seconds'])
-  host=authority.Host(rules,audit,budget-(time.monotonic()-started),loaded=loaded)
+  from resource_runtime import RuntimeController
+  runtime=RuntimeController.from_rules(rules,python,started+budget,
+      cgroup_parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT"))
+  host=authority.Host(rules,audit,budget-(time.monotonic()-started),loaded=loaded,resource_runtime=runtime)
   host.pins={path:plan_hash,profile:profile_hash,policy:policy_sha256.lower(),script:rules['launcher_sha256']}
   host.log('start',policy_sha256=policy_sha256)
-  args=['-I','-B',script,module,str(host.channel()),str(profile),profile_hash]
+  channel=host.channel()
+  args=['-I','-B',script,module,str(channel),str(profile),profile_hash]
+  if runtime is not None:
+   args=['-I','-B',str(ROOT/'scripts/resource_gate.py'),str(channel),script,module,str(channel),str(profile),profile_hash]
  elif preflight:raise ValueError('preflight requires current Core')
  start=datetime.now(timezone.utc); t=time.monotonic(); outputs={};report={'plan_sha256':digest(path),'profile_sha256':digest(profile),'mode':p['mode'],'questions':p['questions'],'installed':probe,'started_utc':start.isoformat(),'calls':[],'registered_tools':[],'transport':'MCP SDK STDIO','run_status':'PARTIAL'}
  try:

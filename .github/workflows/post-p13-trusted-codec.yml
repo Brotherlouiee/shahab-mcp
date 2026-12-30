@@ -1,0 +1,78 @@
+name: POST P13 trusted codec and protocol manifest
+on:
+  push:
+    branches: [mission/p13-codec-protocol-extensibility]
+    paths:
+      - 'mcp core/src/shahab_mcp_core/read_extensions.py'
+      - 'mcp core/src/shahab_mcp_core/read_payload.py'
+      - 'mcp core/tests_candidate/test_p13_trusted_extensions.py'
+      - 'mcp core/tests_candidate/test_payload.py'
+      - 'mcp core/tests_candidate/test_read_codec.py'
+      - 'mcp core/tests_candidate/test_protocol.py'
+      - 'mcp core/tests_candidate/test_v2_protocol.py'
+      - 'mcp core/tests_candidate/test_r17_codec_domain.py'
+      - 'mcp core/tests_candidate/test_r17_protocol_stream.py'
+      - 'mcp core/reports/POST-READ-UNIFIED/P13_EXECUTION_RECORD.md'
+      - 'mcp core/reports/POST-READ-UNIFIED/SECOND_PASS_R17_REGISTER.json'
+      - '.github/workflows/post-p13-trusted-codec.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installed-p13:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Build candidate wheel
+        run: |
+          rm -rf dist
+          python -m pip wheel --no-deps . --wheel-dir dist
+      - name: Install candidate wheel
+        run: python -m pip install --no-deps --force-reinstall dist/*.whl
+      - name: Pin harness and prove installed import
+        run: |
+          python -c "import site; from pathlib import Path; root=Path.cwd(); (Path(site.getsitepackages()[0])/'shahab_p13_harness.pth').write_text('\\n'.join(str(root/x) for x in ('scripts','tests_candidate'))+'\\n',encoding='utf-8')"
+          python -I -c "import pathlib,shahab_mcp_core,shahab_mcp_core.read_extensions; path=pathlib.Path(shahab_mcp_core.__file__).resolve(); assert 'site-packages' in str(path); print(path)"
+      - name: Installed wheel codec, protocol, legacy and P13 tests
+        run: |
+          python -I -B -m unittest -v \
+            test_p13_trusted_extensions \
+            test_payload \
+            test_read_codec \
+            test_protocol \
+            test_v2_protocol \
+            test_r17_codec_domain \
+            test_r17_protocol_stream
+      - name: Write same-head candidate evidence manifest
+        if: success()
+        run: |
+          python -c "import hashlib,json,os,pathlib,sys; wheel=next(pathlib.Path('dist').glob('*.whl')); report=pathlib.Path('reports/POST-READ-UNIFIED'); report.mkdir(parents=True,exist_ok=True); data={'mission':'P13','test_result':'PASS','source_commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'runner_os':os.environ['RUNNER_OS'],'python':sys.version.split()[0],'wheel':wheel.name,'wheel_sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),'tests':['test_p13_trusted_extensions','test_payload','test_read_codec','test_protocol','test_v2_protocol','test_r17_codec_domain','test_r17_protocol_stream']}; path=report/('P13-CANDIDATE-'+os.environ['RUNNER_OS']+'.json'); path.write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,indent=2)+'\\n',encoding='utf-8'); print(path.read_text())"
+      - name: Publish candidate wheel and platform receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p13-candidate-${{ runner.os }}
+          path: |
+            mcp core/dist/*.whl
+            mcp core/reports/POST-READ-UNIFIED/P13-CANDIDATE-${{ runner.os }}.json
+          if-no-files-found: warn
+          retention-days: 30

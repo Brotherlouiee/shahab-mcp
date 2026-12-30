@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import json
 import re
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 import soupsieve
@@ -54,10 +54,10 @@ class RuntimeConfig(BaseModel):
     state_dir: str = "state"
     evidence_dir: str = "evidence"
     cache_ttl_seconds: int = Field(default=300, ge=0, le=86400)
-    max_response_bytes: int = Field(default=4_000_000, ge=1024, le=20_000_000)
-    timeout_seconds: float = Field(default=12.0, gt=0, le=60)
-    connect_timeout_seconds: float = Field(default=5.0, gt=0, le=20)
-    max_redirects: int = Field(default=4, ge=0, le=8)
+    max_response_bytes: int = Field(default=4_000_000, ge=1024)
+    timeout_seconds: float = Field(default=12.0, gt=0, allow_inf_nan=False)
+    connect_timeout_seconds: float = Field(default=5.0, gt=0, allow_inf_nan=False)
+    max_redirects: int = Field(default=4, ge=0)
     replay_directory: str | None = None
     @field_validator("state_dir", "evidence_dir", "replay_directory")
     @classmethod
@@ -78,6 +78,8 @@ class BankProfile(BaseModel):
     base_url: str
     source_routes: dict[str, list[str]] = Field(default_factory=dict)
     category_routes: dict[str, list[str]] = Field(default_factory=dict)
+    # Optional language aliases of configured categories, never new destinations.
+    category_aliases: dict[str, list[str]] = Field(default_factory=dict)
     read_contracts: dict[str, str] = Field(default_factory=dict)
     selectors: dict[str, str] = Field(default_factory=dict)
     content_extraction: ContentExtractionConfig = Field(default_factory=ContentExtractionConfig)
@@ -126,6 +128,11 @@ class BankProfile(BaseModel):
                 if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", key): raise ValueError(f"invalid_{mapping_name}_key")
                 if not isinstance(urls, list): raise ValueError(f"{mapping_name}_values_must_be_lists")
                 for url in urls: check_url(url, mapping_name)
+        for key, aliases in self.category_aliases.items():
+            if not self.category_routes.get(key) or not aliases or any(not item.strip() for item in aliases):
+                raise ValueError("category_aliases_require_configured_category")
+            if len(set(aliases)) != len(aliases):
+                raise ValueError("duplicate_category_alias")
         for rule in self.banking.service_classification_rules:
             if set(rule.source_routes) - set(self.source_routes):
                 raise ValueError("service_classification_source_route_not_configured")
@@ -178,7 +185,18 @@ class SiteProfile(BaseModel):
     official_domains: list[str]
     base_url: str
     source_routes: dict[str, list[str]] = Field(default_factory=dict)
+    # Optional reference to one independently reviewed, transient public-read
+    # contract discovered from this site. This is not a BankProfile or grant.
+    read_contracts: dict[str, str] = Field(default_factory=dict)
+    # Reviewed source facts are not authority; the Host requires the same signed recipe.
+    configured_gets: list[dict[str, Any]] = Field(default_factory=list, exclude_if=lambda value: not value)
+    browser_render: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
+
+    @property
+    def bank_id(self) -> str:
+        # Existing read-flow protocol uses the bank_id wire field for source identity.
+        return self.site_id
 
     @field_validator("site_id")
     @classmethod
@@ -211,6 +229,19 @@ class SiteProfile(BaseModel):
             if parsed.scheme != "https" or parsed.hostname not in domains or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment:
                 raise ValueError("route_outside_https_official_allowlist")
         check_url(self.base_url)
+        from .discovery_config import validate_configured_gets
+        validate_configured_gets(self.configured_gets, self.base_url, domains)
+        from .browser_render import validate_browser_policy
+        validate_browser_policy(self.browser_render, self.base_url, domains)
+        if self.browser_render is not None and self.read_contracts:
+            raise ValueError("browser_render_not_post_contract")
+        if self.configured_gets and self.read_contracts:
+            raise ValueError("configured_gets_not_post_contract")
+        if len(self.read_contracts) > 1 or any(
+            not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", k) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", v)
+            for k, v in self.read_contracts.items()
+        ):
+            raise ValueError("invalid_transient_read_contract_reference")
         for key, urls in self.source_routes.items():
             if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", key) or not isinstance(urls, list): raise ValueError("invalid_site_route")
             for url in urls: check_url(url)

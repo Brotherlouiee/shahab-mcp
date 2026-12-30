@@ -2,7 +2,7 @@ from __future__ import annotations
 from urllib.parse import urlsplit
 from .models import response
 from .banking import classify_digital_system_candidate
-from .parsers import parse_contact_channels, parse_document, parse_faq, parse_html, parse_rss, safe_link, searchable_content, parse_public_date, parse_public_news, sort_public_news
+from .parsers import document_url_claim, parse_contact_channels, parse_document, parse_faq, parse_html, parse_rss, safe_link, searchable_content, parse_public_date, parse_public_news, sort_public_news
 
 class ContentMixin:
     def _documents(self,category_id=None,service_id=None,page_id=None,document_type=None,limit=50):
@@ -26,12 +26,12 @@ class ContentMixin:
         if category_id:rows=[r for r in rows if r.get('category_id')==category_id]
         if page_id:rows=[r for r in rows if r.get('page_id')==page_id]
         if document_type:rows=[r for r in rows if document_type.casefold() in {r.get('claimed_document_type','').casefold(),r.get('document_type','').casefold()}]
-        selected=rows[:self._limit(limit,200)]
+        selected=rows[:self._limit(limit)]
         return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
 
     def _document_candidate(self,link,rec,*,route):
-        url=link.get('url') or '';path=urlsplit(url).path.lower();ext=path.rsplit('.',1)[-1] if '.' in path else ''
-        claimed=ext if ext in {'pdf','xlsx','csv','txt'} else None;rule_ids=[]
+        url=link.get('url') or '';path=urlsplit(url).path.lower()
+        claimed=document_url_claim(url);rule_ids=[]
         label=(link.get('text') or '').casefold()
         for rule in self.bank.banking.document_discovery_rules:
             if route not in rule.source_routes:continue
@@ -51,7 +51,7 @@ class ContentMixin:
         row=self.registry.get('documents',document_id)
         if not row:return response('not_found',warnings=['document_id_not_observed'])
         result=self._fetch(row['url'],accept='application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,application/octet-stream')
-        data=parse_document(result.body,url=result.final_url,content_type=result.content_type,page_range=page_range,sheet=sheet,max_rows=self._limit(max_rows,1000),max_chars=self._limit(max_chars,40000),claimed_type=row.get('claimed_document_type'))
+        data=parse_document(result.body,url=result.final_url,content_type=result.content_type,page_range=page_range,sheet=sheet,max_rows=self._limit(max_rows),max_chars=self._limit(max_chars),claimed_type=row.get('claimed_document_type'))
         stored=self.registry.put("documents","document",row["url"],{**row,"search_content":searchable_content(data),
             "content_source_url":result.final_url,"content_source_sha256":result.sha256,
             "content_observed_at":result.observed_at,"actual_content_type":result.content_type,
@@ -163,11 +163,11 @@ class ContentMixin:
         results,records=self._fetch_html_route('contact');items=[]
         for rec in records:
             if not rec['parsed']:continue
-            for contact in parse_contact_channels(rec['result'].body):
+            for contact in parse_contact_channels(rec['result'].body,address_selector=self.bank.selectors.get('contact_address')):
                 items.append({**contact,'source_url':rec['result'].final_url,'source_sha256':rec['result'].sha256,'observed_at':rec['result'].observed_at})
         if channel_type:items=[x for x in items if channel_type.casefold()==str(x.get('channel_type','')).casefold()]
         if department:items=[x for x in items if department.casefold() in str(x.get('label') or '').casefold()]
-        return response(self._route_status(results,'ok' if items else 'not_found'),{'items':items[:200]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
+        return response(self._route_status(results,'ok' if items else 'not_found'),{'items':items},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
 
     def _branches(self,province=None,city=None,branch_code=None,query=None,limit=50,page_token=None):
         urls=self._urls('branches')
@@ -183,7 +183,7 @@ class ContentMixin:
         def match(item):
             text=str(item.get('fields',item)).casefold()
             return all(not val or val.casefold() in text for val in (province,city,branch_code,query))
-        items=[x for x in items if match(x)];selected,next_token=self._page_slice(items,page_token,self._limit(limit,200))
+        items=[x for x in items if match(x)];selected,next_token=self._page_slice(items,page_token,self._limit(limit))
         return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
 
     def _news(self,query=None,category_id=None,from_date=None,to_date=None,limit=20,page_token=None):
@@ -200,7 +200,7 @@ class ContentMixin:
             result=rec["result"]
             if not result.content_type.startswith(("text/html","application/xhtml+xml")):continue
             parsed=parse_public_news(result.body,url=result.final_url,profile=self.bank,
-                source_sha256=result.sha256,observed_at=result.observed_at,limit=500)
+                source_sha256=result.sha256,observed_at=result.observed_at,limit=None)
             for item in parsed:
                 item["category_id"]=rec["page"].get("category_id")
                 if query and query.casefold() not in (item["title"]+" "+(item.get("summary") or "")).casefold():continue
@@ -220,7 +220,7 @@ class ContentMixin:
                    and (end is None or parse_public_date(item["published_date"])<=end)]
             if undated:warnings.append("undated_news_items_excluded_from_date_filtered_results")
         items=sort_public_news(items)
-        selected,next_token=self._page_slice(items,page_token,self._limit(limit,100))
+        selected,next_token=self._page_slice(items,page_token,self._limit(limit))
         status="partial" if warnings and selected else "ok" if selected else "not_found"
         status=self._route_status(results,status)
         return response(status,{"items":selected,"next_page_token":next_token,
@@ -240,7 +240,7 @@ class ContentMixin:
         feed=self.registry.get('feeds',feed_id)
         if not feed:return response('not_found',warnings=['feed_id_not_configured'])
         result=self._fetch(feed['url'],accept='application/rss+xml,application/atom+xml,application/xml,text/xml')
-        items=parse_rss(result.body,feed_url=result.final_url,profile=self.bank,source_sha256=result.sha256,observed_at=result.observed_at,limit=self._limit(limit,100))
+        items=parse_rss(result.body,feed_url=result.final_url,profile=self.bank,source_sha256=result.sha256,observed_at=result.observed_at,limit=self._limit(limit))
         return response('ok',{'items':items},sources=[result.source_ref()],freshness=result.freshness,
             coverage={'configured_feed':True,'feed_empty':not bool(items)})
 
@@ -256,4 +256,4 @@ class ContentMixin:
             items.extend(parsed_items)
         if category_id:items=[x for x in items if x.get('category_id')==category_id]
         if query:items=[x for x in items if query.casefold() in (x['question']+' '+x['answer']).casefold()]
-        return response(self._route_status(results,'ok' if items else 'not_found'),{'items':items[:self._limit(limit,100)]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
+        return response(self._route_status(results,'ok' if items else 'not_found'),{'items':items[:self._limit(limit)]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))

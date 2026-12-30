@@ -5,6 +5,7 @@ from hashlib import sha256
 import ipaddress
 import json
 import os
+import re
 import socket
 import ssl
 from pathlib import Path
@@ -20,6 +21,75 @@ import httpx
 from .profile import LoadedProfile, LoadedSiteProfile
 
 DEFAULT_ACCEPT = "text/html,application/xhtml+xml,application/xml,text/xml,application/json,application/ld+json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain"
+
+
+_HTTP_TOKEN=re.compile(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+")
+
+
+def _split_http_value(value, separator):
+    if not isinstance(value,str) or any(
+            c!="\t" and not (" "<=c<="~" or "\x80"<=c<="\xff") for c in value):
+        raise ValueError("invalid_media_header")
+    parts=[];start=0;quoted=escape=False
+    for i,c in enumerate(value):
+        if escape:escape=False
+        elif quoted and c=="\\":escape=True
+        elif c=='"':quoted=not quoted
+        elif c==separator and not quoted:
+            parts.append(value[start:i].strip(" \t"));start=i+1
+    if quoted or escape:raise ValueError("invalid_media_header")
+    parts.append(value[start:].strip(" \t"))
+    return parts
+
+
+def _media_range(value, *, accept):
+    parts=_split_http_value(value,";")
+    kind=parts[0].lower().split("/")
+    if len(kind)!=2 or not all(_HTTP_TOKEN.fullmatch(k) for k in kind):
+        raise ValueError("invalid_media_header")
+    major,minor=kind
+    if "*" in major+minor and (not accept or
+            ("*" in major and major!="*") or ("*" in minor and minor!="*") or
+            (major=="*" and minor!="*")):
+        raise ValueError("invalid_media_header")
+    params={};quality=1000;quality_seen=False
+    for part in parts[1:]:
+        name,eq,val=part.partition("=");name=name.strip().lower();val=val.strip()
+        if not eq or not _HTTP_TOKEN.fullmatch(name) or name in params or quality_seen:
+            raise ValueError("invalid_media_header")
+        if accept and name=="q":
+            if not re.fullmatch(r"0(?:[.]\d{0,3})?|1(?:[.]0{0,3})?",val):
+                raise ValueError("invalid_media_quality")
+            whole,_,fraction=val.partition(".")
+            quality=int(whole)*1000+int((fraction+"000")[:3]);quality_seen=True
+            continue
+        if re.fullmatch(r'"(?:[^"\\]|\\.)*"',val):
+            val=re.sub(r'\\(.)',r'\1',val[1:-1])
+        elif not _HTTP_TOKEN.fullmatch(val):
+            raise ValueError("invalid_media_parameter")
+        params[name]=val.casefold() if name=="charset" else val
+    return major,minor,params,quality
+
+
+def parse_accept(value):
+    ranges=[_media_range(item,accept=True) for item in _split_http_value(value,",") if item]
+    if not ranges:raise ValueError("empty_accept")
+    return ranges
+
+
+def accepts_media(accept, content_type):
+    """RFC 9110 specificity before q; q=0 cannot be revived by a wildcard."""
+    try:
+        major,minor,actual,_=_media_range(content_type,accept=False)
+        matches=[]
+        for a,b,params,q in parse_accept(accept):
+            if a in ("*",major) and b in ("*",minor) and all(actual.get(k)==v for k,v in params.items()):
+                matches.append(((int(a!="*")+int(b!="*"),len(params)),q))
+        if not matches:return False
+        specificity=max(x[0] for x in matches)
+        # Equal-precedence conflicting declarations are conservatively resolved.
+        return min(q for rank,q in matches if rank==specificity)>0
+    except ValueError:return False
 
 
 def _redact_url(url: str) -> str:
@@ -46,17 +116,33 @@ class SourceError(RuntimeError):
         self.response_body_bytes = response_body_bytes
 
 
+# Fixed, non-sensitive classifications only. Never expose exception messages,
+# peer addresses, URL queries or provider data in public diagnostics.
+TRANSPORT_ERROR_KINDS = frozenset({
+    "ConnectTimeout", "ReadTimeout", "WriteTimeout", "PoolTimeout",
+    "TimeoutException", "ConnectError", "ReadError", "WriteError", "CloseError",
+    "RemoteProtocolError", "LocalProtocolError", "ProxyError",
+    "UnsupportedProtocol", "TransportError",
+})
+
+
+def _classified_transport_error(exc):
+    kind = type(exc).__name__
+    return kind if kind in TRANSPORT_ERROR_KINDS else "TransportError"
+
+
 class _UnsafeDestinationError(RuntimeError):
-    """Raised before dialing when DNS yields a non-public address."""
+    """Raised when no validated public destination or matching peer exists."""
 
 
 @contextmanager
-def _close_at_deadline(response, seconds: float):
+def _close_at_deadline(response, seconds: float, *, join_on_exit=False):
     """Close a live response at the operation deadline, including a stalled read."""
     expired=Event()
     def expire():
         expired.set()
         response.close()
+    until=monotonic()+max(0.0,seconds)
     timer=Timer(max(0.0,seconds),expire)
     timer.daemon=True
     timer.start()
@@ -64,13 +150,17 @@ def _close_at_deadline(response, seconds: float):
         yield expired
     finally:
         timer.cancel()
+        if join_on_exit:
+            # The cancelled Timer retains its callback until the thread exits.
+            # Wait only within the existing deadline, not a new timeout.
+            timer.join(max(0.0,until-monotonic()))
 
 
 _UNSAFE_DESTINATION_MARKER = "shahab_unsafe_destination:"
 
 
 class _PublicAddressBackend:
-    """Resolve once, reject non-public answers, then dial the chosen IP literal.
+    """Resolve once, discard non-public answers, then dial one validated public literal.
 
     HTTPX/httpcore retain the original request authority for Host and TLS SNI;
     the TCP socket is opened to the validated literal so a second DNS lookup
@@ -82,10 +172,20 @@ class _PublicAddressBackend:
         self._resolver = resolver or socket.getaddrinfo
 
     @staticmethod
-    def _is_public(value: str) -> bool:
+    def _literal(value):
+        # Scope identifiers are not public destinations. Reject malformed or
+        # non-string DNS records rather than passing them to a system dialer.
+        if not isinstance(value, str) or "%" in value:
+            return None
         try:
-            address = ipaddress.ip_address(value.split("%", 1)[0])
+            return ipaddress.ip_address(value)
         except ValueError:
+            return None
+
+    @classmethod
+    def _is_public(cls, value: str) -> bool:
+        address = cls._literal(value)
+        if address is None:
             return False
         if address.version == 6 and address.ipv4_mapped is not None:
             address = address.ipv4_mapped
@@ -93,20 +193,33 @@ class _PublicAddressBackend:
                 or address.is_link_local or address.is_multicast or address.is_reserved
                 or address.is_unspecified))
 
+    @classmethod
+    def _select_public(cls, answers):
+        """One resolver result, one public literal; never pass private answers onward."""
+        for row in answers:
+            value = row[4][0]
+            if cls._is_public(value):
+                return str(cls._literal(value))
+        return None
+
+    @classmethod
+    def _same_literal(cls, first, second):
+        a, b = cls._literal(first), cls._literal(second)
+        return a is not None and b is not None and a == b
+
     def connect_tcp(self, host, port, timeout=None, local_address=None, socket_options=None):
         try:
             answers = self._resolver(host, port, type=socket.SOCK_STREAM)
         except OSError:
             raise
-        addresses = list(dict.fromkeys(row[4][0] for row in answers))
-        if not addresses or any(not self._is_public(value) for value in addresses):
+        literal = self._select_public(answers)
+        if literal is None:
             import httpcore
             raise httpcore.ConnectError(_UNSAFE_DESTINATION_MARKER + "destination_resolves_to_non_public_address") from _UnsafeDestinationError(host)
-        literal = addresses[0]
         stream = self._delegate.connect_tcp(literal, port, timeout=timeout,
             local_address=local_address, socket_options=socket_options)
         peer = stream.get_extra_info("server_addr")
-        if not peer or not self._is_public(peer[0]) or ipaddress.ip_address(peer[0].split("%", 1)[0]) != ipaddress.ip_address(literal.split("%", 1)[0]):
+        if not peer or not self._is_public(peer[0]) or not self._same_literal(peer[0], literal):
             stream.close()
             import httpcore
             raise httpcore.ConnectError(_UNSAFE_DESTINATION_MARKER + "connected_peer_did_not_match_pinned_address") from _UnsafeDestinationError(host)
@@ -157,6 +270,8 @@ class FetchResult:
     operation: str = "read_source"
     request_sha256: str = ""
     replay_metadata: dict | None = None
+    response_charset: str | None = None
+    browser_headers: tuple[tuple[str,str], ...] = ()
 
     def source_ref(self) -> dict:
         served=self.served_at or datetime.now(timezone.utc).isoformat()
@@ -205,6 +320,8 @@ class EvidenceRecorder:
         observation = {**result.source_ref(), "request_sha256":request_sha256,
             "bank_id":getattr(self.profile.profile,'bank_id',getattr(self.profile.profile,'site_id','legacy')),
             "content_encoding": result.content_encoding}
+        if isinstance(self.profile,LoadedSiteProfile):
+            observation["response_charset"] = result.response_charset
         with self._lock:
             if body_path.exists():
                 if body_path.read_bytes() != result.body: raise SourceError("evidence_hash_collision")
@@ -308,6 +425,17 @@ class SourceClient:
                 limits=httpx.Limits(max_connections=6, max_keepalive_connections=3), transport=transport)
         return self._client
 
+    def _read_request(self,method,url,payload,mime,accept,headers,**kwargs):
+        fields={"Accept":accept,"Accept-Encoding":"identity",**headers}
+        if mime:fields["Content-Type"]=mime
+        # Same ordered representation used by the final transport. Repeated
+        # physical fields stay separate, including in the signer's input.
+        request=self._http().build_request(method,url,content=payload,
+            headers=[(name,line) for name,value in fields.items()
+                     for line in ([value] if isinstance(value,str) else value)],**kwargs)
+        if "Cookie" not in fields:request.headers.pop("Cookie",None)
+        return request
+
     def close(self) -> None:
         for handle in self._read_handles.values():
             handle.close()
@@ -321,9 +449,12 @@ class SourceClient:
                 operation, "GET", url, request_sha256)
 
     @staticmethod
-    def request_digest(method: str, url: str, accept: str, body: bytes | None = None) -> str:
+    def request_digest(method: str, url: str, accept: str, body: bytes | None = None, *, browser_cors=None) -> str:
         body_hash=sha256(body).hexdigest() if body is not None else None
-        canonical=json.dumps([method.upper(),url,accept.strip().lower(),body_hash],ensure_ascii=False,separators=(",",":"))
+        identity=[method.upper(),url,accept.strip().lower(),body_hash]
+        if browser_cors is not None:
+            identity.append(browser_cors)
+        canonical=json.dumps(identity,ensure_ascii=False,separators=(",",":"),sort_keys=browser_cors is not None)
         return sha256(canonical.encode("utf-8")).hexdigest()
 
     def _replay(self, url: str, *, accept: str, max_bytes: int, operation: str, request_sha256: str) -> FetchResult:
@@ -358,8 +489,7 @@ class SourceClient:
             raise SourceError("replay_metadata_mismatch")
         final=self.canonical_url(meta.get("url", meta.get("final_url", url))); self.validate_url(final)
         ctype=meta.get("content_type", "").split(";",1)[0].strip().lower()
-        accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
-        if ctype and "*/*" not in accepted and ctype not in accepted: raise SourceError("unsupported_content_type")
+        if ctype and not accepts_media(accept,meta.get("content_type","")):raise SourceError("unsupported_content_type")
         if meta.get("status_code") != 200 or not body: raise SourceError("replay_not_successful")
         return FetchResult(url, final, 200, ctype, meta.get("content_encoding"), body, digest,
                            observed or meta.get("observed_at", ""), "offline", len(body), 0.0,
@@ -370,13 +500,44 @@ class SourceClient:
     def fetch(self, url: str, *, accept: str = DEFAULT_ACCEPT,
               ttl_seconds: int | None = None, max_bytes: int | None = None, force_refresh: bool = False,
               redirect_authorizer: Callable[[str, str, int, str], bool] | None = None,
-              operation: str = "read_source", cache_authorizer=None, replay_authorizer=None) -> FetchResult:
+              operation: str = "read_source", cache_authorizer=None, replay_authorizer=None,
+              browser_resource: bool = False, browser_cors=None) -> FetchResult:
         self.validate_url(url)
         url=self.canonical_url(url)
         self.validate_url(url)
         cfg=self.profile.profile.runtime
-        request_sha256=self.request_digest("GET",url,accept)
+        verb="GET"
+        outgoing={"Accept":accept}
+        if browser_cors is not None:
+            from .browser_render import cors_dispatch_headers
+            if not browser_resource or accept!="*/*" or self.budget_authority is None or not isinstance(browser_cors,dict):
+                raise SourceError("browser_cors_authority_required")
+            verb=browser_cors.get("method")
+            public_source=None
+            if "public_client_source" in browser_cors:
+                source_ref=browser_cors["public_client_source"]
+                if (not isinstance(source_ref,dict) or set(source_ref)!={"url","sha256"}
+                        or not isinstance(source_ref["sha256"],str) or not re.fullmatch(r"[a-f0-9]{64}",source_ref["sha256"])):
+                    raise SourceError("browser_public_client_source_invalid")
+                raw=self.profile.resolve_project_path(cfg.evidence_dir)/"raw"
+                path=raw/(source_ref["sha256"]+".body")
+                if raw.resolve()!=raw or raw.is_symlink() or path.resolve()!=path or path.is_symlink() or not path.is_file():
+                    raise SourceError("browser_public_client_source_invalid")
+                public_source=path.read_bytes()
+                if sha256(public_source).hexdigest()!=source_ref["sha256"]:
+                    raise SourceError("browser_public_client_source_invalid")
+            fields=cors_dispatch_headers(self.profile.profile.browser_render,url,verb,browser_cors,
+                self.profile.profile.base_url,set(self.allowed_hosts),public_source)
+            if fields is None or verb not in ("GET","OPTIONS"):
+                raise SourceError("browser_cors_authority_denied")
+            outgoing.update(fields)
+        request_sha256=self.request_digest(verb,url,accept,browser_cors=browser_cors)
         ttl=cfg.cache_ttl_seconds if ttl_seconds is None else max(0, ttl_seconds)
+        if browser_resource:
+            if cfg.replay_directory:
+                raise SourceError("browser_live_source_required")
+            ttl=0
+            force_refresh=True
         limit=cfg.max_response_bytes if max_bytes is None else min(max_bytes, cfg.max_response_bytes)
         if cfg.replay_directory:
             result=self._replay(url,accept=accept,max_bytes=limit,operation=operation,request_sha256=request_sha256)
@@ -409,13 +570,30 @@ class SourceClient:
                 if remaining<=0:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                 self.validate_url(current)
                 request_timeout=httpx.Timeout(remaining,connect=min(cfg.connect_timeout_seconds,remaining))
-                reservation=self._reserve_dispatch(operation=operation,url=current,method="GET",request_bytes=0,
-                    max_response_bytes=limit,deadline_seconds=remaining)
+                reservation=self._reserve_dispatch(operation=operation,url=current,method=verb,request_bytes=0,
+                    max_response_bytes=limit,deadline_seconds=remaining,
+                    **({"browser_cors":browser_cors} if browser_cors is not None else {}))
                 attempts+=1
-                attempt_started_bytes=total_response_bytes;attempt_outcome="transport_error"
+                attempt_accounted=0;attempt_outcome="transport_error"
+                def account_chunk(chunk):
+                    # Match the existing bounded POST settlement: charge the
+                    # authorized decoded-byte ceiling, reject excess before
+                    # retaining/decoding it, and keep the observed count for diagnostics.
+                    nonlocal total_response_bytes,attempt_accounted
+                    charged=min(len(chunk),max(0,limit-total_response_bytes))
+                    total_response_bytes+=len(chunk)
+                    if charged:
+                        self._account_dispatch_bytes(reservation,charged)
+                        attempt_accounted+=charged
+                    if charged<len(chunk):
+                        raise SourceError("response_too_large",redirect_chain=redirect_chain)
                 try:
-                  with client.stream("GET", current, headers={"Accept": accept},timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
+                  if browser_resource:
+                    client.cookies.clear()
+                  with client.stream(verb, current, headers=outgoing,timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
                     if response.status_code in (301,302,303,307,308):
+                        if browser_cors is not None:
+                            raise SourceError("browser_cors_redirect_denied",status_code=response.status_code)
                         location=response.headers.get("location")
                         if not location:
                             redirect_chain.append({"from_url":current,"status_code":response.status_code,
@@ -452,46 +630,58 @@ class SourceClient:
                             "reason":None if authorized else "redirect_unauthorized"})
                         if not authorized:raise SourceError("redirect_unauthorized",redirect_chain=redirect_chain)
                         for chunk in response.iter_bytes(64*1024):
-                            total_response_bytes+=len(chunk)
-                            self._account_dispatch_bytes(reservation,len(chunk))
-                            if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                            account_chunk(chunk)
                             if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         attempt_outcome="redirect"
                         current=target;visited.add(target);redirects+=1;continue
-                    if response.status_code in (502,503,504) and not retried:
+                    if response.status_code in (502,503,504) and not retried and browser_cors is None:
                         for chunk in response.iter_bytes(64*1024):
-                            total_response_bytes+=len(chunk)
-                            self._account_dispatch_bytes(reservation,len(chunk))
-                            if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                            account_chunk(chunk)
                             if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         attempt_outcome="retry"
                         retried=True; continue
-                    if response.status_code != 200:
-                        raise SourceError("http_error", f"HTTP {response.status_code}", status_code=response.status_code)
-                    chunks=[]; size=0
-                    for chunk in response.iter_bytes(64*1024):
-                        size+=len(chunk)
-                        total_response_bytes+=len(chunk)
-                        self._account_dispatch_bytes(reservation,len(chunk))
-                        if total_response_bytes>limit: raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                    if response.status_code in (204,205):
+                        if verb != "OPTIONS":
+                            raise SourceError("http_error", f"HTTP {response.status_code}", status_code=response.status_code)
+                        for chunk in response.iter_bytes(64*1024):
+                            account_chunk(chunk)
+                            if chunk:raise SourceError("http_error", "No-content response carried a body",
+                                                     status_code=response.status_code)
+                            if deadline_expired.is_set() or self._monotonic()>=deadline:
+                                raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                        body=b""
+                        ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower() or "application/octet-stream"
+                    else:
+                        if response.status_code != 200 and not (verb=="OPTIONS" and 200<=response.status_code<300):
+                            raise SourceError("http_error", f"HTTP {response.status_code}", status_code=response.status_code)
+                        chunks=[]; size=0
+                        for chunk in response.iter_bytes(64*1024):
+                            size+=len(chunk)
+                            account_chunk(chunk)
+                            if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                            chunks.append(chunk)
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
-                        chunks.append(chunk)
-                    if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
-                    body=b"".join(chunks)
-                    if not body: raise SourceError("empty_response")
-                    ctype=response.headers.get("content-type", "").split(";",1)[0].strip().lower()
-                    accepted={value.split(";",1)[0].strip().lower() for value in accept.split(",")}
-                    if not ctype or ("*/*" not in accepted and ctype not in accepted):
-                        raise SourceError("unsupported_content_type")
+                        body=b"".join(chunks)
+                        if not body and verb!="OPTIONS": raise SourceError("empty_response")
+                        ctype=response.headers.get("content-type", "").split(";",1)[0].strip().lower()
+                        if verb=="OPTIONS":
+                            ctype=ctype or "application/octet-stream"
+                        elif not ctype or not accepts_media(accept,response.headers.get("content-type","")):
+                            raise SourceError("unsupported_content_type")
+                    browser_headers = ()
+                    if browser_resource:
+                        from .browser_render import safe_response_headers
+                        browser_headers = safe_response_headers(response.headers.multi_items())
                     result=FetchResult(url, str(response.url), response.status_code, ctype,
                         response.headers.get("content-encoding"), body, sha256(body).hexdigest(),
                         self._clock().isoformat(), "live", len(body), round((self._monotonic()-started)*1000,3),
                         served_at=self._clock().isoformat(),cache_origin="network",ttl_seconds=ttl,
                         redirect_chain=tuple(redirect_chain),network_attempts=attempts,
-                        total_response_body_bytes=total_response_bytes,method="GET",operation=operation,
-                        request_sha256=request_sha256)
+                        total_response_body_bytes=total_response_bytes,method=verb,operation=operation,
+                        request_sha256=request_sha256,response_charset=response.charset_encoding if isinstance(self.profile,LoadedSiteProfile) else None,
+                        browser_headers=browser_headers)
                     self.evidence.save(result)
                     if ttl:
                         with self._cache_lock:
@@ -500,13 +690,17 @@ class SourceClient:
                     attempt_outcome="response"
                     return result
                 finally:
-                    self._settle_dispatch(reservation,response_bytes=total_response_bytes-attempt_started_bytes,outcome=attempt_outcome)
+                    if browser_resource:
+                        client.cookies.clear()
+                    self._settle_dispatch(reservation,response_bytes=attempt_accounted,outcome=attempt_outcome)
         except SourceError as exc:
             exc.network_attempts=attempts;exc.response_body_bytes=total_response_bytes
             raise
         except httpx.TimeoutException as exc:
             code="deadline_exceeded" if self._monotonic()>=deadline else "timeout"
-            raise SourceError(code,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain) from exc
+            failure=SourceError(code,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain)
+            failure.diagnostic={"transport_kind":_classified_transport_error(exc)}
+            raise failure from None
         except httpx.ConnectError as exc:
             chain=[];seen=set();cause=exc
             while cause is not None and id(cause) not in seen:
@@ -553,12 +747,12 @@ class SourceClient:
                                {}, limit, identity)
 
     def _send_read(self, url, operation, method, payload, mime, accept, headers, limit,
-                   identity, *, grant=None, expires=None, scope=None, stream_sink=None):
+                   identity, *, grant=None, expires=None, scope=None, stream_sink=None, signature_commitment=None):
         """One dispatch for both legacy grants and host-bound v2 steps."""
         self.validate_url(url)
-        if self.budget_authority is None or not 0 < limit <= 20_000_000:
-            raise SourceError("invalid_read_budget")
         cfg = self.profile.profile.runtime
+        if self.budget_authority is None or type(limit) is not int or not 0 < limit <= cfg.max_response_bytes:
+            raise SourceError("invalid_read_budget")
         started = self._monotonic()
         remaining = cfg.timeout_seconds
         if expires is not None:
@@ -570,15 +764,40 @@ class SourceClient:
         fields = {"Accept": accept, "Accept-Encoding": "identity", **headers}
         if mime:
             fields["Content-Type"] = mime
-        request = client.build_request(method, url, content=payload, headers=fields,
+        def values(value):
+            return [value] if isinstance(value, str) else list(value)
+        request = self._read_request(method,url,payload,mime,accept,headers,
             timeout=httpx.Timeout(remaining, connect=min(cfg.connect_timeout_seconds, remaining)))
-        if "Cookie" not in fields:
-            request.headers.pop("Cookie", None)
         if (str(request.url) != url or request.content != (payload or b"")
-                or any(request.headers.get(k) != v for k,v in fields.items())):
+                or any(request.headers.get_list(k) != values(v) for k,v in fields.items())):
             raise SourceError("read_wire_mismatch")
-        from .authorization import wire_digest
-        effective = {k:sha256(request.headers[k].encode()).hexdigest() for k in headers}
+        notification_only = False
+        if method=="POST" and mime=="application/json" and payload:
+            try:
+                from .read_codec import strict_loads
+                calls=strict_loads(payload)
+                calls=calls if isinstance(calls,list) else [calls]
+                notification_only=bool(calls) and all(
+                    isinstance(call,dict) and call.get("jsonrpc")=="2.0"
+                    and isinstance(call.get("method"),str) and "id" not in call
+                    for call in calls)
+            except (ValueError,TypeError):
+                notification_only=False
+        notification_only = False
+        if method=="POST" and mime=="application/json" and payload:
+            try:
+                from .read_codec import strict_loads
+                calls=strict_loads(payload)
+                calls=calls if isinstance(calls,list) else [calls]
+                notification_only=bool(calls) and all(
+                    isinstance(call,dict) and call.get("jsonrpc")=="2.0"
+                    and isinstance(call.get("method"),str) and "id" not in call
+                    for call in calls)
+            except (ValueError,TypeError):
+                notification_only=False
+        from .authorization import wire_digest, header_commitment
+        effective = {k:header_commitment(request.headers[k] if isinstance(v,str) else request.headers.get_list(k))
+                     for k,v in headers.items()}
         actual = wire_digest(request.method, str(request.url), request.headers.get("content-type"),
                              request.headers["accept"], sha256(request.content).hexdigest(),
                              effective, scope)
@@ -594,9 +813,25 @@ class SourceClient:
             request.extensions["read_cancel_event"]=cancel
         options=scope[11] if extended else {}
         allowed.update(options.get("public_headers", ()))
+        if "connect_rpc" in options:
+            allowed.add("Connect-Protocol-Version")
+            if options["connect_rpc"]["mode"]=="stream":
+                allowed.update({"Connect-Content-Encoding","Connect-Accept-Encoding"})
         if "provider" in options:
             from .authorization import provider_headers
             allowed.update(provider_headers(options["provider"]))
+            if isinstance(options["provider"],dict) and options["provider"].get("kind")=="HMAC":
+                if any(name not in headers or len(request.headers.get_list(name))!=1
+                       for name in provider_headers(options["provider"])):
+                    raise SourceError("read_wire_mismatch")
+            if isinstance(options["provider"],dict) and options["provider"].get("kind")=="Message-Signature":
+                from .read_signing import validate_fields, header_commitment
+                try:
+                    validate_fields(options["provider"],request.headers,request.content,
+                                    url=request.url,now=self._clock().timestamp())
+                    if signature_commitment!=header_commitment(options["provider"],request.headers):
+                        raise ValueError("signed_header_changed")
+                except ValueError:raise SourceError("read_wire_mismatch") from None
         condition=options.get("precondition")
         if condition:
             allowed.update({"If-None-Match","Range"})
@@ -614,10 +849,19 @@ class SourceClient:
         if planned:
             from .read_plan import TOKEN_HEADERS
             allowed.update(TOKEN_HEADERS | {"Origin", "Referer", "X-Requested-With"})
+            if headers.get("OData-Version")=="4.01":
+                allowed.add("OData-Version")
         if (identity != actual or set(headers) - allowed
                 or ("authorization" in request.headers and "Authorization" not in allowed) or len(request.content) > (scope[10] if extended else 65536)
                 or (grant is not None and not scope)):
             raise SourceError("read_wire_mismatch")
+        run_budget=getattr(self,"_read_run_budget",None) if extended else None
+        outbound=len(payload or b"")
+        raw_limit=wire["raw_limit"] if wire else limit
+        if run_budget is not None and (run_budget.remaining("streams",1)<1 or
+                run_budget.remaining("outbound",outbound)<outbound or
+                run_budget.remaining("raw",raw_limit)<raw_limit):
+            raise SourceError("request_budget_exhausted")
         binding = {} if grant is None else dict(grant=grant, identity=identity)
         reservation = self._reserve_dispatch(operation=operation, url=url, method=method,
             request_bytes=len(payload or b""), max_response_bytes=limit,
@@ -625,10 +869,13 @@ class SourceClient:
         consumed=0;outcome="transport_error";chain=[]
         raw_count=0
         try:
+            if run_budget is not None:
+                run_budget.charge("streams",1)
+                run_budget.charge("outbound",outbound)
             remaining = deadline - self._monotonic()
             if remaining <= 0 or (expires and self._clock().timestamp() >= expires):
                 raise SourceError("deadline_exceeded")
-            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining) as deadline_expired:
+            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining,join_on_exit=getattr(self,"_read_r2_budget",None) is not None) as deadline_expired:
                 transition=options.get("on_status")
                 if transition and response.status_code!=transition["code"]:
                     raise SourceError("unexpected_http_status",status_code=response.status_code)
@@ -642,10 +889,18 @@ class SourceClient:
                     raise SourceError("unexpected_http_status",status_code=response.status_code)
                 handshake=extended and method in ("HEAD","OPTIONS")
                 no_body=bool(condition and condition["status"]!=206)
-                if not transition and not condition and response.status_code!=200 and not (handshake and response.status_code==204):
+                no_content_notification=(notification_only and method=="POST"
+                                         and response.status_code in (204,205))
+                if not transition and not condition and response.status_code!=200 and not (handshake and response.status_code==204) and not no_content_notification:
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
-                if grant and not transition and not handshake and not no_body and len(response.headers.get_list("content-type")) != 1:
+                if grant and not transition and not handshake and not no_body and not no_content_notification and len(response.headers.get_list("content-type")) != 1:
                     raise SourceError("unsupported_content_type")
+                if stream_sink and not transition and not no_body and not no_content_notification:
+                    actual=response.headers.get("content-type","")
+                    expected=options.get("expected_response_type")
+                    if not accepts_media(accept,actual) or expected and actual.split(";",1)[0].strip().lower()!=expected:
+                        # Never emit incremental data through an unapproved decoder.
+                        raise SourceError("unsupported_content_type")
                 if planned:
                     from .read_fields import charset
                     from email.message import Message
@@ -657,10 +912,18 @@ class SourceClient:
                     expected_charset=options.get("charset","utf-8")
                     if actual_charset and charset(actual_charset)!=charset(expected_charset):
                         raise SourceError("unsupported_charset")
-                if grant and not wire and response.headers.get("content-encoding","identity").lower() != "identity":
+                # Some public GET servers use the nonstandard singleton
+                # marker "none" for an unencoded entity. Do not normalize an
+                # encoding chain, repeated fields, or an explicit wire policy.
+                # Consume the actual raw bytes; the normal media, schema,
+                # decoder, deadline and Host byte accounting gates still apply.
+                raw_none=(bool(grant) and not wire and method=="GET" and
+                          [v.strip(" \t").lower() for v in response.headers.get_list("content-encoding")]==["none"])
+                if grant and not wire and not raw_none and response.headers.get("content-encoding","identity").lower() != "identity":
                     raise SourceError("unsupported_content_encoding")
                 chunks=[]
-                stream=response.iter_bytes(None if stream_sink else 64*1024)
+                chunk_size=None if stream_sink else 64*1024
+                stream=response.iter_raw(chunk_size) if raw_none else response.iter_bytes(chunk_size)
                 if wire:
                     from .read_wire import decode,coding
                     if response.http_version!="HTTP/"+wire["version"]:
@@ -669,13 +932,40 @@ class SourceClient:
                     actual = [item.strip(" \t") for item in encodings.split(",")]
                     if actual != coding(wire["response"]).split(", "):
                         raise SourceError("unsupported_content_encoding")
-                    packed=bytearray()
+                    from .read_resources import ResourceBudget
+                    if not hasattr(self,"_read_decode_budget"):
+                        self._read_decode_budget=ResourceBudget()
+                    def decode_checkpoint():
+                        if cancel is not None and cancel.is_set():
+                            raise SourceError("cancelled")
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:
+                            raise SourceError("deadline_exceeded")
+                    r2=getattr(self,"_read_r2_budget",None)
+                    if r2 is not None:
+                        from .read_resources import BoundedBytes
+                        packed=BoundedBytes(wire["raw_limit"])
+                    else:packed=bytearray()
                     for piece in response.iter_raw():
                         raw_count=min(len(packed)+len(piece),wire["raw_limit"])
+                        decode_checkpoint()
                         if len(packed)+len(piece)>wire["raw_limit"]:
                             raise SourceError("response_too_large")
+                        if not wire["response"] and len(packed)+len(piece)>limit:
+                            # Identity has no separate expansion stage. Stop
+                            # before retaining bytes beyond the decoded entity
+                            # bound, retaining the existing Host charge up to
+                            # the authorized limit on a failed response.
+                            self._account_dispatch_bytes(reservation,limit)
+                            consumed=limit
+                            raise SourceError("response_too_large")
+                        if r2 is not None:r2.observe_returned(piece,"HTTP transport raw chunk")
                         packed.extend(piece)
-                    stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"])]
+                    if r2 is not None:
+                        r2.checkpoint()
+                    packed_body=packed.finish() if r2 is not None else bytes(packed)
+                    stream=[decode(packed_body,wire["response"],limit,wire["ratio"],
+                                   budget=self._read_decode_budget,checkpoint=decode_checkpoint,
+                                   stage_limits=r2.policy["step_limits"][scope[9]]["decode_intermediate_bytes"] if r2 is not None else None)]
                 def accounted():
                     nonlocal consumed
                     for chunk in stream:
@@ -688,17 +978,35 @@ class SourceClient:
                             consumed += charged
                         if charged < len(chunk):
                             raise SourceError("response_too_large")
+                        r2=getattr(self,"_read_r2_budget",None)
+                        if r2 is not None:r2.observe_returned(chunk,"HTTP response or decoder chunk")
                         chunks.append(chunk)
                         yield chunk
                 if stream_sink:
                     from .read_payload import records,stream_parts
-                    decoder,maximum,output=stream_sink
+                    decoder,maximum,output=stream_sink[:3]
                     fmt=decoder["format"]
                     if fmt=="multipart":
-                        output.append(stream_parts(accounted(),decoder["options"],maximum))
+                        on_part=stream_sink[3] if len(stream_sink)>3 else None
+                        protocol=stream_sink[4] if len(stream_sink)>4 else None
+                        if on_part is not None or (protocol and protocol.get("kind")=="odata-batch"):
+                            from email.message import Message
+                            values=response.headers.get_list("content-type")
+                            if len(values)!=1:
+                                raise SourceError("unsupported_content_type")
+                            message=Message();message["Content-Type"]=values[0]
+                            params=message.get_params()
+                            boundaries=[value for name,value in params[1:] if name=="boundary"]
+                            if (message.get_content_type()!="multipart/mixed"
+                                    or boundaries!=[decoder["options"]["boundary"]]):
+                                raise SourceError("unsupported_content_type")
+                            if protocol and protocol.get("kind")=="odata-batch":
+                                if response.headers.get_list("odata-version")!=["4.01"]:
+                                    raise SourceError("unsupported_content_type")
+                        output.append(stream_parts(accounted(),decoder["options"],maximum,on_part=on_part,protocol=protocol))
                     else:
                         rows=[]
-                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after")):
+                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after"),decoder["options"].get("sse_mode")):
                             if len(rows)>=maximum:
                                 raise SourceError("record_limit")
                             rows.append(item)
@@ -709,21 +1017,25 @@ class SourceClient:
                 if cancel is not None and cancel.is_set():
                     raise SourceError("cancelled")
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
-                body=b"".join(chunks)
-                if no_body and body:raise SourceError("unexpected_body")
+                r2=getattr(self,"_read_r2_budget",None)
+                body=r2.join_bytes(chunks) if r2 is not None else b"".join(chunks)
+                if (no_body or no_content_notification) and body:raise SourceError("unexpected_body")
                 empty_sequence = stream_sink and stream_sink[0]["format"] == "cbor-seq"
-                if not body and not handshake and not transition and not no_body and not empty_sequence:
+                if not body and not handshake and not transition and not no_body and not empty_sequence and not no_content_notification:
                     raise SourceError("empty_response")
-                ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower()
-                accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
-                if not transition and not no_body and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
+                ctype=("" if no_content_notification else
+                       response.headers.get("content-type","").split(";",1)[0].strip().lower())
+                if not transition and not no_body and not no_content_notification and not (handshake and not body) and (not ctype or not accepts_media(accept,response.headers.get("content-type",""))):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
+                commitment=sha256()
+                if options.get("sensitive"):commitment.update(os.urandom(32))
+                commitment.update(body)
                 result=FetchResult(url,str(response.url),response.status_code,ctype,response.headers.get("content-encoding"),
-                    body,sha256((os.urandom(32) if options.get("sensitive") else b"")+body).hexdigest(),
+                    body,commitment.hexdigest(),
                     now,"live",len(body),round((self._monotonic()-started)*1000,3),
                     served_at=now,cache_origin="network",ttl_seconds=0,redirect_chain=tuple(chain),
                     network_attempts=1,total_response_body_bytes=consumed,method=method,operation=operation,
-                    request_sha256=identity)
+                    request_sha256=identity,response_charset=options.get("charset") if extended else None)
                 if grant:
                     outcome = "response"
                     return result, response.headers
@@ -731,7 +1043,10 @@ class SourceClient:
         except SourceError as exc:
             exc.network_attempts=1;exc.response_body_bytes=consumed
             raise
-        except httpx.TimeoutException as exc:raise SourceError("timeout",network_attempts=1,response_body_bytes=consumed) from exc
+        except httpx.TimeoutException as exc:
+            failure = SourceError("timeout",network_attempts=1,response_body_bytes=consumed)
+            failure.diagnostic = {"transport_kind": _classified_transport_error(exc)}
+            raise failure from None
         except httpx.TransportError as exc:
             code="transport_error"
             if extended:
@@ -749,14 +1064,21 @@ class SourceClient:
                     cause=cause.__cause__
                     if cause is None:
                         break
-            raise SourceError(code,network_attempts=1,response_body_bytes=consumed) from None
+            failure = SourceError(code,network_attempts=1,response_body_bytes=consumed)
+            failure.diagnostic = {"transport_kind": _classified_transport_error(exc)}
+            raise failure from None
         except OSError as exc:raise SourceError("evidence_write_failed",type(exc).__name__,network_attempts=1,response_body_bytes=consumed) from exc
         finally:
             if grant:
                 evidence={}
                 if extended:
                     evidence["raw_bytes"]=max(raw_count,request.extensions.get("encoded_count",0)) if wire else consumed
-                self.budget_authority.settle_dispatch(reservation, response_bytes=consumed,
-                    outcome=outcome, response_sha256=result.sha256 if outcome == "response" else None,**evidence)
+                try:
+                    self.budget_authority.settle_dispatch(reservation, response_bytes=consumed,
+                        outcome=outcome, response_sha256=result.sha256 if outcome == "response" else None,**evidence)
+                finally:
+                    if run_budget is not None:
+                        run_budget.charge("raw",evidence["raw_bytes"])
+                        run_budget.charge("response_bytes",consumed)
             else:
                 self._settle_dispatch(reservation,response_bytes=consumed,outcome=outcome)

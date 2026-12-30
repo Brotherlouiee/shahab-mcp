@@ -25,10 +25,13 @@ class _Dialer:
     def __init__(self, peer="93.184.216.34"):
         self.calls = []
         self.peer = peer
+        self.streams = []
 
     def connect_tcp(self, host, port, **kwargs):
         self.calls.append((host, port))
-        return _Stream((self.peer, port))
+        stream = _Stream((self.peer, port))
+        self.streams.append(stream)
+        return stream
 
 
 def _answer(ip):
@@ -45,9 +48,10 @@ class PublicDNSPinningTests(unittest.TestCase):
         self.assertEqual(dialer.calls, [("93.184.216.34", 443)])
         self.assertFalse(stream.closed)
 
-    def test_private_and_mixed_public_private_answers_are_rejected_before_dial(self):
-        for answers in (["127.0.0.1"], ["10.20.30.40"], ["169.254.1.2"], ["::1"],
-                        ["93.184.216.34", "192.168.1.9"]):
+    def test_nonpublic_only_answers_are_rejected_before_dial(self):
+        for answers in ([], ["127.0.0.1"], ["10.20.30.40"], ["169.254.1.2"], ["::1"],
+                        ["10.1.2.3", "192.168.1.9"], ["100.64.0.1"], ["::ffff:10.1.2.3"],
+                        ["224.0.0.1"], ["fe80::1%12"], ["64:ff9b::a00:1"], ["not-an-ip"], ["0.0.0.0"]):
             with self.subTest(answers=answers):
                 dialer = _Dialer()
                 backend = _PublicAddressBackend(dialer,
@@ -64,6 +68,30 @@ class PublicDNSPinningTests(unittest.TestCase):
                     cause = cause.__cause__ or cause.__context__
                 self.assertIsInstance(cause, _UnsafeDestinationError)
 
+    def test_mixed_answers_pin_only_first_public_literal_once(self):
+        for answers in (["10.1.2.3", "93.184.216.34", "169.254.1.2"],
+                        ["93.184.216.34", "192.168.1.9", "8.8.8.8"],
+                        ["::ffff:10.1.2.3", "93.184.216.34", "fe80::1%12"],
+                        ["not-an-ip", "93.184.216.34", "127.0.0.1"]):
+            with self.subTest(answers=answers):
+                dialer = _Dialer()
+                calls = []
+                def resolve(host, port, **kwargs):
+                    calls.append((host, port))
+                    return [row for ip in answers for row in _answer(ip)]
+                backend = _PublicAddressBackend(dialer, resolver=resolve)
+                stream = backend.connect_tcp("bank.example.test", 443)
+                self.assertEqual(calls, [("bank.example.test", 443)])
+                self.assertEqual(dialer.calls, [("93.184.216.34", 443)])
+                self.assertFalse(stream.closed)
+
+    def test_public_ipv6_literal_is_pinned(self):
+        dialer = _Dialer(peer="2606:4700:4700::1111")
+        backend = _PublicAddressBackend(dialer, resolver=lambda *a, **k:
+            _answer("::1") + _answer("2606:4700:4700:0:0:0:0:1111"))
+        backend.connect_tcp("bank.example.test", 443)
+        self.assertEqual(dialer.calls, [("2606:4700:4700::1111", 443)])
+
     def test_dns_change_between_requests_cannot_reuse_the_prior_public_grant(self):
         answers = iter(("93.184.216.34", "127.0.0.1"))
         dialer = _Dialer()
@@ -75,11 +103,15 @@ class PublicDNSPinningTests(unittest.TestCase):
         self.assertEqual(dialer.calls, [("93.184.216.34", 443)])
 
     def test_peer_mismatch_closes_stream_and_fails_closed(self):
-        dialer = _Dialer(peer="1.1.1.1")
-        backend = _PublicAddressBackend(dialer, resolver=lambda *a, **k: _answer("93.184.216.34"))
-        with self.assertRaises(Exception):
-            backend.connect_tcp("bank.example.test", 443)
-        self.assertEqual(dialer.calls, [("93.184.216.34", 443)])
+        for peer in ("1.1.1.1", "10.1.2.3", "not-an-ip"):
+            with self.subTest(peer=peer):
+                dialer = _Dialer(peer=peer)
+                backend = _PublicAddressBackend(dialer, resolver=lambda *a, **k:
+                    _answer("10.1.2.3") + _answer("93.184.216.34"))
+                with self.assertRaises(Exception):
+                    backend.connect_tcp("bank.example.test", 443)
+                self.assertEqual(dialer.calls, [("93.184.216.34", 443)])
+                self.assertTrue(dialer.streams[0].closed)
 
     def test_real_sourceclient_transport_blocks_private_dns_before_socket_dispatch(self):
         with tempfile.TemporaryDirectory() as td:

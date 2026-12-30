@@ -67,10 +67,12 @@ class _Tree(ET.TreeBuilder):
 
 
 def safe_xml(data: bytes):
-    _require(type(data) is bytes and len(data) <= 20_000_000 and b"\0" not in data)
+    _require(type(data) is bytes and len(data) <= 20_000_000)
     try:
-        return ET.fromstring(data.decode("utf-8"), parser=ET.XMLParser(target=_Tree()))
-    except (ET.ParseError, ValueError):
+        # The XML parser, not a forced UTF-8 conversion, interprets the BOM and
+        # XML encoding declaration. The same DTD/XInclude/depth guards apply.
+        return ET.fromstring(data, parser=ET.XMLParser(target=_Tree()))
+    except (ET.ParseError, ValueError, LookupError):
         pass
     raise ValueError("invalid_read_xml")
 

@@ -4,6 +4,7 @@ import json
 import unittest
 import httpx
 from test_protocol import DOC, ROW, configure_protocol
+from test_payload import payload_plan
 from test_read_flow import exercise, search, SourceError
 from shahab_mcp_core.read_protocol import validate_request, reply
 
@@ -64,6 +65,47 @@ class ProtocolV2(unittest.TestCase):
         for bad in ([ok], [ok,dict(data=None)], [ok,dict(data=ROW,errors=[])], [ok,dict(errors=[{}])]):
             with self.assertRaises(ValueError):
                 reply("graphql",bad,req)
+        typed_doc=("query Lookup($limit: Int!) { catalog(limit: $limit) { ...Fields } } "
+                   "fragment Fields on Item { name }")
+        typed=dict(kind="graphql",max_items=2,name="Lookup",document=typed_doc,
+                   schema="type Query { catalog(limit: Int!): [Item!]! } type Item { name: String! }")
+        validate_request(dict(query=typed_doc,operationName="Lookup",variables={"limit":3}),typed)
+        for variables in ({"limit":"3"},{}):
+            with self.subTest(variables=variables),self.assertRaises(ValueError):
+                validate_request(dict(query=typed_doc,operationName="Lookup",variables=variables),typed)
+        with self.assertRaises(ValueError):
+            validate_request(dict(query="query Lookup($limit: Int!) { catalog(limit: $limit) { name } }",
+                                  operationName="Lookup",variables={"limit":3}),typed)
+
+    def test_host_graphql_batch_correlation_and_pre_dispatch_denial(self):
+        doc=("query Lookup($limit: Int!) { ...Fields } "
+             "fragment Fields on Query { name(limit: $limit) }")
+        schema="type Query { name(limit: Int!): String! }"
+        spec=dict(kind="graphql",name="Lookup",document=doc,schema=schema,max_items=2)
+        requests=[dict(query=doc,operationName="Lookup",variables={"limit":1}),
+                  dict(query=doc,operationName="Lookup",variables={"limit":2})]
+        def setup(p,items=requests):
+            rule=payload_plan(p,"json","application/json",items)
+            rule["steps"][0]["codec"]["protocol"]=spec
+            rule["result"]["path"]=[]
+            rule["result"]["fields"]={"name":"name"}
+        def peer(req):
+            self.assertEqual(json.loads(req.content),requests)
+            return httpx.Response(200,json=[
+                {"data":{"name":"first"}},
+                {"errors":[{"message":"second member failed"}]}])
+        with exercise(peer,change=setup) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"partial")
+            self.assertEqual(result.data["items"],[{"name":"first"}])
+            self.assertEqual(len(sent),1)
+        for invalid in (
+                [requests[0],dict(query="mutation Lookup { deleteItem }",operationName="Lookup")],
+                [requests[0],dict(query=doc,operationName="Lookup",variables={"limit":"2"})]):
+            with self.assertRaises(ValueError):
+                with exercise(lambda req:self.fail("invalid GraphQL batch member was dispatched"),
+                              change=lambda p:setup(p,invalid)):
+                    self.fail("invalid GraphQL batch was admitted")
 
     def test_partial_search(self):
         for kind,bad in (("solr",dict(responseHeader=dict(status=0,partialResults=True),response=[])),
@@ -121,21 +163,52 @@ class ProtocolV2(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_request(text,spec)
         req=dict(requests=[dict(id=k,method="GET",url="Items") for k in ("a","b")])
-        spec=dict(kind="odata-batch",max_items=2,targets=["Items"])
+        spec=dict(kind="odata-batch",version="4.01",max_items=2,targets=["Items"])
         validate_request(req,spec)
         a,b=[dict(id=k,status=200,body=dict(name=k)) for k in ("a","b")]
-        self.assertEqual(reply("odata-batch",dict(responses=[b,a]),req),([a["body"],b["body"]],False))
-        self.assertEqual(reply("odata-batch",dict(responses=[b,dict(a,status=404)]),req),([b["body"]],True))
+        self.assertEqual(reply("odata-batch",dict(responses=[b,a]),req,spec),([a["body"],b["body"]],False))
+        self.assertEqual(reply("odata-batch",dict(responses=[b,dict(a,status=404)]),req,spec),([b["body"]],True))
+        from test_read_flow import exercise, search, SourceError
+        from test_payload import payload_plan
+        peer_response=dict(responses=[dict(b),dict(a,status=404)])
+        def setup(p,items=req):
+            rule=payload_plan(p,"json","application/json",items)
+            rule["steps"][0]["codec"]["protocol"]=spec
+            rule["steps"][0]["headers"]["OData-Version"]="4.01"
+            rule["result"]["path"]=[]
+            rule["result"]["fields"]={"name":"name"}
+        def peer(request):
+            self.assertEqual(request.headers.get("OData-Version"),"4.01")
+            self.assertEqual(json.loads(request.content),req)
+            return httpx.Response(200,json=peer_response)
+        with exercise(peer,change=setup) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"partial")
+            self.assertEqual(result.data["items"],[b["body"]])
+            self.assertEqual(len(sent),1)
+        def missing_version(p):
+            setup(p)
+            del p["reads"][0]["steps"][0]["headers"]["OData-Version"]
+        with self.assertRaises(ValueError):
+            with exercise(lambda request:self.fail("unversioned OData batch was dispatched"),
+                          change=missing_version):
+                self.fail("unversioned OData batch was admitted")
         for bad in ([a,a],[b],[dict(b,id="other"),a]):
             with self.assertRaises(ValueError):
-                reply("odata-batch",dict(responses=bad),req)
+                reply("odata-batch",dict(responses=bad),req,spec)
         req["requests"][1]["method"]="DELETE"
         with self.assertRaises(ValueError):
             validate_request(req,spec)
+        for version in (None,"4.0","4.02"):
+            variant={k:v for k,v in spec.items() if k!="version"}
+            if version is not None:
+                variant["version"]=version
+            with self.subTest(version=version),self.assertRaises(ValueError):
+                validate_request(dict(requests=[dict(id="a",method="GET",url="Items")]),variant)
 
     def test_http_batch(self):
         from test_payload import payload_plan
-        from shahab_mcp_core.read_payload import pack
+        from shahab_mcp_core.read_payload import pack, unpack
         opts=dict(boundary="BatchBoundary",targets=[["alpha.example.test","/Items"]])
         mime="multipart/mixed; boundary=BatchBoundary"
         def part(identifier,content):
@@ -163,6 +236,60 @@ class ProtocolV2(unittest.TestCase):
                     with self.assertRaises(SourceError):
                         search(a)
                 self.assertEqual(h.requests,1)
+
+        # OData 4.01 multipart read-only batch uses the same HTTP members,
+        # but correlation and status semantics are checked by the OData protocol.
+        odata_spec=dict(kind="odata-batch",version="4.01",max_items=2,targets=["/Items"])
+        def odata_change(p,req=None):
+            req=req or [part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
+            rule=payload_plan(p,"multipart",mime,req,opts,
+                              dict(format="multipart",media=mime,options=dict(boundary="BatchBoundary")))
+            rule["steps"][0]["url"]="https://alpha.example.test/$batch"
+            rule["steps"][0]["codec"]["protocol"]=odata_spec
+            rule["steps"][0]["headers"]["OData-Version"]="4.01"
+            rule["result"]["path"]=[]
+            rule["result"]["fields"]={"name":"name"}
+
+        def odata_peer(req):
+            self.assertEqual(req.headers.get("OData-Version"),"4.01")
+            responses=[]
+            for identifier in ("b","a"):
+                body=(json.dumps({"error":{"code":"missing","message":"not found"}}) if identifier=="b"
+                      else json.dumps({"name":identifier}))
+                status="404 Error" if identifier=="b" else "200 OK"
+                responses.append(part(identifier,
+                    f"HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n\r\n{body}"))
+            return httpx.Response(200,headers={"content-type":mime,"OData-Version":"4.01"},content=pack("multipart",responses,opts))
+        odata_request=[part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
+        validate_request(odata_request,odata_spec)
+        decoded=unpack("multipart",pack("multipart",odata_request,opts),opts,protocol=odata_spec)
+        self.assertEqual(decoded,odata_request)
+        self.assertIs(type(decoded[0]["headers"]["Content-ID"]),str)
+        odata_response=[]
+        for i in ("b","a"):
+            body=json.dumps({"name":i})
+            odata_response.append(part(i,f"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n\r\n{body}"))
+        rows,partial=reply("odata-batch",odata_response,odata_request,odata_spec)
+        self.assertEqual(rows,[dict(name="a"),dict(name="b")])
+        self.assertFalse(partial)
+        with exercise(odata_peer,change=odata_change) as (app,host,sent):
+            try:result=search(app)
+            except SourceError as exc:self.fail(f"OData multipart host response failed: {exc.code} {getattr(exc,'diagnostic',None)}")
+            self.assertEqual(result.status,"partial")
+            self.assertEqual(result.data["items"],[dict(name="a")])
+            self.assertEqual(len(sent),1)
+        def missing_version(p):
+            odata_change(p)
+            del p["reads"][0]["steps"][0]["headers"]["OData-Version"]
+        with self.assertRaises(ValueError):
+            with exercise(lambda request:self.fail("unversioned OData batch reached transport"),
+                          change=missing_version):
+                self.fail("unversioned OData batch passed Host validation")
+        change_set=dict(media="multipart/mixed",format="multipart",headers={},value="nested OData change set")
+        with self.assertRaises(ValueError):
+            with exercise(lambda request:self.fail("unsupported OData change set reached transport"),
+                          change=lambda p:odata_change(p,[change_set])):
+                self.fail("unsupported OData change set passed Host validation")
 
     def test_sparql(self):
         from test_payload import payload_plan

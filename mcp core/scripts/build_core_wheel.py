@@ -10,6 +10,7 @@ expected = f"{name}-{version}-py3-none-any.whl"
 if sys.argv[1:] == ["--candidate"]:
     import json
     from importlib.metadata import version as installed_version
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from post_candidate import MANIFEST, WHEEL, inputs, manifest
 
     if (sys.version_info[:2] != (3, 12) or installed_version("setuptools") != "84.2.1"

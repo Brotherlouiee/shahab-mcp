@@ -49,6 +49,27 @@ class OwnerTests(unittest.IsolatedAsyncioTestCase):
                     await ready(pin)
                 self.assertEqual((root/"dispatch.started").read_text(),pin)
 
+    def test_durable_binding_cannot_be_added_or_changed_after_approval(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            pins=artifact()
+            policy=dict(approval_ref="owner-independent-durable")
+            write(root/"policy.json",policy)
+            common=dict(status="APPROVED",purpose="candidate-public-read",artifact=pins,
+                authorization_ref=policy["approval_ref"],policy_sha256=host.digest(root/"policy.json"),
+                runner_sha256=host.digest(launcher.HERE))
+            approval=write(root/"approval.json",common)
+            self.assertEqual(launcher.approved(root,host.digest(approval),pins),policy)
+            binding=write(root/"durable.json",dict(binding={"session":"session-one"},delivery_limit=50))
+            with self.assertRaises(ValueError):
+                launcher.approved(root,host.digest(approval),pins)
+            approval=write(root/"approval.json",dict(common,durable_sha256=host.digest(binding)))
+            pin=host.digest(approval)
+            self.assertEqual(launcher.approved(root,pin,pins),policy)
+            write(binding,dict(binding={"session":"session-two"},delivery_limit=50))
+            with self.assertRaises(ValueError):
+                launcher.approved(root,pin,pins)
+
     def test_partial(self):
         for status in ("ok","partial","not_found","error"):
             rows = [] if status=="not_found" else [{"name":"one"}]
