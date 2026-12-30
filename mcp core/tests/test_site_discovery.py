@@ -130,3 +130,29 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual({x.name for x in GENERIC_TOOLS},{"open_site","list_pages","read_page","search"})
         self.assertNotIn("open_site",{x.name for x in TOOLS})
         self.assertEqual(len(TOOLS),15)
+
+
+class DiscoveryWireTests(unittest.IsolatedAsyncioTestCase):
+    async def test_sdk_exposes_generic_contract_not_bank_tools(self):
+        from mcp.client import Client
+        from mcp.client._memory import InMemoryTransport
+        from shahab_mcp_core.server import build_server
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            profile=SiteProfile(site_id="example_site",site_name="Example",official_domains=["example.test"],base_url="https://example.test/")
+            loaded=LoadedSiteProfile(profile,root/"site.json",root)
+            provider=object()
+            source=SourceClient(loaded,transport=httpx.MockTransport(lambda req: self.fail("unexpected network")))
+            try:
+                adapter=SiteDiscoveryAdapter(loaded,client=source,authorization_provider=provider)
+                server=build_server(loaded,adapter,authorization_provider=provider)
+                async with Client(InMemoryTransport(server)) as client:
+                    rows=(await client.list_tools()).tools
+                    self.assertEqual({row.name for row in rows},{"example_site_"+s.name for s in GENERIC_TOOLS})
+                    read=next(row for row in rows if row.name.endswith("_read_page"))
+                    self.assertIn("page_id",read.input_schema["required"])
+                    result=await client.call_tool("example_site_list_pages",{})
+                    self.assertFalse(result.is_error)
+                    self.assertEqual(result.structured_content["status"],"not_found")
+            finally:
+                source.close()
