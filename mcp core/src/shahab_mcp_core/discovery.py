@@ -205,13 +205,14 @@ class SiteDiscoveryAdapter(AdapterBase):
         if not isinstance(deadline, (float,int)) or deadline <= time.monotonic():
             return response("not_supported", warnings=["browser_authority_deadline_unavailable"])
         sources, failures, pending = [], [], {}
-        def load_resource(uri, kind):
-            if uri in pending:
+        def load_resource(uri, kind, cors=None):
+            if uri in pending and cors is None:
                 return pending.pop(uri)
             try:
-                result = self._fetch(uri, accept="*/*", ttl_seconds=0, force_refresh=True, browser_resource=True)
+                result = self._fetch(uri, accept="*/*", ttl_seconds=0, force_refresh=True, browser_resource=True,
+                    **({"browser_cors":cors} if cors is not None else {}))
             except SourceError as exc:
-                failures.append((uri, exc))
+                failures.append((uri, exc, cors.get("method") if cors else "GET"))
                 raise
             sources.append(result.source_ref())
             headers = result.browser_headers or (("Content-Type", result.content_type),)
@@ -247,8 +248,9 @@ class SiteDiscoveryAdapter(AdapterBase):
             warnings.append(rendering_error)
         # Status codes remain exact; never include bodies or request headers.
         failure_data = [{"url":uri,"code":exc.code,"status_code":exc.status_code,
-                         "network_attempts":exc.network_attempts,"response_body_bytes":exc.response_body_bytes}
-                        for uri,exc in failures]
+                         "network_attempts":exc.network_attempts,"response_body_bytes":exc.response_body_bytes,
+                         **({"method":method} if method!="GET" else {})}
+                        for uri,exc,method in failures]
         projection = {"url":view.url if view else url,"text":view.text if view else "",
                       "links":list(view.links) if view else [],"source_sha256":[s["sha256"] for s in sources]}
         # Only the visible projection, not raw HTML, cookies or browser state,

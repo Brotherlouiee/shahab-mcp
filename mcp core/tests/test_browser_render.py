@@ -307,6 +307,114 @@ class BrowserPolicyTests(unittest.TestCase):
             finally:
                 source.close()
 
+    def test_cors_binding_is_exact_and_never_authorizes_credentials_or_post(self):
+        from shahab_mcp_core.browser_render import cors_binding, cors_dispatch_headers
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            exe=(Path(tmp)/"chrome").resolve()
+            policy=make_policy(exe,"a"*64)
+            api="https://api.example.test/guide"
+            domains=DOMAINS|{"api.example.test"}
+            policy["resources"].append({"url":api,"query":"exact"})
+            rule={"url":api,"query":"exact","origin":"https://example.test",
+                  "header_names":["x-language"],"get_headers":{"x-language":"fa"}}
+            policy["cors_rules"]=[rule]
+            validate_browser_policy(policy,ROOT,domains)
+            pre={"origin":rule["origin"],"access-control-request-method":"GET",
+                 "access-control-request-headers":"X-Language"}
+            binding=cors_binding(policy,api,"OPTIONS",pre,ROOT,domains)
+            self.assertEqual(cors_dispatch_headers(policy,api,"OPTIONS",binding,ROOT,domains),
+                {"Origin":"https://example.test","Access-Control-Request-Method":"GET",
+                 "Access-Control-Request-Headers":"x-language"})
+            self.assertIsNone(cors_binding(policy,api,"OPTIONS",{**pre,"access-control-request-method":"POST"},ROOT,domains))
+            self.assertIsNone(cors_binding(policy,api+"/other","OPTIONS",pre,ROOT,domains))
+            self.assertIsNone(cors_dispatch_headers(policy,api,"OPTIONS",{**binding,"origin":"https://other.test"},ROOT,domains))
+            get={"origin":rule["origin"],"x-language":"fa"}
+            bound=cors_binding(policy,api,"GET",get,ROOT,domains)
+            self.assertEqual(cors_dispatch_headers(policy,api,"GET",bound,ROOT,domains),{"Origin":rule["origin"],"x-language":"fa"})
+            self.assertIsNone(cors_binding(policy,api,"GET",{**get,"apikey":"never-used"},ROOT,domains))
+            self.assertIsNone(cors_binding(policy,api,"GET",{**get,"x-language":"en"},ROOT,domains))
+            self.assertIsNone(cors_binding(policy,api,"POST",get,ROOT,domains))
+            rule["header_names"]=["apikey"];rule["get_headers"]={"apikey":"must-not-be-used"}
+            with self.assertRaises(ValueError):validate_browser_policy(policy,ROOT,domains)
+            rule["get_headers"]=None
+            validate_browser_policy(policy,ROOT,domains)
+            self.assertIsNotNone(cors_binding(policy,api,"OPTIONS",{**pre,"access-control-request-headers":"apikey"},ROOT,domains))
+            self.assertIsNone(cors_binding(policy,api,"GET",{"origin":rule["origin"],"apikey":"never-used"},ROOT,domains))
+
+    @unittest.skipUnless(os.environ.get("SHAHAB_BROWSER_TEST_EXE"), "explicit local Chromium test binary not selected")
+    def test_real_chromium_cors_options_and_get_are_separate_host_accounted_requests(self):
+        import json
+        import tempfile
+        import httpx
+        from shahab_mcp_core.profile import SiteProfile, LoadedSiteProfile, RuntimeConfig
+        from shahab_mcp_core.source import SourceClient
+        from shahab_mcp_core.discovery import SiteDiscoveryAdapter
+        from shahab_mcp_core.contracts import BROWSER_DISCOVERY_TOOLS
+        from test_host_authority import Host
+        exe=Path(os.environ["SHAHAB_BROWSER_TEST_EXE"]).resolve()
+        browser=make_policy(exe,hashlib.sha256(exe.read_bytes()).hexdigest())
+        api="https://api.example.test/guide"
+        domains=DOMAINS|{"api.example.test"}
+        browser["resources"]=[{"url":ROOT,"query":"exact"},{"url":api,"query":"exact"}]
+        browser["cors_rules"]=[{"url":api,"query":"exact","origin":"https://example.test",
+            "header_names":["x-language"],"get_headers":{"x-language":"fa"}}]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            profile=SiteProfile(site_id="example_site",site_name="Example",official_domains=sorted(domains),
+                base_url=ROOT,runtime=RuntimeConfig(evidence_dir="evidence",state_dir="state",cache_ttl_seconds=0),
+                browser_render=browser)
+            loaded=LoadedSiteProfile(profile,root/"site.json",root)
+            expires=(datetime.datetime.now(datetime.UTC)+datetime.timedelta(seconds=60)).isoformat()
+            host=Host(dict(version=1,run_id="browser-cors",mode="live",bank_id="example_site",seconds=60,
+                expires=expires,requests=12,total_bytes=100000000,response_bytes=20000000,
+                domains=sorted(domains),seeds=[ROOT],reads=[],redirects=[],cache=[],replay=[],
+                discovery_scope={"root":ROOT,"mode":"observed_public_get","browser_render":browser}),
+                root/"audit.jsonl",60,loaded=loaded)
+            context=("site_browser","example_site","render_page",None,"browser-cors",1)
+            pre={"method":"OPTIONS","origin":"https://example.test","header_names":["x-language"]}
+            self.assertFalse(host.browser_allowed(api,1000000,1,owner="worker",context=context,verb="OPTIONS",browser_cors=pre))
+            calls=[]
+            def dispatch(req):
+                calls.append((req.method,str(req.url)))
+                self.assertFalse("cookie" in req.headers or "authorization" in req.headers or "apikey" in req.headers)
+                if str(req.url)==ROOT:
+                    return httpx.Response(200,headers={"content-type":"text/html; charset=utf-8"},content=b"<html><body><div id='out'>shell</div><script>fetch('https://api.example.test/guide',{headers:{'X-Language':'fa'}}).then(r=>r.json()).then(x=>document.querySelector('#out').textContent=x.title);fetch('https://api.example.test/other',{headers:{'X-Language':'fa'}}).catch(()=>{});</script></body></html>")
+                self.assertEqual(str(req.url),api)
+                self.assertEqual(req.headers["origin"],"https://example.test")
+                if req.method=="OPTIONS":
+                    self.assertEqual(req.headers["access-control-request-method"],"GET")
+                    self.assertEqual(req.headers["access-control-request-headers"],"x-language")
+                    return httpx.Response(204,headers={"access-control-allow-origin":"https://example.test",
+                        "access-control-allow-methods":"GET","access-control-allow-headers":"x-language"})
+                self.assertEqual(req.method,"GET")
+                self.assertEqual(req.headers["x-language"],"fa")
+                return httpx.Response(200,headers={"content-type":"application/json",
+                    "access-control-allow-origin":"https://example.test"},json={"title":"cors verified"})
+            source=SourceClient(loaded,transport=httpx.MockTransport(dispatch))
+            class Provider:
+                deadline=time.monotonic()+50
+                def reserve_dispatch(self,**args):return host.handle("worker","reserve",dict(args,deadline_seconds=1),catalog_context=context)
+                def record_response_bytes(self,token,count):return host.handle("worker","record",dict(token=token,count=count))
+                def settle_dispatch(self,token,**kw):return host.handle("worker","settle",dict(token=token,**kw))
+                def authorize_redirect(self,**kw):return False
+                def authorize_cache(self,**kw):return False
+                def authorize_replay(self,**kw):return False
+            try:
+                result=SiteDiscoveryAdapter(loaded,client=source,authorization_provider=Provider(),tool_specs=BROWSER_DISCOVERY_TOOLS).call("render_page",{})
+                self.assertIn("cors verified",str(result.data),result.model_dump())
+                self.assertEqual(calls,[("GET",ROOT),("OPTIONS",api),("GET",api)])
+                self.assertEqual([r["method"] for r in result.sources],["GET","OPTIONS","GET"])
+                self.assertEqual(result.sources[1]["status_code"],204)
+                self.assertEqual(result.sources[1]["response_bytes"],0)
+                events=[json.loads(line) for line in (root/"audit.jsonl").read_text().splitlines()]
+                reserves=[x for x in events if x["event"]=="reserved"]
+                self.assertEqual(reserves[1]["browser_cors_sha256"],result.sources[1]["request_sha256"])
+                self.assertEqual(reserves[2]["browser_cors_sha256"],result.sources[2]["request_sha256"])
+                self.assertFalse(host.active)
+                self.assertEqual(host.reserved,0)
+            finally:source.close()
+
     def test_static_edges_rejects_apis_private_and_unobserved(self):
         from shahab_mcp_core.browser_dependencies import static_edges
         policy={"observed_static":{"origins":["https://example.test"]}}

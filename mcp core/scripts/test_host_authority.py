@@ -535,9 +535,9 @@ class Host:
             self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None), remaining)
             self.log("ipc_error_or_expiry", reason=self.failure)
 
-    def browser_allowed(self, url, limit, timeout, *, owner, context):
+    def browser_allowed(self, url, limit, timeout, *, owner, context, verb="GET", browser_cors=None):
         """Every browser-induced GET remains an exact signed Host reservation."""
-        from shahab_mcp_core.browser_render import policy_allows
+        from shahab_mcp_core.browser_render import policy_allows, cors_rule, cors_dispatch_headers
         from shahab_mcp_core.parsers import entity_id
         if self.loaded is None or not isinstance(context, tuple) or len(context) != 6:
             return False
@@ -585,7 +585,11 @@ class Host:
             # The selected document, not an unprompted child resource, must
             # be the first dispatch of this exact Backend tool call.
             if (owner,context) not in self.browser_started:
-                return url==selected_url and policy_allows(policy,url,root,self.p["domains"])
+                return verb=="GET" and browser_cors is None and url==selected_url and policy_allows(policy,url,root,self.p["domains"])
+            if browser_cors is not None:
+                return cors_dispatch_headers(policy,url,verb,browser_cors,root,set(self.p["domains"])) is not None
+            if verb!="GET" or cors_rule(policy,url,root,self.p["domains"]) is not None:
+                return False
             if policy_allows(policy,url,root,self.p["domains"]):
                 return True
             return self._browser_static_allowed(url,owner,context,policy)
@@ -1391,7 +1395,11 @@ class Host:
             return False
         op = a["operation"]
         if method == "reserve":
-            require(set(a)==set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds".split()))
+            fields=set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds".split())
+            require(set(a) in (fields,fields|{"browser_cors"}))
+            browser_cors=a.get("browser_cors")
+            if "browser_cors" in a and (browser_cors is None or v2):
+                return False
             if p["mode"] != "live":
                 return False
             url, verb, size = a["exact_url"], a["method"], a["request_bytes"]
@@ -1404,11 +1412,19 @@ class Host:
             hop = (expected[6] if expected and len(expected) == 7
                    and isinstance(expected[6], dict) and expected[6].get("kind") == "catalog_redirect" else None)
             if p.get("discovery_scope"):
-                direct = (not v2 and op == SEED and verb == "GET" and size == 0
-                          and self.discovery_allowed(url,limit,timeout,owner=owner,context=catalog_context))
+                if isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_browser":
+                    direct=(not v2 and op==SEED and size==0 and self.browser_allowed(
+                        url,limit,timeout,owner=owner,context=catalog_context,verb=verb,browser_cors=browser_cors))
+                else:
+                    direct=(browser_cors is None and not v2 and op==SEED and verb=="GET" and size==0
+                            and self.discovery_allowed(url,limit,timeout,owner=owner,context=catalog_context))
+            elif browser_cors is not None:
+                return False
             else:
                 direct = (not v2 and op == SEED and verb == "GET" and size == 0
                           and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner, context=catalog_context)))
+            if browser_cors is not None and (hop is not None or not direct):
+                return False
             if hop is not None or not direct:
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
@@ -1448,7 +1464,9 @@ class Host:
                 self.catalog_parents.pop((owner,url), None)
                 self.active[token].update(catalog_parent=url, started=_catalog_observation_time())
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
-                     destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit)
+                     destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit,
+                     **({"browser_cors_sha256":SourceClient.request_digest(verb,url,"*/*",browser_cors=browser_cors)}
+                        if browser_cors is not None else {}))
             return token
 
         session = a["session_id"]

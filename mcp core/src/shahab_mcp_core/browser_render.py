@@ -18,6 +18,7 @@ import threading
 import time
 import urllib.request
 from dataclasses import dataclass
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable
 from urllib.parse import urlsplit
@@ -73,7 +74,7 @@ def validate_browser_policy(policy, root: str, domains: set[str]):
     from datetime import datetime
     from .discovery import _safe_observation
     fields = {"engine", "executable", "sha256", "resources", "approved_at", "expires_at"}
-    if not isinstance(policy, dict) or set(policy) not in (fields, fields | {"observed_static"}):
+    if not isinstance(policy, dict) or not fields <= set(policy) <= fields | {"observed_static", "cors_rules"}:
         raise ValueError("invalid_browser_policy")
     if policy["engine"] != "chromium_cdp_mediated" or not isinstance(policy["executable"], str):
         raise ValueError("invalid_browser_engine")
@@ -111,7 +112,93 @@ def validate_browser_policy(policy, root: str, domains: set[str]):
         if key in seen:
             raise ValueError("duplicate_browser_resource")
         seen.add(key)
+    cors_rules = policy.get("cors_rules", [])
+    if not isinstance(cors_rules, list):
+        raise ValueError("invalid_browser_cors_policy")
+    seen_cors = set()
+    for rule in cors_rules:
+        if not isinstance(rule, dict) or set(rule) != {"url","query","origin","header_names","get_headers"}:
+            raise ValueError("invalid_browser_cors_rule")
+        key = (rule["url"], rule["query"])
+        if key not in seen or key in seen_cors:
+            raise ValueError("cors_requires_exact_get_rule")
+        seen_cors.add(key)
+        o = urlsplit(rule["origin"])
+        target = urlsplit(rule["url"])
+        if (o.scheme != "https" or o.hostname not in domains or o.netloc != o.hostname
+                or o.path or o.query or o.fragment or o.hostname == target.hostname):
+            raise ValueError("invalid_cors_origin")
+        names = rule["header_names"]
+        if (not isinstance(names, list) or any(not isinstance(n,str) or not _cors_header_name(n) for n in names)
+                or names != sorted(set(names))):
+            raise ValueError("invalid_cors_header_names")
+        values = rule["get_headers"]
+        # A null map is a preflight-only diagnostic; no GET may use it.
+        # Actual GET values, unlike names in preflight, must be explicitly
+        # reviewed and can never include credentials or connection headers.
+        if values is not None and (not isinstance(values, dict) or set(values) != set(names)
+                or any(_credential_name(n) or not isinstance(v,str) or not v or "\r" in v or "\n" in v
+                       for n,v in values.items())):
+            raise ValueError("invalid_cors_get_headers")
     return policy
+
+
+def _credential_name(name: str) -> bool:
+    compact=re.sub(r"[^a-z0-9]","",name.lower())
+    return any(x in compact for x in ("authorization","authentication","cookie","apikey","accesskey","token","password","secret","csrf","sessionid","credential","signature"))
+
+
+def _cors_header_name(name: str) -> bool:
+    return bool(re.fullmatch(r"[a-z0-9!#$%&'*+.^_`|~-]+",name)) and not (
+        name.startswith(("sec-","proxy-","access-control-")) or name in {
+            "origin","host","connection","content-length","transfer-encoding","referer","user-agent","accept-encoding",
+            "te","trailer","upgrade","keep-alive","expect","via","forwarded"})
+
+
+def cors_rule(policy, url, root, domains):
+    if not policy_allows(policy,url,root,domains):
+        return None
+    from datetime import datetime
+    a,e=(datetime.fromisoformat(policy[k]).timestamp() for k in ("approved_at","expires_at"))
+    for rule in policy.get("cors_rules",[]):
+        if approved_browser_url(url,[{"url":rule["url"],"query":rule["query"]}],root,set(domains),a,e):
+            return rule
+    return None
+
+
+def cors_binding(policy, url, method, headers, root, domains):
+    rule=cors_rule(policy,url,root,domains)
+    if rule is None or headers.get("origin") != rule["origin"]:
+        return None
+    if method == "OPTIONS":
+        names=[n.strip().lower() for n in headers.get("access-control-request-headers","").split(",") if n.strip()]
+        if headers.get("access-control-request-method") != "GET" or sorted(set(names)) != rule["header_names"]:
+            return None
+        return {"method":"OPTIONS","origin":rule["origin"],"header_names":rule["header_names"]}
+    if method == "GET" and rule["get_headers"] is not None:
+        if any(_credential_name(n) for n in headers):
+            return None
+        if any(headers.get(n) != v for n,v in rule["get_headers"].items()):
+            return None
+        return {"method":"GET","origin":rule["origin"],"headers":rule["get_headers"]}
+    return None
+
+
+def cors_dispatch_headers(policy,url,method,binding,root,domains):
+    """Independent Host/transport check; never trust arbitrary worker headers."""
+    rule=cors_rule(policy,url,root,domains)
+    if rule is None or not isinstance(binding,dict) or binding.get("method")!=method:
+        return None
+    if method=="OPTIONS" and binding=={"method":"OPTIONS","origin":rule["origin"],"header_names":rule["header_names"]}:
+        out={"Origin":rule["origin"],"Access-Control-Request-Method":"GET"}
+        if rule["header_names"]:
+            out["Access-Control-Request-Headers"]=", ".join(rule["header_names"])
+        return out
+    values=rule["get_headers"]
+    if method=="GET" and values is not None and not any(_credential_name(n) for n in values) and binding=={
+            "method":"GET","origin":rule["origin"],"headers":values}:
+        return {"Origin":rule["origin"],**values}
+    return None
 
 
 def policy_allows(policy, url, root, domains):
@@ -144,7 +231,7 @@ class _Proxy(socketserver.ThreadingTCPServer):
 _SAFE_RESPONSE_HEADERS = {
     "content-type", "content-security-policy", "content-security-policy-report-only",
     "access-control-allow-origin", "access-control-allow-methods",
-    "access-control-allow-headers", "access-control-expose-headers",
+    "access-control-allow-headers", "access-control-expose-headers", "access-control-max-age",
     "cross-origin-resource-policy", "cross-origin-embedder-policy",
     "cross-origin-opener-policy", "x-content-type-options", "cache-control",
     "vary", "location",
@@ -159,6 +246,23 @@ def safe_response_headers(headers):
         if name.lower() in _SAFE_RESPONSE_HEADERS and "\r" not in value and "\n" not in value:
             result.append((name, value))
     return tuple(result)
+
+
+@contextmanager
+def _closing_browser(connection):
+    """Gracefully close the isolated browser before Windows removes its temp profile."""
+    with connection as ws:
+        try:
+            yield ws
+        finally:
+            try:
+                # Local CDP only, not a network dispatch; never wait on an
+                # unrelated Fetch response or retry a bank request at teardown.
+                ws.send(json.dumps({"id": 0, "method": "Browser.close", "params": {}}))
+            except Exception:
+                # Outer process cleanup is the fallback; do not mask the
+                # original rendering error if the CDP connection is gone.
+                pass
 
 
 def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
@@ -220,8 +324,8 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
             u = urlsplit(wsurl)
             if u.scheme != "ws" or u.hostname != "127.0.0.1" or u.port != port:
                 raise SourceError("browser_devtools_untrusted")
-            with connect(wsurl, open_timeout=remaining(), close_timeout=1,
-                         proxy=None, max_size=max_bytes * 6 + 65536) as ws:
+            with _closing_browser(connect(wsurl, open_timeout=remaining(), close_timeout=1,
+                         proxy=None, max_size=max_bytes * 6 + 65536)) as ws:
                 seq = 0
                 replies = {}
                 denied = 0
@@ -300,15 +404,21 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                             return
                         seen_request_ids.add(rid)
                         exact = req.get("url", "")
-                        headers = {str(k).lower() for k in req.get("headers", {})}
+                        request_headers = {str(k).lower():str(v) for k,v in req.get("headers", {}).items()}
+                        headers = set(request_headers)
                         document = request.get("resourceType") == "Document"
                         # Only exact, or independently observed typed static
                         # edges from a settled page resource. Never authorize XHR by a static edge.
                         kind = request.get("resourceType", "Other")
                         exact_allowed = policy_allows(policy, exact, root, domains)
                         static_allowed = kind in observed_static.get(exact,set()) and not document
-                        reason = ("method_not_get" if req.get("method") != "GET" or req.get("hasPostData") else
-                                  "credential_header" if headers & {"authorization", "proxy-authorization", "cookie"} else
+                        method = req.get("method")
+                        binding = cors_binding(policy,exact,method,request_headers,root,domains)
+                        rule = cors_rule(policy,exact,root,domains)
+                        reason = ("credential_header" if any(_credential_name(name) for name in headers) else
+                                  "cors_preflight_not_authorized" if method=="OPTIONS" and (document or binding is None or req.get("hasPostData")) else
+                                  "method_not_get" if method not in ("GET","OPTIONS") or req.get("hasPostData") else
+                                  "cors_get_not_authorized" if method=="GET" and rule is not None and binding is None else
                                   "document_navigation" if document and exact not in allowed_document_targets else
                                   "failed_no_replay" if exact in failed_urls else
                                   "not_authorized_resource" if not (exact_allowed or static_allowed) else None)
@@ -320,7 +430,7 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                         if document:
                             allowed_document_targets.discard(exact)
                         try:
-                            resource = loader(exact, request.get("resourceType", "Other"))
+                            resource = (loader(exact, kind, binding) if binding is not None else loader(exact,kind))
                             if not isinstance(resource, RenderResource) or len(resource.body) > max_bytes:
                                 raise SourceError("browser_response_invalid")
                             # Redirects are supplied only if the caller
@@ -335,7 +445,7 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                                 content_type=next((v for k,v in resource.headers if k.lower()=="content-type"),"")
                                 if document: document_final=exact
                                 html_mime=content_type.split(";",1)[0].strip().lower() in ("text/html","application/xhtml+xml")
-                                edges=static_edges(resource.body,content_type,exact,policy,domains) if (document or not html_mime) else {}
+                                edges=static_edges(resource.body,content_type,exact,policy,domains) if method=="GET" and (document or not html_mime) else {}
                                 for target,kinds in edges.items():
                                     observed_static.setdefault(target,set()).update(kinds)
                             intercept("Fetch.fulfillRequest", {"requestId": rid, "responseCode": resource.status,
@@ -414,11 +524,16 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
             raise SourceError("browser_render_failed") from error
         finally:
             if process is not None and process.poll() is None:
-                process.terminate()
+                # Browser.close is graceful; give its child processes time to
+                # release the *isolated* profile before fallback termination.
                 try:
                     process.wait(timeout=10)
                 except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
+                    process.terminate()
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
             proxy.shutdown()
             thread.join(timeout=2)
