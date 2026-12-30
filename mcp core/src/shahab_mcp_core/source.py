@@ -513,8 +513,21 @@ class SourceClient:
             if not browser_resource or accept!="*/*" or self.budget_authority is None or not isinstance(browser_cors,dict):
                 raise SourceError("browser_cors_authority_required")
             verb=browser_cors.get("method")
+            public_source=None
+            if "public_client_source" in browser_cors:
+                source_ref=browser_cors["public_client_source"]
+                if (not isinstance(source_ref,dict) or set(source_ref)!={"url","sha256"}
+                        or not isinstance(source_ref["sha256"],str) or not re.fullmatch(r"[a-f0-9]{64}",source_ref["sha256"])):
+                    raise SourceError("browser_public_client_source_invalid")
+                raw=self.profile.resolve_project_path(cfg.evidence_dir)/"raw"
+                path=raw/(source_ref["sha256"]+".body")
+                if raw.resolve()!=raw or raw.is_symlink() or path.resolve()!=path or path.is_symlink() or not path.is_file():
+                    raise SourceError("browser_public_client_source_invalid")
+                public_source=path.read_bytes()
+                if sha256(public_source).hexdigest()!=source_ref["sha256"]:
+                    raise SourceError("browser_public_client_source_invalid")
             fields=cors_dispatch_headers(self.profile.profile.browser_render,url,verb,browser_cors,
-                self.profile.profile.base_url,set(self.allowed_hosts))
+                self.profile.profile.base_url,set(self.allowed_hosts),public_source)
             if fields is None or verb not in ("GET","OPTIONS"):
                 raise SourceError("browser_cors_authority_denied")
             outgoing.update(fields)

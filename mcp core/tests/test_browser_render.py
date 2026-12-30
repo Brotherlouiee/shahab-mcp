@@ -205,8 +205,9 @@ class BrowserPolicyTests(unittest.TestCase):
             def dispatch(req):
                 uri=str(req.url); calls.append(uri)
                 if uri == ROOT:
-                    return httpx.Response(200,headers={"content-type":"text/html; charset=utf-8"},content=b"<html><body><div id='out'>shell</div><script>fetch('/public.json').then(r=>r.json()).then(x=>document.querySelector('#out').textContent=x.title);</script></body></html>")
+                    return httpx.Response(200,headers={"content-type":"text/html; charset=utf-8"},content=b"<html><body><div id='out'>shell</div><script>fetch('/public.json',{headers:{apikey:''}}).then(r=>r.json()).then(x=>document.querySelector('#out').textContent=x.title);fetch('/public.json',{headers:{apikey:'fixture-not-real'}}).catch(()=>{});</script></body></html>")
                 if uri == ROOT+"public.json":
+                    self.assertNotIn("apikey",req.headers)
                     return httpx.Response(200,headers={"content-type":"application/json"},json={"title":"verified source"})
                 self.fail(uri)
             source=SourceClient(loaded,transport=httpx.MockTransport(dispatch))
@@ -306,6 +307,14 @@ class BrowserPolicyTests(unittest.TestCase):
                 self.assertEqual(json.loads(raw)["source_sha256"],[x["sha256"] for x in result.sources])
             finally:
                 source.close()
+
+    def test_credential_name_without_value_is_not_authentication(self):
+        from shahab_mcp_core.browser_render import _has_credential_values
+        self.assertFalse(_has_credential_values({"apikey":"","Authorization":" ","cookie":""}))
+        for name in ("apikey","x-api-key","authorization","cookie","x-authentication-token"):
+            self.assertTrue(_has_credential_values({name:"fixture-not-a-real-key"}))
+        self.assertTrue(_has_credential_values({"apikey":"undefined"}))
+        self.assertFalse(_has_credential_values({"x-language":"fa"}))
 
     def test_cors_binding_is_exact_and_never_authorizes_credentials_or_post(self):
         from shahab_mcp_core.browser_render import cors_binding, cors_dispatch_headers
@@ -413,6 +422,115 @@ class BrowserPolicyTests(unittest.TestCase):
                 self.assertEqual(reserves[2]["browser_cors_sha256"],result.sources[2]["request_sha256"])
                 self.assertFalse(host.active)
                 self.assertEqual(host.reserved,0)
+            finally:source.close()
+
+    def test_public_client_binding_uses_only_public_identifier_fields_and_hash(self):
+        import tempfile
+        from shahab_mcp_core.browser_render import cors_binding,cors_dispatch_headers
+        with tempfile.TemporaryDirectory() as tmp:
+            policy=make_policy((Path(tmp)/"chrome").resolve(),"a"*64)
+            api="https://api.example.test/guide";config=ROOT+"bootstrap.json";domains=DOMAINS|{"api.example.test"}
+            policy["resources"] += [{"url":api,"query":"exact"},{"url":config,"query":"exact"}]
+            rule={"url":api,"query":"exact","origin":"https://example.test",
+                "header_names":["apikey","tenantid","x-language"],"get_headers":{"x-language":"fa"},
+                "public_client":{"source_url":config,"fields":{"apikey":["projectId"],"tenantid":["TenantId"]}}}
+            policy["cors_rules"]=[rule]
+            validate_browser_policy(policy,ROOT,domains)
+            raw=b'{"projectId":"fixture-public-app","TenantId":"fixture-public-tenant"}'
+            headers={"origin":rule["origin"],"x-language":"fa","apikey":"fixture-public-app","tenantid":"fixture-public-tenant"}
+            self.assertIsNone(cors_binding(policy,api,"GET",headers,ROOT,domains))
+            binding=cors_binding(policy,api,"GET",headers,ROOT,domains,{config:raw})
+            self.assertNotIn("fixture-public-app",str(binding))
+            self.assertEqual(binding["public_client_source"]["sha256"],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(cors_dispatch_headers(policy,api,"GET",binding,ROOT,domains,raw),
+                {"Origin":rule["origin"],"x-language":"fa","apikey":"fixture-public-app","tenantid":"fixture-public-tenant"})
+            self.assertIsNone(cors_dispatch_headers(policy,api,"GET",binding,ROOT,domains,raw+b" "))
+            self.assertIsNone(cors_binding(policy,api,"GET",{**headers,"apikey":"forged"},ROOT,domains,{config:raw}))
+            self.assertIsNone(cors_binding(policy,api,"GET",{**headers,"authorization":"Bearer forbidden"},ROOT,domains,{config:raw}))
+            self.assertIsNone(cors_binding(policy,api,"GET",headers,ROOT,domains,{config:b'{"projectId":"fixture-public-app","projectId":"fixture-public-app","TenantId":"fixture-public-tenant"}'}))
+            self.assertIsNone(cors_binding(policy,api,"POST",headers,ROOT,domains,{config:raw}))
+            rule["public_client"]["fields"]["apikey"]=["privateToken"]
+            with self.assertRaises(ValueError):validate_browser_policy(policy,ROOT,domains)
+            rule["public_client"]["fields"]={"authorization":["projectId"],"tenantid":["TenantId"]}
+            with self.assertRaises(ValueError):validate_browser_policy(policy,ROOT,domains)
+            rule["public_client"]["fields"]={"apikey":["projectId"],"tenantid":["TenantId"]}
+            rule["public_client"]["source_url"]=api
+            with self.assertRaises(ValueError):validate_browser_policy(policy,ROOT,domains)
+
+    @unittest.skipUnless(os.environ.get("SHAHAB_BROWSER_TEST_EXE"), "explicit local Chromium test binary not selected")
+    def test_real_browser_public_client_config_is_same_call_and_not_logged(self):
+        import json
+        import tempfile
+        import httpx
+        from shahab_mcp_core.profile import SiteProfile, LoadedSiteProfile, RuntimeConfig
+        from shahab_mcp_core.source import SourceClient
+        from shahab_mcp_core.discovery import SiteDiscoveryAdapter
+        from shahab_mcp_core.contracts import BROWSER_DISCOVERY_TOOLS
+        from test_host_authority import Host
+        exe=Path(os.environ["SHAHAB_BROWSER_TEST_EXE"]).resolve()
+        browser=make_policy(exe,hashlib.sha256(exe.read_bytes()).hexdigest())
+        api="https://api.example.test/guide";config=ROOT+"bootstrap.json";domains=DOMAINS|{"api.example.test"}
+        browser["resources"]=[{"url":ROOT,"query":"exact"},{"url":config,"query":"exact"},{"url":api,"query":"exact"}]
+        browser["cors_rules"]=[{"url":api,"query":"exact","origin":"https://example.test",
+            "header_names":["apikey","tenantid","x-language"],"get_headers":{"x-language":"fa"},
+            "public_client":{"source_url":config,"fields":{"apikey":["projectId"],"tenantid":["TenantId"]}}}]
+        fixture=b'{"projectId":"fixture-public-app","TenantId":"fixture-public-tenant"}'
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            profile=SiteProfile(site_id="example_site",site_name="Example",official_domains=sorted(domains),
+                base_url=ROOT,runtime=RuntimeConfig(evidence_dir="evidence",state_dir="state",cache_ttl_seconds=0),
+                browser_render=browser)
+            loaded=LoadedSiteProfile(profile,root/"site.json",root)
+            expires=(datetime.datetime.now(datetime.UTC)+datetime.timedelta(seconds=60)).isoformat()
+            host=Host(dict(version=1,run_id="browser-public-client",mode="live",bank_id="example_site",seconds=60,
+                expires=expires,requests=12,total_bytes=100000000,response_bytes=20000000,
+                domains=sorted(domains),seeds=[ROOT],reads=[],redirects=[],cache=[],replay=[],
+                discovery_scope={"root":ROOT,"mode":"observed_public_get","browser_render":browser}),
+                root/"audit.jsonl",60,loaded=loaded)
+            context=("site_browser","example_site","render_page",None,"browser-public-client",1)
+            binding={"method":"GET","origin":"https://example.test","headers":{"x-language":"fa"},
+                "public_client_source":{"url":config,"sha256":hashlib.sha256(fixture).hexdigest()}}
+            self.assertFalse(host.browser_allowed(api,1000000,1,owner="worker",context=context,verb="GET",browser_cors=binding))
+            calls=[]
+            def dispatch(req):
+                calls.append((req.method,str(req.url)))
+                self.assertNotIn("cookie",req.headers);self.assertNotIn("authorization",req.headers)
+                if str(req.url)==ROOT:
+                    return httpx.Response(200,headers={"content-type":"text/html; charset=utf-8"},content=b"<html><body><div id='out'>shell</div><script>fetch('/bootstrap.json',{headers:{apikey:''}}).then(r=>r.json()).then(x=>fetch('https://api.example.test/guide',{headers:{apikey:x.projectId,tenantid:x.TenantId,'X-Language':'fa'}})).then(r=>r.json()).then(x=>document.querySelector('#out').textContent=x.title);</script></body></html>")
+                if str(req.url)==config:
+                    self.assertNotIn("apikey",req.headers)
+                    return httpx.Response(200,headers={"content-type":"application/json"},content=fixture)
+                self.assertEqual(str(req.url),api);self.assertEqual(req.headers["origin"],"https://example.test")
+                if req.method=="OPTIONS":
+                    self.assertNotIn("apikey",req.headers);self.assertNotIn("tenantid",req.headers)
+                    self.assertEqual(req.headers["access-control-request-headers"],"apikey, tenantid, x-language")
+                    return httpx.Response(204,headers={"access-control-allow-origin":"https://example.test",
+                        "access-control-allow-methods":"GET","access-control-allow-headers":"apikey,tenantid,x-language"})
+                self.assertEqual(req.method,"GET");self.assertEqual(req.headers["apikey"],"fixture-public-app")
+                self.assertEqual(req.headers["tenantid"],"fixture-public-tenant");self.assertEqual(req.headers["x-language"],"fa")
+                return httpx.Response(200,headers={"content-type":"application/json","access-control-allow-origin":"https://example.test"},
+                    json={"title":"public client verified"})
+            source=SourceClient(loaded,transport=httpx.MockTransport(dispatch))
+            class Provider:
+                deadline=time.monotonic()+50
+                def reserve_dispatch(self,**args):return host.handle("worker","reserve",dict(args,deadline_seconds=1),catalog_context=context)
+                def record_response_bytes(self,token,count):return host.handle("worker","record",dict(token=token,count=count))
+                def settle_dispatch(self,token,**kw):return host.handle("worker","settle",dict(token=token,**kw))
+                def authorize_redirect(self,**kw):return False
+                def authorize_cache(self,**kw):return False
+                def authorize_replay(self,**kw):return False
+            try:
+                result=SiteDiscoveryAdapter(loaded,client=source,authorization_provider=Provider(),tool_specs=BROWSER_DISCOVERY_TOOLS).call("render_page",{})
+                self.assertIn("public client verified",str(result.data),result.model_dump())
+                self.assertEqual(calls,[("GET",ROOT),("GET",config),("OPTIONS",api),("GET",api)])
+                log=(root/"audit.jsonl").read_text()
+                self.assertNotIn("fixture-public-app",log);self.assertNotIn("fixture-public-tenant",log)
+                self.assertNotIn("fixture-public-app",str(result.model_dump()))
+                self.assertEqual(host.browser_public_client_source("worker",context,binding),fixture)
+                self.assertIsNone(host.browser_public_client_source("worker",(*context[:5],2),binding))
+                self.assertFalse(host.browser_allowed(api,1000000,1,owner="worker",context=context,verb="GET",
+                    browser_cors={**binding,"public_client_source":{"url":config,"sha256":"a"*64}}))
+                self.assertFalse(host.active);self.assertEqual(host.reserved,0)
             finally:source.close()
 
     def test_static_edges_rejects_apis_private_and_unobserved(self):

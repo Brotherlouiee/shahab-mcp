@@ -117,7 +117,8 @@ def validate_browser_policy(policy, root: str, domains: set[str]):
         raise ValueError("invalid_browser_cors_policy")
     seen_cors = set()
     for rule in cors_rules:
-        if not isinstance(rule, dict) or set(rule) != {"url","query","origin","header_names","get_headers"}:
+        rule_fields={"url","query","origin","header_names","get_headers"}
+        if not isinstance(rule, dict) or set(rule) not in (rule_fields,rule_fields|{"public_client"}):
             raise ValueError("invalid_browser_cors_rule")
         key = (rule["url"], rule["query"])
         if key not in seen or key in seen_cors:
@@ -133,11 +134,36 @@ def validate_browser_policy(policy, root: str, domains: set[str]):
                 or names != sorted(set(names))):
             raise ValueError("invalid_cors_header_names")
         values = rule["get_headers"]
-        # A null map is a preflight-only diagnostic; no GET may use it.
-        # Actual GET values, unlike names in preflight, must be explicitly
-        # reviewed and can never include credentials or connection headers.
-        if values is not None and (not isinstance(values, dict) or set(values) != set(names)
-                or any(_credential_name(n) or not isinstance(v,str) or not v or "\r" in v or "\n" in v
+        public = rule.get("public_client")
+        derived = set()
+        if public is not None:
+            from .browser_dependencies import PROHIBITED
+            if not isinstance(public,dict) or set(public)!={"source_url","fields"} or values is None:
+                raise ValueError("invalid_public_client_rule")
+            source=public["source_url"]
+            if not isinstance(source,str) or (source,"exact") not in seen:
+                raise ValueError("public_client_source_not_exact")
+            parsed=urlsplit(source)
+            if (parsed.scheme!="https" or parsed.netloc!=o.netloc or parsed.query or parsed.fragment
+                    or not parsed.path.lower().endswith(".json")
+                    or set(parsed.path.lower().split("/")) & PROHIBITED
+                    or _safe_observation(source,root,domains)!=(source,True)):
+                raise ValueError("public_client_source_not_public_config")
+            mapping=public["fields"]
+            if not isinstance(mapping,dict) or not mapping:
+                raise ValueError("invalid_public_client_fields")
+            for name,path in mapping.items():
+                if (not isinstance(name,str) or not _public_client_header(name) or not isinstance(path,list) or not path
+                        or any(not isinstance(part,str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*",part)
+                               or _credential_name(part) for part in path)
+                        or _identifier_name(path[-1]) not in _PUBLIC_IDENTIFIER_FIELDS):
+                    raise ValueError("invalid_public_client_field")
+            derived=set(mapping)
+        # Null means preflight only. Non-empty credential literals are never
+        # signed or sent; even empty credential names are not literal grants.
+        if values is not None and (not isinstance(values,dict) or set(values) & derived
+                or (set(values)|derived) != set(names)
+                or any(_credential_name(n) or not isinstance(v,str) or "\r" in v or "\n" in v
                        for n,v in values.items())):
             raise ValueError("invalid_cors_get_headers")
     return policy
@@ -145,7 +171,60 @@ def validate_browser_policy(policy, root: str, domains: set[str]):
 
 def _credential_name(name: str) -> bool:
     compact=re.sub(r"[^a-z0-9]","",name.lower())
-    return any(x in compact for x in ("authorization","authentication","cookie","apikey","accesskey","token","password","secret","csrf","sessionid","credential","signature"))
+    return compact in {"auth","xauth","jwt","xjwt","session","xsession","sid","xsid"} or any(
+        x in compact for x in ("authorization","authentication","cookie","apikey","accesskey","privatekey",
+                               "token","password","secret","csrf","sessionid","credential","signature"))
+
+
+_PUBLIC_IDENTIFIER_FIELDS={"projectid","tenantid","clientid","applicationid","appid","siteid",
+                           "publicclientid","publicprojectid","publicappid","publictenantid"}
+_PUBLIC_IDENTIFIER_HEADERS={"apikey","xapikey","projectid","xprojectid","tenantid","xtenantid",
+                            "clientid","xclientid","applicationid","xapplicationid","appid","xappid","siteid","xsiteid"}
+
+
+def _identifier_name(value: str) -> str:
+    return re.sub(r"[^a-z0-9]","",value.lower())
+
+
+def _public_client_header(name: str) -> bool:
+    return _cors_header_name(name) and _identifier_name(name) in _PUBLIC_IDENTIFIER_HEADERS
+
+
+def _public_client_values(rule, body):
+    """Resolve only explicitly reviewed public identifier fields; no secret extraction."""
+    if body is None or not isinstance(body,bytes):
+        return None
+    def unique(pairs):
+        out={}
+        for key,value in pairs:
+            if key in out:raise ValueError("duplicate_public_config_key")
+            out[key]=value
+        return out
+    try:
+        doc=json.loads(body.decode("utf-8-sig"),object_pairs_hook=unique)
+        result={}
+        for name,path in rule["public_client"]["fields"].items():
+            if not _public_client_header(name) or _identifier_name(path[-1]) not in _PUBLIC_IDENTIFIER_FIELDS:
+                return None
+            value=doc
+            for part in path:
+                if not isinstance(value,dict) or _credential_name(part):return None
+                value=value[part]
+            if type(value) not in (str,int) or not re.fullmatch(r"[A-Za-z0-9_-]+",str(value)):
+                return None
+            result[name]=str(value)
+        return result
+    except (ValueError,TypeError,KeyError,UnicodeError):
+        return None
+
+
+def _has_credential_values(headers, approved_public_names=()) -> bool:
+    """A credential-name placeholder with no value grants no authentication.
+    Never forward it; only exact public-client values independently derived
+    from a signed public source can be excluded from the credential block.
+    """
+    return any(_credential_name(str(name)) and str(name) not in approved_public_names and bool(str(value).strip())
+               for name,value in headers.items())
 
 
 def _cors_header_name(name: str) -> bool:
@@ -166,26 +245,39 @@ def cors_rule(policy, url, root, domains):
     return None
 
 
-def cors_binding(policy, url, method, headers, root, domains):
+def cors_binding(policy, url, method, headers, root, domains, public_sources=None):
     rule=cors_rule(policy,url,root,domains)
     if rule is None or headers.get("origin") != rule["origin"]:
         return None
     if method == "OPTIONS":
         names=[n.strip().lower() for n in headers.get("access-control-request-headers","").split(",") if n.strip()]
-        if headers.get("access-control-request-method") != "GET" or sorted(set(names)) != rule["header_names"]:
+        if (_has_credential_values(headers) or headers.get("access-control-request-method") != "GET"
+                or sorted(set(names)) != rule["header_names"]):
             return None
         return {"method":"OPTIONS","origin":rule["origin"],"header_names":rule["header_names"]}
     if method == "GET" and rule["get_headers"] is not None:
-        if any(_credential_name(n) for n in headers):
+        literal=rule["get_headers"]
+        if any(headers.get(n) != v for n,v in literal.items()):
             return None
-        if any(headers.get(n) != v for n,v in rule["get_headers"].items()):
+        binding={"method":"GET","origin":rule["origin"],"headers":literal}
+        public=rule.get("public_client")
+        approved_names=()
+        if public is not None:
+            body=(public_sources or {}).get(public["source_url"])
+            values=_public_client_values(rule,body)
+            if values is None or any(headers.get(n)!=v for n,v in values.items()):
+                return None
+            approved_names=values.keys()
+            # Only URL and source hash cross the worker/Host boundary.
+            binding["public_client_source"]={"url":public["source_url"],"sha256":hashlib.sha256(body).hexdigest()}
+        if _has_credential_values(headers,approved_names):
             return None
-        return {"method":"GET","origin":rule["origin"],"headers":rule["get_headers"]}
+        return binding
     return None
 
 
-def cors_dispatch_headers(policy,url,method,binding,root,domains):
-    """Independent Host/transport check; never trust arbitrary worker headers."""
+def cors_dispatch_headers(policy,url,method,binding,root,domains,public_source=None):
+    """Independent Host/transport check; derive public values, never trust worker literals."""
     rule=cors_rule(policy,url,root,domains)
     if rule is None or not isinstance(binding,dict) or binding.get("method")!=method:
         return None
@@ -195,10 +287,21 @@ def cors_dispatch_headers(policy,url,method,binding,root,domains):
             out["Access-Control-Request-Headers"]=", ".join(rule["header_names"])
         return out
     values=rule["get_headers"]
-    if method=="GET" and values is not None and not any(_credential_name(n) for n in values) and binding=={
-            "method":"GET","origin":rule["origin"],"headers":values}:
-        return {"Origin":rule["origin"],**values}
-    return None
+    if method!="GET" or values is None or any(_credential_name(n) for n in values):
+        return None
+    expected={"method":"GET","origin":rule["origin"],"headers":values}
+    public=rule.get("public_client")
+    derived={}
+    if public is not None:
+        if public_source is None or not isinstance(public_source,bytes):
+            return None
+        derived=_public_client_values(rule,public_source)
+        if derived is None:
+            return None
+        expected["public_client_source"]={"url":public["source_url"],"sha256":hashlib.sha256(public_source).hexdigest()}
+    if binding!=expected:
+        return None
+    return {"Origin":rule["origin"],**values,**derived}
 
 
 def policy_allows(policy, url, root, domains):
@@ -335,6 +438,8 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                 events = []
                 errors = []
                 observed_static = {}
+                public_sources = {}
+                public_source_urls={r["public_client"]["source_url"] for r in policy.get("cors_rules",[]) if r.get("public_client")}
                 denied_public = {}
                 diagnostic_bytes = 0
                 diagnostics_truncated = False
@@ -405,7 +510,6 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                         seen_request_ids.add(rid)
                         exact = req.get("url", "")
                         request_headers = {str(k).lower():str(v) for k,v in req.get("headers", {}).items()}
-                        headers = set(request_headers)
                         document = request.get("resourceType") == "Document"
                         # Only exact, or independently observed typed static
                         # edges from a settled page resource. Never authorize XHR by a static edge.
@@ -413,9 +517,10 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                         exact_allowed = policy_allows(policy, exact, root, domains)
                         static_allowed = kind in observed_static.get(exact,set()) and not document
                         method = req.get("method")
-                        binding = cors_binding(policy,exact,method,request_headers,root,domains)
+                        binding = cors_binding(policy,exact,method,request_headers,root,domains,public_sources)
                         rule = cors_rule(policy,exact,root,domains)
-                        reason = ("credential_header" if any(_credential_name(name) for name in headers) else
+                        approved_public_names=(rule["public_client"]["fields"] if binding and "public_client_source" in binding else ())
+                        reason = ("credential_header" if _has_credential_values(request_headers,approved_public_names) else
                                   "cors_preflight_not_authorized" if method=="OPTIONS" and (document or binding is None or req.get("hasPostData")) else
                                   "method_not_get" if method not in ("GET","OPTIONS") or req.get("hasPostData") else
                                   "cors_get_not_authorized" if method=="GET" and rule is not None and binding is None else
@@ -444,7 +549,11 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                             if 200 <= resource.status < 300:
                                 content_type=next((v for k,v in resource.headers if k.lower()=="content-type"),"")
                                 if document: document_final=exact
-                                html_mime=content_type.split(";",1)[0].strip().lower() in ("text/html","application/xhtml+xml")
+                                mime=content_type.split(";",1)[0].strip().lower()
+                                html_mime=mime in ("text/html","application/xhtml+xml")
+                                if method=="GET" and resource.status==200 and exact in public_source_urls and (
+                                        mime=="application/json" or mime.endswith("+json")):
+                                    public_sources[exact]=resource.body
                                 edges=static_edges(resource.body,content_type,exact,policy,domains) if method=="GET" and (document or not html_mime) else {}
                                 for target,kinds in edges.items():
                                     observed_static.setdefault(target,set()).update(kinds)

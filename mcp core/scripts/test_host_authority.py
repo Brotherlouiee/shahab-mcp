@@ -587,7 +587,8 @@ class Host:
             if (owner,context) not in self.browser_started:
                 return verb=="GET" and browser_cors is None and url==selected_url and policy_allows(policy,url,root,self.p["domains"])
             if browser_cors is not None:
-                return cors_dispatch_headers(policy,url,verb,browser_cors,root,set(self.p["domains"])) is not None
+                public_source=self.browser_public_client_source(owner,context,browser_cors) if "public_client_source" in browser_cors else None
+                return cors_dispatch_headers(policy,url,verb,browser_cors,root,set(self.p["domains"]),public_source) is not None
             if verb!="GET" or cors_rule(policy,url,root,self.p["domains"]) is not None:
                 return False
             if policy_allows(policy,url,root,self.p["domains"]):
@@ -595,6 +596,41 @@ class Host:
             return self._browser_static_allowed(url,owner,context,policy)
         except (ValueError,TypeError,KeyError,OSError,SourceError):
             return False
+
+    def browser_public_client_source(self, owner, context, binding):
+        """Independently bind a public config *from this browser call*, never a prior cache."""
+        try:
+            ref=binding["public_client_source"]
+            if set(ref)!={"url","sha256"} or not re.fullmatch(r"[a-f0-9]{64}",ref["sha256"]):
+                return None
+            url,digest=ref["url"],ref["sha256"]
+            record=self.browser_parent_sources.get((owner,context),{}).get(url)
+            if not record:
+                return None
+            raw=self.loaded.resolve_project_path(self.loaded.profile.runtime.evidence_dir)/"raw"
+            meta=raw/(digest+".json");body=raw/(digest+".body")
+            if raw.resolve()!=raw or raw.is_symlink() or any(p.resolve()!=p or p.is_symlink() or not p.is_file() for p in (meta,body)):
+                return None
+            if body.stat().st_size!=record["count"]:
+                return None
+            exact=body.read_bytes()
+            if hashlib.sha256(exact).hexdigest()!=digest:
+                return None
+            for obs in json.loads(meta.read_bytes()).get("observations",[]):
+                mime=obs.get("content_type","").split(";",1)[0].strip().lower()
+                if (obs.get("requested_url")!=url or obs.get("url")!=url or obs.get("sha256")!=digest
+                        or obs.get("bank_id")!=self.p["bank_id"] or obs.get("status_code")!=200
+                        or obs.get("method")!="GET" or obs.get("operation")!=SEED or obs.get("redirect_chain")
+                        or obs.get("freshness")!="live" or obs.get("cache_origin")!="network"
+                        or obs.get("tls_verification")!="verified" or obs.get("response_bytes")!=record["count"]
+                        or not (mime=="application/json" or mime.endswith("+json"))):
+                    continue
+                observed=datetime.fromisoformat(obs["observed_at"])
+                if observed.tzinfo is not None and record["started"]<=observed.timestamp()<=record["ended"]:
+                    return exact
+            return None
+        except (KeyError,ValueError,TypeError,OSError,AttributeError):
+            return None
 
     def _browser_static_allowed(self, url, owner, context, policy):
         """Re-derive a static dependency from this call's independently settled raw bytes."""
