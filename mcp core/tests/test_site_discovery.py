@@ -5,7 +5,7 @@ import httpx
 from shahab_mcp_core.profile import SiteProfile, LoadedSiteProfile, RuntimeConfig
 from shahab_mcp_core.source import SourceClient
 from shahab_mcp_core.discovery import SiteDiscoveryAdapter
-from shahab_mcp_core.contracts import GENERIC_TOOLS, TOOLS
+from shahab_mcp_core.contracts import SITE_DISCOVERY_TOOLS, GENERIC_TOOLS, TOOLS
 
 class DiscoveryTests(unittest.TestCase):
     def setUp(self):
@@ -127,7 +127,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("catalog_redirect_followed",(root/"audit.jsonl").read_text())
 
     def test_generic_and_bank_contracts_are_distinct(self):
-        self.assertEqual({x.name for x in GENERIC_TOOLS},{"open_site","list_pages","read_page","search"})
+        self.assertEqual({x.name for x in SITE_DISCOVERY_TOOLS},{"open_site","list_pages","read_page","search"})
+        self.assertEqual({x.name for x in GENERIC_TOOLS},{"list_pages","read_page","search"})
         self.assertNotIn("open_site",{x.name for x in TOOLS})
         self.assertEqual(len(TOOLS),15)
 
@@ -148,7 +149,7 @@ class DiscoveryWireTests(unittest.IsolatedAsyncioTestCase):
                 server=build_server(loaded,adapter,authorization_provider=provider)
                 async with Client(InMemoryTransport(server)) as client:
                     rows=(await client.list_tools()).tools
-                    self.assertEqual({row.name for row in rows},{"example_site_"+s.name for s in GENERIC_TOOLS})
+                    self.assertEqual({row.name for row in rows},{"example_site_"+s.name for s in SITE_DISCOVERY_TOOLS})
                     read=next(row for row in rows if row.name.endswith("_read_page"))
                     self.assertIn("page_id",read.input_schema["required"])
                     result=await client.call_tool("example_site_list_pages",{})

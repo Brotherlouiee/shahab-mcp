@@ -10,7 +10,7 @@ from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .adapter_base import AdapterBase
-from .contracts import GENERIC_TOOLS
+from .contracts import SITE_DISCOVERY_TOOLS
 from .models import response
 from .parsers import (
     entity_id, normalize, normalize_search, parse_html, parse_structured_json,
@@ -88,7 +88,7 @@ class SiteDiscoveryAdapter(AdapterBase):
     """Public-site tools backed by the same Core parser, registry and transport."""
 
     def __init__(self, profile: LoadedSiteProfile, client=None, registry=None,
-                 tool_specs=GENERIC_TOOLS, *, authorization_provider=None):
+                 tool_specs=SITE_DISCOVERY_TOOLS, *, authorization_provider=None):
         if not isinstance(profile, LoadedSiteProfile):
             raise TypeError("discovery_requires_site_profile")
         # A SiteProfile alone never grants network access.

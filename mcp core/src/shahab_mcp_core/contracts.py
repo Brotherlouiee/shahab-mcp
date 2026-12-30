@@ -52,10 +52,19 @@ TOOLS=(
 )
 # Neutral public-source contract; bank-specific contracts remain in TOOLS.
 GENERIC_TOOLS=(
+ ToolSpec("list_pages","List previously observed pages in a public source.",(("category_id",str,...,"Observed category identifier."),("include_descendants",bool,False,"Include descendants when already known."),("limit",int,50,"Maximum results."),("page_token",str|None,None,"Opaque offset token."))),
+ ToolSpec("read_page","Read one previously observed public page.",(("page_id",str,...,"Observed page identifier."),("max_chars",int,12000,"Maximum extracted characters."))),
+ ToolSpec("search","Search previously observed public content.",(("query",str,...,"Search terms."),("category_id",str|None,None,"Optional category filter."),("content_type",str|None,None,"Optional content type."),("limit",int,20,"Maximum results."))),
+)
+GENERIC_TOOL_BY_NAME={x.name:x for x in GENERIC_TOOLS}
+
+# Session-bound public discovery extends the legacy neutral contract only for
+# SiteProfile. Existing explicit neutral BankProfile consumers remain unchanged.
+SITE_DISCOVERY_TOOLS=(
  ToolSpec("open_site","Read the independently authorized public site's entry URL; return observed content and link candidates, without following them.",()),
  ToolSpec("list_pages","List observed public page candidates; no network dispatch.",(("category_id",str|None,None,"Optional observed category identifier."),("include_descendants",bool,False,"Include descendants already observed; never crawl."),("limit",int,50,"Maximum returned records; presentation only."),("page_token",str|None,None,"Opaque offset token."))),
  ToolSpec("read_page","Read one observed, agent-selected page or public document by its page_id; Host authorization is required for every request.",(("page_id",str,...,"Identifier from an observed link or page."),("max_chars",int|None,None,"Optional extracted text presentation maximum; omit for full bounded source."))),
  ToolSpec("search","Search previously observed public content without network dispatch.",(("query",str,...,"Search terms."),("category_id",str|None,None,"Optional observed category filter."),("content_type",str|None,None,"Optional content type."),("limit",int,20,"Maximum presentation results."))),
 )
-GENERIC_TOOL_BY_NAME={x.name:x for x in GENERIC_TOOLS}
+SITE_DISCOVERY_TOOL_BY_NAME={x.name:x for x in SITE_DISCOVERY_TOOLS}
 TOOL_BY_NAME={x.name:x for x in TOOLS}
