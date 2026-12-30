@@ -6,7 +6,7 @@ existing SourceClient and Host budget/redirect authority.
 """
 from __future__ import annotations
 
-from urllib.parse import parse_qsl, urljoin, urlsplit
+from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .adapter_base import AdapterBase
@@ -17,10 +17,11 @@ from .parsers import (
     parse_document, parse_sitemap_xml, searchable_content,
 )
 from .profile import LoadedSiteProfile
-from .source import SourceClient
+from .source import SourceClient, SourceError
 
 # These names identify credential-like fields, not product-specific filters.
 # Observations report the existence of a form or link, never raw hidden values.
+_NONPUBLIC_ACTIONS = frozenset({"login","logout","signin","signout","authenticate","register","delete","remove","pay","payment","transfer","submit","confirm","withdraw"})
 _SENSITIVE = frozenset({
     "password", "passwd", "access_token", "refresh_token", "auth_token",
     "token", "session_id", "sessionid", "api_key", "apikey", "authorization",
@@ -41,10 +42,14 @@ def _safe_observation(value, base, domains):
                 or any(_sensitive(k) for k, _ in parse_qsl(target.query, keep_blank_values=True))):
             return None, False
         url = SourceClient.canonical_url(target._replace(fragment="").geturl())
+        # Observation does not establish read-only effect. Reject visibly
+        # transaction/authentication action targets; do not make those eligible.
+        action_parts={unquote(part).lower() for part in target.path.split("/") if part}
+        action_values={str(v).lower() for key,v in parse_qsl(target.query) if key.lower() in {"action","operation","method"}}
         eligible = (target.scheme == "https" and target.hostname in domains
-                    and target.port in (None, 443))
+                    and target.port in (None, 443) and not (action_parts|action_values)&_NONPUBLIC_ACTIONS)
         return url, eligible
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, SourceError):
         return None, False
 
 
@@ -113,7 +118,7 @@ class SiteDiscoveryAdapter(AdapterBase):
         status = "ok"
         domains = set(self.bank.official_domains)
         if mime in ("text/html", "application/xhtml+xml"):
-            parsed = parse_html(body, url=final, allowed_domains=domains, max_text=max_chars)
+            parsed = parse_html(body, url=final, allowed_domains=domains, max_text=max_chars,source_encoding=result.response_charset)
             data.update(title=parsed["title"], text=parsed["text"], headings=parsed["heading_rows"],
                         tables=parsed["tables"], lists=parsed["lists"], key_values=parsed["key_values"],
                         contact_channels=parsed["contact_channels"],
@@ -143,14 +148,10 @@ class SiteDiscoveryAdapter(AdapterBase):
                 # Host must independently validate a selected candidate.
                 if eligible and visible and target != final:
                     existing = self.registry.get("pages", entity_id(self.scope_id, "page", target))
-                    if existing is None:
-                        stored = self.registry.put("pages", "page", target,
-                            {"title": link.get("text"), "source_url": final,
-                             "source_sha256": result.sha256, "observed_at": result.observed_at,
-                             "link_occurrence_id": link["occurrence_id"], "evidence_status": "observed_link"},
-                            "page_id")
-                    else:
-                        stored = existing
+                    stored = self.registry.put("pages","page",target,
+                        {"title":link.get("text"),"source_url":final,"source_sha256":result.sha256,
+                         "observed_at":result.observed_at,"link_occurrence_id":link["occurrence_id"],
+                         "evidence_status":"fetched" if existing and existing.get("content_source_sha256") else "observed_link"},"page_id")
                     item["page_id"] = stored["page_id"]
                     item["destination_fetched"] = stored.get("evidence_status") == "fetched"
                 candidates.append(item)
@@ -182,7 +183,7 @@ class SiteDiscoveryAdapter(AdapterBase):
                     status = "partial"
                     warnings.append("agent_selected_text_presentation_limit")
         elif mime.startswith("text/"):
-            decoded = body.decode("utf-8-sig", errors="replace")
+            decoded = body.decode(result.response_charset or "utf-8-sig", errors="replace")
             data["text"] = decoded[:max_chars]
             if max_chars is not None and len(decoded) > max_chars:
                 status = "partial"

@@ -20,12 +20,14 @@ class DiscoveryTests(unittest.TestCase):
             self.calls.append(str(req.url))
             if req.url.path == "/":
                 body = """<html><title>بانک نمونه</title><body><main><h1>خدمات مالی</h1>
-                <a href="/loan">تسهیلات</a><a href="https://outside.test/a">خارج</a>
-                <a href="/private?token=hidden-value">نامعتبر</a>
+                <a href="/loan">تسهیلات</a><a href="/short">پیوند کوتاه</a><a href="https://outside.test/a">خارج</a>
+                <a href="/private?token=hidden-value">نامعتبر</a><a href="/logout">خروج از حساب</a>
                 <a hidden href="/hidden">پنهان</a>
                 <form method="post" action="/search"><input name="province" required>
                 <input type="hidden" name="csrf" value="sensitive-value"></form>
                 </main></body></html>"""
+            elif req.url.path == "/short":
+                return httpx.Response(302,headers={"location":"/loan?product=1"},content=b"")
             else:
                 body = "<html><title>وام</title><main><h1>وام ضروری</h1><p>سقف مبلغ ۲۰۰ میلیون ریال</p></main></html>"
             return httpx.Response(200,headers={"content-type":"text/html; charset=utf-8"},content=body.encode())
@@ -55,7 +57,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("خدمات مالی", result.data["text"])
         by_label={row["label"]:row for row in result.data["links"]}
         self.assertIn("page_id",by_label["تسهیلات"])
-        for label in ("خارج","نامعتبر","پنهان"):
+        for label in ("خارج","نامعتبر","پنهان","خروج از حساب"):
             self.assertNotIn("page_id",by_label[label])
         self.assertNotIn("hidden-value",str(result.data))
         self.assertNotIn("sensitive-value",str(result.data))
@@ -113,6 +115,16 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(host.reserved,0)
         self.assertFalse(host.active)
         self.assertIn("discovery_witness_verified",(root/"audit.jsonl").read_text())
+        short=next(row for row in result.data["links"] if row.get("label")=="پیوند کوتاه")
+        context=("site_discovery",site,"read_page",short["page_id"],"site-test")
+        provider.authorize_redirect=lambda **kw: host.handle(owner,"redirect",kw)
+        redirected=self.adapter.call("read_page",{"page_id":short["page_id"]})
+        self.assertEqual(redirected.status,"ok",redirected.model_dump())
+        self.assertEqual(redirected.data["url"],"https://example.test/loan?product=1")
+        self.assertEqual(host.requests,4)
+        self.assertEqual(host.reserved,0)
+        self.assertFalse(host.active)
+        self.assertIn("catalog_redirect_followed",(root/"audit.jsonl").read_text())
 
     def test_generic_and_bank_contracts_are_distinct(self):
         self.assertEqual({x.name for x in GENERIC_TOOLS},{"open_site","list_pages","read_page","search"})

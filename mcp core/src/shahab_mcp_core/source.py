@@ -319,6 +319,8 @@ class EvidenceRecorder:
         observation = {**result.source_ref(), "request_sha256":request_sha256,
             "bank_id":getattr(self.profile.profile,'bank_id',getattr(self.profile.profile,'site_id','legacy')),
             "content_encoding": result.content_encoding}
+        if isinstance(self.profile,LoadedSiteProfile):
+            observation["response_charset"] = result.response_charset
         with self._lock:
             if body_path.exists():
                 if body_path.read_bytes() != result.body: raise SourceError("evidence_hash_collision")
@@ -632,7 +634,7 @@ class SourceClient:
                         served_at=self._clock().isoformat(),cache_origin="network",ttl_seconds=ttl,
                         redirect_chain=tuple(redirect_chain),network_attempts=attempts,
                         total_response_body_bytes=total_response_bytes,method="GET",operation=operation,
-                        request_sha256=request_sha256)
+                        request_sha256=request_sha256,response_charset=response.charset_encoding if isinstance(self.profile,LoadedSiteProfile) else None)
                     self.evidence.save(result)
                     if ttl:
                         with self._cache_lock:

@@ -540,15 +540,16 @@ class Host:
                 if not (obs["bank_id"]==site and obs["sha256"]==sha and obs["observed_at"]==row["observed_at"]
                         and obs["status_code"]==200 and obs["method"]=="GET" and obs["operation"]==SEED
                         and obs["freshness"]=="live" and obs["cache_origin"]=="network"
-                        and obs["tls_verification"]=="verified" and not obs["redirect_chain"]
-                        and obs["response_bytes"]==len(body) and obs["requested_url"]==obs["url"]==parent):
+                        and obs["tls_verification"]=="verified"
+                        and obs["response_bytes"]==len(body) and obs["url"]==parent
+                        and (obs["requested_url"]==parent or obs["redirect_chain"])):
                     continue
                 stamp = datetime.fromisoformat(obs["observed_at"])
                 if stamp.tzinfo is None or not witness["started"] <= stamp.timestamp() <= witness["ended"]:
                     continue
                 mime=obs["content_type"].split(";",1)[0].strip().lower()
                 if mime in ("text/html","application/xhtml+xml"):
-                    links = parse_html(body,url=parent,allowed_domains=set(self.p["domains"]),max_text=0)["link_occurrences"]
+                    links = parse_html(body,url=parent,allowed_domains=set(self.p["domains"]),max_text=0,source_encoding=obs.get("response_charset"))["link_occurrences"]
                     exact = any(link["occurrence_id"] == row.get("link_occurrence_id")
                                 and link["visibility_status"] != "hidden_or_nonvisible_markup"
                                 and link["url"] and _safe_observation(link["url"],parent,set(self.p["domains"])) == (url,True)
@@ -1212,7 +1213,8 @@ class Host:
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
             if not v2 and op == SEED and catalog_context is not None:
-                self.active[token].update(catalog_url=url, catalog_context=catalog_context)
+                self.active[token].update(catalog_url=url, catalog_context=catalog_context,
+                                          discovery_hops=hop.get("discovery_hops",0) if hop else 0)
             if hop is not None:
                 self.log("catalog_redirect_followed", worker=owner, index=self.requests,
                          source_index=hop["source_index"], source=hop["source"],
@@ -1251,6 +1253,29 @@ class Host:
         if op != SEED or a.get("method") != "GET":
             return False
         if method == "redirect":
+            if p.get("discovery_scope"):
+                from shahab_mcp_core.discovery import _safe_observation
+                current,target=a["current_url"],a["target_url"]
+                status=a["status_code"]
+                safe,eligible=_safe_observation(target,current,set(p["domains"]))
+                active=[(token,row) for token,row in self.active.items()
+                        if row["owner"]==owner and row.get("catalog_url")==current]
+                if (len(active)!=1 or owner in self.pending or not eligible or safe!=target
+                        or status not in (301,302,303,307,308)):
+                    return False
+                token,row=active[0]
+                context=row.get("catalog_context")
+                hops=row.get("discovery_hops",0)+1
+                if (not isinstance(context,tuple) or context[0]!="site_discovery"
+                        or hops>self.loaded.profile.runtime.max_redirects):
+                    return False
+                source=hashlib.sha256(current.encode()).hexdigest()
+                self.pending[owner]=(op,target,"GET",0,p["response_bytes"],expiry(p["expires"]),
+                    dict(kind="catalog_redirect",context=context,source_token=token,
+                         source_index=row["index"],source=source,http_status=status,discovery_hops=hops))
+                self.log("catalog_redirect_authorized",worker=owner,index=row["index"],source=source,
+                         destination=hashlib.sha256(target.encode()).hexdigest(),http_status=status)
+                return True
             for r in p["redirects"]:
                 if (r["from"],r["to"],r["status"]) != (a["current_url"],a["target_url"],a["status_code"]):
                     continue
