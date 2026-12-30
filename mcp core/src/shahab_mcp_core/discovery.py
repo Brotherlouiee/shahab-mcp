@@ -296,7 +296,9 @@ class SiteDiscoveryAdapter(AdapterBase):
              "rendered":view is not None,"denied_resources":view.denied_count if view else 0},
             sources=sources,freshness="live",warnings=warnings,
             coverage={"method":"controlled_browser_render","failures":failure_data,
-                      "automatic_traversal":False,"browser_direct_network":False})
+                      "automatic_traversal":False,"browser_direct_network":False,
+                      "denied_public_resources":list(view.denied_public) if view else [],
+                      "diagnostics_truncated":view.diagnostics_truncated if view else False})
 
     def _read_url(self, url, *, max_chars, prior=None):
         result = self._fetch(url, accept="text/html, application/xhtml+xml, application/json, application/xml, text/xml, application/pdf, text/plain, */*")

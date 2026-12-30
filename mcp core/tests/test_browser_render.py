@@ -135,3 +135,88 @@ class BrowserPolicyTests(unittest.TestCase):
                 self.assertEqual(json.loads(raw)["source_sha256"],[x["sha256"] for x in result.sources])
             finally:
                 source.close()
+
+    @unittest.skipUnless(os.environ.get("SHAHAB_BROWSER_TEST_EXE"), "explicit local Chromium test binary not selected")
+    def test_static_graph_without_manual_resource_list_uses_same_host(self):
+        import json
+        import tempfile
+        import httpx
+        from shahab_mcp_core.profile import SiteProfile, LoadedSiteProfile, RuntimeConfig
+        from shahab_mcp_core.source import SourceClient
+        from shahab_mcp_core.discovery import SiteDiscoveryAdapter
+        from shahab_mcp_core.contracts import BROWSER_DISCOVERY_TOOLS
+        from test_host_authority import Host
+        exe = Path(os.environ["SHAHAB_BROWSER_TEST_EXE"]).resolve()
+        with exe.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        browser = make_policy(exe, digest)
+        browser["resources"]=[{"url":ROOT,"query":"exact"}]
+        browser["observed_static"]={"origins":["https://example.test"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            profile = SiteProfile(site_id="example_site",site_name="Example",official_domains=["example.test"],
+                base_url=ROOT, runtime=RuntimeConfig(evidence_dir="evidence",state_dir="state",cache_ttl_seconds=0),
+                browser_render=browser)
+            loaded = LoadedSiteProfile(profile,root/"site.json",root)
+            expires=(datetime.datetime.now(datetime.UTC)+datetime.timedelta(seconds=60)).isoformat()
+            host=Host(dict(version=1,run_id="browser-test",mode="live",bank_id="example_site",seconds=60,
+                expires=expires,requests=12,total_bytes=100000000,response_bytes=20000000,
+                domains=["example.test"],seeds=[ROOT],reads=[],redirects=[],cache=[],replay=[],
+                discovery_scope={"root":ROOT,"mode":"observed_public_get","browser_render":browser}),
+                root/"audit.jsonl",60,loaded=loaded)
+            context=("site_browser","example_site","render_page",None,"browser-test",1)
+            self.assertFalse(host.browser_allowed(ROOT+"public.json",1000000,1,owner="worker",context=context))
+            self.assertFalse(host.browser_allowed(ROOT+"private",1000000,1,owner="worker",context=context))
+            calls=[]
+            def dispatch(req):
+                uri=str(req.url); calls.append(uri)
+                if uri == ROOT:
+                    return httpx.Response(200,headers={"content-type":"text/html; charset=utf-8"},content=b"<html><head><link rel='stylesheet' href='/main.css'></head><body><div id='out'>shell</div><script type='module' src='/app.js'></script></body></html>")
+                fixtures={"app.js":("application/javascript",b"import {title} from './module.js';document.querySelector('#out').textContent=title;history.replaceState({},'', '/rendered');fetch('/private/secret.js').catch(()=>{});fetch('/unobserved.js').catch(()=>{});"),
+                          "module.js":("application/javascript",b"export const title='verified source';"),
+                          "main.css":("text/css",b"@import url('/theme.css');"),
+                          "theme.css":("text/css",b"body{color:#123456}")}
+                key=uri.removeprefix(ROOT)
+                if key in fixtures:
+                    mime,body=fixtures[key];return httpx.Response(200,headers={"content-type":mime},content=body)
+                self.fail(uri)
+            source=SourceClient(loaded,transport=httpx.MockTransport(dispatch))
+            class Provider:
+                deadline=time.monotonic()+50
+                def reserve_dispatch(self, **args): return host.handle("worker","reserve",dict(args,deadline_seconds=1),catalog_context=context)
+                def record_response_bytes(self, token,count): return host.handle("worker","record",dict(token=token,count=count))
+                def settle_dispatch(self, token,**kw): return host.handle("worker","settle",dict(token=token,**kw))
+                def authorize_redirect(self,**kw): return False
+                def authorize_cache(self,**kw): return False
+                def authorize_replay(self,**kw): return False
+            try:
+                adapter=SiteDiscoveryAdapter(loaded,client=source,authorization_provider=Provider(),tool_specs=BROWSER_DISCOVERY_TOOLS)
+                result=adapter.call("render_page",{})
+                self.assertIn("verified source", str(result.data), result.model_dump())
+                self.assertEqual(set(calls),{ROOT,ROOT+"app.js",ROOT+"module.js",ROOT+"main.css",ROOT+"theme.css"})
+                self.assertEqual(len(calls),5)
+                self.assertEqual(result.data["url"],ROOT+"rendered")
+                self.assertFalse(host.browser_allowed(ROOT+"module.js",1000000,1,owner="worker",context=("site_browser","example_site","render_page",None,"browser-test",2)))
+                self.assertIn("browser_static_dependency_authorized",(root/"audit.jsonl").read_text())
+                self.assertTrue(any(x["url"]==ROOT+"unobserved.js" and x["resource_type"] in ("Fetch","XHR") for x in result.coverage["denied_public_resources"]))
+                self.assertFalse(any("private/secret" in x["url"] for x in result.coverage["denied_public_resources"]))
+                self.assertEqual(host.requests,5)
+                self.assertFalse(host.active)
+                self.assertEqual(host.reserved,0)
+                digest=result.data["projection_sha256"]
+                raw=(root/"evidence"/"rendered"/(digest+".json")).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),digest)
+                self.assertEqual(json.loads(raw)["source_sha256"],[x["sha256"] for x in result.sources])
+            finally:
+                source.close()
+
+    def test_static_edges_rejects_apis_private_and_unobserved(self):
+        from shahab_mcp_core.browser_dependencies import static_edges
+        policy={"observed_static":{"origins":["https://example.test"]}}
+        html=b'<script src="/app.js"></script><link rel="stylesheet" href="/main.css"><img src="/private/secret.png"><link rel="manifest" href="/manifest.json"><script src="https://other.test/a.js"></script><script src="/api/read.js"></script><script src="/token.js?key=abc"></script>'
+        observed=static_edges(html,"text/html",ROOT,policy,DOMAINS)
+        self.assertEqual(set(observed),{ROOT+"app.js",ROOT+"main.css",ROOT+"manifest.json"})
+        js=b'import { value } from "./module.js";import("./lazy.js");fetch("/public.json");const bogus="import something from \'/fake.js\'"; // import "./comment.js"'
+        self.assertEqual(set(static_edges(js,"application/javascript",ROOT+"app.js",policy,DOMAINS)),{ROOT+"module.js",ROOT+"lazy.js"})
+        self.assertEqual(set(static_edges(b'@import "/theme.css";a{background:url("/logo.png")}@font-face{src:url(/font.woff2)}',"text/css",ROOT+"main.css",policy,DOMAINS)),{ROOT+"theme.css",ROOT+"logo.png",ROOT+"font.woff2"})
+        self.assertFalse(static_edges(html,"text/html",ROOT,{},DOMAINS))

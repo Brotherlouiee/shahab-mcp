@@ -388,6 +388,10 @@ class Host:
         # request budget, cookies, or authorization carries over.
         self.discovery_history = {}
         self.browser_started = set()
+        self.browser_parent_sources = {}
+        self.browser_selected_urls = {}
+        self.browser_static_edges = {}
+        self.browser_static_approved = set()
         self.browser_projections = set()
         self.spent = set()
         self.requests = self.used = self.reserved = 0
@@ -543,8 +547,7 @@ class Host:
         if (marker != "site_browser" or site != self.p["bank_id"] or tool != "render_page"
                 or generation != self.p["run_id"] or type(call_number) is not int or call_number <= 0
                 or policy != self.loaded.profile.browser_render
-                or limit > self.p["response_bytes"] or timeout > self.remaining()
-                or not policy_allows(policy,url,scope.get("root"),self.p["domains"])):
+                or limit > self.p["response_bytes"] or timeout > self.remaining()):
             return False
         try:
             root = scope["root"]
@@ -581,9 +584,63 @@ class Host:
                 return False
             # The selected document, not an unprompted child resource, must
             # be the first dispatch of this exact Backend tool call.
-            return (owner,context) in self.browser_started or url==selected_url
+            if (owner,context) not in self.browser_started:
+                return url==selected_url and policy_allows(policy,url,root,self.p["domains"])
+            if policy_allows(policy,url,root,self.p["domains"]):
+                return True
+            return self._browser_static_allowed(url,owner,context,policy)
         except (ValueError,TypeError,KeyError,OSError,SourceError):
             return False
+
+    def _browser_static_allowed(self, url, owner, context, policy):
+        """Re-derive a static dependency from this call's independently settled raw bytes."""
+        from shahab_mcp_core.browser_dependencies import static_edges
+        if not policy.get("observed_static"):
+            return False
+        raw=self.loaded.resolve_project_path(self.loaded.profile.runtime.evidence_dir)/"raw"
+        if raw.is_symlink() or not raw.is_dir() or raw.resolve()!=raw:
+            return False
+        parents=self.browser_parent_sources.get((owner,context),{})
+        # Only the current browser tool call's successful Host settlements can
+        # become parents. No prior cached source or worker-supplied URL grant.
+        for path in raw.glob("*.json"):
+            digest=path.stem
+            if not re.fullmatch(r"[a-f0-9]{64}",digest) or path.is_symlink() or path.resolve()!=path:
+                continue
+            body_path=raw/(digest+".body")
+            if not body_path.is_file() or body_path.is_symlink() or body_path.resolve()!=body_path:
+                continue
+            metadata=json.loads(path.read_bytes())
+            for obs in metadata.get("observations",[]):
+                parent=obs.get("url"); record=parents.get(parent)
+                if not record or obs.get("sha256")!=digest or obs.get("bank_id")!=self.p["bank_id"]:
+                    continue
+                if (obs.get("status_code")!=200 or obs.get("method")!="GET" or obs.get("operation")!=SEED
+                        or obs.get("freshness")!="live" or obs.get("cache_origin")!="network"
+                        or obs.get("tls_verification")!="verified" or obs.get("response_bytes")!=record["count"]
+                        or body_path.stat().st_size!=record["count"]):
+                    continue
+                observed=datetime.fromisoformat(obs["observed_at"])
+                if observed.tzinfo is None or not record["started"]<=observed.timestamp()<=record["ended"]:
+                    continue
+                mime=obs["content_type"].split(";",1)[0].strip().lower()
+                if mime in ("text/html","application/xhtml+xml") and obs.get("requested_url")!=self.browser_selected_urls.get((owner,context)):
+                    continue
+                key=(owner,context,parent,digest,record["index"])
+                edges=self.browser_static_edges.get(key)
+                if edges is None:
+                    body=body_path.read_bytes()
+                    if hashlib.sha256(body).hexdigest()!=digest:
+                        continue
+                    edges=static_edges(body,obs["content_type"],parent,policy,set(self.p["domains"]))
+                    self.browser_static_edges[key]=edges
+                if url in edges:
+                    self.browser_static_approved.add((context[5],url))
+                    self.log("browser_static_dependency_authorized",worker=owner,source_index=record["index"],
+                             source_sha256=digest,destination=hashlib.sha256(url.encode()).hexdigest(),
+                             types=sorted(edges[url]))
+                    return True
+        return False
 
     def discovery_allowed(self, url, limit, timeout, *, owner, context):
         """Trust only the in-process Backend's selected tool/ID; recheck raw parent."""
@@ -1310,6 +1367,9 @@ class Host:
                     if a["outcome"] == "response":
                         self.catalog_parents[key] = dict(index=row["index"], count=n,
                                                          started=row["started"], ended=_catalog_observation_time())
+                        context=row.get("catalog_context")
+                        if isinstance(context,tuple) and context and context[0]=="site_browser":
+                            self.browser_parent_sources.setdefault((owner,context),{})[row["catalog_parent"]]=dict(self.catalog_parents[key])
                     else:
                         self.catalog_parents.pop(key, None)
                 # A catalog hop is usable only after the actual source
@@ -1370,6 +1430,7 @@ class Host:
                     state["streams"]+=1
             self.requests += 1
             if isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_browser":
+                self.browser_selected_urls.setdefault((owner,catalog_context),url)
                 self.browser_started.add((owner,catalog_context))
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)

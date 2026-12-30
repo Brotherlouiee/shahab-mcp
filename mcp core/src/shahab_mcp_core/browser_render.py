@@ -39,6 +39,8 @@ class RenderedView:
     links: tuple[dict, ...]
     denied_count: int
     complete: bool
+    denied_public: tuple[dict, ...] = ()
+    diagnostics_truncated: bool = False
 
 
 # Exact reviewed public resource contract: no wildcard host/path, no arbitrary
@@ -70,9 +72,8 @@ def validate_browser_policy(policy, root: str, domains: set[str]):
         return None
     from datetime import datetime
     from .discovery import _safe_observation
-    if not isinstance(policy, dict) or set(policy) != {
-        "engine", "executable", "sha256", "resources", "approved_at", "expires_at"
-    }:
+    fields = {"engine", "executable", "sha256", "resources", "approved_at", "expires_at"}
+    if not isinstance(policy, dict) or set(policy) not in (fields, fields | {"observed_static"}):
         raise ValueError("invalid_browser_policy")
     if policy["engine"] != "chromium_cdp_mediated" or not isinstance(policy["executable"], str):
         raise ValueError("invalid_browser_engine")
@@ -81,6 +82,19 @@ def validate_browser_policy(policy, root: str, domains: set[str]):
     approved, expires = (datetime.fromisoformat(policy[k]) for k in ("approved_at", "expires_at"))
     if approved.tzinfo is None or expires.tzinfo is None or expires <= approved:
         raise ValueError("invalid_browser_scope_lifetime")
+    static = policy.get("observed_static")
+    if static is not None:
+        if not isinstance(static,dict) or set(static)!={"origins"} or not isinstance(static["origins"],list) or not static["origins"]:
+            raise ValueError("invalid_observed_static_policy")
+        seen_origins=set()
+        for value in static["origins"]:
+            if not isinstance(value,str) or value in seen_origins:
+                raise ValueError("invalid_static_origin")
+            parsed=urlsplit(value)
+            if (parsed.scheme!="https" or parsed.hostname not in domains or parsed.netloc!=parsed.hostname
+                    or parsed.path or parsed.query or parsed.fragment):
+                raise ValueError("invalid_static_origin")
+            seen_origins.add(value)
     rules = policy["resources"]
     if not isinstance(rules, list) or not rules:
         raise ValueError("browser_resources_required")
@@ -155,7 +169,9 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
     if version("websockets") != "17.2":
         raise SourceError("browser_driver_identity_mismatch")
     from websockets.sync.client import connect
-    from .discovery import _safe_observation
+    from .discovery import _safe_observation, _sensitive
+    from .browser_dependencies import static_edges, PROHIBITED, origin
+    from urllib.parse import unquote
 
     if not policy_allows(policy, url, root, domains):
         raise SourceError("browser_page_not_authorized")
@@ -211,10 +227,34 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                 denied = 0
                 failed_urls = set()
                 allowed_document_targets = {url}
+                document_final = None
                 events = []
                 errors = []
+                observed_static = {}
+                denied_public = {}
+                diagnostic_bytes = 0
+                diagnostics_truncated = False
+                def record_denial(exact, kind, reason):
+                    nonlocal diagnostic_bytes, diagnostics_truncated
+                    try:
+                        p = urlsplit(exact)
+                        clean = p._replace(query="",fragment="").geturl()
+                        # Only same-domain public path metadata; never values, credentials or headers.
+                        parts=set(unquote(p.path).lower().split("/"))
+                        if (_safe_observation(clean,root,domains)==(clean,True) and not parts & (PROHIBITED-{"api","graphql","rpc"})
+                                and not any(_sensitive(part) for part in parts)):
+                            k=(clean,kind,reason)
+                            if k not in denied_public:
+                                size=len(json.dumps(k,ensure_ascii=True).encode())+128
+                                if diagnostic_bytes+size>max_bytes:
+                                    diagnostics_truncated=True
+                                    return
+                                diagnostic_bytes+=size
+                            denied_public[k]=denied_public.get(k,0)+1
+                    except (ValueError,TypeError):
+                        pass
                 def rpc(method, params=None):
-                    nonlocal seq, denied
+                    nonlocal seq, denied, document_final
                     remaining()
                     seq += 1
                     ident = seq
@@ -232,13 +272,19 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                             exact = req.get("url", "")
                             headers = {str(k).lower() for k in req.get("headers", {})}
                             document = request.get("resourceType") == "Document"
-                            # No forms, no login/credentials, no WebSocket, no
-                            # direct browser socket, no replay of failed URLs.
-                            if (req.get("method") != "GET" or req.get("hasPostData") or
-                                headers & {"authorization", "proxy-authorization", "cookie"} or
-                                (document and exact not in allowed_document_targets) or
-                                exact in failed_urls or not policy_allows(policy, exact, root, domains)):
+                            # Only exact, or independently observed typed static
+                            # edges from a settled page resource. Never authorize XHR by a static edge.
+                            kind = request.get("resourceType", "Other")
+                            exact_allowed = policy_allows(policy, exact, root, domains)
+                            static_allowed = kind in observed_static.get(exact,set()) and not document
+                            reason = ("method_not_get" if req.get("method") != "GET" or req.get("hasPostData") else
+                                      "credential_header" if headers & {"authorization", "proxy-authorization", "cookie"} else
+                                      "document_navigation" if document and exact not in allowed_document_targets else
+                                      "failed_no_replay" if exact in failed_urls else
+                                      "not_authorized_resource" if not (exact_allowed or static_allowed) else None)
+                            if reason is not None:
                                 denied += 1
+                                record_denial(exact,kind,reason)
                                 rpc("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"})
                                 continue
                             if document:
@@ -255,6 +301,13 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                                         raise SourceError("browser_redirect_not_authorized")
                                     if document:
                                         allowed_document_targets.add(location)
+                                if 200 <= resource.status < 300:
+                                    content_type=next((v for k,v in resource.headers if k.lower()=="content-type"),"")
+                                    if document: document_final=exact
+                                    html_mime=content_type.split(";",1)[0].strip().lower() in ("text/html","application/xhtml+xml")
+                                    edges=static_edges(resource.body,content_type,exact,policy,domains) if (document or not html_mime) else {}
+                                    for target,kinds in edges.items():
+                                        observed_static.setdefault(target,set()).update(kinds)
                                 rpc("Fetch.fulfillRequest", {"requestId": rid, "responseCode": resource.status,
                                     "responseHeaders": [{"name": k, "value": v} for k, v in safe_response_headers(resource.headers)],
                                     "body": base64.b64encode(resource.body).decode("ascii")})
@@ -304,7 +357,10 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                     raise SourceError("browser_projection_too_large")
                 data = json.loads(value)
                 final = data.get("url")
-                if not policy_allows(policy, final, root, domains) or _safe_observation(final, root, domains) != (final, True):
+                # A same-origin history.replaceState/pushState is not a new network dispatch.
+                # It may label the projection but never create a new GET grant.
+                if (not document_final or _safe_observation(final, root, domains)!=(final,True)
+                        or origin(final)!=origin(document_final)):
                     raise SourceError("browser_final_url_outside_scope")
                 links = []
                 for row in data.get("links", []):
@@ -313,7 +369,8 @@ def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
                     # are derived observations only, not GET authorization.
                     if target and eligible and row.get("label"):
                         links.append({"url": target, "label": row["label"], "authorization": "not_granted_by_observation"})
-                return RenderedView(final, data["text"], tuple(links), denied, not errors and denied == 0)
+                diagnostic=tuple({"url":u,"resource_type":k,"reason":r,"count":n} for (u,k,r),n in sorted(denied_public.items()))
+                return RenderedView(final, data["text"], tuple(links), denied, not errors and denied == 0, diagnostic, diagnostics_truncated)
         except (OSError, ValueError, KeyError, StopIteration, TimeoutError) as error:
             raise SourceError("browser_render_failed") from error
         finally:
