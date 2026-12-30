@@ -1187,6 +1187,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
     requested = {s["precondition"]["reuse"] for s in rule["steps"]
                  if "reuse" in s.get("precondition",{})}
     rows, sources = [], []
+    public_projection_witnesses = []
     paging = rule["paging"]
     modern_paging = bool(paging and paging.get("version")==2)
     delivery_mode = delivery_mode and modern_paging
@@ -1552,6 +1553,19 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         except ValueError as exc:
             raise ControlFailure({"duplicate_record":"RESULT_DUPLICATE",
                                   "ambiguous_read_path":"RESULT_SELECTOR"}.get(str(exc),"RESULT_SCHEMA")) from None
+        # A reviewed transient HTML POST settles immediately. Reparse the
+        # exact in-memory reply with the already pinned alternative HTML parser
+        # before cleanup; persist only public projection counts/digests, never
+        # the source DOM, tokens, cookies, or hidden input values.
+        from .profile import LoadedSiteProfile
+        if (isinstance(client.profile, LoadedSiteProfile) and not paging
+                and step["method"] == "POST" and step["accept"] == "text/html"
+                and not decoder and rule["result"].get("version") == 2
+                and status in ("ok", "not_found")):
+            from .read_projection import verify_public_html_projection
+            public_projection_witnesses.append(verify_public_html_projection(
+                doc, rule["result"], rule.get("resources"), status, items,
+                result.sha256, secrets, budget=getattr(client, "_read_r2_budget", None)))
         if status == "error" and any("policy_v2" in spec for spec in rule["cookies"].values()):
             raise ControlFailure("RESULT_SCHEMA")
         if status not in ("ok", "not_found"):
@@ -1715,7 +1729,8 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                                              "committed_records":prior_committed_count,
                                              "continued_after_parent_sha256":resume_parent}
     output_rows=rows[already_committed:] if resume_checkpoint is not None else rows
-    return response(status, {"items": output_rows[:limit]}, sources=sources, freshness="live",warnings=warnings)
+    coverage = {"public_projection_witnesses": public_projection_witnesses} if public_projection_witnesses else None
+    return response(status, {"items": output_rows[:limit]}, sources=sources, freshness="live",warnings=warnings,coverage=coverage)
 
 
 def verify_form(doc,origin,destination,spec):

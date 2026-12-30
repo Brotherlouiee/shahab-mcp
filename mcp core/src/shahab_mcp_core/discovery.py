@@ -20,6 +20,7 @@ from .parsers import (
 )
 from .profile import LoadedSiteProfile
 from .source import SourceClient, SourceError
+from .discovery_config import configured_candidates
 
 # These names identify credential-like fields, not product-specific filters.
 # Observations report the existence of a form or link, never raw hidden values.
@@ -127,11 +128,13 @@ _SCRIPT_IMPORT = re.compile(r"""\b(?:from\s*|import\s*(?:\(\s*)?)["']((?:\./|/)[
 _API_LITERAL = re.compile(r"""["'`]((?:https://[A-Za-z0-9.-]+)?/api/[A-Za-z0-9._/-]+)["'`]""", re.I)
 
 
+_CONFIG_LITERAL = re.compile(r"""\.get\(\s*["']((?:(?:\.\./|\./|/)[^"'\s]+?\.json))["']""")
+
 def _script_observations(body, url, domains, charset=None):
     text = body.decode(charset or "utf-8-sig", errors="replace")
     digest = hashlib.sha256(body).hexdigest()
     rows = []
-    for kind, pattern in (("script_import", _SCRIPT_IMPORT), ("api_literal", _API_LITERAL)):
+    for kind, pattern in (("script_import", _SCRIPT_IMPORT), ("api_literal", _API_LITERAL), ("configuration_get", _CONFIG_LITERAL)):
         seen = set()
         for match in pattern.finditer(text):
             raw = match.group(1)
@@ -140,7 +143,7 @@ def _script_observations(body, url, domains, charset=None):
                 continue
             seen.add(target)
             rows.append({"url": target, "eligible": internal and kind == "script_import",
-                         "requires_review": internal and kind == "api_literal", "kind": kind,
+                         "requires_review": internal and kind in ("api_literal", "configuration_get"), "kind": kind,
                          "occurrence_id": hashlib.sha256(f"{digest}\\0{kind}\\0{match.start()}\\0{raw}".encode()).hexdigest()[:24]})
     return rows
 
@@ -248,7 +251,26 @@ class SiteDiscoveryAdapter(AdapterBase):
             status = "partial"
             warnings.append("javascript_resource_observed_not_executed")
         elif mime in ("application/json",) or mime.endswith("+json"):
-            data["structured_data"] = _redact_structured(parse_structured_json(body, max_bytes=len(body)))
+            recipes = self.bank.configured_gets
+            candidates, reviewed_fields = configured_candidates(
+                body, final, result.observed_at, recipes, domains)
+            if reviewed_fields is not None:
+                # The config is not general business content. Reveal only its
+                # independently reviewed public base URL, never other fields.
+                data["structured_data"] = reviewed_fields
+                verified = []
+                for item in candidates:
+                    recipe = next(r for r in recipes if r["config_url"] == final
+                                  and r["base_url"].rstrip("/") + r["operation_path"] == item["url"].split("?")[0])
+                    if all((self.registry.get("pages", entity_id(self.scope_id, "page", proof["url"])) or {}).get(
+                        "content_source_sha256") == proof["sha256"] for proof in recipe["script_proofs"]):
+                        verified.append(item)
+                data["links"] = self._register_observations(verified, final, result)
+                data["assets"] = data["links"]
+                status = "partial"
+                warnings.append("configuration_observed_reviewed_operation_not_fetched")
+            else:
+                data["structured_data"] = _redact_structured(parse_structured_json(body, max_bytes=len(body)))
         elif mime in ("application/xml", "text/xml"):
             # Existing sitemap parser returns observed URLs only. No traversal.
             urls = parse_sitemap_xml(body, base_url=final, allowed_domains=domains, limit=len(body))

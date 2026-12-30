@@ -193,6 +193,123 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(any(row["channel_type"] == "phone" for row in parse_contact_channels(
             b"<p>phone: 021-12345678</p>")))
 
+    def test_configured_api_chain_requires_signed_exact_origin_and_raw_dependencies(self):
+        from datetime import datetime, timezone, timedelta
+        from hashlib import sha256
+        from test_host_authority import Host
+        from shahab_mcp_core.parsers import entity_id
+        root=self.loaded.project_root
+        site="example_site"
+        start="https://example.test/"
+        main=b'import("./settings.js"); this.http.get("/appsettings.json"); const operation="/api/public/Home";'
+        dependency=b'const configBase="WebSiteApiUri"; const suffix="/Initialize";'
+        recipe=dict(config_url=start+"appsettings.json",base_key="WebSiteApiUri",
+                    base_url="https://api.example.test/service",operation_path="/api/public/Home/Initialize",
+                    query_mode="observed_unix_ms",script_proofs=[
+                        dict(url=start+"main.js",sha256=sha256(main).hexdigest(),
+                             literals=['this.http.get("/appsettings.json")','"/api/public/Home"']),
+                        dict(url=start+"settings.js",sha256=sha256(dependency).hexdigest(),
+                             literals=['"WebSiteApiUri"','"/Initialize"'])])
+        profile=SiteProfile(site_id=site,site_name="Example",
+                            official_domains=["example.test","api.example.test"],base_url=start,
+                            configured_gets=[recipe],runtime=RuntimeConfig(
+                                evidence_dir="configured-evidence",state_dir="configured-state",cache_ttl_seconds=0))
+        loaded=LoadedSiteProfile(profile,root/"configured.json",root)
+        requests=[]
+        def dispatch(req):
+            requests.append(str(req.url))
+            if req.url.path=="/":
+                return httpx.Response(200,headers={"content-type":"text/html"},
+                    content=b'<html><script src="/main.js"></script><a href="https://api.example.test/other">Other</a></html>')
+            if req.url.path=="/main.js":
+                return httpx.Response(200,headers={"content-type":"application/javascript"},content=main)
+            if req.url.path=="/settings.js":
+                return httpx.Response(200,headers={"content-type":"application/javascript"},content=dependency)
+            if req.url.path=="/appsettings.json":
+                return httpx.Response(200,headers={"content-type":"application/json"},
+                    json={"WebSiteApiUri":recipe["base_url"],"Secret":"never-disclose-this"})
+            if req.url.path=="/service/api/public/Home/Initialize":
+                return httpx.Response(200,headers={"content-type":"application/json"},json={"name":"actual public content"})
+            self.fail("unexpected destination")
+        source=SourceClient(loaded,transport=httpx.MockTransport(dispatch))
+        self.addCleanup(source.close)
+        policy=dict(version=1,run_id="configured-test",mode="live",bank_id=site,seconds=60,
+                    expires=(datetime.now(timezone.utc)+timedelta(seconds=60)).isoformat(),
+                    requests=12,total_bytes=100000000,response_bytes=20000000,
+                    domains=profile.official_domains,seeds=[start],reads=[],redirects=[],cache=[],replay=[],
+                    discovery_scope={"root":start,"mode":"observed_public_get","reviewed_configured_gets":[recipe]})
+        host=Host(policy,root/"configured-audit.jsonl",60,loaded=loaded)
+        owner="worker"
+        context=("site_discovery",site,"open_site",None,"configured-test")
+        provider=self.adapter.authorization_provider
+        provider.reserve_dispatch=lambda **args: host.handle(owner,"reserve",
+            dict(args,deadline_seconds=1),catalog_context=context)
+        provider.record_response_bytes=lambda token,count: host.handle(owner,"record",dict(token=token,count=count))
+        provider.settle_dispatch=lambda token,**kw: host.handle(owner,"settle",dict(token=token,**kw))
+        adapter=SiteDiscoveryAdapter(loaded,client=source,authorization_provider=provider)
+        def read(row):
+            nonlocal context
+            context=("site_discovery",site,"read_page",row["page_id"],"configured-test")
+            return adapter.call("read_page",{"page_id":row["page_id"]})
+        page=adapter.call("open_site",{})
+        self.assertIn(page.status,("ok","partial"))
+        script=next(x for x in page.data["links"] if x.get("kind")=="script")
+        outside=next(x for x in page.data["links"] if x.get("url")=="https://api.example.test/other")
+        other_context=("site_discovery",site,"read_page",outside["page_id"],"configured-test")
+        self.assertFalse(host.discovery_allowed(outside["url"],1000000,1,owner=owner,context=other_context))
+        observed=read(script)
+        self.assertEqual(observed.status,"partial")
+        config=next(x for x in observed.data["links"] if x.get("kind")=="configuration_get")
+        dependency_link=next(x for x in observed.data["links"] if x.get("kind")=="script_import")
+        self.assertEqual(read(dependency_link).status,"partial")
+        config_result=read(config)
+        self.assertEqual(config_result.status,"partial",config_result.model_dump())
+        self.assertEqual(config_result.data["structured_data"],{"WebSiteApiUri":recipe["base_url"]})
+        self.assertNotIn("never-disclose-this",str(config_result.model_dump()))
+        endpoint=next(x for x in config_result.data["links"] if x.get("kind")=="configured_api")
+        self.assertTrue(endpoint["url"].startswith(recipe["base_url"]+recipe["operation_path"]+"?"))
+        exact_context=("site_discovery",site,"read_page",endpoint["page_id"],"configured-test")
+        self.assertTrue(host.discovery_allowed(endpoint["url"],1000000,1,owner=owner,context=exact_context))
+        self.assertFalse(host.discovery_allowed(endpoint["url"]+"0",1000000,1,owner=owner,context=exact_context))
+        self.assertFalse(host.discovery_allowed(endpoint["url"],1000000,1,owner="other",context=exact_context))
+        path=loaded.resolve_project_path(profile.runtime.evidence_dir)/"raw"/(sha256(dependency).hexdigest()+".body")
+        original=path.read_bytes()
+        path.write_bytes(b"tampered")
+        self.assertFalse(host.discovery_allowed(endpoint["url"],1000000,1,owner=owner,context=exact_context))
+        path.write_bytes(original)
+        detail=read(endpoint)
+        self.assertEqual(detail.status,"ok",detail.model_dump())
+        self.assertEqual(detail.data["structured_data"],{"name":"actual public content"})
+        self.assertEqual(host.requests,5)
+        self.assertFalse(host.active)
+
+    def test_independent_public_html_projection_witness(self):
+        from bs4 import BeautifulSoup
+        from hashlib import sha256
+        from shahab_mcp_core.read_projection import project, verify_public_html_projection
+        raw='<html><form name="public"><section class="card"><h4>Place</h4><table><tr><th>Label</th></tr><tr><td>Public number</td></tr></table></section></form><input type="hidden" value="secret-token-123"></html>'
+        doc=BeautifulSoup(raw,"html.parser")
+        doc._read_exact=raw
+        doc._read_origin="https://example.test/"
+        profile={"version":2,"path":['form[name="public"]','section.card'],
+                 "fields":{"name":"name","number":"number"},"empty":True,
+                 "schema":{"type":"object","properties":{"name":{"type":"string"},"number":{"type":"string"}},
+                           "required":["name","number"],"additionalProperties":False},
+                 "extractors":{"name":{"selector":"h4","value":"text"},
+                               "number":{"selector":"table tr:has(> td) > td:nth-of-type(1)","value":"text"}},
+                 "public_evidence":{"name":"public","number":"public"},
+                 "error_policy":{"failures":[".failure"],"notices":[]}}
+        caps={"records":10,"depth":8,"fields":8}
+        status, rows=project(doc,profile,"text/html",caps)
+        self.assertEqual(status,"ok")
+        witness=verify_public_html_projection(doc,profile,caps,status,rows,sha256(raw.encode()).hexdigest(),{"secret-token-123"})
+        self.assertTrue(witness["independent_parse_matches"])
+        self.assertEqual((witness["rows"],witness["fields"]),(1,2))
+        self.assertNotIn("secret-token-123",str(witness))
+        with self.assertRaises(ValueError):
+            verify_public_html_projection(doc,profile,caps,status,[{"name":"Different","number":"Public number"}],
+                                          sha256(raw.encode()).hexdigest(),{"secret-token-123"})
+
     def test_generic_and_bank_contracts_are_distinct(self):
         self.assertEqual({x.name for x in SITE_DISCOVERY_TOOLS},{"open_site","list_pages","read_page","search"})
         self.assertEqual({x.name for x in GENERIC_TOOLS},{"list_pages","read_page","search"})

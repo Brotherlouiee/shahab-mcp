@@ -164,6 +164,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
         root = SourceClient.canonical_url(profile.base_url)
         scope = p.get("discovery_scope")
         from shahab_mcp_core.discovery import _safe_observation
+        from shahab_mcp_core.discovery_config import validate_configured_gets
         require(isinstance(scope, dict) and scope.get("root") == root
                 and p["mode"] == "live" and set(p["domains"]) == set(profile.official_domains))
         if scope.get("mode") == "reviewed_public_post":
@@ -171,6 +172,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     and p["module"] == "public_read_contract"
                     and _safe_observation(scope["seed"],root,set(p["domains"])) == (scope["seed"],True)
                     and p["seeds"] == [scope["seed"]] and len(p["reads"]) == 1
+                    and not profile.configured_gets
                     and profile.source_routes == {"public_form":[scope["seed"]]}
                     and profile.read_contracts == {p["reads"][0]["operation"]:p["reads"][0]["contract"]}
                     and p["reads"][0]["effect"] == "public_read_only"
@@ -179,7 +181,10 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     "invalid reviewed transient public POST")
             seeds = {scope["seed"]}
         else:
-            require(set(scope) in ({"root","mode"}, {"root","mode","reviewed_api_gets"})
+            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets"}
+                    and {"root","mode"} <= set(scope)
+                    and scope.get("reviewed_configured_gets", []) == profile.configured_gets
+                    and validate_configured_gets(profile.configured_gets, root, set(p["domains"])) == profile.configured_gets
                     and scope.get("mode") == "observed_public_get"
                     and isinstance(scope.get("reviewed_api_gets", []), list)
                     and all(_safe_observation(u, root, set(p["domains"])) == (u, True)
@@ -541,6 +546,9 @@ class Host:
         try:
             from shahab_mcp_core.discovery import _asset_observations, _safe_observation, _script_observations
             from shahab_mcp_core.parsers import entity_id, parse_html, parse_sitemap_xml
+            from shahab_mcp_core.discovery_config import configured_candidates, configured_origin_only, proof_matches
+            recipes = scope.get("reviewed_configured_gets", [])
+            restricted = configured_origin_only(url, scope["root"], recipes)
             safe, eligible = _safe_observation(url, scope["root"], set(self.p["domains"]))
             if not eligible or safe != url or limit > self.p["response_bytes"]:
                 return False
@@ -552,6 +560,42 @@ class Host:
                     or row["url"] != url or entity_id(site,"page",url) != identifier):
                 return False
             parent, sha = row["source_url"], row["source_sha256"]
+
+            def trusted_script_proof(proof):
+                # Verify each dependency independently against a live Host
+                # receipt, including across already settled technical generations.
+                proof_row = catalog["pages"][entity_id(site,"page",proof["url"])]
+                stamp_value = proof_row.get("content_observed_at")
+                if (proof_row.get("bank_id") != site
+                        or proof_row.get("content_source_url") != proof["url"]
+                        or proof_row.get("content_source_sha256") != proof["sha256"]
+                        or not isinstance(stamp_value,str)):
+                    return False
+                p_body = raw/(proof["sha256"]+".body")
+                p_meta = raw/(proof["sha256"]+".json")
+                if p_body.is_symlink() or p_meta.is_symlink():
+                    return False
+                contents = p_body.read_bytes()
+                if not proof_matches(contents, proof):
+                    return False
+                witnesses = (self.catalog_parents.get((owner,proof["url"])),
+                             self.discovery_history.get((proof["url"],proof["sha256"],stamp_value)))
+                proof_stamp = datetime.fromisoformat(stamp_value)
+                if proof_stamp.tzinfo is None:
+                    return False
+                if not any(w and w["count"] == len(contents)
+                           and w["started"] <= proof_stamp.timestamp() <= w["ended"] for w in witnesses):
+                    return False
+                return any(o["bank_id"] == site and o["sha256"] == proof["sha256"]
+                           and o["observed_at"] == stamp_value and o["url"] == proof["url"]
+                           and o["status_code"] == 200 and o["method"] == "GET" and o["operation"] == SEED
+                           and o["freshness"] == "live" and o["cache_origin"] == "network"
+                           and o["tls_verification"] == "verified" and o["response_bytes"] == len(contents)
+                           and o["content_type"].split(";",1)[0].strip().lower() in (
+                               "application/javascript","text/javascript","application/ecmascript","text/ecmascript")
+                           and (o["requested_url"] == proof["url"] or o["redirect_chain"])
+                           for o in json.loads(p_meta.read_bytes())["observations"])
+
             current_witness = self.catalog_parents.get((owner,parent))
             prior_witness = self.discovery_history.get((parent, sha, row["observed_at"]))
             if not (current_witness or prior_witness) or not re.fullmatch(r"[a-f0-9]{64}",sha):
@@ -580,6 +624,8 @@ class Host:
                 if witness is None:
                     continue
                 mime=obs["content_type"].split(";",1)[0].strip().lower()
+                if restricted and mime not in ("application/json",) and not mime.endswith("+json"):
+                    continue
                 if mime in ("text/html","application/xhtml+xml"):
                     links = parse_html(body,url=parent,allowed_domains=set(self.p["domains"]),max_text=0,source_encoding=obs.get("response_charset"))["link_occurrences"]
                     exact = any(link["occurrence_id"] == row.get("link_occurrence_id")
@@ -594,9 +640,19 @@ class Host:
                 elif mime in ("application/javascript","text/javascript","application/ecmascript","text/ecmascript"):
                     exact = any(
                         asset["occurrence_id"] == row.get("link_occurrence_id") and asset["url"] == url
-                        and (asset["eligible"] or (asset.get("requires_review") and url in scope.get("reviewed_api_gets", [])))
+                        and (asset["eligible"] or (asset.get("requires_review") and (
+                             (asset["kind"] == "api_literal" and url in scope.get("reviewed_api_gets", []))
+                             or (asset["kind"] == "configuration_get" and any(r["config_url"] == url for r in recipes)))))
                         for asset in _script_observations(body, parent, set(self.p["domains"]), obs.get("response_charset"))
                     )
+                elif mime == "application/json" or mime.endswith("+json"):
+                    options, _ = configured_candidates(body,parent,row["observed_at"],recipes,set(self.p["domains"]))
+                    exact = any(asset["url"] == url and asset["occurrence_id"] == row.get("link_occurrence_id")
+                                and any(r["config_url"] == parent
+                                        and r["base_url"].rstrip("/") + r["operation_path"] == url.split("?")[0]
+                                        and all(trusted_script_proof(proof) for proof in r["script_proofs"])
+                                        for r in recipes)
+                                for asset in options)
                 elif mime in ("application/xml","text/xml"):
                     exact = any(_safe_observation(link,parent,set(self.p["domains"])) == (url,True)
                                 for link in parse_sitemap_xml(body,base_url=parent,allowed_domains=set(self.p["domains"]),limit=len(body)))
@@ -1303,6 +1359,12 @@ class Host:
                 status=a["status_code"]
                 safe,eligible=_safe_observation(target,current,set(p["domains"]))
                 reviewed_api = p["discovery_scope"].get("reviewed_api_gets", [])
+                from shahab_mcp_core.discovery_config import configured_origin_only
+                recipes = p["discovery_scope"].get("reviewed_configured_gets", [])
+                if (configured_origin_only(current,p["discovery_scope"]["root"],recipes)
+                        or configured_origin_only(target,p["discovery_scope"]["root"],recipes)
+                        or any(r["config_url"] == current for r in recipes)):
+                    return False
                 if current in reviewed_api and target not in reviewed_api:
                     return False
                 active=[(token,row) for token,row in self.active.items()

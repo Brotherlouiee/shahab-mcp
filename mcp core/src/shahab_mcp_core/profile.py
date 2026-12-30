@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import json
 import re
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 import soupsieve
@@ -188,6 +188,8 @@ class SiteProfile(BaseModel):
     # Optional reference to one independently reviewed, transient public-read
     # contract discovered from this site. This is not a BankProfile or grant.
     read_contracts: dict[str, str] = Field(default_factory=dict)
+    # Reviewed source facts are not authority; the Host requires the same signed recipe.
+    configured_gets: list[dict[str, Any]] = Field(default_factory=list, exclude_if=lambda value: not value)
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
 
     @property
@@ -226,6 +228,10 @@ class SiteProfile(BaseModel):
             if parsed.scheme != "https" or parsed.hostname not in domains or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment:
                 raise ValueError("route_outside_https_official_allowlist")
         check_url(self.base_url)
+        from .discovery_config import validate_configured_gets
+        validate_configured_gets(self.configured_gets, self.base_url, domains)
+        if self.configured_gets and self.read_contracts:
+            raise ValueError("configured_gets_not_post_contract")
         if len(self.read_contracts) > 1 or any(
             not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", k) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", v)
             for k, v in self.read_contracts.items()

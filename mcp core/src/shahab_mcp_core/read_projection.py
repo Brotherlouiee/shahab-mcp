@@ -255,3 +255,42 @@ def check_no_secrets(value,secrets):
                     check(not any(v==decoded or len(v)>=4 and v in decoded for v in secrets))
     text=json.dumps(value,ensure_ascii=False,separators=(",",":"),allow_nan=False)
     check(not any(len(v)>=4 and v in text for v in secrets))
+
+
+def verify_public_html_projection(doc, profile, caps, status, rows, source_sha256, secrets, *, budget=None):
+    """Independently parse the same HTML bytes before cleanup; export only an attestation.
+
+    The reviewed CSS selectors and schema are intentionally shared, while the
+    parser engine is independent (lxml's HTML parser versus html.parser).
+    """
+    import hashlib
+    import json
+    from bs4 import BeautifulSoup
+
+    # Both parser lifetimes remain subject to the existing native worker
+    # envelope. No extra response/network budget is granted.
+    if budget is not None and budget.checkpoint is not None:
+        budget.checkpoint()
+    alternate = BeautifulSoup(doc._read_exact, "lxml")
+    alternate._read_origin = doc._read_origin
+    try:
+        independent_status, independent_rows = project(alternate, profile, "text/html", caps)
+        check_no_secrets(independent_rows, secrets)
+        check_no_secrets(rows, secrets)
+        # HTML parser engines may normalize CR/LF and indentation differently.
+        # Compare exactly the non-whitespace content of each reviewed field.
+        def semantic(records):
+            return [{k: " ".join(v.split()) if isinstance(v,str) else v for k,v in row.items()}
+                    for row in records]
+        check(independent_status == status and semantic(independent_rows) == semantic(rows))
+        canonical = json.dumps(semantic(independent_rows), ensure_ascii=False, sort_keys=True,
+                               separators=(",", ":"), allow_nan=False).encode("utf-8")
+        return {"source_sha256": source_sha256, "parser": "lxml_html",
+                "rows": len(independent_rows), "fields": sum(len(r) for r in independent_rows),
+                "projection_sha256": hashlib.sha256(canonical).hexdigest(),
+                "normalization": "whitespace_only",
+                "independent_parse_matches": True}
+    finally:
+        alternate.decompose()
+        if budget is not None and budget.checkpoint is not None:
+            budget.checkpoint()
