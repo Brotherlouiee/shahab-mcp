@@ -144,7 +144,9 @@ def validate(policy, plan, profile, plan_path, profile_path):
         require(isinstance(p[key], str) and p[key].strip() and p[key] == plan[key], key)
     require(p["status"] == plan["status"] == "APPROVED")
     require(re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", p["run_id"]))
-    require(p["mode"] in ("live", "offline") and p["bank_id"] == profile.bank_id)
+    from shahab_mcp_core.profile import SiteProfile
+    discovery = isinstance(profile, SiteProfile)
+    require(p["mode"] in ("live", "offline") and p["bank_id"] == (profile.site_id if discovery else profile.bank_id))
     require(p["plan_sha256"] == digest(plan_path) and p["profile_sha256"] == digest(profile_path))
     require(p["core_sha256"] == plan["core_wheel"]["sha256"])
     require(p["launcher_sha256"] == digest(__file__), "launcher mismatch")
@@ -152,14 +154,54 @@ def validate(policy, plan, profile, plan_path, profile_path):
     require(number(plan["deadline_seconds"]) and number(p["seconds"]))
     require(number(plan.get("budgets",{}).get("deadline_seconds",plan["deadline_seconds"])))
     require(type(p.get("reads")) is list)
-    require(set(p) - {"catalog_reads", "catalog_scopes", "selected_scopes"} == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
+    require(set(p) - {"catalog_reads", "catalog_scopes", "selected_scopes", "discovery_scope"} == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
     expiry(p["expires"])
     for k in ("requests", "total_bytes", "response_bytes"):
         require(type(p[k]) is int and p[k] > 0, k)
     require(profile.runtime.max_response_bytes <= p["response_bytes"] <= p["total_bytes"])
     require(type(p["domains"]) is list and p["domains"] and set(p["domains"]) <= set(profile.official_domains))
-    seeds = {SourceClient.canonical_url(u) for routes in (profile.source_routes, profile.category_routes)
-             for urls in routes.values() for u in urls}
+    if discovery:
+        root = SourceClient.canonical_url(profile.base_url)
+        scope = p.get("discovery_scope")
+        from shahab_mcp_core.discovery import _safe_observation
+        from shahab_mcp_core.discovery_config import validate_configured_gets
+        require(isinstance(scope, dict) and scope.get("root") == root
+                and p["mode"] == "live" and set(p["domains"]) == set(profile.official_domains))
+        if scope.get("mode") == "reviewed_public_post":
+            require(set(scope) == {"root","mode","seed"} and p["version"] in (3,4)
+                    and p["module"] == "public_read_contract"
+                    and _safe_observation(scope["seed"],root,set(p["domains"])) == (scope["seed"],True)
+                    and p["seeds"] == [scope["seed"]] and len(p["reads"]) == 1
+                    and not profile.configured_gets and profile.browser_render is None
+                    and profile.source_routes == {"public_form":[scope["seed"]]}
+                    and profile.read_contracts == {p["reads"][0]["operation"]:p["reads"][0]["contract"]}
+                    and p["reads"][0]["effect"] == "public_read_only"
+                    and p["reads"][0]["steps"][-1]["method"] == "POST"
+                    and not any(p.get(k) for k in ("redirects","cache","replay","catalog_reads","catalog_scopes","selected_scopes")),
+                    "invalid reviewed transient public POST")
+            seeds = {scope["seed"]}
+        else:
+            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets","browser_render"}
+                    and {"root","mode"} <= set(scope)
+                    and scope.get("browser_render") == profile.browser_render
+                    and scope.get("reviewed_configured_gets", []) == profile.configured_gets
+                    and validate_configured_gets(profile.configured_gets, root, set(p["domains"])) == profile.configured_gets
+                    and scope.get("mode") == "observed_public_get"
+                    and isinstance(scope.get("reviewed_api_gets", []), list)
+                    and all(_safe_observation(u, root, set(p["domains"])) == (u, True)
+                            for u in scope.get("reviewed_api_gets", []))
+                    and len(set(scope.get("reviewed_api_gets", []))) == len(scope.get("reviewed_api_gets", []))
+                    and p["version"] == 1
+                    and p["module"] == "public_get_session"
+                    and p["seeds"] == [root]
+                    and not profile.source_routes and not profile.read_contracts
+                    and not any(p.get(k) for k in ("reads","redirects","cache","replay","catalog_reads","catalog_scopes","selected_scopes")),
+                    "invalid ephemeral discovery authorization")
+            seeds = {root}
+    else:
+        require("discovery_scope" not in p, "discovery policy requires neutral SiteProfile")
+        seeds = {SourceClient.canonical_url(u) for routes in (profile.source_routes, profile.category_routes)
+                 for urls in routes.values() for u in urls}
 
     def url(u):
         a = urlsplit(u)
@@ -341,6 +383,16 @@ class Host:
         self.resume_intents = set()
         # Only successful parent reads by this Host/worker can support a fresh rule.
         self.catalog_parents = {}
+        # Only Backend may restore already-settled same-logical-session
+        # observations after a technical generation retires. No reservation,
+        # request budget, cookies, or authorization carries over.
+        self.discovery_history = {}
+        self.browser_started = set()
+        self.browser_parent_sources = {}
+        self.browser_selected_urls = {}
+        self.browser_static_edges = {}
+        self.browser_static_approved = set()
+        self.browser_projections = set()
         self.spent = set()
         self.requests = self.used = self.reserved = 0
         self.stopped = threading.Event()
@@ -482,6 +534,296 @@ class Host:
                 remaining = None
             self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None), remaining)
             self.log("ipc_error_or_expiry", reason=self.failure)
+
+    def browser_allowed(self, url, limit, timeout, *, owner, context, verb="GET", browser_cors=None):
+        """Every browser-induced GET remains an exact signed Host reservation."""
+        from shahab_mcp_core.browser_render import policy_allows, cors_rule, cors_dispatch_headers
+        from shahab_mcp_core.parsers import entity_id
+        if self.loaded is None or not isinstance(context, tuple) or len(context) != 6:
+            return False
+        marker, site, tool, identifier, generation, call_number = context
+        scope = self.p.get("discovery_scope") or {}
+        policy = scope.get("browser_render")
+        if (marker != "site_browser" or site != self.p["bank_id"] or tool != "render_page"
+                or generation != self.p["run_id"] or type(call_number) is not int or call_number <= 0
+                or policy != self.loaded.profile.browser_render
+                or limit > self.p["response_bytes"] or timeout > self.remaining()):
+            return False
+        try:
+            root = scope["root"]
+            if identifier is None:
+                selected_url = root
+            else:
+                if not isinstance(identifier,str) or not re.fullmatch(r"[a-f0-9]{24}",identifier):
+                    return False
+                cfg = self.loaded.profile.runtime
+                state = self.loaded.resolve_project_path(cfg.state_dir)/"public-catalog.json"
+                catalog = json.loads(state.read_bytes())
+                row = catalog["pages"][identifier]
+                selected_url = row["url"]
+                if (catalog["bank_id"] != site or row["bank_id"] != site
+                        or row["page_id"] != identifier or entity_id(site,"page",selected_url) != identifier):
+                    return False
+                if row.get("evidence_status") == "rendered_link":
+                    digest = row["rendered_projection_sha256"]
+                    if digest not in self.browser_projections or not re.fullmatch(r"[a-f0-9]{64}", digest):
+                        return False
+                    path = self.loaded.resolve_project_path(cfg.evidence_dir)/"rendered"/(digest+".json")
+                    if path.resolve()!=path or path.is_symlink():
+                        return False
+                    data = path.read_bytes()
+                    if hashlib.sha256(data).hexdigest()!=digest:
+                        return False
+                    projection=json.loads(data)
+                    if not any(link.get("url")==selected_url for link in projection["links"]):
+                        return False
+                elif selected_url != root and not self.discovery_allowed(selected_url,limit,timeout,owner=owner,
+                        context=("site_discovery",site,"read_page",identifier,generation)):
+                    return False
+            if not policy_allows(policy, selected_url, root,self.p["domains"]):
+                return False
+            # The selected document, not an unprompted child resource, must
+            # be the first dispatch of this exact Backend tool call.
+            if (owner,context) not in self.browser_started:
+                return verb=="GET" and browser_cors is None and url==selected_url and policy_allows(policy,url,root,self.p["domains"])
+            if browser_cors is not None:
+                public_source=self.browser_public_client_source(owner,context,browser_cors) if "public_client_source" in browser_cors else None
+                return cors_dispatch_headers(policy,url,verb,browser_cors,root,set(self.p["domains"]),public_source) is not None
+            if verb!="GET" or cors_rule(policy,url,root,self.p["domains"]) is not None:
+                return False
+            if policy_allows(policy,url,root,self.p["domains"]):
+                return True
+            return self._browser_static_allowed(url,owner,context,policy)
+        except (ValueError,TypeError,KeyError,OSError,SourceError):
+            return False
+
+    def browser_public_client_source(self, owner, context, binding):
+        """Independently bind a public config *from this browser call*, never a prior cache."""
+        try:
+            ref=binding["public_client_source"]
+            if set(ref)!={"url","sha256"} or not re.fullmatch(r"[a-f0-9]{64}",ref["sha256"]):
+                return None
+            url,digest=ref["url"],ref["sha256"]
+            record=self.browser_parent_sources.get((owner,context),{}).get(url)
+            if not record:
+                return None
+            raw=self.loaded.resolve_project_path(self.loaded.profile.runtime.evidence_dir)/"raw"
+            meta=raw/(digest+".json");body=raw/(digest+".body")
+            if raw.resolve()!=raw or raw.is_symlink() or any(p.resolve()!=p or p.is_symlink() or not p.is_file() for p in (meta,body)):
+                return None
+            if body.stat().st_size!=record["count"]:
+                return None
+            exact=body.read_bytes()
+            if hashlib.sha256(exact).hexdigest()!=digest:
+                return None
+            for obs in json.loads(meta.read_bytes()).get("observations",[]):
+                mime=obs.get("content_type","").split(";",1)[0].strip().lower()
+                if (obs.get("requested_url")!=url or obs.get("url")!=url or obs.get("sha256")!=digest
+                        or obs.get("bank_id")!=self.p["bank_id"] or obs.get("status_code")!=200
+                        or obs.get("method")!="GET" or obs.get("operation")!=SEED or obs.get("redirect_chain")
+                        or obs.get("freshness")!="live" or obs.get("cache_origin")!="network"
+                        or obs.get("tls_verification")!="verified" or obs.get("response_bytes")!=record["count"]
+                        or not (mime=="application/json" or mime.endswith("+json"))):
+                    continue
+                observed=datetime.fromisoformat(obs["observed_at"])
+                if observed.tzinfo is not None and record["started"]<=observed.timestamp()<=record["ended"]:
+                    return exact
+            return None
+        except (KeyError,ValueError,TypeError,OSError,AttributeError):
+            return None
+
+    def _browser_static_allowed(self, url, owner, context, policy):
+        """Re-derive a static dependency from this call's independently settled raw bytes."""
+        from shahab_mcp_core.browser_dependencies import static_edges
+        if not policy.get("observed_static"):
+            return False
+        raw=self.loaded.resolve_project_path(self.loaded.profile.runtime.evidence_dir)/"raw"
+        if raw.is_symlink() or not raw.is_dir() or raw.resolve()!=raw:
+            return False
+        parents=self.browser_parent_sources.get((owner,context),{})
+        # Only the current browser tool call's successful Host settlements can
+        # become parents. No prior cached source or worker-supplied URL grant.
+        for path in raw.glob("*.json"):
+            digest=path.stem
+            if not re.fullmatch(r"[a-f0-9]{64}",digest) or path.is_symlink() or path.resolve()!=path:
+                continue
+            body_path=raw/(digest+".body")
+            if not body_path.is_file() or body_path.is_symlink() or body_path.resolve()!=body_path:
+                continue
+            metadata=json.loads(path.read_bytes())
+            for obs in metadata.get("observations",[]):
+                parent=obs.get("url"); record=parents.get(parent)
+                if not record or obs.get("sha256")!=digest or obs.get("bank_id")!=self.p["bank_id"]:
+                    continue
+                if (obs.get("status_code")!=200 or obs.get("method")!="GET" or obs.get("operation")!=SEED
+                        or obs.get("freshness")!="live" or obs.get("cache_origin")!="network"
+                        or obs.get("tls_verification")!="verified" or obs.get("response_bytes")!=record["count"]
+                        or body_path.stat().st_size!=record["count"]):
+                    continue
+                observed=datetime.fromisoformat(obs["observed_at"])
+                if observed.tzinfo is None or not record["started"]<=observed.timestamp()<=record["ended"]:
+                    continue
+                mime=obs["content_type"].split(";",1)[0].strip().lower()
+                if mime in ("text/html","application/xhtml+xml") and obs.get("requested_url")!=self.browser_selected_urls.get((owner,context)):
+                    continue
+                key=(owner,context,parent,digest,record["index"])
+                edges=self.browser_static_edges.get(key)
+                if edges is None:
+                    body=body_path.read_bytes()
+                    if hashlib.sha256(body).hexdigest()!=digest:
+                        continue
+                    edges=static_edges(body,obs["content_type"],parent,policy,set(self.p["domains"]))
+                    self.browser_static_edges[key]=edges
+                if url in edges:
+                    self.browser_static_approved.add((context[5],url))
+                    self.log("browser_static_dependency_authorized",worker=owner,source_index=record["index"],
+                             source_sha256=digest,destination=hashlib.sha256(url.encode()).hexdigest(),
+                             types=sorted(edges[url]))
+                    return True
+        return False
+
+    def discovery_allowed(self, url, limit, timeout, *, owner, context):
+        """Trust only the in-process Backend's selected tool/ID; recheck raw parent."""
+        scope = self.p.get("discovery_scope")
+        if isinstance(context,tuple) and context and context[0]=="site_browser":
+            return self.browser_allowed(url,limit,timeout,owner=owner,context=context)
+        if not scope or self.loaded is None or not isinstance(context, tuple) or len(context) != 5:
+            return False
+        marker, site, tool, identifier, generation = context
+        if marker != "site_discovery" or site != self.p["bank_id"] or generation != self.p["run_id"]:
+            return False
+        if tool == "open_site":
+            return identifier is None and url == scope["root"]
+        if tool != "read_page" or not isinstance(identifier, str) or not re.fullmatch(r"[a-f0-9]{24}", identifier):
+            return False
+        cfg = self.loaded.profile.runtime
+        state = self.loaded.resolve_project_path(cfg.state_dir) / "public-catalog.json"
+        raw = self.loaded.resolve_project_path(cfg.evidence_dir) / "raw"
+        try:
+            from shahab_mcp_core.discovery import _asset_observations, _safe_observation, _script_observations
+            from shahab_mcp_core.parsers import entity_id, parse_html, parse_sitemap_xml
+            from shahab_mcp_core.discovery_config import configured_candidates, configured_origin_only, proof_matches
+            recipes = scope.get("reviewed_configured_gets", [])
+            restricted = configured_origin_only(url, scope["root"], recipes)
+            safe, eligible = _safe_observation(url, scope["root"], set(self.p["domains"]))
+            if not eligible or safe != url or limit > self.p["response_bytes"]:
+                return False
+            if state.is_symlink() or raw.is_symlink():
+                return False
+            catalog = json.loads(state.read_bytes())
+            row = catalog["pages"][identifier]
+            if (catalog["bank_id"] != site or row["bank_id"] != site or row["page_id"] != identifier
+                    or row["url"] != url or entity_id(site,"page",url) != identifier):
+                return False
+            parent, sha = row["source_url"], row["source_sha256"]
+
+            def trusted_script_proof(proof):
+                # Verify each dependency independently against a live Host
+                # receipt, including across already settled technical generations.
+                proof_row = catalog["pages"][entity_id(site,"page",proof["url"])]
+                stamp_value = proof_row.get("content_observed_at")
+                if (proof_row.get("bank_id") != site
+                        or proof_row.get("content_source_url") != proof["url"]
+                        or proof_row.get("content_source_sha256") != proof["sha256"]
+                        or not isinstance(stamp_value,str)):
+                    return False
+                p_body = raw/(proof["sha256"]+".body")
+                p_meta = raw/(proof["sha256"]+".json")
+                if p_body.is_symlink() or p_meta.is_symlink():
+                    return False
+                contents = p_body.read_bytes()
+                if not proof_matches(contents, proof):
+                    return False
+                witnesses = (self.catalog_parents.get((owner,proof["url"])),
+                             self.discovery_history.get((proof["url"],proof["sha256"],stamp_value)))
+                proof_stamp = datetime.fromisoformat(stamp_value)
+                if proof_stamp.tzinfo is None:
+                    return False
+                if not any(w and w["count"] == len(contents)
+                           and w["started"] <= proof_stamp.timestamp() <= w["ended"] for w in witnesses):
+                    return False
+                return any(o["bank_id"] == site and o["sha256"] == proof["sha256"]
+                           and o["observed_at"] == stamp_value and o["url"] == proof["url"]
+                           and o["status_code"] == 200 and o["method"] == "GET" and o["operation"] == SEED
+                           and o["freshness"] == "live" and o["cache_origin"] == "network"
+                           and o["tls_verification"] == "verified" and o["response_bytes"] == len(contents)
+                           and o["content_type"].split(";",1)[0].strip().lower() in (
+                               "application/javascript","text/javascript","application/ecmascript","text/ecmascript")
+                           and (o["requested_url"] == proof["url"] or o["redirect_chain"])
+                           for o in json.loads(p_meta.read_bytes())["observations"])
+
+            current_witness = self.catalog_parents.get((owner,parent))
+            prior_witness = self.discovery_history.get((parent, sha, row["observed_at"]))
+            if not (current_witness or prior_witness) or not re.fullmatch(r"[a-f0-9]{64}",sha):
+                return False
+            body_path, meta_path = raw/(sha+".body"), raw/(sha+".json")
+            if body_path.is_symlink() or meta_path.is_symlink():
+                return False
+            body = body_path.read_bytes()
+            if hashlib.sha256(body).hexdigest() != sha:
+                return False
+            meta = json.loads(meta_path.read_bytes())
+            for obs in meta["observations"]:
+                if not (obs["bank_id"]==site and obs["sha256"]==sha and obs["observed_at"]==row["observed_at"]
+                        and obs["status_code"]==200 and obs["method"]=="GET" and obs["operation"]==SEED
+                        and obs["freshness"]=="live" and obs["cache_origin"]=="network"
+                        and obs["tls_verification"]=="verified"
+                        and obs["response_bytes"]==len(body) and obs["url"]==parent
+                        and (obs["requested_url"]==parent or obs["redirect_chain"])):
+                    continue
+                stamp = datetime.fromisoformat(obs["observed_at"])
+                if stamp.tzinfo is None:
+                    continue
+                witness = next((w for w in (current_witness, prior_witness) if w
+                                and w["count"] == len(body)
+                                and w["started"] <= stamp.timestamp() <= w["ended"]), None)
+                if witness is None:
+                    continue
+                mime=obs["content_type"].split(";",1)[0].strip().lower()
+                if restricted and mime not in ("application/json",) and not mime.endswith("+json"):
+                    continue
+                if mime in ("text/html","application/xhtml+xml"):
+                    links = parse_html(body,url=parent,allowed_domains=set(self.p["domains"]),max_text=0,source_encoding=obs.get("response_charset"))["link_occurrences"]
+                    exact = any(link["occurrence_id"] == row.get("link_occurrence_id")
+                                and link["visibility_status"] != "hidden_or_nonvisible_markup"
+                                and link["url"] and _safe_observation(link["url"],parent,set(self.p["domains"])) == (url,True)
+                                for link in links)
+                    if not exact:
+                        exact = any(asset["occurrence_id"] == row.get("link_occurrence_id")
+                                    and asset["eligible"] and asset["url"] == url
+                                    for asset in _asset_observations(body, parent, set(self.p["domains"]),
+                                                                      obs.get("response_charset")))
+                elif mime in ("application/javascript","text/javascript","application/ecmascript","text/ecmascript"):
+                    exact = any(
+                        asset["occurrence_id"] == row.get("link_occurrence_id") and asset["url"] == url
+                        and (asset["eligible"] or (asset.get("requires_review") and (
+                             (asset["kind"] == "api_literal" and url in scope.get("reviewed_api_gets", []))
+                             or (asset["kind"] == "configuration_get" and any(r["config_url"] == url for r in recipes)))))
+                        for asset in _script_observations(body, parent, set(self.p["domains"]), obs.get("response_charset"))
+                    )
+                elif mime == "application/json" or mime.endswith("+json"):
+                    options, _ = configured_candidates(body,parent,row["observed_at"],recipes,set(self.p["domains"]))
+                    exact = any(asset["url"] == url and asset["occurrence_id"] == row.get("link_occurrence_id")
+                                and any(r["config_url"] == parent
+                                        and r["base_url"].rstrip("/") + r["operation_path"] == url.split("?")[0]
+                                        and all(trusted_script_proof(proof) for proof in r["script_proofs"])
+                                        for r in recipes)
+                                for asset in options)
+                elif mime in ("application/xml","text/xml"):
+                    exact = any(_safe_observation(link,parent,set(self.p["domains"])) == (url,True)
+                                for link in parse_sitemap_xml(body,base_url=parent,allowed_domains=set(self.p["domains"]),limit=len(body)))
+                else:
+                    exact = False
+                # Previously read root may be revisited through its explicit root tool,
+                # not by inventing a linked page or bypassing the actual observation.
+                if exact and time.time()+timeout <= expiry(self.p["expires"]) and timeout <= self.remaining():
+                    self.log("discovery_witness_verified",worker=owner,parent_index=witness["index"],
+                             parent_run=witness.get("source_run",generation),
+                             source_sha256=sha,entity_id=identifier,receipt_binding="GET_V1_ACCOUNTING_ONLY")
+                    return True
+        except (OSError, KeyError, TypeError, ValueError, AttributeError):
+            return False
+        return False
 
     def catalog_allowed(self, url, limit, timeout, *, owner=None, context=None):
         # Core reports a URL, not a tool ID. Verify its stored discovery witness
@@ -1065,6 +1407,9 @@ class Host:
                     if a["outcome"] == "response":
                         self.catalog_parents[key] = dict(index=row["index"], count=n,
                                                          started=row["started"], ended=_catalog_observation_time())
+                        context=row.get("catalog_context")
+                        if isinstance(context,tuple) and context and context[0]=="site_browser":
+                            self.browser_parent_sources.setdefault((owner,context),{})[row["catalog_parent"]]=dict(self.catalog_parents[key])
                     else:
                         self.catalog_parents.pop(key, None)
                 # A catalog hop is usable only after the actual source
@@ -1086,7 +1431,11 @@ class Host:
             return False
         op = a["operation"]
         if method == "reserve":
-            require(set(a)==set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds".split()))
+            fields=set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds".split())
+            require(set(a) in (fields,fields|{"browser_cors"}))
+            browser_cors=a.get("browser_cors")
+            if "browser_cors" in a and (browser_cors is None or v2):
+                return False
             if p["mode"] != "live":
                 return False
             url, verb, size = a["exact_url"], a["method"], a["request_bytes"]
@@ -1098,8 +1447,20 @@ class Host:
             expected = self.pending.get(owner)
             hop = (expected[6] if expected and len(expected) == 7
                    and isinstance(expected[6], dict) and expected[6].get("kind") == "catalog_redirect" else None)
-            direct = (not v2 and op == SEED and verb == "GET" and size == 0
-                      and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner, context=catalog_context)))
+            if p.get("discovery_scope"):
+                if isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_browser":
+                    direct=(not v2 and op==SEED and size==0 and self.browser_allowed(
+                        url,limit,timeout,owner=owner,context=catalog_context,verb=verb,browser_cors=browser_cors))
+                else:
+                    direct=(browser_cors is None and not v2 and op==SEED and verb=="GET" and size==0
+                            and self.discovery_allowed(url,limit,timeout,owner=owner,context=catalog_context))
+            elif browser_cors is not None:
+                return False
+            else:
+                direct = (not v2 and op == SEED and verb == "GET" and size == 0
+                          and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner, context=catalog_context)))
+            if browser_cors is not None and (hop is not None or not direct):
+                return False
             if hop is not None or not direct:
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
@@ -1120,21 +1481,28 @@ class Host:
                     state["outbound"]+=size
                     state["streams"]+=1
             self.requests += 1
+            if isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_browser":
+                self.browser_selected_urls.setdefault((owner,catalog_context),url)
+                self.browser_started.add((owner,catalog_context))
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
             if not v2 and op == SEED and catalog_context is not None:
-                self.active[token].update(catalog_url=url, catalog_context=catalog_context)
+                self.active[token].update(catalog_url=url, catalog_context=catalog_context,
+                                          discovery_hops=hop.get("discovery_hops",0) if hop else 0)
             if hop is not None:
                 self.log("catalog_redirect_followed", worker=owner, index=self.requests,
                          source_index=hop["source_index"], source=hop["source"],
                          destination=hashlib.sha256(url.encode()).hexdigest(), http_status=hop["http_status"])
-            if (not v2 and op == SEED and verb == "GET" and size == 0 and url in p["seeds"]
-                    and any(r.get("parent_evidence") == "same_session" and r["parent"] == url
-                            for r in (*p.get("catalog_reads", []), *p.get("catalog_scopes", []), *p.get("selected_scopes", [])))):
+            legacy_parent = (url in p["seeds"] and any(
+                r.get("parent_evidence") == "same_session" and r["parent"] == url
+                for r in (*p.get("catalog_reads", []), *p.get("catalog_scopes", []), *p.get("selected_scopes", []))))
+            if not v2 and op == SEED and verb == "GET" and size == 0 and (p.get("discovery_scope") or legacy_parent):
                 self.catalog_parents.pop((owner,url), None)
                 self.active[token].update(catalog_parent=url, started=_catalog_observation_time())
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
-                     destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit)
+                     destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit,
+                     **({"browser_cors_sha256":SourceClient.request_digest(verb,url,"*/*",browser_cors=browser_cors)}
+                        if browser_cors is not None else {}))
             return token
 
         session = a["session_id"]
@@ -1161,6 +1529,42 @@ class Host:
         if op != SEED or a.get("method") != "GET":
             return False
         if method == "redirect":
+            if p.get("discovery_scope"):
+                from shahab_mcp_core.discovery import _safe_observation
+                current,target=a["current_url"],a["target_url"]
+                status=a["status_code"]
+                safe,eligible=_safe_observation(target,current,set(p["domains"]))
+                reviewed_api = p["discovery_scope"].get("reviewed_api_gets", [])
+                from shahab_mcp_core.discovery_config import configured_origin_only
+                recipes = p["discovery_scope"].get("reviewed_configured_gets", [])
+                if (configured_origin_only(current,p["discovery_scope"]["root"],recipes)
+                        or configured_origin_only(target,p["discovery_scope"]["root"],recipes)
+                        or any(r["config_url"] == current for r in recipes)):
+                    return False
+                if current in reviewed_api and target not in reviewed_api:
+                    return False
+                active=[(token,row) for token,row in self.active.items()
+                        if row["owner"]==owner and row.get("catalog_url")==current]
+                if (len(active)!=1 or owner in self.pending or not eligible or safe!=target
+                        or status not in (301,302,303,307,308)):
+                    return False
+                token,row=active[0]
+                context=row.get("catalog_context")
+                hops=row.get("discovery_hops",0)+1
+                if (not isinstance(context,tuple) or context[0] not in ("site_discovery","site_browser")
+                        or hops>self.loaded.profile.runtime.max_redirects):
+                    return False
+                if context[0]=="site_browser":
+                    from shahab_mcp_core.browser_render import policy_allows
+                    if not policy_allows(p["discovery_scope"].get("browser_render"),target,p["discovery_scope"]["root"],p["domains"]):
+                        return False
+                source=hashlib.sha256(current.encode()).hexdigest()
+                self.pending[owner]=(op,target,"GET",0,p["response_bytes"],expiry(p["expires"]),
+                    dict(kind="catalog_redirect",context=context,source_token=token,
+                         source_index=row["index"],source=source,http_status=status,discovery_hops=hops))
+                self.log("catalog_redirect_authorized",worker=owner,index=row["index"],source=source,
+                         destination=hashlib.sha256(target.encode()).hexdigest(),http_status=status)
+                return True
             for r in p["redirects"]:
                 if (r["from"],r["to"],r["status"]) != (a["current_url"],a["target_url"],a["status_code"]):
                     continue

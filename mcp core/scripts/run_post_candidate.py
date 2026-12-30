@@ -31,14 +31,15 @@ def _worker():
     from shahab_mcp_core.adapter import GenericBankAdapter
     from shahab_mcp_core.server import run_stdio
     from shahab_mcp_core.source import SourceClient
-    from shahab_mcp_core.profile import load_profile
+    from shahab_mcp_core.profile import load_profile, load_site_profile, LoadedSiteProfile
     from test_host_authority import Provider
     provider=Provider(mailbox)
-    loaded=load_profile(profile)
+    policy=json.loads((Path(profile).parent/"policy.json").read_bytes())
+    loaded=(load_site_profile if policy.get("discovery_scope",{}).get("mode")=="reviewed_public_post" else load_profile)(profile)
     from shahab_mcp_core.models import response
     from shahab_mcp_core.source import SourceError
     from run_post_candidate import selection, full_record_limit, signing_binding, bind_signer
-    rule=json.loads((Path(profile).parent/"policy.json").read_bytes())["reads"][0]
+    rule=policy["reads"][0]
     if any("provider" in step for step in rule["steps"]):
         binding=signing_binding(Path(profile).parent,rule)
         if mode!="approved" or str(Path(profile).parent/"signing.json") not in json.loads(pins) or str(binding["key_file"]) not in json.loads(pins):
@@ -92,7 +93,12 @@ def _worker():
     elif mode!="approved":
         raise ValueError("mode")
     source=SourceClient(loaded,transport=transport)
-    adapter=Sample(loaded,client=source,authorization_provider=provider)
+    if isinstance(loaded, LoadedSiteProfile):
+        from shahab_mcp_core.contracts import TOOLS
+        tool_specs=tuple(spec for spec in TOOLS if spec.name==rule["operation"])
+        adapter=Sample(loaded,client=source,tool_specs=tool_specs,authorization_provider=provider)
+    else:
+        adapter=Sample(loaded,client=source,authorization_provider=provider)
     if durable is not None:adapter.session_id=durable["binding"]["session"]
     run_stdio(loaded,adapter=adapter,authorization_provider=provider)
 
@@ -107,7 +113,7 @@ sys.path.insert(0, str(HERE.parent))
 import post_candidate as candidate
 import test_host_authority as host
 from test_host_authority import require, digest
-from shahab_mcp_core.profile import load_profile
+from shahab_mcp_core.profile import load_profile, load_site_profile
 from shahab_mcp_core.read_codec import strict_loads
 
 ROOT = HERE.parents[1]
@@ -427,7 +433,7 @@ def bind_signer(provider, binding, rule):
 def inputs(folder, policy, wheel):
     plan_path, profile = folder/"plan.json", folder/"bank.json"
     plan = strict_loads(plan_path.read_bytes())
-    loaded = load_profile(profile)
+    loaded = (load_site_profile if policy.get("discovery_scope",{}).get("mode")=="reviewed_public_post" else load_profile)(profile)
     require(policy["version"] in (3,4) and policy["core_sha256"]==wheel and len(policy["reads"])==1
             and policy["bank_sha256"]==digest(HERE) and not loaded.profile.runtime.replay_directory)
     host.validate(policy,plan,loaded.profile,plan_path,profile)

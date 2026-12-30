@@ -102,6 +102,13 @@ def parse_contact_channels(raw: bytes, *, address_selector: str | None = None) -
         normalized = normalize(value).strip(" \t.,;:??()[]")
         if kind in {"phone", "fax"}:
             digits = re.sub(r"\D", "", normalized)
+            # Flattened numbered navigation is not a telephone number, even
+            # when its digits happen to follow a distant contact label.
+            groups = normalized.split()
+            if len(groups) >= 3 and all(g.isdecimal() for g in groups):
+                numbers = [int(g) for g in groups]
+                if all(after == before + 1 for before, after in zip(numbers, numbers[1:])):
+                    return
             is_short = (kind == "phone" and evidence_type == "contact_center_short_number"
                         and short_phone_pattern.fullmatch(normalized) is not None)
             if not (8 <= len(digits) <= 13 or is_short): return
@@ -391,13 +398,13 @@ class _ParsedHTML(dict):
 def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int | None = 40000,
                content_root_selector: str | None = None,
                remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
-               extraction_rule_id: str | None = None) -> dict:
+               extraction_rule_id: str | None = None, source_encoding: str | None = None) -> dict:
     """Extract common visible HTML text, lists, tables, links and contact data.
 
     Bank adapters may select an observed content root and add controls to remove;
     selectors remain adapter configuration and no links are fetched here.
     """
-    soup=BeautifulSoup(raw,"html.parser")
+    soup=BeautifulSoup(raw,"html.parser",from_encoding=source_encoding)
     structured=[]
     for script in soup.select('script[type="application/ld+json"]')[:50]:
         try: structured.append(parse_structured_json(script.string.encode('utf-8') if script.string else script.get_text().encode('utf-8'),max_bytes=250_000,max_nodes=2000))
@@ -422,7 +429,7 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int | None = 
             invalid_removal=True
     # Keep an untouched DOM for link evidence. Content-root and removal rules
     # may shape extracted prose, but must never erase the link inventory.
-    link_soup=BeautifulSoup(raw,"html.parser")
+    link_soup=BeautifulSoup(raw,"html.parser",from_encoding=source_encoding)
     selected_root_missing=False
     if content_root_selector:
         try:link_root=link_soup.select_one(content_root_selector)

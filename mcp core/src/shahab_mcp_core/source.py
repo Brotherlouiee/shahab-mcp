@@ -271,6 +271,7 @@ class FetchResult:
     request_sha256: str = ""
     replay_metadata: dict | None = None
     response_charset: str | None = None
+    browser_headers: tuple[tuple[str,str], ...] = ()
 
     def source_ref(self) -> dict:
         served=self.served_at or datetime.now(timezone.utc).isoformat()
@@ -319,6 +320,8 @@ class EvidenceRecorder:
         observation = {**result.source_ref(), "request_sha256":request_sha256,
             "bank_id":getattr(self.profile.profile,'bank_id',getattr(self.profile.profile,'site_id','legacy')),
             "content_encoding": result.content_encoding}
+        if isinstance(self.profile,LoadedSiteProfile):
+            observation["response_charset"] = result.response_charset
         with self._lock:
             if body_path.exists():
                 if body_path.read_bytes() != result.body: raise SourceError("evidence_hash_collision")
@@ -446,9 +449,12 @@ class SourceClient:
                 operation, "GET", url, request_sha256)
 
     @staticmethod
-    def request_digest(method: str, url: str, accept: str, body: bytes | None = None) -> str:
+    def request_digest(method: str, url: str, accept: str, body: bytes | None = None, *, browser_cors=None) -> str:
         body_hash=sha256(body).hexdigest() if body is not None else None
-        canonical=json.dumps([method.upper(),url,accept.strip().lower(),body_hash],ensure_ascii=False,separators=(",",":"))
+        identity=[method.upper(),url,accept.strip().lower(),body_hash]
+        if browser_cors is not None:
+            identity.append(browser_cors)
+        canonical=json.dumps(identity,ensure_ascii=False,separators=(",",":"),sort_keys=browser_cors is not None)
         return sha256(canonical.encode("utf-8")).hexdigest()
 
     def _replay(self, url: str, *, accept: str, max_bytes: int, operation: str, request_sha256: str) -> FetchResult:
@@ -494,13 +500,44 @@ class SourceClient:
     def fetch(self, url: str, *, accept: str = DEFAULT_ACCEPT,
               ttl_seconds: int | None = None, max_bytes: int | None = None, force_refresh: bool = False,
               redirect_authorizer: Callable[[str, str, int, str], bool] | None = None,
-              operation: str = "read_source", cache_authorizer=None, replay_authorizer=None) -> FetchResult:
+              operation: str = "read_source", cache_authorizer=None, replay_authorizer=None,
+              browser_resource: bool = False, browser_cors=None) -> FetchResult:
         self.validate_url(url)
         url=self.canonical_url(url)
         self.validate_url(url)
         cfg=self.profile.profile.runtime
-        request_sha256=self.request_digest("GET",url,accept)
+        verb="GET"
+        outgoing={"Accept":accept}
+        if browser_cors is not None:
+            from .browser_render import cors_dispatch_headers
+            if not browser_resource or accept!="*/*" or self.budget_authority is None or not isinstance(browser_cors,dict):
+                raise SourceError("browser_cors_authority_required")
+            verb=browser_cors.get("method")
+            public_source=None
+            if "public_client_source" in browser_cors:
+                source_ref=browser_cors["public_client_source"]
+                if (not isinstance(source_ref,dict) or set(source_ref)!={"url","sha256"}
+                        or not isinstance(source_ref["sha256"],str) or not re.fullmatch(r"[a-f0-9]{64}",source_ref["sha256"])):
+                    raise SourceError("browser_public_client_source_invalid")
+                raw=self.profile.resolve_project_path(cfg.evidence_dir)/"raw"
+                path=raw/(source_ref["sha256"]+".body")
+                if raw.resolve()!=raw or raw.is_symlink() or path.resolve()!=path or path.is_symlink() or not path.is_file():
+                    raise SourceError("browser_public_client_source_invalid")
+                public_source=path.read_bytes()
+                if sha256(public_source).hexdigest()!=source_ref["sha256"]:
+                    raise SourceError("browser_public_client_source_invalid")
+            fields=cors_dispatch_headers(self.profile.profile.browser_render,url,verb,browser_cors,
+                self.profile.profile.base_url,set(self.allowed_hosts),public_source)
+            if fields is None or verb not in ("GET","OPTIONS"):
+                raise SourceError("browser_cors_authority_denied")
+            outgoing.update(fields)
+        request_sha256=self.request_digest(verb,url,accept,browser_cors=browser_cors)
         ttl=cfg.cache_ttl_seconds if ttl_seconds is None else max(0, ttl_seconds)
+        if browser_resource:
+            if cfg.replay_directory:
+                raise SourceError("browser_live_source_required")
+            ttl=0
+            force_refresh=True
         limit=cfg.max_response_bytes if max_bytes is None else min(max_bytes, cfg.max_response_bytes)
         if cfg.replay_directory:
             result=self._replay(url,accept=accept,max_bytes=limit,operation=operation,request_sha256=request_sha256)
@@ -533,8 +570,9 @@ class SourceClient:
                 if remaining<=0:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                 self.validate_url(current)
                 request_timeout=httpx.Timeout(remaining,connect=min(cfg.connect_timeout_seconds,remaining))
-                reservation=self._reserve_dispatch(operation=operation,url=current,method="GET",request_bytes=0,
-                    max_response_bytes=limit,deadline_seconds=remaining)
+                reservation=self._reserve_dispatch(operation=operation,url=current,method=verb,request_bytes=0,
+                    max_response_bytes=limit,deadline_seconds=remaining,
+                    **({"browser_cors":browser_cors} if browser_cors is not None else {}))
                 attempts+=1
                 attempt_accounted=0;attempt_outcome="transport_error"
                 def account_chunk(chunk):
@@ -550,8 +588,12 @@ class SourceClient:
                     if charged<len(chunk):
                         raise SourceError("response_too_large",redirect_chain=redirect_chain)
                 try:
-                  with client.stream("GET", current, headers={"Accept": accept},timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
+                  if browser_resource:
+                    client.cookies.clear()
+                  with client.stream(verb, current, headers=outgoing,timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
                     if response.status_code in (301,302,303,307,308):
+                        if browser_cors is not None:
+                            raise SourceError("browser_cors_redirect_denied",status_code=response.status_code)
                         location=response.headers.get("location")
                         if not location:
                             redirect_chain.append({"from_url":current,"status_code":response.status_code,
@@ -593,7 +635,7 @@ class SourceClient:
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         attempt_outcome="redirect"
                         current=target;visited.add(target);redirects+=1;continue
-                    if response.status_code in (502,503,504) and not retried:
+                    if response.status_code in (502,503,504) and not retried and browser_cors is None:
                         for chunk in response.iter_bytes(64*1024):
                             account_chunk(chunk)
                             if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
@@ -601,7 +643,7 @@ class SourceClient:
                         attempt_outcome="retry"
                         retried=True; continue
                     if response.status_code in (204,205):
-                        if not notification_only:
+                        if verb != "OPTIONS":
                             raise SourceError("http_error", f"HTTP {response.status_code}", status_code=response.status_code)
                         for chunk in response.iter_bytes(64*1024):
                             account_chunk(chunk)
@@ -610,9 +652,9 @@ class SourceClient:
                             if deadline_expired.is_set() or self._monotonic()>=deadline:
                                 raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         body=b""
-                        ctype="application/json"
+                        ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower() or "application/octet-stream"
                     else:
-                        if response.status_code != 200:
+                        if response.status_code != 200 and not (verb=="OPTIONS" and 200<=response.status_code<300):
                             raise SourceError("http_error", f"HTTP {response.status_code}", status_code=response.status_code)
                         chunks=[]; size=0
                         for chunk in response.iter_bytes(64*1024):
@@ -622,17 +664,24 @@ class SourceClient:
                             chunks.append(chunk)
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         body=b"".join(chunks)
-                        if not body: raise SourceError("empty_response")
+                        if not body and verb!="OPTIONS": raise SourceError("empty_response")
                         ctype=response.headers.get("content-type", "").split(";",1)[0].strip().lower()
-                        if not ctype or not accepts_media(accept,response.headers.get("content-type","")):
+                        if verb=="OPTIONS":
+                            ctype=ctype or "application/octet-stream"
+                        elif not ctype or not accepts_media(accept,response.headers.get("content-type","")):
                             raise SourceError("unsupported_content_type")
+                    browser_headers = ()
+                    if browser_resource:
+                        from .browser_render import safe_response_headers
+                        browser_headers = safe_response_headers(response.headers.multi_items())
                     result=FetchResult(url, str(response.url), response.status_code, ctype,
                         response.headers.get("content-encoding"), body, sha256(body).hexdigest(),
                         self._clock().isoformat(), "live", len(body), round((self._monotonic()-started)*1000,3),
                         served_at=self._clock().isoformat(),cache_origin="network",ttl_seconds=ttl,
                         redirect_chain=tuple(redirect_chain),network_attempts=attempts,
-                        total_response_body_bytes=total_response_bytes,method="GET",operation=operation,
-                        request_sha256=request_sha256)
+                        total_response_body_bytes=total_response_bytes,method=verb,operation=operation,
+                        request_sha256=request_sha256,response_charset=response.charset_encoding if isinstance(self.profile,LoadedSiteProfile) else None,
+                        browser_headers=browser_headers)
                     self.evidence.save(result)
                     if ttl:
                         with self._cache_lock:
@@ -641,6 +690,8 @@ class SourceClient:
                     attempt_outcome="response"
                     return result
                 finally:
+                    if browser_resource:
+                        client.cookies.clear()
                     self._settle_dispatch(reservation,response_bytes=attempt_accounted,outcome=attempt_outcome)
         except SourceError as exc:
             exc.network_attempts=attempts;exc.response_body_bytes=total_response_bytes

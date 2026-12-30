@@ -125,6 +125,45 @@ def search(adapter):
 
 
 class ReadTests(unittest.TestCase):
+    def test_exact_public_post_from_transient_discovery_scope(self):
+        from shahab_mcp_core.profile import SiteProfile, load_site_profile
+        from r01_fixture import configure, reply
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            p, plan, old, plan_path, profile_path=fixture(root, kind="json", pages=1)
+            rule=configure(p, kind="json", mode="multi")
+            seed=p["seeds"][0]
+            neutral=SiteProfile(site_id=old.profile.bank_id, site_name=old.profile.bank_name,
+                official_domains=old.profile.official_domains, base_url=old.profile.base_url,
+                source_routes={"public_form":[seed]}, read_contracts={"branches":"search"}, runtime=old.profile.runtime)
+            write(profile_path,neutral.model_dump(mode="json"))
+            loaded=load_site_profile(profile_path)
+            p["module"]=plan["module"]="public_read_contract"
+            write(plan_path,plan)
+            p["profile_sha256"]=host.digest(profile_path)
+            p["plan_sha256"]=host.digest(plan_path)
+            p["discovery_scope"]={"root":neutral.base_url,"mode":"reviewed_public_post","seed":seed}
+            host.validate(p,plan,loaded.profile,plan_path,profile_path)
+            h=host.Host(p,root/"audit.jsonl",60,loaded=loaded)
+            provider=host.Provider(h.channel())
+            sent=[]
+            def observe(req):
+                sent.append(req)
+                return reply(req,sum(q.url.path=="/search" for q in sent))
+            source=SourceClient(loaded,transport=httpx.MockTransport(observe))
+            adapter=GenericBankAdapter(loaded,client=source,authorization_provider=provider)
+            try:
+                result=adapter._read_contract("branches",FILTERS)
+                self.assertEqual(result.status,"ok",result.model_dump())
+                self.assertTrue(any(req.method=="POST" for req in sent))
+                self.assertEqual(h.requests,len(sent))
+                self.assertFalse(h.active)
+                self.assertEqual(h.reserved,0)
+                self.assertFalse(h.flows)
+            finally:
+                source.close()
+                h.close()
+
     def test_wire_and_receipt(self):
         for kind in ("json","form","multipart","xml","soap11","soap12"):
             with self.subTest(kind=kind), exercise(lambda r:records(),kind=kind) as (a,h,sent):

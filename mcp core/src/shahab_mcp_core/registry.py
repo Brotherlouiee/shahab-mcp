@@ -10,7 +10,7 @@ from typing import Any
 from urllib.parse import urlsplit
 from .banking import RELATION_TYPES, category_identifier
 from .parsers import entity_id
-from .profile import LoadedProfile
+from .profile import LoadedProfile, LoadedSiteProfile
 
 _REGISTRY_LOCK_GUARD = RLock()
 _REGISTRY_LOCKS: dict[str,RLock] = {}
@@ -48,11 +48,12 @@ class AtomicJsonState:
             os.replace(tmp,self.path)
 
 class PublicRegistry:
-    """Persistent metadata-only registry; each bank has its own path and ID namespace."""
+    """Metadata-only registry; each bank or transient public site has its own namespace."""
     BUCKETS=("pages","categories","services","documents","feeds","external_references","systems")
     VERSION=2
-    def __init__(self, profile: LoadedProfile):
-        self.profile=profile; self.bank_id=profile.profile.bank_id
+    def __init__(self, profile: LoadedProfile | LoadedSiteProfile):
+        self.profile=profile
+        self.bank_id=profile.profile.site_id if isinstance(profile, LoadedSiteProfile) else profile.profile.bank_id
         self.root=profile.resolve_project_path(profile.profile.runtime.state_dir)
         self.path=self.root/"public-catalog.json"; self.store=AtomicJsonState(self.path); self.lock=self.store.lock
         self._loaded_mtime_ns=None

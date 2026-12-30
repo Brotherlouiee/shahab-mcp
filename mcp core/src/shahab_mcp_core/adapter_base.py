@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 from .contracts import TOOLS
 from .models import MCPResponse, response
 from .parsers import entity_id, parse_html, parse_structured_json, searchable_text, searchable_content
-from .profile import LoadedProfile
+from .profile import LoadedProfile, LoadedSiteProfile
 from .registry import PublicRegistry
 from .source import FetchResult, SourceClient, SourceError
 from .authorization import ReadAuthorizationProvider
@@ -17,9 +17,10 @@ class RouteResults(list):
     def __init__(self):super().__init__();self.failures=[]
 
 class AdapterBase:
-    def __init__(self, profile: LoadedProfile, client: SourceClient | None = None, registry: PublicRegistry | None = None, tool_specs=TOOLS, *, authorization_provider: ReadAuthorizationProvider | None = None):
+    def __init__(self, profile: LoadedProfile | LoadedSiteProfile, client: SourceClient | None = None, registry: PublicRegistry | None = None, tool_specs=TOOLS, *, authorization_provider: ReadAuthorizationProvider | None = None):
         self.profile=profile; self.client=client or SourceClient(profile); self.registry=registry or PublicRegistry(profile); self.bank=profile.profile
         self.authorization_provider=authorization_provider
+        self.scope_id=profile.profile.site_id if isinstance(profile, LoadedSiteProfile) else profile.profile.bank_id
         if authorization_provider is not None and hasattr(self.client,"set_budget_authority"):
             self.client.set_budget_authority(authorization_provider)
         self.session_id=uuid4().hex
@@ -34,6 +35,9 @@ class AdapterBase:
             blocked=exc.code in {"blocked","blocked_destination","deadline_exceeded","timeout","network_unavailable","transport_error","dns_error","tls_error","redirect_limit","redirect_loop","redirect_invalid","redirect_unauthorized","redirect_authorization_error","request_budget_exhausted","request_budget_authority_unavailable","request_budget_authority_error"} or exc.status_code in {401,403,429}
             details={"code":exc.code,"message":"Public source could not be read or validated",
                 "network_attempts":str(exc.network_attempts),"response_body_bytes":str(exc.response_body_bytes)}
+            # Retain only the numeric HTTP status observed from the peer; never expose response bodies or headers.
+            if type(exc.status_code) is int and 100 <= exc.status_code <= 599:
+                details["status_code"] = str(exc.status_code)
             if hasattr(exc,"diagnostic"):
                 details["diagnostic_json"] = json.dumps(exc.diagnostic,separators=(",",":"))
             if exc.redirect_chain:details["redirect_chain_json"]=json.dumps(exc.redirect_chain,ensure_ascii=False,separators=(",",":"))
@@ -56,16 +60,16 @@ class AdapterBase:
             authorizer=redirect_authorizer
         elif provider is not None:
             authorizer=lambda current,target,status,method:provider.authorize_redirect(
-                bank_id=self.bank.bank_id,session_id=self.session_id,operation=operation,
+                bank_id=self.scope_id,session_id=self.session_id,operation=operation,
                 current_url=current,target_url=target,status_code=status,method=method) is True
         else:
             authorizer=lambda current,target,status,method:False
         cache_authorizer=None;replay_authorizer=None
         if provider is not None:
-            cache_authorizer=lambda result:provider.authorize_cache(bank_id=self.bank.bank_id,session_id=self.session_id,
+            cache_authorizer=lambda result:provider.authorize_cache(bank_id=self.scope_id,session_id=self.session_id,
                 operation=operation,method=result.method,exact_url=result.requested_url,
                 request_sha256=result.request_sha256,source=result.source_ref()) is True
-            replay_authorizer=lambda result:provider.authorize_replay(bank_id=self.bank.bank_id,session_id=self.session_id,
+            replay_authorizer=lambda result:provider.authorize_replay(bank_id=self.scope_id,session_id=self.session_id,
                 operation=operation,method=result.method,request_sha256=result.request_sha256,
                 artifact={**result.source_ref(),"replay_metadata":result.replay_metadata}) is True
         return self.client.fetch(url,operation=operation,redirect_authorizer=authorizer,
