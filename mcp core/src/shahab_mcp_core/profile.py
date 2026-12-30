@@ -185,7 +185,15 @@ class SiteProfile(BaseModel):
     official_domains: list[str]
     base_url: str
     source_routes: dict[str, list[str]] = Field(default_factory=dict)
+    # Optional reference to one independently reviewed, transient public-read
+    # contract discovered from this site. This is not a BankProfile or grant.
+    read_contracts: dict[str, str] = Field(default_factory=dict)
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
+
+    @property
+    def bank_id(self) -> str:
+        # Existing read-flow protocol uses the bank_id wire field for source identity.
+        return self.site_id
 
     @field_validator("site_id")
     @classmethod
@@ -218,6 +226,11 @@ class SiteProfile(BaseModel):
             if parsed.scheme != "https" or parsed.hostname not in domains or parsed.username or parsed.password or parsed.port not in (None, 443) or parsed.fragment:
                 raise ValueError("route_outside_https_official_allowlist")
         check_url(self.base_url)
+        if len(self.read_contracts) > 1 or any(
+            not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", k) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", v)
+            for k, v in self.read_contracts.items()
+        ):
+            raise ValueError("invalid_transient_read_contract_reference")
         for key, urls in self.source_routes.items():
             if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", key) or not isinstance(urls, list): raise ValueError("invalid_site_route")
             for url in urls: check_url(url)

@@ -1,4 +1,4 @@
-name: Unified Core DEV31 G51-G53
+name: Unified Core DEV32 G51-G53
 on:
   pull_request:
     paths:
@@ -20,9 +20,9 @@ on:
       - 'mcp core/tests/test_site_discovery.py'
       - 'mcp core/tests/test_site_profile.py'
       - 'mcp core/pyproject.toml'
-      - 'mcp core/requirements-0.2.7.dev31.lock'
-      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev31-py3-none-any.whl'
-      - 'mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev31-manifest.json'
+      - 'mcp core/requirements-0.2.7.dev32.lock'
+      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev32-py3-none-any.whl'
+      - 'mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev32-manifest.json'
       - '.github/workflows/g51-tool-discovery.yml'
 permissions:
   contents: read
@@ -44,15 +44,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install existing lock and one canonical DEV31 wheel
+      - name: Install existing lock and one canonical DEV32 wheel
         run: |
           python -m venv "$RUNNER_TEMP/g51-ci-venv"
           if [[ -f "$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe" ]]; then PY="$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe"; else PY="$RUNNER_TEMP/g51-ci-venv/bin/python"; fi
           echo "G51_PY=$PY" >> "$GITHUB_ENV"
-          "$PY" -m pip install -r requirements-0.2.7.dev31.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
-          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev31-py3-none-any.whl
+          "$PY" -m pip install -r requirements-0.2.7.dev32.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev32-py3-none-any.whl
           "$PY" -m pip check
-          "$PY" -I -B -c "from hashlib import sha256; from pathlib import Path; assert sha256(Path('dist/shahab_mcp_core-0.2.7.dev31-py3-none-any.whl').read_bytes()).hexdigest()=='6d03acfbc750885ad150a5ebc64ef8088634c15594ad9e67a8fb9ea6f815d3f3'; assert sha256(Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev31-manifest.json').read_bytes()).hexdigest()=='06d40e3fea7bbc3058e79a29edfa1a815a8c930900c18cc8a68425e6d7f9d6a8'; import sys; sys.path[:0]=['scripts','tests_candidate']; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; verify(**artifact())"
+          "$PY" -I -B -c "from hashlib import sha256; from pathlib import Path; assert sha256(Path('dist/shahab_mcp_core-0.2.7.dev32-py3-none-any.whl').read_bytes()).hexdigest()=='3e7a2447e8f372b22bef534cc02c0f5dccd9bdedfeeb8577fb9acb2fccd4bc24'; assert sha256(Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev32-manifest.json').read_bytes()).hexdigest()=='64466b171d9ab560d3500e2d4281e2125f3ff1dd8eea009e0f31eaa167549faa'; import sys; sys.path[:0]=['scripts','tests_candidate']; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; verify(**artifact())"
       - name: G51/G52/G53 and affected installed toolbox regressions (offline)
         run: |
           "$G51_PY" -I -B -c "import sys,unittest; sys.path[:0]=['.','scripts','tests_candidate','tests']; s=unittest.defaultTestLoader.loadTestsFromNames(['test_site_discovery','test_site_profile','test_g51_tool_choice','test_g52_host_generation_expiry','test_g53_execution_bounds','test_read_flow','test_p08_r2_policy','test_stdio','test_mission_public_get','test_independent_mcp_launcher','test_public_content_extraction','test_core','test_core_r02','test_step02_content_documents_systems','test_g49_launcher_routing','test_p17_get_page_count','test_r17_paging','test_task041_public_dns_pinning','test_wire.WireTests','test_session_cookie_policy.Policy','test_session_cookie_policy.FourCookiePeer','test_p17_archives.ArchiveDiagnostics','test_p17_archives.ArchiveNative.test_native_rar_missing_decoder_reports_primary']); r=unittest.TextTestRunner(verbosity=2).run(s); sys.exit(not r.wasSuccessful())"

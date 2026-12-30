@@ -162,14 +162,36 @@ def validate(policy, plan, profile, plan_path, profile_path):
     require(type(p["domains"]) is list and p["domains"] and set(p["domains"]) <= set(profile.official_domains))
     if discovery:
         root = SourceClient.canonical_url(profile.base_url)
-        require(p.get("discovery_scope") == {"root":root,"mode":"observed_public_get"}
-                and p["version"] == 1 and p["mode"] == "live"
-                and p["module"] == "public_get_session"
-                and p["seeds"] == [root] and set(p["domains"]) == set(profile.official_domains)
-                and not profile.source_routes
-                and not any(p.get(k) for k in ("reads","redirects","cache","replay","catalog_reads","catalog_scopes","selected_scopes")),
-                "invalid ephemeral discovery authorization")
-        seeds = {root}
+        scope = p.get("discovery_scope")
+        from shahab_mcp_core.discovery import _safe_observation
+        require(isinstance(scope, dict) and scope.get("root") == root
+                and p["mode"] == "live" and set(p["domains"]) == set(profile.official_domains))
+        if scope.get("mode") == "reviewed_public_post":
+            require(set(scope) == {"root","mode","seed"} and p["version"] in (3,4)
+                    and p["module"] == "public_read_contract"
+                    and _safe_observation(scope["seed"],root,set(p["domains"])) == (scope["seed"],True)
+                    and p["seeds"] == [scope["seed"]] and len(p["reads"]) == 1
+                    and profile.source_routes == {"public_form":[scope["seed"]]}
+                    and profile.read_contracts == {p["reads"][0]["operation"]:p["reads"][0]["contract"]}
+                    and p["reads"][0]["effect"] == "public_read_only"
+                    and p["reads"][0]["steps"][-1]["method"] == "POST"
+                    and not any(p.get(k) for k in ("redirects","cache","replay","catalog_reads","catalog_scopes","selected_scopes")),
+                    "invalid reviewed transient public POST")
+            seeds = {scope["seed"]}
+        else:
+            require(set(scope) in ({"root","mode"}, {"root","mode","reviewed_api_gets"})
+                    and scope.get("mode") == "observed_public_get"
+                    and isinstance(scope.get("reviewed_api_gets", []), list)
+                    and all(_safe_observation(u, root, set(p["domains"])) == (u, True)
+                            for u in scope.get("reviewed_api_gets", []))
+                    and len(set(scope.get("reviewed_api_gets", []))) == len(scope.get("reviewed_api_gets", []))
+                    and p["version"] == 1
+                    and p["module"] == "public_get_session"
+                    and p["seeds"] == [root]
+                    and not profile.source_routes and not profile.read_contracts
+                    and not any(p.get(k) for k in ("reads","redirects","cache","replay","catalog_reads","catalog_scopes","selected_scopes")),
+                    "invalid ephemeral discovery authorization")
+            seeds = {root}
     else:
         require("discovery_scope" not in p, "discovery policy requires neutral SiteProfile")
         seeds = {SourceClient.canonical_url(u) for routes in (profile.source_routes, profile.category_routes)
@@ -355,6 +377,10 @@ class Host:
         self.resume_intents = set()
         # Only successful parent reads by this Host/worker can support a fresh rule.
         self.catalog_parents = {}
+        # Only Backend may restore already-settled same-logical-session
+        # observations after a technical generation retires. No reservation,
+        # request budget, cookies, or authorization carries over.
+        self.discovery_history = {}
         self.spent = set()
         self.requests = self.used = self.reserved = 0
         self.stopped = threading.Event()
@@ -513,7 +539,7 @@ class Host:
         state = self.loaded.resolve_project_path(cfg.state_dir) / "public-catalog.json"
         raw = self.loaded.resolve_project_path(cfg.evidence_dir) / "raw"
         try:
-            from shahab_mcp_core.discovery import _safe_observation
+            from shahab_mcp_core.discovery import _asset_observations, _safe_observation, _script_observations
             from shahab_mcp_core.parsers import entity_id, parse_html, parse_sitemap_xml
             safe, eligible = _safe_observation(url, scope["root"], set(self.p["domains"]))
             if not eligible or safe != url or limit > self.p["response_bytes"]:
@@ -526,14 +552,15 @@ class Host:
                     or row["url"] != url or entity_id(site,"page",url) != identifier):
                 return False
             parent, sha = row["source_url"], row["source_sha256"]
-            witness = self.catalog_parents.get((owner,parent))
-            if not witness or not re.fullmatch(r"[a-f0-9]{64}",sha):
+            current_witness = self.catalog_parents.get((owner,parent))
+            prior_witness = self.discovery_history.get((parent, sha, row["observed_at"]))
+            if not (current_witness or prior_witness) or not re.fullmatch(r"[a-f0-9]{64}",sha):
                 return False
             body_path, meta_path = raw/(sha+".body"), raw/(sha+".json")
             if body_path.is_symlink() or meta_path.is_symlink():
                 return False
             body = body_path.read_bytes()
-            if len(body) != witness["count"] or hashlib.sha256(body).hexdigest() != sha:
+            if hashlib.sha256(body).hexdigest() != sha:
                 return False
             meta = json.loads(meta_path.read_bytes())
             for obs in meta["observations"]:
@@ -545,7 +572,12 @@ class Host:
                         and (obs["requested_url"]==parent or obs["redirect_chain"])):
                     continue
                 stamp = datetime.fromisoformat(obs["observed_at"])
-                if stamp.tzinfo is None or not witness["started"] <= stamp.timestamp() <= witness["ended"]:
+                if stamp.tzinfo is None:
+                    continue
+                witness = next((w for w in (current_witness, prior_witness) if w
+                                and w["count"] == len(body)
+                                and w["started"] <= stamp.timestamp() <= w["ended"]), None)
+                if witness is None:
                     continue
                 mime=obs["content_type"].split(";",1)[0].strip().lower()
                 if mime in ("text/html","application/xhtml+xml"):
@@ -554,6 +586,17 @@ class Host:
                                 and link["visibility_status"] != "hidden_or_nonvisible_markup"
                                 and link["url"] and _safe_observation(link["url"],parent,set(self.p["domains"])) == (url,True)
                                 for link in links)
+                    if not exact:
+                        exact = any(asset["occurrence_id"] == row.get("link_occurrence_id")
+                                    and asset["eligible"] and asset["url"] == url
+                                    for asset in _asset_observations(body, parent, set(self.p["domains"]),
+                                                                      obs.get("response_charset")))
+                elif mime in ("application/javascript","text/javascript","application/ecmascript","text/ecmascript"):
+                    exact = any(
+                        asset["occurrence_id"] == row.get("link_occurrence_id") and asset["url"] == url
+                        and (asset["eligible"] or (asset.get("requires_review") and url in scope.get("reviewed_api_gets", [])))
+                        for asset in _script_observations(body, parent, set(self.p["domains"]), obs.get("response_charset"))
+                    )
                 elif mime in ("application/xml","text/xml"):
                     exact = any(_safe_observation(link,parent,set(self.p["domains"])) == (url,True)
                                 for link in parse_sitemap_xml(body,base_url=parent,allowed_domains=set(self.p["domains"]),limit=len(body)))
@@ -563,6 +606,7 @@ class Host:
                 # not by inventing a linked page or bypassing the actual observation.
                 if exact and time.time()+timeout <= expiry(self.p["expires"]) and timeout <= self.remaining():
                     self.log("discovery_witness_verified",worker=owner,parent_index=witness["index"],
+                             parent_run=witness.get("source_run",generation),
                              source_sha256=sha,entity_id=identifier,receipt_binding="GET_V1_ACCOUNTING_ONLY")
                     return True
         except (OSError, KeyError, TypeError, ValueError, AttributeError):
@@ -1258,6 +1302,9 @@ class Host:
                 current,target=a["current_url"],a["target_url"]
                 status=a["status_code"]
                 safe,eligible=_safe_observation(target,current,set(p["domains"]))
+                reviewed_api = p["discovery_scope"].get("reviewed_api_gets", [])
+                if current in reviewed_api and target not in reviewed_api:
+                    return False
                 active=[(token,row) for token,row in self.active.items()
                         if row["owner"]==owner and row.get("catalog_url")==current]
                 if (len(active)!=1 or owner in self.pending or not eligible or safe!=target

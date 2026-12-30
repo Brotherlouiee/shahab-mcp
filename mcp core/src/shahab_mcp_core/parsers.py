@@ -102,6 +102,13 @@ def parse_contact_channels(raw: bytes, *, address_selector: str | None = None) -
         normalized = normalize(value).strip(" \t.,;:??()[]")
         if kind in {"phone", "fax"}:
             digits = re.sub(r"\D", "", normalized)
+            # Flattened numbered navigation is not a telephone number, even
+            # when its digits happen to follow a distant contact label.
+            groups = normalized.split()
+            if len(groups) >= 3 and all(g.isdecimal() for g in groups):
+                numbers = [int(g) for g in groups]
+                if all(after == before + 1 for before, after in zip(numbers, numbers[1:])):
+                    return
             is_short = (kind == "phone" and evidence_type == "contact_center_short_number"
                         and short_phone_pattern.fullmatch(normalized) is not None)
             if not (8 <= len(digits) <= 13 or is_short): return

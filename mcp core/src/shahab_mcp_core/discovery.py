@@ -6,6 +6,8 @@ existing SourceClient and Host budget/redirect authority.
 """
 from __future__ import annotations
 
+import hashlib
+import re
 from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup
 
@@ -30,13 +32,28 @@ _SENSITIVE = frozenset({
 
 
 def _sensitive(name):
-    return str(name).lower().replace("-", "_") in _SENSITIVE
+    # A token can be named _token, formCSRFToken[form_id] or secToken.
+    # Split camel-case and bracketed names without exposing their values.
+    name = re.sub(r"([A-Z])([A-Z][a-z])", r"\1_\2", str(name))
+    name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower()
+    parts = re.findall(r"[a-z0-9]+", name)
+    return name.replace("-", "_") in _SENSITIVE or any(p in _SENSITIVE for p in parts)
 
 
 def _safe_observation(value, base, domains):
     """Report a URL only when it has no credentials or credential-like query."""
     try:
-        target = urlsplit(urljoin(base, value))
+        if not isinstance(value, str) or not value.strip() or value.strip().startswith(("#", "\\")):
+            return None, False
+        reference = urlsplit(value.strip())
+        # Browser HTTP(S) path separators include backslashes. Never rewrite
+        # an authority, a query, or a scheme-relative ambiguous reference.
+        if "\\" in reference.netloc or (reference.scheme and not reference.netloc):
+            return None, False
+        normalized_path = reference.path.replace("\\", "/")
+        if not reference.netloc and normalized_path.startswith("//"):
+            return None, False
+        target = urlsplit(urljoin(base, reference._replace(path=normalized_path).geturl()))
         if (target.scheme not in ("http", "https") or not target.hostname
                 or target.username or target.password
                 or any(_sensitive(k) for k, _ in parse_qsl(target.query, keep_blank_values=True))):
@@ -65,15 +82,68 @@ def _form_observations(body, url, domains):
             if not name:
                 continue
             kind = (field.get("type") or field.name).lower()
-            fields.append({"name": name, "type": kind, "required": field.has_attr("required"),
-                           "disabled": field.has_attr("disabled"),
-                           "sensitive_value_withheld": _sensitive(name) or kind in ("hidden", "password")})
+            withheld = _sensitive(name) or kind in ("hidden", "password")
+            field_row = {"name": name, "type": kind, "required": field.has_attr("required"),
+                         "disabled": field.has_attr("disabled"), "sensitive_value_withheld": withheld}
+            # Only explicitly present public select choices. Hidden and secret
+            # values (including CSRF fields declared as text) never leave Core.
+            if field.name == "select" and not withheld:
+                field_row["options"] = [{"label": normalize(o.get_text(" ", strip=True)),
+                                         "value": o.get("value", o.get_text(" ", strip=True)),
+                                         "disabled": o.has_attr("disabled")}
+                                        for o in field.find_all("option")]
+            fields.append(field_row)
         result.append({"method": (form.get("method") or "get").upper(),
                        "action": action, "same_scope_https": internal,
                        "encoding": form.get("enctype") or "application/x-www-form-urlencoded",
                        "fields": fields, "effect": "unverified",
                        "submission_authorized": False, "status": "observed_not_submitted"})
     return result
+
+def _asset_observations(body, url, domains, charset=None):
+    """Same-scope public script/manifest references observed in actual HTML.
+    These are data reads, not execution or implied form authorization."""
+    soup = BeautifulSoup(body, "html.parser", from_encoding=charset)
+    rows = []
+    digest = hashlib.sha256(body).hexdigest()
+    for i, node in enumerate(soup.select("script[src], link[href]")):
+        rel = set(node.get("rel") or [])
+        if node.name == "script":
+            raw, kind = node.get("src"), "script"
+        elif "modulepreload" in rel or ("preload" in rel and node.get("as") == "script"):
+            raw, kind = node.get("href"), "script_preload"
+        elif "manifest" in rel:
+            raw, kind = node.get("href"), "manifest"
+        else:
+            continue
+        target, eligible = _safe_observation(raw, url, domains)
+        rows.append({"url": target, "eligible": eligible, "kind": kind,
+                     "occurrence_id": hashlib.sha256(f"{digest}\\0asset\\0{i}\\0{raw}".encode()).hexdigest()[:24]})
+    return rows
+
+# Only literal module declarations and literal API paths are considered. No
+# execution, string evaluation, inferred endpoints or guessed HTTP methods.
+_SCRIPT_IMPORT = re.compile(r"""\b(?:from\s*|import\s*(?:\(\s*)?)["']((?:\./|/)[^"'\s]+?\.(?:mjs|js))["']""")
+_API_LITERAL = re.compile(r"""["'`]((?:https://[A-Za-z0-9.-]+)?/api/[A-Za-z0-9._/-]+)["'`]""", re.I)
+
+
+def _script_observations(body, url, domains, charset=None):
+    text = body.decode(charset or "utf-8-sig", errors="replace")
+    digest = hashlib.sha256(body).hexdigest()
+    rows = []
+    for kind, pattern in (("script_import", _SCRIPT_IMPORT), ("api_literal", _API_LITERAL)):
+        seen = set()
+        for match in pattern.finditer(text):
+            raw = match.group(1)
+            target, internal = _safe_observation(raw, url, domains)
+            if not target or target in seen:
+                continue
+            seen.add(target)
+            rows.append({"url": target, "eligible": internal and kind == "script_import",
+                         "requires_review": internal and kind == "api_literal", "kind": kind,
+                         "occurrence_id": hashlib.sha256(f"{digest}\\0{kind}\\0{match.start()}\\0{raw}".encode()).hexdigest()[:24]})
+    return rows
+
 
 
 def _redact_structured(value):
@@ -141,8 +211,10 @@ class SiteDiscoveryAdapter(AdapterBase):
                 target, eligible = _safe_observation(link.get("url") or "", final, domains) if link.get("url") else (None, False)
                 visible = link.get("visibility_status") != "hidden_or_nonvisible_markup"
                 item = {"url": target, "label": link.get("text"), "occurrence_id": link["occurrence_id"],
+                        "label_raw": link.get("label_raw"), "context": link.get("context"),
+                        "context_type": link.get("context_type"), "context_location": link.get("context_location"),
                         "source_url": final, "source_sha256": result.sha256, "observed_at": result.observed_at,
-                        "classification": link["classification"], "visible": visible,
+                        "classification": ("internal_allowed" if eligible else link["classification"]), "visible": visible,
                         "destination_fetched": False, "authorization": "not_granted_by_observation"}
                 # Record only actual same-scope links as read-page candidates;
                 # Host must independently validate a selected candidate.
@@ -155,10 +227,26 @@ class SiteDiscoveryAdapter(AdapterBase):
                     item["page_id"] = stored["page_id"]
                     item["destination_fetched"] = stored.get("evidence_status") == "fetched"
                 candidates.append(item)
+
+            assets = _asset_observations(body, final, domains, result.response_charset)
+            candidates.extend(self._register_observations(assets, final, result))
+            data["assets"] = [c for c in candidates if c.get("kind")]
             data["links"] = candidates
+            if assets and not original.strip():
+                status = "partial"
+                warnings.append("script_dependent_content_observed")
             if data["truncated"]:
                 status = "partial"
                 warnings.append("agent_selected_text_presentation_limit")
+        elif mime in ("application/javascript", "text/javascript", "application/ecmascript", "text/ecmascript"):
+            # Never execute source code or claim that a bundle is rendered page
+            # content. Do not emit whole bundles (possible embedded credentials).
+            candidates = self._register_observations(
+                _script_observations(body, final, domains, result.response_charset), final, result)
+            data["links"] = candidates
+            data["assets"] = candidates
+            status = "partial"
+            warnings.append("javascript_resource_observed_not_executed")
         elif mime in ("application/json",) or mime.endswith("+json"):
             data["structured_data"] = _redact_structured(parse_structured_json(body, max_bytes=len(body)))
         elif mime in ("application/xml", "text/xml"):
@@ -211,6 +299,31 @@ class SiteDiscoveryAdapter(AdapterBase):
         data["page_id"] = page["page_id"]
         return response(status, data, sources=[src], freshness=result.freshness,
             warnings=warnings, coverage={"scope": "agent_selected_source_only", "automatic_traversal": False})
+
+    def _register_observations(self, assets, final, result):
+        candidates = []
+        for asset in assets:
+            review = asset.get("requires_review", False)
+            item = {"url": asset["url"], "label": asset["kind"], "kind": asset["kind"],
+                    "occurrence_id": asset["occurrence_id"], "source_url": final,
+                    "source_sha256": result.sha256, "observed_at": result.observed_at,
+                    "classification": "requires_independent_review" if review else (
+                        "internal_allowed" if asset["eligible"] else "external_or_unapproved"),
+                    "destination_fetched": False, "authorization": (
+                        "requires_independently_reviewed_GET_contract" if review else "not_granted_by_observation")}
+            # API references can be identified without dispatch. Host must
+            # validate the exact independently reviewed GET and raw occurrence.
+            if (asset["eligible"] or review) and asset["url"] != final:
+                existing = self.registry.get("pages", entity_id(self.scope_id, "page", asset["url"]))
+                stored = self.registry.put("pages", "page", asset["url"],
+                    {"title": asset["kind"], "source_url": final, "source_sha256": result.sha256,
+                     "observed_at": result.observed_at, "link_occurrence_id": asset["occurrence_id"],
+                     "evidence_status": "fetched" if existing and existing.get("content_source_sha256") else (
+                         "observed_api_candidate" if review else "observed_asset")}, "page_id")
+                item["page_id"] = stored["page_id"]
+                item["destination_fetched"] = stored.get("evidence_status") == "fetched"
+            candidates.append(item)
+        return candidates
 
     def _list_pages(self, category_id=None, include_descendants=False, limit=50, page_token=None):
         if category_id is not None and self.registry.get("categories", category_id) is None:

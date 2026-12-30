@@ -24,8 +24,17 @@ class DiscoveryTests(unittest.TestCase):
                 <a href="/private?token=hidden-value">نامعتبر</a><a href="/logout">خروج از حساب</a>
                 <a hidden href="/hidden">پنهان</a>
                 <form method="post" action="/search"><input name="province" required>
-                <input type="hidden" name="csrf" value="sensitive-value"></form>
+                <input type="hidden" name="csrf" value="sensitive-value">
+                <input type="text" name="formCSRFToken[f]" value="test-secret">
+                <select name="city"><option value="106">Isfahan</option></select></form>
+                <a href="/fa/..\\s/short">Observed relative path</a>
+                <script src="/bundle.js"></script><link rel="modulepreload" href="/chunk.js">
                 </main></body></html>"""
+            elif req.url.path == "/bundle.js":
+                return httpx.Response(200,headers={"content-type":"application/javascript"},
+                    content=b"""import("./child.js");const home="/api/content/home", account="/api/private/balance";console.log('not executed')""")
+            elif req.url.path == "/api/content/home":
+                return httpx.Response(200,headers={"content-type":"application/json"},json={"title":"Public home"})
             elif req.url.path == "/short":
                 return httpx.Response(302,headers={"location":"/loan?product=1"},content=b"")
             else:
@@ -107,6 +116,14 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(result.status,"ok",result.model_dump())
         page=next(row for row in result.data["links"] if row.get("label")=="تسهیلات")
         context=("site_discovery",site,"read_page",page["page_id"],"site-test")
+        # A new owner cannot use the old worker's parent by default. Only
+        # Backend-restored exact settled observation permits a fresh reservation.
+        self.assertFalse(host.discovery_allowed(page["url"], 1000000, 1, owner="new-worker", context=context))
+        key=(page["source_url"], page["source_sha256"], page["observed_at"])
+        host.discovery_history[key]=dict(host.catalog_parents[(owner,page["source_url"])],source_run="retired-run")
+        self.assertTrue(host.discovery_allowed(page["url"], 1000000, 1, owner="new-worker", context=context))
+        self.assertFalse(host.discovery_allowed("https://example.test/guessed", 1000000, 1,
+                                                owner="new-worker", context=context))
         self.assertFalse(reserve("https://outside.test/a",context))
         self.assertFalse(reserve("https://example.test/guess",context))
         detail=self.adapter.call("read_page",{"page_id":page["page_id"]})
@@ -125,6 +142,56 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(host.reserved,0)
         self.assertFalse(host.active)
         self.assertIn("catalog_redirect_followed",(root/"audit.jsonl").read_text())
+        script = next(row for row in result.data["assets"] if row["kind"] == "script")
+        context=("site_discovery",site,"read_page",script["page_id"],"site-test")
+        asset_result=self.adapter.call("read_page",{"page_id":script["page_id"]})
+        self.assertEqual(asset_result.status,"partial",asset_result.model_dump())
+        self.assertEqual(host.requests,5)
+        observed_api = next(row for row in asset_result.data["links"] if row["url"].endswith("/api/content/home"))
+        private_api = next(row for row in asset_result.data["links"] if row["url"].endswith("/api/private/balance"))
+        context=("site_discovery",site,"read_page",observed_api["page_id"],"site-test")
+        self.assertFalse(host.discovery_allowed(observed_api["url"],1000000,1,owner=owner,context=context))
+        # Simulate the independently signed exact public GET in this offline
+        # fixture. A different literal in the same JavaScript is never granted.
+        host.p["discovery_scope"]["reviewed_api_gets"]=[observed_api["url"]]
+        self.assertTrue(host.discovery_allowed(observed_api["url"],1000000,1,owner=owner,context=context))
+        self.assertFalse(host.discovery_allowed(private_api["url"],1000000,1,owner=owner,
+            context=("site_discovery",site,"read_page",private_api["page_id"],"site-test")))
+        api_result=self.adapter.call("read_page",{"page_id":observed_api["page_id"]})
+        self.assertEqual(api_result.status,"ok",api_result.model_dump())
+        self.assertIn("Public home",str(api_result.data["structured_data"]))
+        self.assertEqual(host.requests,6)
+
+    def test_live_observation_regressions(self):
+        from shahab_mcp_core.discovery import _safe_observation
+        from shahab_mcp_core.parsers import parse_contact_channels
+        base = "https://example.test/"
+        allowed = {"example.test"}
+        self.assertEqual(_safe_observation(r"/fa/..\s/short", base, allowed),
+                         ("https://example.test/s/short", True))
+        self.assertEqual(_safe_observation(r"https://example.test\@outside.test/a", base, allowed), (None, False))
+        self.assertEqual(_safe_observation(r"/\outside.test/a", base, allowed), (None, False))
+        self.assertEqual(_safe_observation("/a?formCSRFToken[f]=secret", base, allowed), (None, False))
+        root = self.adapter.call("open_site",{})
+        public_fields = {f["name"]:f for f in root.data["forms"][0]["fields"]}
+        self.assertTrue(public_fields["formCSRFToken[f]"]["sensitive_value_withheld"])
+        self.assertNotIn("test-secret",str(root.data))
+        self.assertEqual(public_fields["city"]["options"][0]["value"],"106")
+        self.assertEqual({row["url"] for row in root.data["assets"]},
+                         {"https://example.test/bundle.js","https://example.test/chunk.js"})
+        bundle = next(row for row in root.data["assets"] if row["kind"] == "script")
+        result = self.adapter.call("read_page", {"page_id":bundle["page_id"]})
+        self.assertEqual(result.status,"partial")
+        self.assertIn("javascript_resource_observed_not_executed",result.warnings)
+        self.assertNotIn("not executed",str(result.data))
+        by_kind={row["url"]:row for row in result.data["links"]}
+        self.assertIn("https://example.test/child.js",by_kind)
+        self.assertEqual(by_kind["https://example.test/api/content/home"]["authorization"],
+                         "requires_independently_reviewed_GET_contract")
+        self.assertFalse(any(row["channel_type"] == "phone" for row in parse_contact_channels(
+            b"<a href='/contact'>phone</a><nav>1 2 3 4 5 6 7 8 9 10</nav>")))
+        self.assertTrue(any(row["channel_type"] == "phone" for row in parse_contact_channels(
+            b"<p>phone: 021-12345678</p>")))
 
     def test_generic_and_bank_contracts_are_distinct(self):
         self.assertEqual({x.name for x in SITE_DISCOVERY_TOOLS},{"open_site","list_pages","read_page","search"})
