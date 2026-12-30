@@ -1,0 +1,137 @@
+from __future__ import annotations
+import datetime
+import hashlib
+import os
+from pathlib import Path
+import time
+import unittest
+
+from shahab_mcp_core.browser_render import (
+    RenderResource, approved_browser_url, render_public_page, safe_response_headers,
+    validate_browser_policy,
+)
+
+ROOT = "https://example.test/"
+DOMAINS = {"example.test"}
+
+
+def make_policy(executable, sha):
+    now = datetime.datetime.now(datetime.UTC)
+    return validate_browser_policy({
+        "engine": "chromium_cdp_mediated", "executable": str(executable),
+        "sha256": sha, "approved_at": (now-datetime.timedelta(seconds=1)).isoformat(),
+        "expires_at": (now+datetime.timedelta(minutes=2)).isoformat(),
+        "resources": [
+            {"url": ROOT, "query": "exact"},
+            {"url": ROOT+"public.json", "query": "exact"},
+            {"url": ROOT+"api/home", "query": "epoch_millis"},
+        ],
+    }, ROOT, DOMAINS)
+
+
+class BrowserPolicyTests(unittest.TestCase):
+    def test_exact_and_timestamp_only(self):
+        now = time.time()
+        rules = [{"url": ROOT, "query": "exact"}, {"url": ROOT+"api/home", "query": "epoch_millis"}]
+        self.assertTrue(approved_browser_url(ROOT, rules, ROOT, DOMAINS, now-1, now+5))
+        self.assertTrue(approved_browser_url(ROOT+f"api/home?{int(now*1000)}", rules, ROOT, DOMAINS, now-1, now+5))
+        for url in (ROOT+"other", ROOT+"api/home?token=secret", ROOT+"api/home?0",
+                    ROOT+"api/home?"+str(int(now*1000))+"&token=bad", "https://127.0.0.1/",
+                    "http://example.test/", "https://other.test/", ROOT+"api/home?9999999999999"):
+            self.assertFalse(approved_browser_url(url, rules, ROOT, DOMAINS, now-1, now+5), url)
+
+    def test_safe_response_headers_are_not_fabricated_and_never_transfer_cookie(self):
+        self.assertEqual(safe_response_headers([("Content-Type","application/json"),
+            ("Set-Cookie","private"),("Authorization","private"),("Content-Encoding","gzip"),
+            ("Access-Control-Allow-Origin","https://example.test"),("X-Injected","bad")]),
+            (("Content-Type","application/json"),("Access-Control-Allow-Origin","https://example.test")))
+
+    @unittest.skipUnless(os.environ.get("SHAHAB_BROWSER_TEST_EXE"), "explicit local Chromium test binary not selected")
+    def test_real_isolated_chromium_render_and_unauthorized_request_denial(self):
+        exe = Path(os.environ["SHAHAB_BROWSER_TEST_EXE"]).resolve()
+        with exe.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        policy = make_policy(exe, digest)
+        calls = []
+        html = b"""<html><body><div id="out">shell</div><a href="/guide">Guide</a>
+        <script>
+        fetch("/public.json").then(r=>r.json()).then(x=>document.querySelector("#out").textContent=x.title);
+        fetch("https://other.test/private").catch(()=>{});
+        fetch("https://127.0.0.1/private").catch(()=>{});
+        fetch("/public.json",{method:"POST",body:"no"}).catch(()=>{});
+        </script></body></html>"""
+        def loader(url, kind):
+            calls.append((url,kind))
+            if url == ROOT:
+                return RenderResource(200,html,(("Content-Type","text/html; charset=utf-8"),))
+            if url == ROOT+"public.json":
+                return RenderResource(200,b'{"title":"rendered fixture"}',(("Content-Type","application/json"),))
+            self.fail("unexpected loader entry: "+url)
+        result=render_public_page(ROOT,policy,root=ROOT,domains=DOMAINS,
+                                 deadline=time.monotonic()+30,max_bytes=1_000_000,loader=loader)
+        self.assertIn("rendered fixture",result.text)
+        self.assertEqual([x[0] for x in calls],[ROOT,ROOT+"public.json"])
+        self.assertEqual(result.links[0]["url"],ROOT+"guide")
+        self.assertGreaterEqual(result.denied_count,3)
+
+
+    @unittest.skipUnless(os.environ.get("SHAHAB_BROWSER_TEST_EXE"), "explicit local Chromium test binary not selected")
+    def test_actual_renderer_uses_existing_host_reservations_and_raw_hashes(self):
+        import json
+        import tempfile
+        import httpx
+        from shahab_mcp_core.profile import SiteProfile, LoadedSiteProfile, RuntimeConfig
+        from shahab_mcp_core.source import SourceClient
+        from shahab_mcp_core.discovery import SiteDiscoveryAdapter
+        from shahab_mcp_core.contracts import BROWSER_DISCOVERY_TOOLS
+        from test_host_authority import Host
+        exe = Path(os.environ["SHAHAB_BROWSER_TEST_EXE"]).resolve()
+        with exe.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        browser = make_policy(exe, digest)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            profile = SiteProfile(site_id="example_site",site_name="Example",official_domains=["example.test"],
+                base_url=ROOT, runtime=RuntimeConfig(evidence_dir="evidence",state_dir="state",cache_ttl_seconds=0),
+                browser_render=browser)
+            loaded = LoadedSiteProfile(profile,root/"site.json",root)
+            expires=(datetime.datetime.now(datetime.UTC)+datetime.timedelta(seconds=60)).isoformat()
+            host=Host(dict(version=1,run_id="browser-test",mode="live",bank_id="example_site",seconds=60,
+                expires=expires,requests=12,total_bytes=100000000,response_bytes=20000000,
+                domains=["example.test"],seeds=[ROOT],reads=[],redirects=[],cache=[],replay=[],
+                discovery_scope={"root":ROOT,"mode":"observed_public_get","browser_render":browser}),
+                root/"audit.jsonl",60,loaded=loaded)
+            context=("site_browser","example_site","render_page",None,"browser-test",1)
+            self.assertFalse(host.browser_allowed(ROOT+"public.json",1000000,1,owner="worker",context=context))
+            self.assertFalse(host.browser_allowed(ROOT+"private",1000000,1,owner="worker",context=context))
+            calls=[]
+            def dispatch(req):
+                uri=str(req.url); calls.append(uri)
+                if uri == ROOT:
+                    return httpx.Response(200,headers={"content-type":"text/html; charset=utf-8"},content=b"<html><body><div id='out'>shell</div><script>fetch('/public.json').then(r=>r.json()).then(x=>document.querySelector('#out').textContent=x.title);</script></body></html>")
+                if uri == ROOT+"public.json":
+                    return httpx.Response(200,headers={"content-type":"application/json"},json={"title":"verified source"})
+                self.fail(uri)
+            source=SourceClient(loaded,transport=httpx.MockTransport(dispatch))
+            class Provider:
+                deadline=time.monotonic()+50
+                def reserve_dispatch(self, **args): return host.handle("worker","reserve",dict(args,deadline_seconds=1),catalog_context=context)
+                def record_response_bytes(self, token,count): return host.handle("worker","record",dict(token=token,count=count))
+                def settle_dispatch(self, token,**kw): return host.handle("worker","settle",dict(token=token,**kw))
+                def authorize_redirect(self,**kw): return False
+                def authorize_cache(self,**kw): return False
+                def authorize_replay(self,**kw): return False
+            try:
+                adapter=SiteDiscoveryAdapter(loaded,client=source,authorization_provider=Provider(),tool_specs=BROWSER_DISCOVERY_TOOLS)
+                result=adapter.call("render_page",{})
+                self.assertIn("verified source", str(result.data), result.model_dump())
+                self.assertEqual(calls,[ROOT,ROOT+"public.json"])
+                self.assertEqual(host.requests,2)
+                self.assertFalse(host.active)
+                self.assertEqual(host.reserved,0)
+                digest=result.data["projection_sha256"]
+                raw=(root/"evidence"/"rendered"/(digest+".json")).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),digest)
+                self.assertEqual(json.loads(raw)["source_sha256"],[x["sha256"] for x in result.sources])
+            finally:
+                source.close()

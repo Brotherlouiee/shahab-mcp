@@ -190,6 +190,7 @@ class SiteProfile(BaseModel):
     read_contracts: dict[str, str] = Field(default_factory=dict)
     # Reviewed source facts are not authority; the Host requires the same signed recipe.
     configured_gets: list[dict[str, Any]] = Field(default_factory=list, exclude_if=lambda value: not value)
+    browser_render: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
 
     @property
@@ -230,6 +231,10 @@ class SiteProfile(BaseModel):
         check_url(self.base_url)
         from .discovery_config import validate_configured_gets
         validate_configured_gets(self.configured_gets, self.base_url, domains)
+        from .browser_render import validate_browser_policy
+        validate_browser_policy(self.browser_render, self.base_url, domains)
+        if self.browser_render is not None and self.read_contracts:
+            raise ValueError("browser_render_not_post_contract")
         if self.configured_gets and self.read_contracts:
             raise ValueError("configured_gets_not_post_contract")
         if len(self.read_contracts) > 1 or any(

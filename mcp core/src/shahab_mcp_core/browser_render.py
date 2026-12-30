@@ -1,0 +1,328 @@
+"""Isolated Chromium rendering; all public resource bytes arrive through a trusted loader.
+
+The browser is deliberately offline. It never continues a paused request and
+does not receive credentials or cookies. A caller must authorize and account
+for each selected public HTTPS retrieval separately; this module grants none.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import os
+import re
+import socketserver
+import subprocess
+import tempfile
+import threading
+import time
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+from urllib.parse import urlsplit
+
+from .source import SourceClient, SourceError
+
+
+@dataclass(frozen=True)
+class RenderResource:
+    status: int
+    body: bytes
+    headers: tuple[tuple[str, str], ...]
+
+
+@dataclass(frozen=True)
+class RenderedView:
+    url: str
+    text: str
+    links: tuple[dict, ...]
+    denied_count: int
+    complete: bool
+
+
+# Exact reviewed public resource contract: no wildcard host/path, no arbitrary
+# queries. The optional epoch-millisecond recipe is explicitly authorized by
+# the owner for a specific public operation and bounded by the scope lifetime.
+def approved_browser_url(url: str, rules: list[dict], root: str, domains: set[str],
+                         approved: float, expires: float) -> bool:
+    from .discovery import _safe_observation
+    try:
+        if _safe_observation(url, root, domains) != (url, True):
+            return False
+        parsed = urlsplit(url)
+        for rule in rules:
+            if rule["query"] == "exact" and url == rule["url"]:
+                return True
+            if rule["query"] == "epoch_millis":
+                if parsed._replace(query="").geturl() != rule["url"] or not re.fullmatch(r"[0-9]{13}", parsed.query):
+                    continue
+                stamp = int(parsed.query) / 1000
+                if approved <= stamp <= expires:
+                    return True
+        return False
+    except (ValueError, TypeError, KeyError, SourceError):
+        return False
+
+
+def validate_browser_policy(policy, root: str, domains: set[str]):
+    if policy is None:
+        return None
+    from datetime import datetime
+    from .discovery import _safe_observation
+    if not isinstance(policy, dict) or set(policy) != {
+        "engine", "executable", "sha256", "resources", "approved_at", "expires_at"
+    }:
+        raise ValueError("invalid_browser_policy")
+    if policy["engine"] != "chromium_cdp_mediated" or not isinstance(policy["executable"], str):
+        raise ValueError("invalid_browser_engine")
+    if not Path(policy["executable"]).is_absolute() or not re.fullmatch(r"[0-9a-f]{64}", policy["sha256"]):
+        raise ValueError("invalid_browser_binary_pin")
+    approved, expires = (datetime.fromisoformat(policy[k]) for k in ("approved_at", "expires_at"))
+    if approved.tzinfo is None or expires.tzinfo is None or expires <= approved:
+        raise ValueError("invalid_browser_scope_lifetime")
+    rules = policy["resources"]
+    if not isinstance(rules, list) or not rules:
+        raise ValueError("browser_resources_required")
+    seen = set()
+    for row in rules:
+        if not isinstance(row, dict) or set(row) != {"url", "query"} or row["query"] not in ("exact", "epoch_millis"):
+            raise ValueError("invalid_browser_resource_rule")
+        u = row["url"]
+        if not isinstance(u, str) or _safe_observation(u, root, domains) != (u, True):
+            raise ValueError("browser_resource_outside_scope")
+        if row["query"] == "epoch_millis" and urlsplit(u).query:
+            raise ValueError("invalid_browser_query_recipe")
+        key = (u, row["query"])
+        if key in seen:
+            raise ValueError("duplicate_browser_resource")
+        seen.add(key)
+    return policy
+
+
+def policy_allows(policy, url, root, domains):
+    from datetime import datetime
+    if policy is None:
+        return False
+    try:
+        a, e = (datetime.fromisoformat(policy[k]).timestamp() for k in ("approved_at", "expires_at"))
+        return a <= time.time() < e and approved_browser_url(url, policy["resources"], root, set(domains), a, e)
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
+class _DenyProxy(socketserver.BaseRequestHandler):
+    def handle(self):
+        # A second, independent safety barrier: the browser's ordinary network
+        # stack has nowhere to go. Never retain request headers or bodies.
+        self.request.settimeout(1)
+        try:
+            self.request.recv(4096)
+            self.request.sendall(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+        except OSError:
+            pass
+
+
+class _Proxy(socketserver.ThreadingTCPServer):
+    daemon_threads = True
+
+
+_SAFE_RESPONSE_HEADERS = {
+    "content-type", "content-security-policy", "content-security-policy-report-only",
+    "access-control-allow-origin", "access-control-allow-methods",
+    "access-control-allow-headers", "access-control-expose-headers",
+    "cross-origin-resource-policy", "cross-origin-embedder-policy",
+    "cross-origin-opener-policy", "x-content-type-options", "cache-control",
+    "vary", "location",
+}
+
+
+def safe_response_headers(headers):
+    # Preserve authentic public CORS / security controls, never synthesize a
+    # permissive origin or copy authentication state. Body is already decoded.
+    result = []
+    for name, value in headers:
+        if name.lower() in _SAFE_RESPONSE_HEADERS and "\r" not in value and "\n" not in value:
+            result.append((name, value))
+    return tuple(result)
+
+
+def render_public_page(url: str, policy: dict, *, root: str, domains: set[str],
+                       deadline: float, max_bytes: int,
+                       loader: Callable[[str, str], RenderResource]) -> RenderedView:
+    """Render a single selected public page, never navigate or click links."""
+    from importlib.metadata import version
+    if version("websockets") != "17.2":
+        raise SourceError("browser_driver_identity_mismatch")
+    from websockets.sync.client import connect
+    from .discovery import _safe_observation
+
+    if not policy_allows(policy, url, root, domains):
+        raise SourceError("browser_page_not_authorized")
+    exe = Path(policy["executable"])
+    if not exe.is_file() or exe.is_symlink() or exe.resolve() != exe:
+        raise SourceError("browser_executable_unavailable")
+    with exe.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != policy["sha256"]:
+            raise SourceError("browser_binary_identity_mismatch")
+    if time.monotonic() >= deadline or type(max_bytes) is not int or max_bytes <= 0:
+        raise SourceError("browser_budget_denied")
+
+    with _Proxy(("127.0.0.1", 0), _DenyProxy) as proxy, tempfile.TemporaryDirectory(prefix="shahab-browser-") as temp:
+        thread = threading.Thread(target=proxy.serve_forever, daemon=True)
+        thread.start()
+        process = None
+        try:
+            process = subprocess.Popen([
+                str(exe), "--headless=new", "--disable-background-networking", "--disable-component-update",
+                "--disable-sync", "--disable-extensions", "--no-first-run", "--no-default-browser-check",
+                "--disable-quic", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+                "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost",
+                f"--proxy-server=http://127.0.0.1:{proxy.server_address[1]}",
+                "--proxy-bypass-list=<-loopback>", "--remote-debugging-port=0",
+                "--remote-debugging-address=127.0.0.1", f"--user-data-dir={temp}", "about:blank",
+            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                **({"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}))
+            port_file = Path(temp) / "DevToolsActivePort"
+            def remaining():
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    raise SourceError("browser_deadline_exceeded")
+                return left
+            while not port_file.exists():
+                if process.poll() is not None:
+                    raise SourceError("browser_launch_failed")
+                remaining()
+                time.sleep(min(.05, remaining()))
+            port = int(port_file.read_text().splitlines()[0])
+            if not 0 < port <= 65535:
+                raise SourceError("browser_devtools_unavailable")
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with opener.open(f"http://127.0.0.1:{port}/json/list", timeout=remaining()) as stream:
+                tabs = json.load(stream)
+            wsurl = next(t["webSocketDebuggerUrl"] for t in tabs if t["type"] == "page")
+            u = urlsplit(wsurl)
+            if u.scheme != "ws" or u.hostname != "127.0.0.1" or u.port != port:
+                raise SourceError("browser_devtools_untrusted")
+            with connect(wsurl, open_timeout=remaining(), close_timeout=1,
+                         proxy=None, max_size=max_bytes * 6 + 65536) as ws:
+                seq = 0
+                replies = {}
+                denied = 0
+                failed_urls = set()
+                allowed_document_targets = {url}
+                events = []
+                errors = []
+                def rpc(method, params=None):
+                    nonlocal seq, denied
+                    remaining()
+                    seq += 1
+                    ident = seq
+                    ws.send(json.dumps({"id": ident, "method": method, "params": params or {}}))
+                    while ident not in replies:
+                        message = json.loads(ws.recv(timeout=remaining()))
+                        if "id" in message:
+                            replies[message["id"]] = message
+                            continue
+                        event = message.get("method")
+                        if event == "Fetch.requestPaused":
+                            request = message["params"]
+                            req = request["request"]
+                            rid = request["requestId"]
+                            exact = req.get("url", "")
+                            headers = {str(k).lower() for k in req.get("headers", {})}
+                            document = request.get("resourceType") == "Document"
+                            # No forms, no login/credentials, no WebSocket, no
+                            # direct browser socket, no replay of failed URLs.
+                            if (req.get("method") != "GET" or req.get("hasPostData") or
+                                headers & {"authorization", "proxy-authorization", "cookie"} or
+                                (document and exact not in allowed_document_targets) or
+                                exact in failed_urls or not policy_allows(policy, exact, root, domains)):
+                                denied += 1
+                                rpc("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"})
+                                continue
+                            if document:
+                                allowed_document_targets.discard(exact)
+                            try:
+                                resource = loader(exact, request.get("resourceType", "Other"))
+                                if not isinstance(resource, RenderResource) or len(resource.body) > max_bytes:
+                                    raise SourceError("browser_response_invalid")
+                                # Redirects are supplied only if the caller
+                                # has an authentic, accounted redirect hop.
+                                if resource.status in (301, 302, 303, 307, 308):
+                                    location = next((v for k, v in resource.headers if k.lower() == "location"), None)
+                                    if not location or not policy_allows(policy, location, root, domains):
+                                        raise SourceError("browser_redirect_not_authorized")
+                                    if document:
+                                        allowed_document_targets.add(location)
+                                rpc("Fetch.fulfillRequest", {"requestId": rid, "responseCode": resource.status,
+                                    "responseHeaders": [{"name": k, "value": v} for k, v in safe_response_headers(resource.headers)],
+                                    "body": base64.b64encode(resource.body).decode("ascii")})
+                            except SourceError as error:
+                                denied += 1
+                                errors.append(error.code)
+                                failed_urls.add(exact)
+                                rpc("Fetch.failRequest", {"requestId": rid, "errorReason": "BlockedByClient"})
+                        elif event == "Fetch.authRequired":
+                            denied += 1
+                            rpc("Fetch.continueWithAuth", {"requestId":message["params"]["requestId"],
+                                                           "authChallengeResponse":{"response":"CancelAuth"}})
+                        elif event == "Page.lifecycleEvent":
+                            events.append((message["params"].get("loaderId"), message["params"].get("name")))
+                    response = replies.pop(ident)
+                    if "error" in response:
+                        raise SourceError("browser_protocol_error")
+                    return response.get("result", {})
+                rpc("Page.enable")
+                rpc("Runtime.enable")
+                rpc("Network.enable")
+                rpc("Network.setBypassServiceWorker", {"bypass": True})
+                rpc("Network.setCacheDisabled", {"cacheDisabled": True})
+                rpc("Network.emulateNetworkConditions", {"offline": True, "latency": 0,
+                    "downloadThroughput": 0, "uploadThroughput": 0})
+                rpc("Page.setLifecycleEventsEnabled", {"enabled": True})
+                rpc("Fetch.enable", {"patterns": [{"urlPattern":"*", "requestStage":"Request"}],
+                                     "handleAuthRequests": True})
+                nav = rpc("Page.navigate", {"url": url})
+                if nav.get("errorText"):
+                    raise SourceError("browser_navigation_failed")
+                # Protocol's lifecycle networkIdle is the completion signal;
+                # no fixed tool-specific sleep/attempt count. All waiting
+                # consumes the same Host-authorized deadline.
+                loader_id = nav.get("loaderId")
+                if not loader_id:
+                    raise SourceError("browser_navigation_identity_missing")
+                while (loader_id, "networkIdle") not in events:
+                    rpc("Runtime.evaluate", {"expression":"document.readyState","returnByValue":True})
+                    time.sleep(min(.05, remaining()))
+                # Only rendered visible text and public links. No DOM HTML,
+                # input values, local/session storage, headers or cookies.
+                expression = "JSON.stringify({url:location.href,text:document.body?document.body.innerText:'',links:Array.from(document.querySelectorAll('a[href]')).filter(a=>a.getClientRects().length).map(a=>({url:a.href,label:(a.innerText||a.getAttribute('aria-label')||'').trim()}))})"
+                result = rpc("Runtime.evaluate", {"expression": expression, "returnByValue": True})
+                value = result.get("result", {}).get("value")
+                if not isinstance(value, str) or len(value.encode("utf-8")) > max_bytes:
+                    raise SourceError("browser_projection_too_large")
+                data = json.loads(value)
+                final = data.get("url")
+                if not policy_allows(policy, final, root, domains) or _safe_observation(final, root, domains) != (final, True):
+                    raise SourceError("browser_final_url_outside_scope")
+                links = []
+                for row in data.get("links", []):
+                    target, eligible = _safe_observation(row.get("url"), final, domains)
+                    # No sensitive href or raw cross-scope navigation. These
+                    # are derived observations only, not GET authorization.
+                    if target and eligible and row.get("label"):
+                        links.append({"url": target, "label": row["label"], "authorization": "not_granted_by_observation"})
+                return RenderedView(final, data["text"], tuple(links), denied, not errors and denied == 0)
+        except (OSError, ValueError, KeyError, StopIteration, TimeoutError) as error:
+            raise SourceError("browser_render_failed") from error
+        finally:
+            if process is not None and process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            proxy.shutdown()
+            thread.join(timeout=2)

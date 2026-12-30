@@ -172,7 +172,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     and p["module"] == "public_read_contract"
                     and _safe_observation(scope["seed"],root,set(p["domains"])) == (scope["seed"],True)
                     and p["seeds"] == [scope["seed"]] and len(p["reads"]) == 1
-                    and not profile.configured_gets
+                    and not profile.configured_gets and profile.browser_render is None
                     and profile.source_routes == {"public_form":[scope["seed"]]}
                     and profile.read_contracts == {p["reads"][0]["operation"]:p["reads"][0]["contract"]}
                     and p["reads"][0]["effect"] == "public_read_only"
@@ -181,8 +181,9 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     "invalid reviewed transient public POST")
             seeds = {scope["seed"]}
         else:
-            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets"}
+            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets","browser_render"}
                     and {"root","mode"} <= set(scope)
+                    and scope.get("browser_render") == profile.browser_render
                     and scope.get("reviewed_configured_gets", []) == profile.configured_gets
                     and validate_configured_gets(profile.configured_gets, root, set(p["domains"])) == profile.configured_gets
                     and scope.get("mode") == "observed_public_get"
@@ -386,6 +387,8 @@ class Host:
         # observations after a technical generation retires. No reservation,
         # request budget, cookies, or authorization carries over.
         self.discovery_history = {}
+        self.browser_started = set()
+        self.browser_projections = set()
         self.spent = set()
         self.requests = self.used = self.reserved = 0
         self.stopped = threading.Event()
@@ -528,9 +531,65 @@ class Host:
             self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None), remaining)
             self.log("ipc_error_or_expiry", reason=self.failure)
 
+    def browser_allowed(self, url, limit, timeout, *, owner, context):
+        """Every browser-induced GET remains an exact signed Host reservation."""
+        from shahab_mcp_core.browser_render import policy_allows
+        from shahab_mcp_core.parsers import entity_id
+        if self.loaded is None or not isinstance(context, tuple) or len(context) != 6:
+            return False
+        marker, site, tool, identifier, generation, call_number = context
+        scope = self.p.get("discovery_scope") or {}
+        policy = scope.get("browser_render")
+        if (marker != "site_browser" or site != self.p["bank_id"] or tool != "render_page"
+                or generation != self.p["run_id"] or type(call_number) is not int or call_number <= 0
+                or policy != self.loaded.profile.browser_render
+                or limit > self.p["response_bytes"] or timeout > self.remaining()
+                or not policy_allows(policy,url,scope.get("root"),self.p["domains"])):
+            return False
+        try:
+            root = scope["root"]
+            if identifier is None:
+                selected_url = root
+            else:
+                if not isinstance(identifier,str) or not re.fullmatch(r"[a-f0-9]{24}",identifier):
+                    return False
+                cfg = self.loaded.profile.runtime
+                state = self.loaded.resolve_project_path(cfg.state_dir)/"public-catalog.json"
+                catalog = json.loads(state.read_bytes())
+                row = catalog["pages"][identifier]
+                selected_url = row["url"]
+                if (catalog["bank_id"] != site or row["bank_id"] != site
+                        or row["page_id"] != identifier or entity_id(site,"page",selected_url) != identifier):
+                    return False
+                if row.get("evidence_status") == "rendered_link":
+                    digest = row["rendered_projection_sha256"]
+                    if digest not in self.browser_projections or not re.fullmatch(r"[a-f0-9]{64}", digest):
+                        return False
+                    path = self.loaded.resolve_project_path(cfg.evidence_dir)/"rendered"/(digest+".json")
+                    if path.resolve()!=path or path.is_symlink():
+                        return False
+                    data = path.read_bytes()
+                    if hashlib.sha256(data).hexdigest()!=digest:
+                        return False
+                    projection=json.loads(data)
+                    if not any(link.get("url")==selected_url for link in projection["links"]):
+                        return False
+                elif selected_url != root and not self.discovery_allowed(selected_url,limit,timeout,owner=owner,
+                        context=("site_discovery",site,"read_page",identifier,generation)):
+                    return False
+            if not policy_allows(policy, selected_url, root,self.p["domains"]):
+                return False
+            # The selected document, not an unprompted child resource, must
+            # be the first dispatch of this exact Backend tool call.
+            return (owner,context) in self.browser_started or url==selected_url
+        except (ValueError,TypeError,KeyError,OSError,SourceError):
+            return False
+
     def discovery_allowed(self, url, limit, timeout, *, owner, context):
         """Trust only the in-process Backend's selected tool/ID; recheck raw parent."""
         scope = self.p.get("discovery_scope")
+        if isinstance(context,tuple) and context and context[0]=="site_browser":
+            return self.browser_allowed(url,limit,timeout,owner=owner,context=context)
         if not scope or self.loaded is None or not isinstance(context, tuple) or len(context) != 5:
             return False
         marker, site, tool, identifier, generation = context
@@ -1310,6 +1369,8 @@ class Host:
                     state["outbound"]+=size
                     state["streams"]+=1
             self.requests += 1
+            if isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_browser":
+                self.browser_started.add((owner,catalog_context))
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
             if not v2 and op == SEED and catalog_context is not None:
@@ -1375,9 +1436,13 @@ class Host:
                 token,row=active[0]
                 context=row.get("catalog_context")
                 hops=row.get("discovery_hops",0)+1
-                if (not isinstance(context,tuple) or context[0]!="site_discovery"
+                if (not isinstance(context,tuple) or context[0] not in ("site_discovery","site_browser")
                         or hops>self.loaded.profile.runtime.max_redirects):
                     return False
+                if context[0]=="site_browser":
+                    from shahab_mcp_core.browser_render import policy_allows
+                    if not policy_allows(p["discovery_scope"].get("browser_render"),target,p["discovery_scope"]["root"],p["domains"]):
+                        return False
                 source=hashlib.sha256(current.encode()).hexdigest()
                 self.pending[owner]=(op,target,"GET",0,p["response_bytes"],expiry(p["expires"]),
                     dict(kind="catalog_redirect",context=context,source_token=token,

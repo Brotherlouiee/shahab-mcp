@@ -271,6 +271,7 @@ class FetchResult:
     request_sha256: str = ""
     replay_metadata: dict | None = None
     response_charset: str | None = None
+    browser_headers: tuple[tuple[str,str], ...] = ()
 
     def source_ref(self) -> dict:
         served=self.served_at or datetime.now(timezone.utc).isoformat()
@@ -496,13 +497,19 @@ class SourceClient:
     def fetch(self, url: str, *, accept: str = DEFAULT_ACCEPT,
               ttl_seconds: int | None = None, max_bytes: int | None = None, force_refresh: bool = False,
               redirect_authorizer: Callable[[str, str, int, str], bool] | None = None,
-              operation: str = "read_source", cache_authorizer=None, replay_authorizer=None) -> FetchResult:
+              operation: str = "read_source", cache_authorizer=None, replay_authorizer=None,
+              browser_resource: bool = False) -> FetchResult:
         self.validate_url(url)
         url=self.canonical_url(url)
         self.validate_url(url)
         cfg=self.profile.profile.runtime
         request_sha256=self.request_digest("GET",url,accept)
         ttl=cfg.cache_ttl_seconds if ttl_seconds is None else max(0, ttl_seconds)
+        if browser_resource:
+            if cfg.replay_directory:
+                raise SourceError("browser_live_source_required")
+            ttl=0
+            force_refresh=True
         limit=cfg.max_response_bytes if max_bytes is None else min(max_bytes, cfg.max_response_bytes)
         if cfg.replay_directory:
             result=self._replay(url,accept=accept,max_bytes=limit,operation=operation,request_sha256=request_sha256)
@@ -552,6 +559,8 @@ class SourceClient:
                     if charged<len(chunk):
                         raise SourceError("response_too_large",redirect_chain=redirect_chain)
                 try:
+                  if browser_resource:
+                    client.cookies.clear()
                   with client.stream("GET", current, headers={"Accept": accept},timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
                     if response.status_code in (301,302,303,307,308):
                         location=response.headers.get("location")
@@ -628,13 +637,18 @@ class SourceClient:
                         ctype=response.headers.get("content-type", "").split(";",1)[0].strip().lower()
                         if not ctype or not accepts_media(accept,response.headers.get("content-type","")):
                             raise SourceError("unsupported_content_type")
+                    browser_headers = ()
+                    if browser_resource:
+                        from .browser_render import safe_response_headers
+                        browser_headers = safe_response_headers(response.headers.multi_items())
                     result=FetchResult(url, str(response.url), response.status_code, ctype,
                         response.headers.get("content-encoding"), body, sha256(body).hexdigest(),
                         self._clock().isoformat(), "live", len(body), round((self._monotonic()-started)*1000,3),
                         served_at=self._clock().isoformat(),cache_origin="network",ttl_seconds=ttl,
                         redirect_chain=tuple(redirect_chain),network_attempts=attempts,
                         total_response_body_bytes=total_response_bytes,method="GET",operation=operation,
-                        request_sha256=request_sha256,response_charset=response.charset_encoding if isinstance(self.profile,LoadedSiteProfile) else None)
+                        request_sha256=request_sha256,response_charset=response.charset_encoding if isinstance(self.profile,LoadedSiteProfile) else None,
+                        browser_headers=browser_headers)
                     self.evidence.save(result)
                     if ttl:
                         with self._cache_lock:
@@ -643,6 +657,8 @@ class SourceClient:
                     attempt_outcome="response"
                     return result
                 finally:
+                    if browser_resource:
+                        client.cookies.clear()
                     self._settle_dispatch(reservation,response_bytes=attempt_accounted,outcome=attempt_outcome)
         except SourceError as exc:
             exc.network_attempts=attempts;exc.response_body_bytes=total_response_bytes

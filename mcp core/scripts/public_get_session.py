@@ -24,7 +24,7 @@ import test_host_authority as authority
 from mission_catalog import digest, expiry, parse, pin, positive, require
 from shahab_mcp_core.profile import load_profile, load_site_profile
 from shahab_mcp_core.source import SourceClient
-from shahab_mcp_core.contracts import TOOLS, SITE_DISCOVERY_TOOLS
+from shahab_mcp_core.contracts import TOOLS, SITE_DISCOVERY_TOOLS, BROWSER_DISCOVERY_TOOLS
 
 FILES = {"bank.json", "plan.json", "policy.json", "get-session.json"}
 MAX_CALLS = 200
@@ -33,6 +33,7 @@ MAX_SECONDS = 60
 MAX_BYTES = 100_000_000
 STANDARD = frozenset(s.name for s in TOOLS)
 DISCOVERY = frozenset(s.name for s in SITE_DISCOVERY_TOOLS)
+BROWSER_DISCOVERY = frozenset(s.name for s in BROWSER_DISCOVERY_TOOLS)
 
 
 def code_pins():
@@ -122,8 +123,9 @@ def worker(folder, mailbox, pins, *, transport=None):
     if discovery:
         from shahab_mcp_core.discovery import SiteDiscoveryAdapter
         loaded = load_site_profile(folder/"bank.json")
-        adapter_cls, tool_specs = SiteDiscoveryAdapter, SITE_DISCOVERY_TOOLS
-        require(set(doc["tools"]) <= DISCOVERY, "invalid discovery tool scope")
+        adapter_cls = SiteDiscoveryAdapter
+        tool_specs = BROWSER_DISCOVERY_TOOLS if loaded.profile.browser_render is not None else SITE_DISCOVERY_TOOLS
+        require(set(doc["tools"]) <= {s.name for s in tool_specs}, "invalid discovery tool scope")
     else:
         loaded = load_profile(folder/"bank.json")
         adapter_cls, tool_specs = GenericBankAdapter, TOOLS
@@ -150,7 +152,7 @@ def worker(folder, mailbox, pins, *, transport=None):
                 return result
 
     try:
-        run_stdio(loaded,adapter=ScopedAdapter(loaded,client=source,authorization_provider=provider),
+        run_stdio(loaded,adapter=ScopedAdapter(loaded,client=source,tool_specs=tool_specs,authorization_provider=provider),
                   authorization_provider=provider)
     finally:
         source.close()

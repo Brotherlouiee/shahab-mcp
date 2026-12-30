@@ -66,5 +66,7 @@ SITE_DISCOVERY_TOOLS=(
  ToolSpec("read_page","Read one observed, agent-selected page or public document by its page_id; Host authorization is required for every request.",(("page_id",str,...,"Identifier from an observed link or page."),("max_chars",int|None,None,"Optional extracted text presentation maximum; omit for full bounded source."))),
  ToolSpec("search","Search previously observed public content without network dispatch.",(("query",str,...,"Search terms."),("category_id",str|None,None,"Optional observed category filter."),("content_type",str|None,None,"Optional content type."),("limit",int,20,"Maximum presentation results."))),
 )
+BROWSER_RENDER_TOOL=ToolSpec("render_page","Render one independently authorized public page; each browser-induced GET is separately authorized and accounted. No navigation/clicks, login or automatic crawling.",(("page_id",str|None,None,"Observed page identifier; omit for the independently authorized entry URL."),("max_chars",int|None,None,"Optional presentation limit.")))
+BROWSER_DISCOVERY_TOOLS=SITE_DISCOVERY_TOOLS+(BROWSER_RENDER_TOOL,)
 SITE_DISCOVERY_TOOL_BY_NAME={x.name:x for x in SITE_DISCOVERY_TOOLS}
 TOOL_BY_NAME={x.name:x for x in TOOLS}

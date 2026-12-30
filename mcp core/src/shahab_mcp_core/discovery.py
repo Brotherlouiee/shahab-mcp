@@ -181,6 +181,123 @@ class SiteDiscoveryAdapter(AdapterBase):
             self._limit(max_chars)
         return self._read_url(row["url"], max_chars=max_chars, prior=row)
 
+    def _render_page(self, page_id=None, max_chars=None):
+        from .browser_render import render_public_page, policy_allows, RenderResource
+        import json
+        import time
+        from pathlib import Path
+
+        policy = self.bank.browser_render
+        if policy is None:
+            return response("not_supported", warnings=["browser_scope_not_published"])
+        if max_chars is not None:
+            self._limit(max_chars)
+        row = self.registry.get("pages", page_id) if page_id else None
+        if page_id and not row:
+            return response("not_found", warnings=["page_id_not_observed"])
+        url = row["url"] if row else self.bank.base_url
+        domains = set(self.bank.official_domains)
+        if not policy_allows(policy, url, self.bank.base_url, domains):
+            return response("not_supported", warnings=["browser_page_not_authorized"])
+        # Use the existing Host Provider's monotonic deadline; no local
+        # synthetic duration or request limit.
+        deadline = getattr(self.authorization_provider, "deadline", None)
+        if not isinstance(deadline, (float,int)) or deadline <= time.monotonic():
+            return response("not_supported", warnings=["browser_authority_deadline_unavailable"])
+        sources, failures, pending = [], [], {}
+        def load_resource(uri, kind):
+            if uri in pending:
+                return pending.pop(uri)
+            try:
+                result = self._fetch(uri, accept="*/*", ttl_seconds=0, force_refresh=True, browser_resource=True)
+            except SourceError as exc:
+                failures.append((uri, exc))
+                raise
+            sources.append(result.source_ref())
+            headers = result.browser_headers or (("Content-Type", result.content_type),)
+            final = RenderResource(result.status_code, result.body, headers)
+            if result.redirect_chain:
+                # The core has already fetched and accounted for the exact
+                # approved hops. Fulfill only the actual observed responses;
+                # no second network request by the browser.
+                for hop in reversed(result.redirect_chain):
+                    target = hop["to_url"]
+                    if not policy_allows(policy,target,self.bank.base_url,domains):
+                        raise SourceError("browser_redirect_not_authorized")
+                    pending[target] = final
+                    final = RenderResource(hop["status_code"], b"", (("Location",target),))
+            return final
+        view = None
+        rendering_error = None
+        try:
+            view = render_public_page(url,policy,root=self.bank.base_url,domains=domains,
+                deadline=deadline,max_bytes=self.bank.runtime.max_response_bytes,loader=load_resource)
+        except SourceError as exc:
+            if not sources:
+                if failures:
+                    raise failures[0][1]
+                # A local browser configuration failure must not fabricate a
+                # network failure or leave a half-populated registry.
+                return response("not_supported", warnings=[exc.code])
+            rendering_error = exc.code
+        warnings = []
+        if view is None or not view.complete or failures:
+            warnings.append("browser_render_partial")
+        if rendering_error:
+            warnings.append(rendering_error)
+        # Status codes remain exact; never include bodies or request headers.
+        failure_data = [{"url":uri,"code":exc.code,"status_code":exc.status_code,
+                         "network_attempts":exc.network_attempts,"response_body_bytes":exc.response_body_bytes}
+                        for uri,exc in failures]
+        projection = {"url":view.url if view else url,"text":view.text if view else "",
+                      "links":list(view.links) if view else [],"source_sha256":[s["sha256"] for s in sources]}
+        # Only the visible projection, not raw HTML, cookies or browser state,
+        # is retained in the same session evidence directory.
+        raw = json.dumps(projection,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
+        projection_sha = hashlib.sha256(raw).hexdigest()
+        if len(raw) > self.bank.runtime.max_response_bytes:
+            return response("partial",{"url":url,"text":"","links":[],"projection_sha256":None},
+                            sources=sources,freshness="live",warnings=["browser_projection_too_large"],
+                            coverage={"method":"controlled_browser_render","failures":failure_data})
+        path = self.profile.resolve_project_path(self.bank.runtime.evidence_dir)/"rendered"
+        path.mkdir(parents=True, exist_ok=True)
+        target = path/(projection_sha+".json")
+        if path.is_symlink() or target.is_symlink() or target.resolve()!=target:
+            raise SourceError("untrusted_browser_projection_path")
+        if target.exists():
+            if target.read_bytes()!=raw:
+                raise SourceError("browser_projection_identity_mismatch")
+        else:
+            with target.open("xb") as f:
+                f.write(raw)
+        # Existing registry reused; the actual document source remains the
+        # root GET receipt. Derived links carry the projection identity for
+        # independent Host validation, not a new grant.
+        links=[]
+        root_ref = next((s for s in sources if s["requested_url"]==url),None)
+        for link in projection["links"]:
+            item=dict(link)
+            target_url=item["url"]
+            if root_ref and policy_allows(policy,target_url,self.bank.base_url,domains):
+                existing=self.registry.get("pages",entity_id(self.scope_id,"page",target_url))
+                if existing is None:
+                    existing=self.registry.put("pages","page",target_url,
+                        {"title":item["label"],"source_url":root_ref["url"],"source_sha256":root_ref["sha256"],
+                         "observed_at":root_ref["observed_at"],"rendered_projection_sha256":projection_sha,
+                         "evidence_status":"rendered_link"},"page_id")
+                item["page_id"]=existing["page_id"]
+            links.append(item)
+        text=projection["text"]
+        if max_chars is not None and len(text)>max_chars:
+            text=text[:max_chars]
+            warnings.append("agent_selected_text_presentation_limit")
+        return response("partial" if warnings else "ok",
+            {"url":projection["url"],"text":text,"links":links,"projection_sha256":projection_sha,
+             "rendered":view is not None,"denied_resources":view.denied_count if view else 0},
+            sources=sources,freshness="live",warnings=warnings,
+            coverage={"method":"controlled_browser_render","failures":failure_data,
+                      "automatic_traversal":False,"browser_direct_network":False})
+
     def _read_url(self, url, *, max_chars, prior=None):
         result = self._fetch(url, accept="text/html, application/xhtml+xml, application/json, application/xml, text/xml, application/pdf, text/plain, */*")
         src = result.source_ref()
