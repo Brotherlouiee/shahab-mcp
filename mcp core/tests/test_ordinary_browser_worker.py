@@ -9,7 +9,7 @@ from pathlib import Path
 
 from shahab_mcp_core.ordinary_browser_worker import (
     ChromiumWorkerConfig, ChromiumIsolatedRuntime, DefaultDenyCdpController,
-    OrdinaryChromiumProvider, WorkerConnectLease, WorkerLeaseQueue,
+    OrdinaryChromiumProvider, WorkerConnectLease, WorkerLeaseQueue, UnixBrowserControlClient,
     _parse_connect, _chromium_args, verify_local_worker_isolation,
 )
 from shahab_mcp_core.public_navigation_adapter import OrdinaryBrowserProviderError
@@ -174,6 +174,43 @@ class DefaultDenyCdpFixtureTests(unittest.TestCase):
         self.assertNotIn("Fetch.continueRequest",[x["method"] for x in ws.sent])
 
 
+class ControlledCdpFixtureTests(unittest.TestCase):
+    """Decision and event correlation only; actual native network is separate."""
+    def setUp(self):
+        from unittest.mock import Mock
+        self.ws=FakeCdp();self.c=DefaultDenyCdpController(self.ws,time.time()+10);self.c.arm()
+        self.control=object.__new__(UnixBrowserControlClient)
+        self.control.admit=Mock(return_value=100);self.control.record=Mock();self.control.settle=Mock()
+        self.c.activate_control(self.control,"https://public.example.com/")
+    def event(self,method,params):
+        self.ws.events.append(dict(method=method,sessionId="session1",params=params));self.c._pump()
+    def pause(self,rid="r",network="n",method="GET",url="https://public.example.com/"):
+        self.event("Fetch.requestPaused",dict(requestId=rid,networkId=network,request={"url":url,"method":method},resourceType="Document"))
+    def test_positive_continue_only_after_control_admit_and_settle_actual_events(self):
+        self.pause()
+        self.control.admit.assert_called_once_with(request_id="session1:r",url="https://public.example.com/",method="GET",resource_type="Document",has_post_data=False)
+        self.assertIn("Fetch.continueRequest",[x["method"] for x in self.ws.sent])
+        with self.assertRaises(OrdinaryBrowserProviderError):self.c.call("Fetch.continueRequest",{"requestId":"other"})
+        self.event("Network.responseReceived",dict(requestId="n",response=dict(url="https://public.example.com/",status=200,securityState="secure")))
+        self.event("Network.dataReceived",dict(requestId="n",dataLength=20))
+        self.event("Network.loadingFinished",dict(requestId="n"))
+        self.control.record.assert_called_once_with("session1:r",1,20)
+        self.control.settle.assert_called_once_with(request_id="session1:r",response_bytes=20,outcome="response",tls_secure=True,cached=False,status=200)
+    def test_denied_write_and_unadmitted_response_or_alternate_handshake_fail_closed(self):
+        self.pause(method="POST")
+        self.control.admit.assert_not_called()
+        self.assertNotIn("Fetch.continueRequest",[x["method"] for x in self.ws.sent])
+        with self.assertRaises(OrdinaryBrowserProviderError):
+            self.event("Network.responseReceived",dict(requestId="unknown",response=dict(url="https://public.example.com/",status=200)))
+        with self.assertRaises(OrdinaryBrowserProviderError):
+            self.event("Network.webSocketHandshakeResponseReceived",dict(requestId="other"))
+    def test_decoded_budget_overflow_never_settles_as_success(self):
+        self.pause()
+        with self.assertRaises(OrdinaryBrowserProviderError):self.event("Network.dataReceived",dict(requestId="n",dataLength=101))
+        self.control.record.assert_not_called()
+        self.control.settle.assert_not_called()
+
+
 @unittest.skipUnless(sys.platform.startswith("linux") and os.environ.get("SHAHAB_ORDINARY_WORKER_SMOKE")=="1",
                      "opt-in only inside independently verified Linux network-none nonroot read-only worker")
 class RealChromiumDenySmoke(unittest.TestCase):
@@ -208,6 +245,32 @@ class RealChromiumDenySmoke(unittest.TestCase):
             sys.settrace(None)
             runtime.close()
         self.assertFalse(runtime.deny_ready)
+        self.assertTrue(runtime.cleanup_complete)
+
+    def test_real_worker_guard_identity_and_sandbox_before_control(self):
+        import hashlib
+        from datetime import datetime,timezone,timedelta
+        now=datetime.now(timezone.utc);root="https://public.example.com/"
+        scope={"origin":root.rstrip("/"),"initial_url":root,"public_ip":"8.8.8.8",
+               "approved_at":(now-timedelta(seconds=10)).isoformat(),"expires_at":(now+timedelta(seconds=120)).isoformat(),
+               "navigation_rules":[{"path":"/","allowed_query_names":[]}],
+               "resource_rules":[{"path":"/style.css","allowed_query_names":[],"resource_types":["Stylesheet"],"methods":["GET"]}],
+               "worker":{"image_id":"sha256:"+"a"*64,"chromium_sha256":os.environ["SHAHAB_CHROMIUM_SHA256"],
+                         "seccomp_sha256":"b"*64,"uid":os.geteuid(),"gid":os.getegid(),"memory_bytes":1073741824,
+                         "pids_limit":256,"cpu_nanos":2000000000,"tmpfs_bytes":268435456,"shm_bytes":134217728},
+               "wire_budget":{"total_bytes":1000,"per_connection_bytes":500}}
+        digest=hashlib.sha256(json.dumps(scope,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        config=ChromiumWorkerConfig("ci-guard",os.geteuid(),int(os.environ["SHAHAB_HOST_NETNS_INODE"]),
+            Path(os.environ["SHAHAB_CHROMIUM_EXE"]),os.environ["SHAHAB_CHROMIUM_SHA256"],
+            Path(os.environ["SHAHAB_GATEWAY_SOCKET"]),"offline-unused-fixture",Path(os.environ["SHAHAB_PROFILE_TMPFS"]),time.time()+90,
+            ordinary_scope=scope,verified_scope_sha256=digest)
+        runtime=ChromiumIsolatedRuntime(config)
+        try:
+            runtime.start()
+            self.assertTrue(runtime.guard_verified)
+            self.assertFalse(runtime.provider_available)
+        finally:
+            runtime.close()
         self.assertTrue(runtime.cleanup_complete)
 
 

@@ -22,6 +22,7 @@ import select
 import socket
 import socketserver
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -80,6 +81,9 @@ class ChromiumWorkerConfig:
     gateway_secret: str
     profile_tmpfs: Path
     expires_at: float
+    control_socket: Path | None = None
+    ordinary_scope: dict | None = None
+    verified_scope_sha256: str | None = None
 
     def __repr__(self):
         return "<ChromiumWorkerConfig redacted>"
@@ -265,6 +269,115 @@ class UnixGatewayClient:
             _scope_denied()
 
 
+
+class UnixBrowserControlClient:
+    """Private Worker control metadata to Host, never a browser/agent API.
+
+    UID from kernel, same private socket directory, launch secret and strict
+    increasing sequence. An ambiguous response closes the context, no retry.
+    """
+    _PROTOCOL="shahab-ordinary-control-v1"
+
+    def __init__(self, config: ChromiumWorkerConfig, *, clock=time.time):
+        if type(config) is not ChromiumWorkerConfig or not sys.platform.startswith("linux"):
+            _unavailable()
+        path=config.control_socket
+        try:
+            if (not isinstance(path,Path) or not path.is_absolute() or path.is_symlink()
+                    or path.resolve()!=path or path.parent!=config.gateway_socket.parent or path==config.gateway_socket
+                    or not stat.S_ISSOCK(path.stat().st_mode) or path.stat().st_uid!=config.worker_uid
+                    or stat.S_IMODE(path.stat().st_mode)!=0o600):
+                _unavailable()
+        except (OSError,AttributeError,TypeError):
+            _unavailable()
+        self._config=config; self._clock=clock; self._sequence=0
+        self._lock=threading.RLock(); self._closed=False
+
+    def _invoke(self,op,args):
+        with self._lock:
+            remaining=self._config.expires_at-self._clock()
+            if self._closed or remaining<=0: _scope_denied()
+            self._sequence+=1
+            frame=dict(protocol=self._PROTOCOL,context_id=self._config.context_id,secret=self._config.gateway_secret,
+                       sequence=self._sequence,op=op,args=args)
+            try:
+                raw=json.dumps(frame,separators=(",",":"),ensure_ascii=True).encode("ascii")+b"\n"
+                if len(raw)>_HEADER_LIMIT: _scope_denied()
+                with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as channel:
+                    channel.settimeout(remaining); channel.connect(str(self._config.control_socket))
+                    if struct.unpack("3i",channel.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))[1]!=self._config.worker_uid:
+                        _scope_denied()
+                    channel.sendall(raw); line=bytearray()
+                    while len(line)<_HEADER_LIMIT:
+                        c=channel.recv(1)
+                        if not c: _scope_denied()
+                        if c==b"\n": break
+                        line.extend(c)
+                    else: _scope_denied()
+                def unique(pairs):
+                    out={}
+                    for k,v in pairs:
+                        if k in out: _scope_denied()
+                        out[k]=v
+                    return out
+                reply=json.loads(line.decode("ascii"),object_pairs_hook=unique)
+                if (type(reply) is not dict or type(reply.get("sequence")) is not int
+                        or reply["sequence"]!=self._sequence or type(reply.get("ok")) is not bool):
+                    _scope_denied()
+                if not reply["ok"]:
+                    if set(reply)!={"sequence","ok"} or op not in {"admit","connect"}: _scope_denied()
+                    return None
+                return reply
+            except Exception:
+                self._closed=True; _scope_denied()
+
+    def ready(self, *, scope_sha256, rules_sha256, chromium_sha256):
+        if not all(isinstance(v,str) and _SHA.fullmatch(v) for v in (scope_sha256,rules_sha256,chromium_sha256)):
+            _scope_denied()
+        reply=self._invoke("ready",dict(scope_sha256=scope_sha256,rules_sha256=rules_sha256,chromium_sha256=chromium_sha256))
+        if reply is None or set(reply)!={"sequence","ok"}: self.close(); _scope_denied()
+
+    def admit(self,*,request_id,url,method,resource_type,has_post_data):
+        if not _ident(request_id) or not isinstance(url,str) or not isinstance(method,str) or not isinstance(resource_type,str) or type(has_post_data) is not bool:
+            _scope_denied()
+        reply=self._invoke("admit",dict(request_id=request_id,url=url,method=method,resource_type=resource_type,has_post_data=has_post_data))
+        if reply is None:return None
+        if set(reply)!={"sequence","ok","ceiling"} or type(reply["ceiling"]) is not int or reply["ceiling"]<=0:
+            self.close(); _scope_denied()
+        return reply["ceiling"]
+
+    def lease(self,host):
+        if not _host(host): _scope_denied()
+        reply=self._invoke("connect",{"host":host})
+        if reply is None:return None
+        try:
+            if set(reply)!={"sequence","ok","lease"} or type(reply["lease"]) is not dict: _scope_denied()
+            lease=WorkerConnectLease(**reply["lease"])
+            if (lease.context_id!=self._config.context_id or lease.host!=host or not _ident(lease.lease_id)
+                    or not _public_pin(lease.pinned_public_ip) or not _time(lease.expires_at)
+                    or not self._clock()<lease.expires_at<=self._config.expires_at):
+                _scope_denied()
+            return lease
+        except Exception:
+            self.close(); _scope_denied()
+
+    def record(self,request_id,sequence,count):
+        if not _ident(request_id) or type(sequence) is not int or sequence<=0 or type(count) is not int or count<0:
+            _scope_denied()
+        reply=self._invoke("record",dict(request_id=request_id,sequence=sequence,count=count))
+        if reply is None or set(reply)!={"sequence","ok"}: self.close(); _scope_denied()
+
+    def settle(self,*,request_id,response_bytes,outcome,tls_secure,cached,status):
+        if (not _ident(request_id) or type(response_bytes) is not int or response_bytes<0
+                or type(tls_secure) is not bool or type(cached) is not bool or type(status) is not int
+                or outcome not in {"response","redirect","transport_error"}):
+            _scope_denied()
+        reply=self._invoke("settle",dict(request_id=request_id,response_bytes=response_bytes,outcome=outcome,tls_secure=tls_secure,cached=cached,status=status))
+        if reply is None or set(reply)!={"sequence","ok"}: self.close(); _scope_denied()
+
+    def close(self):
+        with self._lock:self._closed=True
+
 class _ThreadServer(socketserver.ThreadingTCPServer):
     daemon_threads=False
     block_on_close=True
@@ -293,6 +406,7 @@ class LoopbackConnectBridge:
         self._clock=clock
         self._queue=WorkerLeaseQueue(config.context_id,config.expires_at,clock=clock)
         self._gateway=UnixGatewayClient(config)
+        self._control=None
         self._server=None
         self._thread=None
         self._stopping=threading.Event()
@@ -322,6 +436,13 @@ class LoopbackConnectBridge:
             _scope_denied()
         self._queue.arm(lease)
 
+    def activate_control(self,control):
+        """Only after local native guard/Host READY, never from a browser header."""
+        with self._lock:
+            if self._control is not None or type(control) is not UnixBrowserControlClient or self._stopping.is_set():
+                _scope_denied()
+            self._control=control
+
     def _serve(self,browser):
         upstream=None
         with self._lock:
@@ -331,7 +452,8 @@ class LoopbackConnectBridge:
         try:
             browser.settimeout(max(.001,self._queue.remaining()))
             host=_parse_connect(_headers(browser))
-            lease=self._queue.consume(host)
+            lease=self._control.lease(host) if self._control is not None else self._queue.consume(host)
+            if lease is None:_scope_denied()
             timeout=min(self._queue.remaining(),lease.expires_at-self._clock())
             if timeout<=0 or self._stopping.is_set():
                 _scope_denied()
@@ -421,6 +543,12 @@ class DefaultDenyCdpController:
         self._seq=0
         self._replies={}
         self._sessions={}
+        self._kinds={}
+        self._active_http={}
+        self._network_urls={}
+        self._control=None
+        self._initial_url=None
+        self._initial_started=False
         self._armed=set()
         self._denied=set()
         self.ready=False
@@ -440,6 +568,9 @@ class DefaultDenyCdpController:
             _scope_denied()
         if method=="Fetch.enable" and params!={"patterns":[{"urlPattern":"*","requestStage":"Request"}]}:
             _scope_denied()
+        return self._send(method,params,session_id=session_id)
+
+    def _send(self,method,params=None,*,session_id=None):
         self._seq+=1
         request_id=self._seq
         frame={"id":request_id,"method":method,"params":params or {}}
@@ -468,6 +599,7 @@ class DefaultDenyCdpController:
             if sid in self._sessions or kind not in self._NETWORK_TYPES|self._CONTROL_TYPES:
                 _unavailable()
             self._sessions[sid]=info["targetId"]
+            self._kinds[sid]=kind
             # Parent/child auto-attach recursively before debugger resume.
             self.call("Target.setAutoAttach",{"autoAttach":True,"waitForDebuggerOnStart":True,"flatten":True},
                       session_id=sid)
@@ -483,13 +615,110 @@ class DefaultDenyCdpController:
             rid=params.get("requestId")
             if sid not in self._sessions or not isinstance(rid,str) or (sid,rid) in self._denied:
                 _unavailable()
-            self._denied.add((sid,rid))
-            self.call("Fetch.failRequest",{"requestId":rid,"errorReason":"BlockedByClient"},session_id=sid)
+            self._denied.add((sid,rid))  # seen identity, regardless of disposition
+            control=self._control
+            network_id=params.get("networkId")
+            request=params.get("request",{})
+            verb=request.get("method");url=request.get("url");kind=params.get("resourceType")
+            has_data=bool(request.get("hasPostData") or "postData" in request or request.get("postDataEntries"))
+            if (control is None or not self.ready or sid not in self._armed or self._kinds.get(sid)=="browser_ui"
+                    or not _ident(network_id) or not isinstance(url,str) or not url.startswith("https://")
+                    or verb not in {"GET","OPTIONS"} or not _ident(kind) or has_data
+                    or (sid,network_id) in self._active_http):
+                self.call("Fetch.failRequest",{"requestId":rid,"errorReason":"BlockedByClient"},session_id=sid)
+                return
+            request_id=f"{sid}:{rid}"
+            ceiling=control.admit(request_id=request_id,url=url,method=verb,resource_type=kind,has_post_data=False)
+            if ceiling is None:
+                self.call("Fetch.failRequest",{"requestId":rid,"errorReason":"BlockedByClient"},session_id=sid)
+                return
+            # Only the exact paused CDP request may continue. No URL/header/
+            # method substitution, no direct socket and no arbitrary command.
+            self._active_http[(sid,network_id)]={"id":request_id,"url":url,"ceiling":ceiling,"count":0,"seq":1,"response":None}
+            self._network_urls[(sid,network_id)]=url
+            self._send("Fetch.continueRequest",{"requestId":rid},session_id=sid)
         elif method=="Target.detachedFromTarget":
             sid=params.get("sessionId")
+            if any(key[0]==sid for key in self._active_http):_unavailable()
             if sid in self._sessions:
                 self._armed.discard(sid)
                 self._sessions.pop(sid)
+                self._kinds.pop(sid,None)
+        elif self._control is not None and method.startswith("Network."):
+            self._network_event(method,event.get("sessionId"),params)
+
+    def activate_control(self,control,initial_url):
+        if (not self.ready or self._control is not None or type(control) is not UnixBrowserControlClient
+                or not isinstance(initial_url,str) or not initial_url.startswith("https://")):
+            _scope_denied()
+        self._control=control
+        self._initial_url=initial_url
+
+    def navigate_initial(self):
+        """Trusted Host probe only; signed initial URL, no agent URL argument."""
+        if not self.ready or self._control is None or self._initial_started:_scope_denied()
+        pages=[sid for sid,kind in self._kinds.items() if kind=="page" and sid in self._armed]
+        if len(pages)!=1:_unavailable()
+        self._initial_started=True
+        result=self._send("Page.navigate",{"url":self._initial_url},session_id=pages[0])
+        if result.get("errorText"):_unavailable()
+        return result.get("frameId")
+
+    @staticmethod
+    def _response_metadata(response):
+        if type(response) is not dict or type(response.get("status")) not in {int,float} or not float(response["status"]).is_integer():
+            _unavailable()
+        return (int(response["status"]),response.get("securityState")=="secure",
+                bool(response.get("fromDiskCache") or response.get("fromServiceWorker") or response.get("fromPrefetchCache")))
+
+    def _settle_network(self,key,outcome,response=None):
+        row=self._active_http.get(key)
+        if row is None:_unavailable()
+        metadata=self._response_metadata(response) if response is not None else row["response"]
+        if outcome=="transport_error": metadata=(0,False,False)
+        if metadata is None:_unavailable()
+        status,tls,cached=metadata
+        self._control.settle(request_id=row["id"],response_bytes=row["count"],outcome=outcome,
+                             tls_secure=tls,cached=cached,status=status)
+        self._active_http.pop(key)
+
+    def _network_event(self,method,sid,params):
+        key=(sid,params.get("requestId"))
+        if method=="Network.requestWillBeSent":
+            url=params.get("request",{}).get("url")
+            if "redirectResponse" in params and key in self._active_http:
+                # Redirect response is committed before a next-hop fresh event.
+                self._settle_network(key,"redirect",params["redirectResponse"])
+            if isinstance(url,str):self._network_urls[key]=url
+        elif method=="Network.responseReceived":
+            response=params.get("response",{})
+            url=response.get("url","")
+            if key in self._active_http:
+                row=self._active_http[key]
+                if url!=row["url"]:_unavailable()
+                row["response"]=self._response_metadata(response)
+            elif isinstance(url,str) and url.startswith(("http://","https://")):
+                # Never accept uncorrelated real browser traffic.
+                _unavailable()
+        elif method=="Network.dataReceived":
+            row=self._active_http.get(key)
+            if row is not None:
+                count=params.get("dataLength")
+                if type(count) is not int or count<0 or row["count"]+count>row["ceiling"]:_unavailable()
+                self._control.record(row["id"],row["seq"],count)
+                row["count"]+=count;row["seq"]+=1
+            elif str(self._network_urls.get(key,"")).startswith(("http://","https://")):
+                _unavailable()
+        elif method=="Network.loadingFinished":
+            if key in self._active_http:self._settle_network(key,"response")
+            self._network_urls.pop(key,None)
+        elif method=="Network.loadingFailed":
+            if key in self._active_http:self._settle_network(key,"transport_error")
+            self._network_urls.pop(key,None)
+        elif method in {"Network.webSocketHandshakeResponseReceived","Network.webTransportConnectionEstablished"}:
+            # Native rules deny these before the wire; any actual established
+            # alternate transport proves enforcement broken, terminate.
+            _unavailable()
 
     def arm(self):
         self.call("Target.setAutoAttach",{"autoAttach":True,"waitForDebuggerOnStart":True,"flatten":True})
@@ -513,15 +742,69 @@ class DefaultDenyCdpController:
             pass
 
 
-def _chromium_args(config,profile,port):
+def _chromium_args(config,profile,port,guard_directory=None):
     """Normal Chromium with native TLS and sandbox enabled, no stealth."""
+    extensions=(["--disable-extensions"] if guard_directory is None else
+                [f"--disable-extensions-except={guard_directory}",f"--load-extension={guard_directory}"])
     return [str(config.executable),"--headless=new","--disable-background-networking",
-            "--disable-sync","--disable-component-update","--disable-extensions",
+            "--disable-sync","--disable-component-update",*extensions,
             "--disable-quic","--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
             "--no-first-run","--no-default-browser-check",
             f"--proxy-server=http://127.0.0.1:{port}","--proxy-bypass-list=<-loopback>",
             "--remote-debugging-port=0","--remote-debugging-address=127.0.0.1",
             f"--user-data-dir={profile}","about:blank"]
+
+
+def _verify_internal_browser_status(port,plan,deadline):
+    """Fixed local debug pages only, no source permission or arbitrary JS.
+
+    Called before any Host control readiness/lease. Native TLS and sandbox
+    remain intact, and the external proxy queue is empty during this check.
+    """
+    from websockets.sync.client import connect
+    from .ordinary_browser_native_guard import GUARD_VERIFICATION_URL,verify_native_guard_report
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    def remaining():
+        left=deadline-time.time()
+        if left<=0:_unavailable()
+        return left
+    def pages():
+        with opener.open(f"http://127.0.0.1:{port}/json/list",timeout=remaining()) as stream:
+            return json.load(stream)
+    target=next((t for t in pages() if t.get("type")=="page"),None)
+    if target is None:_unavailable()
+    wsurl=target["webSocketDebuggerUrl"];url=urlsplit(wsurl)
+    if url.scheme!="ws" or url.hostname!="127.0.0.1" or url.port!=port:_unavailable()
+    target_id=target["id"]
+    with connect(wsurl,proxy=None,open_timeout=remaining(),close_timeout=1) as ws:
+        seq=0
+        def call(method,params):
+            nonlocal seq
+            seq+=1
+            ws.send(json.dumps({"id":seq,"method":method,"params":params}))
+            while remaining()>0:
+                result=json.loads(ws.recv(timeout=remaining()))
+                if result.get("id")==seq:
+                    if result.get("error") or result.get("result",{}).get("errorText"):_unavailable()
+                    return result.get("result",{})
+            _unavailable()
+        def visit(fixed_url,verify):
+            call("Page.navigate",{"url":fixed_url})
+            while remaining()>0:
+                current=next((p for p in pages() if p.get("id")==target_id),None)
+                if current and current.get("url")==fixed_url:
+                    value=call("Runtime.evaluate",{"expression":"document.body?.innerText || ''","returnByValue":True})
+                    text=value.get("result",{}).get("value","")
+                    if isinstance(text,str) and verify(text):return
+                time.sleep(min(.05,remaining()))
+            _unavailable()
+        visit(GUARD_VERIFICATION_URL,lambda text:verify_native_guard_report(plan,text))
+        visit("chrome://sandbox/",lambda text: all(re.search(pattern," ".join(text.split()),re.I) for pattern in (
+            r"Layer 1 Sandbox\s*:?\s*Namespace",r"PID namespaces?\s*:?\s*Yes",
+            r"Network namespaces?\s*:?\s*Yes",r"Seccomp-BPF sandbox\s*:?\s*Yes",
+            r"You are adequately sandboxed\.")))
+        visit("about:blank",lambda text:True)
+    return True
 
 
 class ChromiumIsolatedRuntime:
@@ -535,6 +818,9 @@ class ChromiumIsolatedRuntime:
         self._config=config
         self._bridge=None
         self._profile=None
+        self._guard_directory=None
+        self._guard_verified=False
+        self._control=None
         self._process=None
         self._connection=None
         self._controller=None
@@ -548,6 +834,10 @@ class ChromiumIsolatedRuntime:
     def deny_ready(self):
         return (not self._stopped and self._controller is not None and self._controller.ready
                 and self._process is not None and self._process.poll() is None)
+
+    @property
+    def guard_verified(self):
+        return self.deny_ready and self._guard_verified
 
     @property
     def cleanup_complete(self):
@@ -577,8 +867,18 @@ class ChromiumIsolatedRuntime:
             self._bridge=LoopbackConnectBridge(self._config)
             self._bridge.start()
             self._profile=tempfile.TemporaryDirectory(prefix="shahab-ordinary-",dir=self._config.profile_tmpfs)
-            self._process=subprocess.Popen(_chromium_args(self._config,self._profile.name,self._bridge.port),
-                                           stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+            plan=None
+            if self._config.ordinary_scope is not None or self._config.verified_scope_sha256 is not None:
+                from .ordinary_browser_native_guard import compile_native_guard,materialize_native_guard
+                plan=compile_native_guard(self._config.ordinary_scope,verified_scope_sha256=self._config.verified_scope_sha256)
+                self._guard_directory=tempfile.TemporaryDirectory(prefix="shahab-native-guard-",dir=self._config.profile_tmpfs)
+                materialize_native_guard(plan,Path(self._guard_directory.name))
+            if self._config.control_socket is not None and plan is None:_unavailable()
+            home=Path(self._profile.name)
+            env=dict(os.environ,HOME=str(home),XDG_CONFIG_HOME=str(home/"config"),XDG_CACHE_HOME=str(home/"cache"))
+            self._process=subprocess.Popen(_chromium_args(self._config,self._profile.name,self._bridge.port,
+                                           self._guard_directory.name if self._guard_directory else None),
+                                           env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
                                            start_new_session=True)
             portfile=Path(self._profile.name)/"DevToolsActivePort"
             while not portfile.is_file():
@@ -588,6 +888,8 @@ class ChromiumIsolatedRuntime:
             port=int(portfile.read_text().splitlines()[0])
             if not 0<port<=65535:
                 _unavailable()
+            if plan is not None:
+                self._guard_verified=_verify_internal_browser_status(port,plan,self._config.expires_at)
             opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
             with opener.open(f"http://127.0.0.1:{port}/json/version",timeout=self._remaining()) as stream:
                 wsurl=json.load(stream)["webSocketDebuggerUrl"]
@@ -597,8 +899,14 @@ class ChromiumIsolatedRuntime:
             self._connection=connect(wsurl,proxy=None,open_timeout=self._remaining(),close_timeout=1)
             self._controller=DefaultDenyCdpController(self._connection,self._config.expires_at)
             self._controller.arm()
-            if not self.deny_ready:
+            if not self.deny_ready or (plan is not None and not self.guard_verified):
                 _unavailable()
+            if self._config.control_socket is not None:
+                self._control=UnixBrowserControlClient(self._config)
+                self._control.ready(scope_sha256=plan.authority_sha256,rules_sha256=plan.rules_sha256,
+                                    chromium_sha256=self._config.executable_sha256)
+                self._controller.activate_control(self._control,self._config.ordinary_scope["initial_url"])
+                self._bridge.activate_control(self._control)
             self._monitor_thread=threading.Thread(target=self._monitor,daemon=True)
             self._monitor_thread.start()
         except Exception:
@@ -635,7 +943,7 @@ class ChromiumIsolatedRuntime:
                 self._bridge,self._controller,self._connection,self._process,self._profile,self._monitor_thread)
         failed=False
         # Always attempt all cleanup actions even if one fails.
-        for resource in (bridge,controller,connection):
+        for resource in (bridge,controller,connection,self._control):
             if resource is not None:
                 try:
                     resource.close()  # sole CONNECT route first
@@ -665,6 +973,9 @@ class ChromiumIsolatedRuntime:
             monitor.join(timeout=2)
             if monitor.is_alive():
                 failed=True
+        if self._guard_directory is not None:
+            try:self._guard_directory.cleanup()
+            except Exception:failed=True
         if profile is not None:
             try:
                 profile.cleanup()

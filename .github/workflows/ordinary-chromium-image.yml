@@ -27,15 +27,15 @@ jobs:
           python-version: '3.12'
       - name: Build exact single canonical Core Worker from immutable packages
         run: |
-          VERSION=0.2.7.dev50
-          SHA=8bcfc118267d8f58219cb68445b5b5bda6669ff9c9b0e872b5fd28cb2276ff16
+          VERSION=0.2.7.dev51
+          SHA=23fd45df66904bd6d706a94a43ec9858b14d8d2252c06d4165c3047b98ab7410
           printf '%s  %s\n' "$SHA" "dist/shahab_mcp_core-$VERSION-py3-none-any.whl" | sha256sum -c -
           ctx=$(mktemp -d)
           mkdir -p "$ctx/dist"
           cp "requirements-$VERSION.lock" requirements-browser-render.lock "$ctx/"
           cp "dist/shahab_mcp_core-$VERSION-py3-none-any.whl" "$ctx/dist/"
           cp containers/ordinary-browser/Dockerfile "$ctx/Dockerfile"
-          docker build --platform linux/amd64 --build-arg CORE_VERSION="$VERSION" --build-arg CORE_WHEEL_SHA256="$SHA" -t shahab-browser-ci:dev50 "$ctx"
+          docker build --platform linux/amd64 --build-arg CORE_VERSION="$VERSION" --build-arg CORE_WHEEL_SHA256="$SHA" -t shahab-browser-ci:dev51 "$ctx"
       - name: Real Chromium sandbox with no direct network, or fail closed
         run: |
           # Read-only host capability diagnostics; no security sysctl or AppArmor changes.
@@ -52,7 +52,7 @@ jobs:
             --ipc private --cgroupns private --user 10001:10001 --memory 1g --memory-swap 1g --pids-limit 256 --cpus 2 \
             --shm-size 128m --tmpfs /tmp:rw,noexec,nosuid,nodev,size=268435456 \
             --mount "type=bind,source=$fixture,target=/run/shahab-ordinary-browser,readonly" \
-            shahab-browser-ci:dev50 python -I -B /run/shahab-ordinary-browser/smoke_ordinary_chromium.py
+            shahab-browser-ci:dev51 python -I -B /run/shahab-ordinary-browser/smoke_ordinary_chromium.py
       - name: Actual canonical Worker bootstrap with no source authority
         run: |
           fixture=$(mktemp -d)
@@ -74,7 +74,7 @@ jobs:
             --env HOME=/tmp --env XDG_CONFIG_HOME=/tmp/chromium-config --env XDG_CACHE_HOME=/tmp/chromium-cache \
             --env SHAHAB_ORDINARY_WORKER_SMOKE=1 --env SHAHAB_HOST_NETNS_INODE="$host_ns" \
             --env SHAHAB_CHROMIUM_EXE=/usr/lib/chromium/chromium --env SHAHAB_GATEWAY_SOCKET=/run/shahab-ordinary-browser/gateway.sock \
-            --env SHAHAB_PROFILE_TMPFS=/tmp shahab-browser-ci:dev50 \
+            --env SHAHAB_PROFILE_TMPFS=/tmp shahab-browser-ci:dev51 \
             sh -c 'export SHAHAB_CHROMIUM_SHA256=$(cut -d " " -f1 /opt/shahab/browser-binary.sha256); python -I -B /run/shahab-ordinary-browser/test_ordinary_browser_worker.py -v RealChromiumDenySmoke'
       - name: Native Chromium rule guard synthetic network-none probe
         run: |
@@ -86,4 +86,4 @@ jobs:
             --ipc private --cgroupns private --user 10001:10001 --memory 1g --memory-swap 1g --pids-limit 256 --cpus 2 \
             --shm-size 128m --tmpfs /tmp:rw,noexec,nosuid,nodev,size=268435456 \
             --mount "type=bind,source=$fixture,target=/run/shahab-ordinary-browser,readonly" \
-            shahab-browser-ci:dev50 python -I -B /run/shahab-ordinary-browser/verify_ordinary_browser_native_guard.py
+            shahab-browser-ci:dev51 python -I -B /run/shahab-ordinary-browser/verify_ordinary_browser_native_guard.py

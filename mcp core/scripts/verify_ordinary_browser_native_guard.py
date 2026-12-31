@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 import os
-import re
+import hashlib
 import subprocess
 import tempfile
 import threading
@@ -20,6 +20,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from websockets.sync.client import connect
+from shahab_mcp_core.ordinary_browser_native_guard import (NativeGuardPlan, _rules_for, _manifest, _encode, materialize_native_guard, verify_native_guard_report, GUARD_VERIFICATION_URL)
 
 BROWSER=Path("/usr/lib/chromium/chromium")
 seen=[]
@@ -71,18 +72,13 @@ def main():
     origin=f"http://127.0.0.1:{server.server_address[1]}"
     with tempfile.TemporaryDirectory(prefix='native-guard-fixture-') as temp:
         home=Path(temp);ext=home/'extension';ext.mkdir();profile=home/'profile'
-        manifest={'manifest_version':3,'name':'Shahab isolated CI native rule probe','version':'1.0',
-                  'permissions':['declarativeNetRequest'],
-                  'declarative_net_request':{'rule_resources':[{'id':'fixture_rules','enabled':True,'path':'rules.json'}]}}
-        # Explicitly block main frame (default DNR omits it); the remaining
-        # types are default denied. Valid GET/OPTIONS to fixture paths alone
-        # are allowed for main frame or XHR. WebSocket/Beacon never match.
-        rules=[{'id':1,'priority':1,'action':{'type':'block'},'condition':{'urlFilter':'*','resourceTypes':['main_frame']}},
-               {'id':2,'priority':1,'action':{'type':'block'},'condition':{'urlFilter':'*','excludedResourceTypes':['main_frame']}},
-               {'id':3,'priority':2,'action':{'type':'allow'},'condition':{
-                   'regexFilter':r'^'+re.escape(origin)+r'/(allowed)?$', 'isUrlFilterCaseSensitive':True,
-                   'requestMethods':['get','options'],'resourceTypes':['main_frame','xmlhttprequest']}}]
-        (ext/'manifest.json').write_text(json.dumps(manifest));(ext/'rules.json').write_text(json.dumps(rules))
+        # Exercise the same native compiler/materializer as the product.
+        # Local origin is a deliberately synthetic CI fixture, never a signed
+        # public profile or source request.
+        rules=_encode(_rules_for(origin,[("/",(),("main_frame",),("GET",)),
+                                        ("/allowed",(),("xmlhttprequest",),("GET","OPTIONS"))]))
+        plan=NativeGuardPlan("0"*64,_encode(_manifest()),rules,hashlib.sha256(rules).hexdigest())
+        materialize_native_guard(plan,ext)
         env=dict(os.environ,HOME=str(home),XDG_CONFIG_HOME=str(home/'config'),XDG_CACHE_HOME=str(home/'cache'))
         proc=subprocess.Popen([str(BROWSER),'--headless=new','--no-first-run','--no-default-browser-check',
               '--disable-background-networking','--disable-sync','--disable-component-update','--disable-quic',
@@ -110,6 +106,15 @@ def main():
                         msg=json.loads(ws.recv(timeout=2))
                         if msg.get('id')==i:return msg
                     raise RuntimeError('fixture_timeout')
+                assert not call('Page.navigate',{'url':GUARD_VERIFICATION_URL}).get('error')
+                report=""
+                while time.monotonic()<deadline:
+                    r=call('Runtime.evaluate',{'expression':"document.body?.innerText || ''",'returnByValue':True})
+                    report=r.get('result',{}).get('result',{}).get('value','')
+                    if verify_native_guard_report(plan,report):break
+                    time.sleep(.1)
+                assert verify_native_guard_report(plan,report),"actual native guard identity/rules unverified"
+                print("Native guard exact enabled rules and SHA verified",flush=True)
                 assert not call('Page.navigate',{'url':origin+'/'}).get('error')
                 result=None
                 while time.monotonic()<deadline:

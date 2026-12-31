@@ -109,3 +109,32 @@ class HostOrdinaryBrowserLedgerTests(unittest.TestCase):
         self.assertEqual(self.host.ordinary_browser_bindings[self.owner]["wire_used"],300)
         self.assertFalse(self.host.close_ordinary_browser_binding(owner=self.owner))
         self.assertEqual(self.host.failure,"ordinary_browser_unresolved")
+
+
+class NativeGuardCompilerTests(unittest.TestCase):
+    @staticmethod
+    def digest(scope):
+        import hashlib,json
+        return hashlib.sha256(json.dumps(scope,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+
+    def test_exact_scope_native_default_deny_and_no_cookie_permission(self):
+        import json,re
+        from shahab_mcp_core.ordinary_browser_native_guard import compile_native_guard, verify_native_guard_report, GUARD_EXTENSION_ID
+        p=policy();plan=compile_native_guard(p,verified_scope_sha256=self.digest(p));rules=json.loads(plan.rules_bytes)
+        self.assertEqual(json.loads(plan.manifest_bytes)["permissions"],["declarativeNetRequest"])
+        self.assertEqual([x["action"]["type"] for x in rules[:2]],["block","block"])
+        self.assertEqual(rules[0]["condition"]["resourceTypes"],["main_frame"])
+        self.assertEqual(rules[1]["condition"]["excludedResourceTypes"],["main_frame"])
+        allowed=[x["condition"] for x in rules[2:]]
+        self.assertTrue(all(set(x["requestMethods"])<={"get","options"} for x in allowed))
+        self.assertFalse(any(set(x["resourceTypes"]) & {"websocket","webtransport","ping","other"} for x in allowed))
+        law=next(x for x in allowed if re.fullmatch(x["regexFilter"],ROOT+"law?id=42"))
+        self.assertIsNone(re.fullmatch(law["regexFilter"],ROOT+"law?private=42"))
+        self.assertIsNone(re.fullmatch(law["regexFilter"],"https://other.example.com/law?id=42"))
+        self.assertIsNone(re.fullmatch(law["regexFilter"],ROOT+"lawful?id=42"))
+        report={"id":GUARD_EXTENSION_ID,"enabled":["signed_context"],"digest":plan.rules_sha256}
+        self.assertTrue(verify_native_guard_report(plan,json.dumps(report)))
+        self.assertFalse(verify_native_guard_report(plan,json.dumps(dict(report,digest="0"*64))))
+        with self.assertRaises(ValueError):compile_native_guard(p,verified_scope_sha256="0"*64)
+        p["resource_rules"][0]["resource_types"]=["Other"]
+        with self.assertRaises(ValueError):compile_native_guard(p,verified_scope_sha256=self.digest(p))
