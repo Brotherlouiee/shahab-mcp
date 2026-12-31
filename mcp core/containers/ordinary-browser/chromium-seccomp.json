@@ -995,6 +995,30 @@
         ]
       },
       "comment": "Chromium nested unprivileged namespace sandbox only; no namespace join or host privilege"
+    },
+    {
+      "names": [
+        "unshare"
+      ],
+      "action": "SCMP_ACT_ALLOW",
+      "args": [
+        {
+          "index": 0,
+          "value": 268435456,
+          "op": "SCMP_CMP_EQ"
+        }
+      ],
+      "includes": {
+        "arches": [
+          "amd64"
+        ]
+      },
+      "excludes": {
+        "caps": [
+          "CAP_SYS_ADMIN"
+        ]
+      },
+      "comment": "Chromium native sandbox probe and MoveToNewUserNS only; exact CLONE_NEWUSER"
     }
   ]
 }
