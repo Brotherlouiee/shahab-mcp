@@ -8,9 +8,11 @@ import os
 import tempfile
 import re
 import subprocess
+import json
+import time
+import urllib.request
 from pathlib import Path
 
-from bs4 import BeautifulSoup
 
 # Kernel must still deny chroot in the outside-namespace process.
 try:
@@ -47,12 +49,49 @@ args = [
 # Intentionally no --no-sandbox, insecure certificates or stealth args.
 html = browser_run([*args, "data:text/html,<title>ordinary-worker-fixture</title><p>ordinary-worker-fixture</p>"]).decode("utf-8")
 assert "ordinary-worker-fixture" in html
-sandbox = browser_run([*args, "chrome://sandbox"])
-text = " ".join(BeautifulSoup(sandbox, "html.parser").get_text(" ", strip=True).split())
-# Require real report of Chromium's internal isolation; do not infer simply
-# because the process starts as nonroot.
-print("Chromium internal sandbox report:", text[:1800], flush=True)
-assert re.search(r"PID namespaces?\s*:?\s*Yes", text, re.I), "Chromium PID namespace sandbox not verified"
-assert re.search(r"Network namespaces?\s*:?\s*Yes", text, re.I), "Chromium network namespace sandbox not verified"
-assert re.search(r"Seccomp-BPF sandbox\s*:?\s*Yes", text, re.I), "Chromium seccomp sandbox not verified"
+# Headless --dump-dom returned an empty WebUI document even though the
+# actual renderer startup succeeded. Read the Chromium-owned status page
+# after its WebUI script renders, via local synthetic CDP only.
+from websockets.sync.client import connect
+profile = home / "sandbox-status-profile"
+proc = subprocess.Popen([str(binary), "--headless=new", "--no-first-run", "--no-default-browser-check",
+                         "--disable-background-networking", "--remote-debugging-port=0",
+                         "--remote-debugging-address=127.0.0.1", f"--user-data-dir={profile}",
+                         "chrome://sandbox"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+try:
+    deadline=time.monotonic()+30
+    portfile=profile/"DevToolsActivePort"
+    while not portfile.is_file() and time.monotonic()<deadline and proc.poll() is None:
+        time.sleep(.05)
+    assert portfile.is_file(), "local Chrome DevTools did not start"
+    port=int(portfile.read_text().splitlines()[0])
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    text=""; last_url=""
+    while time.monotonic()<deadline:
+        with opener.open(f"http://127.0.0.1:{port}/json/list",timeout=2) as response:
+            targets=json.load(response)
+        target=next((t for t in targets if t.get("type")=="page" and t.get("url")=="chrome://sandbox/"),None)
+        if target is None:
+            last_url=",".join(t.get("url","") for t in targets if t.get("type")=="page")[:200]
+            time.sleep(.1); continue
+        with connect(target["webSocketDebuggerUrl"],proxy=None,open_timeout=2,close_timeout=1) as ws:
+            ws.send(json.dumps({"id":1,"method":"Runtime.evaluate","params":{"expression":"document.body?.innerText || ''","returnByValue":True}}))
+            while time.monotonic()<deadline:
+                msg=json.loads(ws.recv(timeout=2))
+                if msg.get("id")==1:
+                    text=" ".join(msg.get("result",{}).get("result",{}).get("value","").split()); break
+        if text and "seccomp" in text.lower(): break
+        time.sleep(.1)
+    print("Chromium internal sandbox report:",text[:1800],"last target:",last_url,flush=True)
+    # Pinned Chromium WebUI requires user/SUID + PID and network namespaces
+    # AND seccomp. No permissive inference from startup alone.
+    assert re.search(r"(?:User namespaces?|SUID sandbox)\s*:?\s*Yes",text,re.I), "Chromium user namespace sandbox not verified"
+    assert re.search(r"PID namespaces?\s*:?\s*Yes",text,re.I), "Chromium PID namespace sandbox not verified"
+    assert re.search(r"Network namespaces?\s*:?\s*Yes",text,re.I), "Chromium network namespace sandbox not verified"
+    assert re.search(r"Seccomp-BPF sandbox\s*:?\s*Yes",text,re.I), "Chromium seccomp sandbox not verified"
+finally:
+    proc.terminate()
+    try: proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill(); proc.wait()
 print("Pinned Chromium executable and native sandbox: verified in network-none OCI fixture")
