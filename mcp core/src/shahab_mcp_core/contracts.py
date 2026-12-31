@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any,get_args
 
@@ -69,4 +69,14 @@ SITE_DISCOVERY_TOOLS=(
 BROWSER_RENDER_TOOL=ToolSpec("render_page","Render one independently authorized public page; each browser-induced GET is separately authorized and accounted. No navigation/clicks, login or automatic crawling.",(("page_id",str|None,None,"Observed page identifier; omit for the independently authorized entry URL."),("max_chars",int|None,None,"Optional presentation limit.")))
 BROWSER_DISCOVERY_TOOLS=SITE_DISCOVERY_TOOLS+(BROWSER_RENDER_TOOL,)
 SITE_DISCOVERY_TOOL_BY_NAME={x.name:x for x in SITE_DISCOVERY_TOOLS}
+
+PROFILE_DRAFT_TOOLS=(
+ ToolSpec("draft_bank_profile","Generate a non-operational standard BankProfile from agent-selected fetched page IDs. No network, authority or publication. JSON maps route keys to arrays of fetched page IDs.",(("tool_prefix",str,...,"Standard BankProfile tool prefix."),("source_routes_json",str,...,"JSON object: standard source route to fetched page IDs, including home."),("category_routes_json",str,"{}","JSON object: category key to fetched page IDs."))),
+ ToolSpec("validate_bank_profile_draft","Independently rebuild a draft from the verified discovery registry using the standard BankProfile schema, checking its digest and provenance. No publication.",(("artifact_json",str,...,"Exact returned draft artifact as JSON."),)),
+)
+
+def discovery_tools(profile):
+    """Single tool catalog with optional capabilities from the trusted site scope."""
+    specs = BROWSER_DISCOVERY_TOOLS if profile.browser_render is not None else SITE_DISCOVERY_TOOLS
+    return specs + PROFILE_DRAFT_TOOLS if profile.bank_profile_candidate else specs
 TOOL_BY_NAME={x.name:x for x in TOOLS}

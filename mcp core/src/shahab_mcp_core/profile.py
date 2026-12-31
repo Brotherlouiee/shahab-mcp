@@ -191,6 +191,8 @@ class SiteProfile(BaseModel):
     # Reviewed source facts are not authority; the Host requires the same signed recipe.
     configured_gets: list[dict[str, Any]] = Field(default_factory=list, exclude_if=lambda value: not value)
     browser_render: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
+    # Explicitly trusted discovery eligibility, never a caller-selected permission.
+    bank_profile_candidate: bool = Field(default=False, strict=True, exclude_if=lambda value: not value)
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
 
     @property
@@ -265,3 +267,120 @@ def load_site_profile(path: str | Path) -> LoadedSiteProfile:
     profile = SiteProfile.model_validate(raw)
     project_root = profile_path.parent.parent if profile_path.parent.name in {"config", "data"} else profile_path.parent
     return LoadedSiteProfile(profile=profile, path=profile_path, project_root=project_root.resolve())
+
+# A draft is a standard BankProfile plus provenance. It is neither a publication
+# nor authority to read a destination. The site eligibility is trusted input
+# from the reviewed discovery scope; it is never a tool argument.
+def _draft_json(value: str):
+    def pairs(items):
+        out = {}
+        for key, item in items:
+            if key in out:
+                raise ValueError("duplicate_profile_draft_field")
+            out[key] = item
+        return out
+    return json.loads(value, object_pairs_hook=pairs,
+                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError("invalid_json_constant")))
+
+
+def build_observed_bank_profile(site: SiteProfile, lookup, *, tool_prefix: str,
+                                source_routes: dict, category_routes: dict | None = None) -> dict:
+    """Build the existing profile schema using only chosen, actually fetched pages.
+
+    The caller chooses roles and page IDs, not URLs, credentials, runtime limits
+    or authority. The Host must independently replay this local projection over
+    its verified registry before accepting an artifact.
+    """
+    import hashlib
+    from datetime import datetime
+    from .discovery import _safe_observation
+    from .parsers import entity_id
+    if not site.bank_profile_candidate:
+        raise ValueError("site_not_approved_for_bank_profile_draft")
+    if type(source_routes) is not dict or not source_routes.get("home"):
+        raise ValueError("profile_draft_home_evidence_required")
+    if set(source_routes) - ROUTE_KEYS:
+        raise ValueError("unknown_source_route_key")
+    if category_routes is None:
+        category_routes = {}
+    if type(category_routes) is not dict:
+        raise ValueError("invalid_category_routes")
+    evidence = {}
+    def resolve(page_id):
+        if not isinstance(page_id, str) or not page_id:
+            raise ValueError("invalid_observed_page_id")
+        row = lookup(page_id)
+        if (not isinstance(row, dict) or row.get("page_id") != page_id
+                or row.get("evidence_status") != "fetched"):
+            raise ValueError("fetched_page_evidence_required")
+        requested, final = row.get("url"), row.get("content_source_url")
+        digest, stamp = row.get("content_source_sha256"), row.get("content_observed_at")
+        if (not isinstance(requested, str) or not isinstance(final, str)
+                or entity_id(site.site_id, "page", requested) != page_id
+                or not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest)
+                or not isinstance(stamp, str)):
+            raise ValueError("invalid_observed_page_provenance")
+        try:
+            if datetime.fromisoformat(stamp).utcoffset() is None:
+                raise ValueError("naive")
+        except ValueError:
+            raise ValueError("invalid_observed_page_time") from None
+        for url in (requested, final):
+            if _safe_observation(url, site.base_url, set(site.official_domains)) != (url, True):
+                raise ValueError("profile_draft_destination_outside_public_scope")
+        evidence[page_id] = {
+            "requested_url": requested, "content_source_url": final,
+            "content_source_sha256": digest, "content_observed_at": stamp,
+            "actual_content_type": row.get("actual_content_type"),
+        }
+        return final
+    def routes(mapping):
+        result = {}
+        for role, ids in sorted(mapping.items()):
+            if (not isinstance(role, str) or not isinstance(ids, list) or not ids
+                    or any(not isinstance(i, str) for i in ids) or len(ids) != len(set(ids))):
+                raise ValueError("invalid_profile_route_selection")
+            urls = [resolve(i) for i in ids]
+            if len(set(urls)) != len(urls):
+                raise ValueError("duplicate_profile_route_destination")
+            result[role] = urls
+        return result
+    sources, categories = routes(source_routes), routes(category_routes)
+    if not any(evidence[i]["requested_url"] == site.base_url for i in source_routes["home"]):
+        raise ValueError("profile_draft_home_must_be_fetched_entry")
+    # Keep runtime and read authorization separate. No caller-chosen policy,
+    # POST contract, secret or unsupported capability is introduced.
+    profile = BankProfile.model_validate(dict(
+        bank_id=site.site_id, bank_name=site.site_name, tool_prefix=tool_prefix,
+        official_domains=site.official_domains, base_url=site.base_url,
+        source_routes=sources, category_routes=categories))
+    canonical_profile = profile.model_dump(mode="json")
+    encoded = json.dumps(canonical_profile, ensure_ascii=False, sort_keys=True,
+                         separators=(",", ":"), allow_nan=False).encode()
+    return {
+        "profile": canonical_profile,
+        "profile_sha256": hashlib.sha256(encoded).hexdigest(),
+        "provenance": {"site_id": site.site_id, "entry_url": site.base_url,
+                       "source_routes": source_routes, "category_routes": category_routes,
+                       "pages": evidence},
+        "validation": {"structure": "valid", "live_contract": "not_yet_validated"},
+        "publication": "draft_only",
+        "network_authority": False,
+    }
+
+
+def validate_observed_bank_profile(site: SiteProfile, lookup, artifact: dict) -> dict:
+    """Rebuild from current trusted evidence and require exact standard draft."""
+    if not isinstance(artifact, dict):
+        raise ValueError("invalid_profile_draft")
+    try:
+        profile = BankProfile.model_validate(artifact["profile"])
+        provenance = artifact["provenance"]
+        expected = build_observed_bank_profile(
+            site, lookup, tool_prefix=profile.tool_prefix,
+            source_routes=provenance["source_routes"], category_routes=provenance["category_routes"])
+    except (KeyError, TypeError, AttributeError):
+        raise ValueError("invalid_profile_draft") from None
+    if artifact != expected:
+        raise ValueError("profile_draft_provenance_or_digest_mismatch")
+    return expected

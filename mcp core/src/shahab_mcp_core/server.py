@@ -1,9 +1,9 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import inspect
 from typing import Annotated, get_args
 from pydantic import Field
 from .adapter import GenericBankAdapter
-from .contracts import TOOLS, SITE_DISCOVERY_TOOLS, POSITIVE_DELIVERY_FIELDS
+from .contracts import TOOLS, discovery_tools, POSITIVE_DELIVERY_FIELDS
 from .models import MCPResponse
 from .profile import LoadedProfile, LoadedSiteProfile
 from .authorization import ReadAuthorizationProvider
@@ -54,7 +54,7 @@ def build_server(profile: LoadedProfile | LoadedSiteProfile, adapter=None, *, to
         from .discovery import SiteDiscoveryAdapter
         server=MCPServer(profile.profile.site_name,instructions="Public site discovery. Choose observed pages explicitly. No authentication, writes, or automatic crawling.")
         prefix=profile.profile.site_id
-        specs=tuple(tool_specs if tool_specs is not None else (adapter.tool_specs if adapter is not None else SITE_DISCOVERY_TOOLS))
+        specs=tuple(tool_specs if tool_specs is not None else (adapter.tool_specs if adapter is not None else discovery_tools(profile.profile)))
         adapter=adapter or SiteDiscoveryAdapter(profile,tool_specs=specs,authorization_provider=authorization_provider)
     else:
         server=MCPServer(profile.profile.bank_name,instructions="Public read-only bank information. No authentication or writes.")
