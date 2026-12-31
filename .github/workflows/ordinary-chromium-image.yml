@@ -41,7 +41,8 @@ jobs:
           chmod 755 "$fixture"
           cp scripts/smoke_ordinary_chromium.py "$fixture/"
           chmod 644 "$fixture/smoke_ordinary_chromium.py"
-          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+          printf '%s  %s\n' '9e5232d902a47a099e7e25c3f4f63b27ef5998aecadb41d5c1e5d630fdf6fe23' 'containers/ordinary-browser/chromium-seccomp.json' | sha256sum -c -
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --security-opt "seccomp=$(realpath containers/ordinary-browser/chromium-seccomp.json)" \
             --ipc private --cgroupns private --user 10001:10001 --memory 1g --memory-swap 1g --pids-limit 256 --cpus 2 \
             --shm-size 128m --tmpfs /tmp:rw,noexec,nosuid,nodev,size=268435456 \
             --mount "type=bind,source=$fixture,target=/run/shahab-ordinary-browser,readonly" \
