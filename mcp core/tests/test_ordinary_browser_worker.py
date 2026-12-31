@@ -177,11 +177,23 @@ class RealChromiumDenySmoke(unittest.TestCase):
             Path(os.environ["SHAHAB_GATEWAY_SOCKET"]),"offline-unused-fixture",
             Path(os.environ["SHAHAB_PROFILE_TMPFS"]),time.time()+90)
         runtime=ChromiumIsolatedRuntime(config)
+        # CI-only data-free diagnostic. Preserve the actual fail-closed path;
+        # report exception class, function and source line, never URLs or secrets.
+        faults=[]
+        def trace(frame,event,arg):
+            if event=="exception" and frame.f_globals.get("__name__")=="shahab_mcp_core.ordinary_browser_worker":
+                faults.append((frame.f_code.co_name,frame.f_lineno,arg[0].__name__))
+            return trace
+        sys.settrace(trace)
         try:
             runtime.start()
             self.assertTrue(runtime.deny_ready)
             self.assertFalse(runtime.provider_available)
+        except Exception:
+            print("Worker fail-closed diagnostic:",faults[-30:],flush=True)
+            raise
         finally:
+            sys.settrace(None)
             runtime.close()
         self.assertFalse(runtime.deny_ready)
         self.assertTrue(runtime.cleanup_complete)
