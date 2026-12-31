@@ -27,7 +27,7 @@ from .discovery_config import configured_candidates
 _NONPUBLIC_ACTIONS = frozenset({"login","logout","signin","signout","authenticate","register","delete","remove","pay","payment","transfer","submit","confirm","withdraw"})
 _SENSITIVE = frozenset({
     "password", "passwd", "access_token", "refresh_token", "auth_token",
-    "token", "session_id", "sessionid", "api_key", "apikey", "authorization",
+    "token", "session", "session_id", "sessionid", "session_checksum", "api_key", "apikey", "authorization",
     "secret", "otp", "csrf", "csrf_token", "xsrf", "signature",
 })
 
@@ -332,7 +332,8 @@ class SiteDiscoveryAdapter(AdapterBase):
         status = "ok"
         domains = set(self.bank.official_domains)
         if mime in ("text/html", "application/xhtml+xml"):
-            parsed = parse_html(body, url=final, allowed_domains=domains, max_text=max_chars,source_encoding=result.response_charset)
+            parsed = parse_html(body, url=final, allowed_domains=domains, max_text=max_chars,
+                                source_encoding=result.response_charset,reviewed_display_selectors=tuple(self.bank.reviewed_display_selectors))
             data.update(title=parsed["title"], text=parsed["text"], headings=parsed["heading_rows"],
                         tables=parsed["tables"], lists=parsed["lists"], key_values=parsed["key_values"],
                         contact_channels=parsed["contact_channels"],
@@ -340,6 +341,8 @@ class SiteDiscoveryAdapter(AdapterBase):
                         forms=_form_observations(body, final, domains),
                         truncated=parsed["truncated"])
             warnings.extend(parsed["extraction_warnings"])
+            if parsed.get("embedded_documents"):
+                data["embedded_documents"]=parsed["embedded_documents"]
             # Preserve the original visible Unicode beside the existing normalized
             # representation so adjudication can distinguish script normalization
             # from loss of meaning (notably Persian digits).

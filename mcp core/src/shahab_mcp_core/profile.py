@@ -193,6 +193,21 @@ class SiteProfile(BaseModel):
     browser_render: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
     # Explicitly trusted discovery eligibility, never a caller-selected permission.
     bank_profile_candidate: bool = Field(default=False, strict=True, exclude_if=lambda value: not value)
+    # Reviewed by the signed public-source publisher, never a tool argument.
+    tls_trust_store: Literal["certifi", "platform"] = Field(default="certifi", exclude_if=lambda value: value=="certifi")
+    reviewed_display_selectors: list[str] = Field(default_factory=list, exclude_if=lambda value: not value)
+
+    @field_validator("reviewed_display_selectors")
+    @classmethod
+    def valid_display_selectors(cls, values):
+        if len(set(values))!=len(values):
+            raise ValueError("duplicate_reviewed_display_selector")
+        for value in values:
+            if not isinstance(value,str) or not value.strip():
+                raise ValueError("invalid_reviewed_display_selector")
+            try: soupsieve.compile(value)
+            except Exception as exc: raise ValueError("invalid_reviewed_display_selector") from exc
+        return values
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
 
     @property
@@ -235,6 +250,8 @@ class SiteProfile(BaseModel):
         validate_configured_gets(self.configured_gets, self.base_url, domains)
         from .browser_render import validate_browser_policy
         validate_browser_policy(self.browser_render, self.base_url, domains)
+        if self.read_contracts and (self.tls_trust_store!="certifi" or self.reviewed_display_selectors):
+            raise ValueError("reviewed_display_or_tls_not_post_contract")
         if self.browser_render is not None and self.read_contracts:
             raise ValueError("browser_render_not_post_contract")
         if self.configured_gets and self.read_contracts:

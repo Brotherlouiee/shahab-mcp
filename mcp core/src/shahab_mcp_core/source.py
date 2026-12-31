@@ -229,8 +229,16 @@ class _PublicAddressBackend:
 class _PublicHTTPSHTTPTransport(httpx.HTTPTransport):
     """Default direct transport with DNS-rebinding-resistant address pinning."""
 
-    def __init__(self):
-        super().__init__(verify=True, trust_env=False, retries=0)
+    def __init__(self, tls_trust_store="certifi"):
+        verify=True
+        if tls_trust_store=="platform":
+            import truststore
+            verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+            if verify.verify_mode!=ssl.CERT_REQUIRED or not verify.check_hostname:
+                raise ValueError("platform_tls_verification_required")
+        elif tls_trust_store!="certifi":
+            raise ValueError("invalid_tls_trust_store")
+        super().__init__(verify=verify, trust_env=False, retries=0)
         pool = getattr(self, "_pool", None)
         backend = getattr(pool, "_network_backend", None)
         if pool is None or backend is None:
@@ -417,7 +425,8 @@ class SourceClient:
     def _http(self) -> httpx.Client:
         if self._client is None:
             cfg = self.profile.profile.runtime
-            transport = self._transport if self._transport is not None else _PublicHTTPSHTTPTransport()
+            transport = self._transport if self._transport is not None else _PublicHTTPSHTTPTransport(
+                getattr(self.profile.profile,"tls_trust_store","certifi"))
             self._client = httpx.Client(verify=True, follow_redirects=False,
                 timeout=httpx.Timeout(cfg.timeout_seconds, connect=cfg.connect_timeout_seconds),
                 headers={"User-Agent": "Shahab-MCP-Core/0.2.0 (public-read-only)",
