@@ -61,6 +61,7 @@ class OCRObservation:
     language: str
     review_text: bytes | None = None
     review_model_sha256: str | None = None
+    detector_sha256: str | None = None
 
 
 class OCREngine(Protocol):
@@ -249,6 +250,20 @@ def validate_ocr_policy(policy: dict) -> dict:
     if type(policy) is not dict or set(policy) != {"engine", "limits"}:
         raise PublicDocumentOCRError("ocr_policy_invalid")
     engine, limits = policy["engine"], policy["limits"]
+    if type(engine) is dict and engine.get("kind") == "ketab_onnx":
+        from .onnx_document_ocr import KETAB_SHA, DETECTOR_SHA, PARISA_SHA
+        required = {"kind", "model_path", "model_sha256", "detector_path", "detector_sha256"}
+        review = {"review_model_path", "review_model_sha256"}
+        if (set(engine) not in (required, required | review)
+                or not all(_policy_absolute_path(engine[key]) for key in ("model_path", "detector_path"))
+                or engine["model_sha256"] != KETAB_SHA or engine["detector_sha256"] != DETECTOR_SHA
+                or (review.issubset(engine) and
+                    (not _policy_absolute_path(engine["review_model_path"]) or engine["review_model_sha256"] != PARISA_SHA))):
+            raise PublicDocumentOCRError("ocr_policy_invalid")
+        if type(limits) is not dict or set(limits) != set(OCRLimits.__dataclass_fields__):
+            raise PublicDocumentOCRError("ocr_policy_invalid")
+        OCRLimits(**limits).validate()
+        return {"engine": dict(engine), "limits": dict(limits)}
     required_engine = {"executable", "executable_sha256", "tessdata_directory", "model_sha256"}
     if type(engine) is not dict or not required_engine.issubset(engine) or set(engine) - (required_engine | {"library_directory", "review_model_sha256", "runtime_dll_sha256"}):
         raise PublicDocumentOCRError("ocr_policy_invalid")
@@ -273,7 +288,7 @@ def validate_ocr_policy(policy: dict) -> dict:
     return {"engine": detached, "limits": dict(limits)}
 
 
-def configured_ocr(policy: dict, *, timeout_ceiling: float) -> tuple[TesseractEngine, OCRLimits]:
+def configured_ocr(policy: dict, *, timeout_ceiling: float) -> tuple[OCREngine, OCRLimits]:
     """Bind a verified local engine to the remaining authorization deadline."""
     started = time.monotonic()
     config = validate_ocr_policy(policy)
@@ -282,6 +297,16 @@ def configured_ocr(policy: dict, *, timeout_ceiling: float) -> tuple[TesseractEn
     limits = OCRLimits(**config["limits"])
     deadline = started + min(limits.timeout_seconds, timeout_ceiling)
     args = config["engine"]
+    if args.get("kind") == "ketab_onnx":
+        from .onnx_document_ocr import PersianONNXEngine
+        engine = PersianONNXEngine(
+            model_path=Path(args["model_path"]), model_sha256=args["model_sha256"],
+            detector_path=Path(args["detector_path"]), detector_sha256=args["detector_sha256"],
+            review_model_path=Path(args["review_model_path"]) if "review_model_path" in args else None,
+            review_model_sha256=args.get("review_model_sha256"),
+        )
+        engine._verified()
+        return engine, replace(limits, timeout_seconds=_remaining(deadline))
     engine = TesseractEngine(executable=Path(args["executable"]), executable_sha256=args["executable_sha256"],
                             tessdata_directory=Path(args["tessdata_directory"]), model_sha256=args["model_sha256"],
                             library_directory=Path(args["library_directory"]) if "library_directory" in args else None,
@@ -455,8 +480,10 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                             or observed.review_text is not None and
                             (not isinstance(observed.review_text, bytes) or not _digest(observed.review_model_sha256))):
                         raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                    if observed.detector_sha256 is not None and not _digest(observed.detector_sha256):
+                        raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
                     current = (observed.engine_name, observed.engine_sha256, observed.model_sha256, observed.language,
-                               observed.review_model_sha256)
+                               observed.review_model_sha256, observed.detector_sha256)
                     if identity is not None and current != identity:
                         raise PublicDocumentOCRError("ocr_engine_identity_changed", number)
                     identity = current
@@ -491,7 +518,7 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                     if review_text is not None:
                         assert observed.review_text is not None
                         projection["review_observation"] = {
-                            "language": "script/Arabic", "psm": 6,
+                            **({"language": "fas", "reader": "parisa_onnx"} if observed.engine_name == "ketab_onnx" else {"language": "script/Arabic", "psm": 6}),
                             "model_sha256": observed.review_model_sha256,
                             "text_verbatim": review_text, "text_sha256": sha256(observed.review_text).hexdigest(),
                             "numeric_word_conflicts": numeric_word_conflicts(review_text),
@@ -512,6 +539,7 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
             "pages_selected": list(page_numbers), "pages": pages, "total_pixels": total_pixels,
             "output_bytes": text_bytes, "engine": {"name": identity[0], "sha256": identity[1],
                                                      "model_sha256": identity[2], "language": identity[3],
-                                                     **({"review_model_sha256": identity[4]} if identity[4] else {})},
+                                                     **({"review_model_sha256": identity[4]} if identity[4] else {}),
+                                                     **({"detector_sha256": identity[5]} if identity[5] else {})},
             "status": "ocr_unverified", "ocr_performed": True, "network_authority": False,
             "legal_acceptance": False, "independent_adjudication_required": True}
