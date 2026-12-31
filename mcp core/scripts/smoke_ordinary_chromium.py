@@ -12,6 +12,14 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+# Kernel must still deny chroot in the outside-namespace process.
+try:
+    os.chroot("/proc/self/fdinfo/")
+except PermissionError:
+    pass
+else:
+    raise RuntimeError("outer Worker unexpectedly possessed chroot capability")
+
 binary = Path("/usr/lib/chromium/chromium")
 digest_line = Path("/opt/shahab/browser-binary.sha256").read_text().split()
 assert len(digest_line) == 2 and digest_line[1] == str(binary)

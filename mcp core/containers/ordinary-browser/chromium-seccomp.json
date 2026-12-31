@@ -1019,6 +1019,24 @@
         ]
       },
       "comment": "Chromium native sandbox probe and MoveToNewUserNS only; exact CLONE_NEWUSER"
+    },
+    {
+      "names": [
+        "chroot"
+      ],
+      "action": "SCMP_ACT_ALLOW",
+      "includes": {
+        "arches": [
+          "amd64"
+        ]
+      },
+      "excludes": {
+        "caps": [
+          "CAP_SYS_ADMIN",
+          "CAP_SYS_CHROOT"
+        ]
+      },
+      "comment": "Chromium native user namespace filesystem isolation; kernel still requires namespace-local CAP_SYS_CHROOT; outer capability stays absent"
     }
   ]
 }
