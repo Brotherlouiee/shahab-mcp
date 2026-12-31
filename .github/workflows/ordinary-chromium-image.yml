@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   actual-chromium-sandbox:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     defaults:
       run:
@@ -37,6 +37,11 @@ jobs:
           docker build --platform linux/amd64 --build-arg CORE_VERSION="$VERSION" --build-arg CORE_WHEEL_SHA256="$SHA" -t shahab-browser-ci:dev48 "$ctx"
       - name: Real Chromium sandbox with no direct network, or fail closed
         run: |
+          # Read-only host capability diagnostics; no security sysctl or AppArmor changes.
+          uname -r
+          for key in kernel.unprivileged_userns_clone kernel.apparmor_restrict_unprivileged_userns user.max_user_namespaces; do
+            sysctl "$key" || true
+          done
           fixture=$(mktemp -d)
           chmod 755 "$fixture"
           cp scripts/smoke_ordinary_chromium.py "$fixture/"
