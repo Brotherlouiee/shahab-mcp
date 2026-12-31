@@ -279,6 +279,7 @@ class FetchResult:
     request_sha256: str = ""
     replay_metadata: dict | None = None
     response_charset: str | None = None
+    response_referrer_policy: str | None = None
     browser_headers: tuple[tuple[str,str], ...] = ()
 
     def source_ref(self) -> dict:
@@ -302,6 +303,7 @@ class FetchResult:
                 "network_attempts":self.network_attempts,
                 "total_response_body_bytes":self.total_response_body_bytes,
                 "method":self.method,"operation":self.operation,"request_sha256":self.request_sha256,
+                **({"response_referrer_policy":self.response_referrer_policy} if self.response_referrer_policy=="strict-origin-when-cross-origin" else {}),
                 "ttl_valid": self.ttl_remaining_seconds > 0 if self.freshness == "cached" and self.ttl_remaining_seconds is not None else None}
 
 _EVIDENCE_LOCK_GUARD = RLock()
@@ -330,6 +332,8 @@ class EvidenceRecorder:
             "content_encoding": result.content_encoding}
         if isinstance(self.profile,LoadedSiteProfile):
             observation["response_charset"] = result.response_charset
+            if result.response_referrer_policy == "strict-origin-when-cross-origin":
+                observation["response_referrer_policy"] = result.response_referrer_policy
         with self._lock:
             if body_path.exists():
                 if body_path.read_bytes() != result.body: raise SourceError("evidence_hash_collision")
@@ -422,16 +426,18 @@ class SourceClient:
         try:return str(httpx.URL(url))
         except (TypeError,ValueError) as exc:raise SourceError("blocked","invalid URL") from exc
 
-    def _http(self) -> httpx.Client:
-        if self._client is None:
+    def _http(self, *, fresh=False) -> httpx.Client:
+        if fresh or self._client is None:
             cfg = self.profile.profile.runtime
             transport = self._transport if self._transport is not None else _PublicHTTPSHTTPTransport(
                 getattr(self.profile.profile,"tls_trust_store","certifi"))
-            self._client = httpx.Client(verify=True, follow_redirects=False,
+            client = httpx.Client(verify=True, follow_redirects=False,
                 timeout=httpx.Timeout(cfg.timeout_seconds, connect=cfg.connect_timeout_seconds),
                 headers={"User-Agent": "Shahab-MCP-Core/0.2.0 (public-read-only)",
                          "Accept": "text/html,application/xhtml+xml,application/xml,text/xml,application/json,application/ld+json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain"},
                 limits=httpx.Limits(max_connections=6, max_keepalive_connections=3), transport=transport)
+            if fresh:return client
+            self._client=client
         return self._client
 
     def _read_request(self,method,url,payload,mime,accept,headers,**kwargs):
@@ -458,12 +464,14 @@ class SourceClient:
                 operation, "GET", url, request_sha256)
 
     @staticmethod
-    def request_digest(method: str, url: str, accept: str, body: bytes | None = None, *, browser_cors=None) -> str:
+    def request_digest(method: str, url: str, accept: str, body: bytes | None = None, *, browser_cors=None, public_referrer=None) -> str:
         body_hash=sha256(body).hexdigest() if body is not None else None
         identity=[method.upper(),url,accept.strip().lower(),body_hash]
         if browser_cors is not None:
             identity.append(browser_cors)
-        canonical=json.dumps(identity,ensure_ascii=False,separators=(",",":"),sort_keys=browser_cors is not None)
+        if public_referrer is not None:
+            identity.append({"public_referrer": public_referrer})
+        canonical=json.dumps(identity,ensure_ascii=False,separators=(",",":"),sort_keys=browser_cors is not None or public_referrer is not None)
         return sha256(canonical.encode("utf-8")).hexdigest()
 
     def _replay(self, url: str, *, accept: str, max_bytes: int, operation: str, request_sha256: str) -> FetchResult:
@@ -510,7 +518,7 @@ class SourceClient:
               ttl_seconds: int | None = None, max_bytes: int | None = None, force_refresh: bool = False,
               redirect_authorizer: Callable[[str, str, int, str], bool] | None = None,
               operation: str = "read_source", cache_authorizer=None, replay_authorizer=None,
-              browser_resource: bool = False, browser_cors=None) -> FetchResult:
+              browser_resource: bool = False, browser_cors=None, public_referrer=None) -> FetchResult:
         self.validate_url(url)
         url=self.canonical_url(url)
         self.validate_url(url)
@@ -540,9 +548,19 @@ class SourceClient:
             if fields is None or verb not in ("GET","OPTIONS"):
                 raise SourceError("browser_cors_authority_denied")
             outgoing.update(fields)
-        request_sha256=self.request_digest(verb,url,accept,browser_cors=browser_cors)
+        if public_referrer is not None:
+            if (browser_resource or browser_cors is not None or self.budget_authority is None or cfg.replay_directory
+                    or not isinstance(self.profile,LoadedSiteProfile) or not isinstance(public_referrer,str)
+                    or not public_referrer.endswith("/") or public_referrer.count("/")!=3):
+                raise SourceError("public_referrer_authority_required")
+            source= urlsplit(public_referrer); dest=urlsplit(url)
+            pair={"source_origin":public_referrer[:-1],"target_origin":f"{dest.scheme}://{dest.netloc}"}
+            if source.scheme!="https" or source.username or source.password or source.query or source.fragment or pair not in self.profile.profile.public_referrer_pairs:
+                raise SourceError("public_referrer_scope_denied")
+            outgoing["Referer"]=public_referrer
+        request_sha256=self.request_digest(verb,url,accept,browser_cors=browser_cors,public_referrer=public_referrer)
         ttl=cfg.cache_ttl_seconds if ttl_seconds is None else max(0, ttl_seconds)
-        if browser_resource:
+        if browser_resource or public_referrer is not None:
             if cfg.replay_directory:
                 raise SourceError("browser_live_source_required")
             ttl=0
@@ -573,7 +591,7 @@ class SourceClient:
         deadline=started+cfg.timeout_seconds
         redirect_chain=[];visited={url};attempts=0;total_response_bytes=0
         try:
-            client=self._http()
+            client=self._http(fresh=public_referrer is not None)
             while True:
                 remaining=deadline-self._monotonic()
                 if remaining<=0:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
@@ -581,7 +599,8 @@ class SourceClient:
                 request_timeout=httpx.Timeout(remaining,connect=min(cfg.connect_timeout_seconds,remaining))
                 reservation=self._reserve_dispatch(operation=operation,url=current,method=verb,request_bytes=0,
                     max_response_bytes=limit,deadline_seconds=remaining,
-                    **({"browser_cors":browser_cors} if browser_cors is not None else {}))
+                    **({"browser_cors":browser_cors} if browser_cors is not None else {}),
+                    **({"public_referrer":public_referrer} if public_referrer is not None else {}))
                 attempts+=1
                 attempt_accounted=0;attempt_outcome="transport_error"
                 def account_chunk(chunk):
@@ -597,12 +616,14 @@ class SourceClient:
                     if charged<len(chunk):
                         raise SourceError("response_too_large",redirect_chain=redirect_chain)
                 try:
-                  if browser_resource:
+                  if browser_resource or public_referrer is not None:
                     client.cookies.clear()
                   with client.stream(verb, current, headers=outgoing,timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
                     if response.status_code in (301,302,303,307,308):
                         if browser_cors is not None:
                             raise SourceError("browser_cors_redirect_denied",status_code=response.status_code)
+                        if public_referrer is not None:
+                            raise SourceError("public_referrer_redirect_denied",status_code=response.status_code)
                         location=response.headers.get("location")
                         if not location:
                             redirect_chain.append({"from_url":current,"status_code":response.status_code,
@@ -690,7 +711,8 @@ class SourceClient:
                         redirect_chain=tuple(redirect_chain),network_attempts=attempts,
                         total_response_body_bytes=total_response_bytes,method=verb,operation=operation,
                         request_sha256=request_sha256,response_charset=response.charset_encoding if isinstance(self.profile,LoadedSiteProfile) else None,
-                        browser_headers=browser_headers)
+                        browser_headers=browser_headers,
+                        response_referrer_policy=response.headers.get("referrer-policy") if isinstance(self.profile,LoadedSiteProfile) else None)
                     self.evidence.save(result)
                     if ttl:
                         with self._cache_lock:
@@ -699,7 +721,7 @@ class SourceClient:
                     attempt_outcome="response"
                     return result
                 finally:
-                    if browser_resource:
+                    if browser_resource or public_referrer is not None:
                         client.cookies.clear()
                     self._settle_dispatch(reservation,response_bytes=attempt_accounted,outcome=attempt_outcome)
         except SourceError as exc:
@@ -725,6 +747,8 @@ class SourceClient:
             code="deadline_exceeded" if self._monotonic()>=deadline else "transport_error"
             raise SourceError(code,type(exc).__name__,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain) from exc
         except OSError as exc: raise SourceError("evidence_write_failed", type(exc).__name__) from exc
+        finally:
+            if public_referrer is not None and "client" in locals():client.close()
 
     def post_read(self, url: str, authorization, *, bank_id: str, session_id: str,
                   operation: str, accept: str = "application/json,application/xml,text/xml,text/plain",

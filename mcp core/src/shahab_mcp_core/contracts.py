@@ -75,8 +75,18 @@ PROFILE_DRAFT_TOOLS=(
  ToolSpec("validate_bank_profile_draft","Independently rebuild a draft from the verified discovery registry using the standard BankProfile schema, checking its digest and provenance. No publication.",(("artifact_json",str,...,"Exact returned draft artifact as JSON."),)),
 )
 
+PUBLIC_SEARCH_TOOL=ToolSpec("search_public","Submit one independently reviewed public GET search using an already fetched form page. The Host recomputes the exact URL; no caller-supplied URL or POST.",(("page_id",str,...,"Fetched source form page ID."),("search_id",str,...,"Reviewed search contract identifier returned on source page."),("arguments_json",str,...,"JSON object of reviewed public search field names and values."),("max_chars",int|None,None,"Optional presentation limit.")))
+
+
+PUBLIC_OCR_TOOL=ToolSpec("ocr_public_document","OCR selected pages of an already fetched public PDF using a pinned local engine. Returns unverified page-linked text, never authoritative legal content; no network.",(("page_id",str,...,"Previously fetched PDF page ID."),("pages_json",str,...,"JSON array of one-based selected PDF page numbers.")))
+
+
 def discovery_tools(profile):
     """Single tool catalog with optional capabilities from the trusted site scope."""
     specs = BROWSER_DISCOVERY_TOOLS if profile.browser_render is not None else SITE_DISCOVERY_TOOLS
+    if getattr(profile,"public_search_contracts",{}):
+        specs = specs + (PUBLIC_SEARCH_TOOL,)
+    if getattr(profile,"public_ocr",None) is not None:
+        specs = specs + (PUBLIC_OCR_TOOL,)
     return specs + PROFILE_DRAFT_TOOLS if profile.bank_profile_candidate else specs
 TOOL_BY_NAME={x.name:x for x in TOOLS}

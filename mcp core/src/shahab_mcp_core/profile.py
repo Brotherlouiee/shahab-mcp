@@ -196,6 +196,9 @@ class SiteProfile(BaseModel):
     # Reviewed by the signed public-source publisher, never a tool argument.
     tls_trust_store: Literal["certifi", "platform"] = Field(default="certifi", exclude_if=lambda value: value=="certifi")
     reviewed_display_selectors: list[str] = Field(default_factory=list, exclude_if=lambda value: not value)
+    public_search_contracts: dict[str, dict[str, Any]] = Field(default_factory=dict, exclude_if=lambda value: not value)
+    public_ocr: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
+    public_referrer_pairs: list[dict[str, str]] = Field(default_factory=list, exclude_if=lambda value: not value)
 
     @field_validator("reviewed_display_selectors")
     @classmethod
@@ -250,7 +253,19 @@ class SiteProfile(BaseModel):
         validate_configured_gets(self.configured_gets, self.base_url, domains)
         from .browser_render import validate_browser_policy
         validate_browser_policy(self.browser_render, self.base_url, domains)
-        if self.read_contracts and (self.tls_trust_store!="certifi" or self.reviewed_display_selectors):
+        from .public_search_contract import PublicSearchContract
+        for search_id, contract in self.public_search_contracts.items():
+            if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", search_id):
+                raise ValueError("invalid_public_search_id")
+            reviewed = PublicSearchContract.from_dict(contract)
+            check_url(reviewed.source_url)
+            check_url(reviewed.action_url)
+        if self.public_ocr is not None:
+            from .public_document_ocr import validate_ocr_policy
+            validate_ocr_policy(self.public_ocr)
+        from .public_referral import validate_public_referrer_pairs
+        validate_public_referrer_pairs(self.public_referrer_pairs, domains)
+        if self.read_contracts and (self.tls_trust_store!="certifi" or self.reviewed_display_selectors or self.public_search_contracts or self.public_ocr is not None or self.public_referrer_pairs):
             raise ValueError("reviewed_display_or_tls_not_post_contract")
         if self.browser_render is not None and self.read_contracts:
             raise ValueError("browser_render_not_post_contract")

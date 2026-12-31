@@ -181,10 +181,15 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     "invalid reviewed transient public POST")
             seeds = {scope["seed"]}
         else:
-            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets","browser_render","bank_profile_candidate"}
+            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets","browser_render","bank_profile_candidate","tls_trust_store","reviewed_display_selectors","public_search_contracts","public_ocr","public_referrer_pairs"}
                     and {"root","mode"} <= set(scope)
                     and scope.get("browser_render") == profile.browser_render
                     and scope.get("bank_profile_candidate", False) is profile.bank_profile_candidate
+                    and scope.get("tls_trust_store", "certifi") == profile.tls_trust_store
+                    and scope.get("reviewed_display_selectors", []) == profile.reviewed_display_selectors
+                    and scope.get("public_search_contracts", {}) == profile.public_search_contracts
+                    and scope.get("public_ocr") == profile.public_ocr
+                    and scope.get("public_referrer_pairs", []) == profile.public_referrer_pairs
                     and scope.get("reviewed_configured_gets", []) == profile.configured_gets
                     and validate_configured_gets(profile.configured_gets, root, set(p["domains"])) == profile.configured_gets
                     and scope.get("mode") == "observed_public_get"
@@ -683,11 +688,88 @@ class Host:
                     return True
         return False
 
+    def discovery_referrer(self, url, context):
+        # Called only after discovery_allowed independently proves the actual visible link.
+        scope=self.p.get("discovery_scope") or {}
+        pairs=scope.get("public_referrer_pairs",[])
+        if not pairs or not isinstance(context,tuple) or len(context)!=5 or context[0]!="site_discovery" or context[2]!="read_page":
+            return None
+        try:
+            from shahab_mcp_core.public_referral import derive_public_referrer
+            if pairs!=self.loaded.profile.public_referrer_pairs:
+                return None
+            cfg=self.loaded.profile.runtime
+            raw=self.loaded.resolve_project_path(cfg.evidence_dir)/"raw"
+            state=self.loaded.resolve_project_path(cfg.state_dir)/"public-catalog.json"
+            row=json.loads(state.read_bytes())["pages"][context[3]]
+            digest=row["source_sha256"]
+            body=raw/(digest+".body");meta=raw/(digest+".json")
+            if not re.fullmatch(r"[a-f0-9]{64}",digest) or body.is_symlink() or meta.is_symlink():
+                return None
+            data=body.read_bytes()
+            if hashlib.sha256(data).hexdigest()!=digest or row["url"]!=url:
+                return None
+            matching=[o for o in json.loads(meta.read_bytes())["observations"] if o["bank_id"]==context[1]
+                      and o["url"]==row["source_url"] and o["sha256"]==digest and o["observed_at"]==row["observed_at"]
+                      and o["freshness"]=="live" and o["tls_verification"]=="verified"]
+            if len(matching)!=1:return None
+            return derive_public_referrer(data,row["source_url"],url,matching[0].get("response_referrer_policy"),pairs,set(self.p["domains"]))
+        except (KeyError,ValueError,TypeError,OSError):
+            return None
+
     def discovery_allowed(self, url, limit, timeout, *, owner, context):
         """Trust only the in-process Backend's selected tool/ID; recheck raw parent."""
         scope = self.p.get("discovery_scope")
         if isinstance(context,tuple) and context and context[0]=="site_browser":
             return self.browser_allowed(url,limit,timeout,owner=owner,context=context)
+        if isinstance(context, tuple) and context and context[0] == "site_search":
+            if not scope or self.loaded is None or len(context) != 7 or limit > self.p["response_bytes"]:
+                return False
+            _, site, tool, identifier, generation, search_id, arguments_json = context
+            if site != self.p["bank_id"] or generation != self.p["run_id"] or tool != "search_public":
+                return False
+            try:
+                from shahab_mcp_core.profile import _draft_json
+                from shahab_mcp_core.public_search_contract import PublicSearchContract, project_public_search_url
+                signed = scope.get("public_search_contracts", {})
+                if signed != self.loaded.profile.public_search_contracts or search_id not in signed:
+                    return False
+                contract = PublicSearchContract.from_dict(signed[search_id])
+                cfg = self.loaded.profile.runtime
+                state = self.loaded.resolve_project_path(cfg.state_dir) / "public-catalog.json"
+                raw = self.loaded.resolve_project_path(cfg.evidence_dir) / "raw"
+                if state.is_symlink() or raw.is_symlink():
+                    return False
+                catalog = json.loads(state.read_bytes())
+                row = catalog["pages"][identifier]
+                if (catalog["bank_id"] != site or row["bank_id"] != site or row["page_id"] != identifier
+                        or row.get("evidence_status") != "fetched" or row.get("content_source_url") != contract.source_url):
+                    return False
+                stamp = row["content_observed_at"]
+                digest = row["content_source_sha256"]
+                if not re.fullmatch(r"[a-f0-9]{64}",digest):
+                    return False
+                proof = self.catalog_parents.get((owner,contract.source_url)) or self.discovery_history.get((contract.source_url,digest,stamp))
+                body_path=raw/(digest+".body")
+                meta_path=raw/(digest+".json")
+                if not proof or body_path.is_symlink() or meta_path.is_symlink():
+                    return False
+                body=body_path.read_bytes()
+                if proof["count"] != len(body) or hashlib.sha256(body).hexdigest() != digest:
+                    return False
+                at=datetime.fromisoformat(stamp)
+                if at.tzinfo is None or not proof["started"] <= at.timestamp() <= proof["ended"]:
+                    return False
+                if not any(o["bank_id"]==site and o["url"]==contract.source_url and o["sha256"]==digest
+                           and o["observed_at"]==stamp and o["method"]=="GET" and o["status_code"]==200
+                           and o["freshness"]=="live" and o["tls_verification"]=="verified" and o["cache_origin"]=="network"
+                           and o["operation"]==SEED and o["response_bytes"]==len(body)
+                           and o["content_type"].split(";",1)[0].strip().lower() in ("text/html","application/xhtml+xml")
+                           for o in json.loads(meta_path.read_bytes())["observations"]):
+                    return False
+                return project_public_search_url(body,contract.source_url,contract,_draft_json(arguments_json),observed_source_sha256=digest) == url
+            except (ValueError, TypeError, KeyError, OSError):
+                return False
         if not scope or self.loaded is None or not isinstance(context, tuple) or len(context) != 5:
             return False
         marker, site, tool, identifier, generation = context
@@ -1433,8 +1515,11 @@ class Host:
         op = a["operation"]
         if method == "reserve":
             fields=set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds".split())
-            require(set(a) in (fields,fields|{"browser_cors"}))
+            require(set(a) in (fields,fields|{"browser_cors"},fields|{"public_referrer"}))
             browser_cors=a.get("browser_cors")
+            public_referrer=a.get("public_referrer")
+            if "public_referrer" in a and (v2 or not isinstance(public_referrer,str) or not p.get("discovery_scope")):
+                return False
             if "browser_cors" in a and (browser_cors is None or v2):
                 return False
             if p["mode"] != "live":
@@ -1462,6 +1547,10 @@ class Host:
                           and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner, context=catalog_context)))
             if browser_cors is not None and (hop is not None or not direct):
                 return False
+            if p.get("discovery_scope") and isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_discovery":
+                expected_referrer=self.discovery_referrer(url,catalog_context) if direct else None
+                if expected_referrer!=public_referrer or (public_referrer is not None and hop is not None):return False
+            elif public_referrer is not None:return False
             if hop is not None or not direct:
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
@@ -1487,6 +1576,7 @@ class Host:
                 self.browser_started.add((owner,catalog_context))
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
+            if public_referrer is not None:self.active[token]["public_referrer"]=True
             if not v2 and op == SEED and catalog_context is not None:
                 self.active[token].update(catalog_url=url, catalog_context=catalog_context,
                                           discovery_hops=hop.get("discovery_hops",0) if hop else 0)
@@ -1503,7 +1593,8 @@ class Host:
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
                      destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit,
                      **({"browser_cors_sha256":SourceClient.request_digest(verb,url,"*/*",browser_cors=browser_cors)}
-                        if browser_cors is not None else {}))
+                        if browser_cors is not None else {}),
+                     **({"public_referrer_sha256":SourceClient.request_digest(verb,url,"text/html, application/xhtml+xml, application/json, application/xml, text/xml, application/pdf, text/plain, */*",public_referrer=public_referrer)} if public_referrer is not None else {}))
             return token
 
         session = a["session_id"]
@@ -1550,6 +1641,7 @@ class Host:
                         or status not in (301,302,303,307,308)):
                     return False
                 token,row=active[0]
+                if row.get("public_referrer"):return False
                 context=row.get("catalog_context")
                 hops=row.get("discovery_hops",0)+1
                 if (not isinstance(context,tuple) or context[0] not in ("site_discovery","site_browser")

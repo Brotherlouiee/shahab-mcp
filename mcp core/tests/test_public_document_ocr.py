@@ -1,0 +1,187 @@
+from __future__ import annotations
+
+import unittest
+from dataclasses import replace
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from pypdf import PdfWriter
+
+from shahab_mcp_core.public_document_ocr import (
+    OCRLimits,
+    OCRObservation,
+    PublicDocumentOCRError,
+    TesseractEngine,
+    extract_public_pdf_ocr,
+    configured_ocr,
+    validate_ocr_policy,
+)
+
+
+def _pdf(*, pages=2, width=120, height=72, encrypted=False):
+    writer = PdfWriter()
+    for _ in range(pages):
+        writer.add_blank_page(width, height)
+    if encrypted:
+        writer.encrypt("test-only")
+    stream = BytesIO()
+    writer.write(stream)
+    return stream.getvalue()
+
+
+class FixtureEngine:
+    def __init__(self, outputs=("\u0645\u0627\u062f\u0647 \u06f5\u06f8 \n\u06f1\u06f4\u06f0\u06f4/\u06f8/\u06f1\u06f1\n".encode(),)):
+        self.outputs = list(outputs)
+        self.pngs = []
+        self.budgets = []
+
+    def recognize(self, png, *, timeout_seconds, max_output_bytes):
+        self.pngs.append(png)
+        self.budgets.append((timeout_seconds, max_output_bytes))
+        return OCRObservation(self.outputs.pop(0), "fixture", "a" * 64, "b" * 64, "fas")
+
+
+class PublicDocumentOCRTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = _pdf()
+        self.limits = OCRLimits(dpi=144, max_pages=2, max_source_bytes=20000, max_pixels_per_page=40000,
+                                max_total_pixels=80000, max_output_bytes=4096, timeout_seconds=10)
+
+    def extract(self, *, raw=None, engine=None, numbers=(1,), limits=None, expected_hash=None):
+        raw = self.raw if raw is None else raw
+        return extract_public_pdf_ocr(raw, expected_source_sha256=expected_hash or sha256(raw).hexdigest(),
+                                      page_numbers=numbers, engine=engine or FixtureEngine(), limits=limits or self.limits)
+
+    def test_verbatim_page_provenance_renderer_and_uncertainty(self):
+        content = "\u0645\u0627\u062f\u0647 \u06f5\u06f8 \n\u06f1\u06f4\u06f0\u06f4/\u06f8/\u06f1\u06f1\n"
+        engine = FixtureEngine((content.encode(), b"second page\n"))
+        result = self.extract(engine=engine, numbers=[2, 1])
+        self.assertEqual(result["source_sha256"], sha256(self.raw).hexdigest())
+        self.assertEqual(result["pages_selected"], [2, 1])
+        self.assertEqual(result["pages_total"], 2)
+        self.assertEqual(result["status"], "ocr_unverified")
+        self.assertFalse(result["legal_acceptance"])
+        self.assertFalse(result["network_authority"])
+        self.assertTrue(result["independent_adjudication_required"])
+        page = result["pages"][0]
+        self.assertEqual(page["text_verbatim"], content)
+        self.assertEqual(page["text_sha256"], sha256(content.encode()).hexdigest())
+        self.assertEqual(page["raster_sha256"], sha256(engine.pngs[0]).hexdigest())
+        self.assertTrue(engine.pngs[0].startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual((page["width_pixels"], page["height_pixels"]), (240, 144))
+        self.assertEqual([span["text"] for span in page["numeric_spans_unverified"]], ["\u06f5\u06f8", "\u06f1\u06f4\u06f0\u06f4/\u06f8/\u06f1\u06f1"])
+        expected = sha256(f"shahab-ocr-page-v1\n{result['source_sha256']}\n2\n{page['raster_sha256']}".encode("ascii")).hexdigest()
+        self.assertEqual(page["page_evidence_sha256"], expected)
+        self.assertNotEqual(page["page_evidence_sha256"], result["pages"][1]["page_evidence_sha256"])
+        self.assertEqual(result["engine"]["model_sha256"], "b" * 64)
+        self.assertEqual(engine.budgets[1][1], self.limits.max_output_bytes - len(content.encode()))
+
+    def test_wrong_source_and_resource_limits_fail_before_engine(self):
+        engine = FixtureEngine()
+        for code, kwargs in (
+            ("ocr_source_pin_mismatch", {"expected_hash": "f" * 64}),
+            ("ocr_source_bytes_limit", {"limits": replace(self.limits, max_source_bytes=1)}),
+            ("ocr_page_pixel_limit", {"limits": replace(self.limits, max_pixels_per_page=100)}),
+            ("ocr_page_selection_limit", {"numbers": [1, 2], "limits": replace(self.limits, max_pages=1)}),
+            ("ocr_invalid_page_selection", {"numbers": [1, 1]}),
+            ("ocr_invalid_page_selection", {"numbers": [True]}),
+            ("ocr_invalid_page_selection", {"numbers": [3]}),
+            ("ocr_invalid_limits", {"limits": replace(self.limits, timeout_seconds=float("inf"))}),
+            ("ocr_encrypted_pdf_not_supported", {"raw": _pdf(encrypted=True)}),
+        ):
+            with self.subTest(code=code), self.assertRaisesRegex(PublicDocumentOCRError, code):
+                self.extract(engine=engine, **kwargs)
+        self.assertEqual(engine.pngs, [])
+
+    def test_empty_or_oversized_broken_text_fails_typed_never_legal_pass(self):
+        for data, code in ((b"  \n", "ocr_no_text"), (b"a" * 4097, "ocr_output_limit"), (b"\xff", "ocr_output_invalid_utf8")):
+            with self.subTest(code=code), self.assertRaisesRegex(PublicDocumentOCRError, code):
+                self.extract(engine=FixtureEngine((data,)))
+
+    def test_blank_page_in_partial_text_remains_uncertain(self):
+        result = self.extract(engine=FixtureEngine((b"first", b"")), numbers=[1, 2])
+        self.assertEqual(result["pages"][1]["status"], "ocr_no_text")
+        self.assertTrue(result["pages"][1]["independent_adjudication_required"])
+        self.assertFalse(result["legal_acceptance"])
+
+    def test_engine_unavailable_and_artifact_pin_mismatch(self):
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            engine = TesseractEngine(directory / "missing", "a" * 64, directory, "b" * 64)
+            with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_unavailable"):
+                self.extract(engine=engine)
+            executable = directory / "tesseract"
+            executable.write_bytes(b"not a real engine")
+            (directory / "fas.traineddata").write_bytes(b"synthetic model")
+            wrong = TesseractEngine(executable, "a" * 64, directory, "b" * 64)
+            with patch("shahab_mcp_core.public_document_ocr.subprocess.Popen") as process:
+                with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_pin_mismatch"):
+                    self.extract(engine=wrong)
+                process.assert_not_called()
+
+    def test_engine_identity_does_not_change_mid_document(self):
+        engine = FixtureEngine((b"a", b"b"))
+        original = engine.recognize
+
+        def different(png, **kwargs):
+            observation = original(png, **kwargs)
+            if len(engine.pngs) == 2:
+                return replace(observation, model_sha256="c" * 64)
+            return observation
+
+        engine.recognize = different
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_identity_changed"):
+            self.extract(engine=engine, numbers=[1, 2])
+
+    def test_policy_validation_is_syntax_only_and_rejects_untrusted_shape(self):
+        policy = {"engine": {"executable": "/missing/tesseract", "executable_sha256": "a" * 64,
+                             "tessdata_directory": "/missing/models", "model_sha256": "b" * 64},
+                  "limits": dict(vars(self.limits))}
+        with patch("shahab_mcp_core.public_document_ocr._file_sha", side_effect=AssertionError("no file read")):
+            validated = validate_ocr_policy(policy)
+        self.assertEqual(validated, policy)
+        self.assertIsNot(validated["engine"], policy["engine"])
+        for path in ("relative/tesseract", "C:tesseract", "\\\\server\\p", "/foo/*", "/foo/../bar", "/foo\nbar"):
+            with self.subTest(path=path), self.assertRaisesRegex(PublicDocumentOCRError, "ocr_policy_invalid"):
+                validate_ocr_policy({**policy, "engine": {**policy["engine"], "executable": path}})
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_policy_invalid"):
+            validate_ocr_policy({**policy, "engine": {**policy["engine"], "args": ["--foo"]}})
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_policy_invalid"):
+            validate_ocr_policy({**policy, "engine": {**policy["engine"], "model_sha256": "x" * 64}})
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_invalid_limits"):
+            validate_ocr_policy({**policy, "limits": {**policy["limits"], "dpi": True}})
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_unavailable"):
+            configured_ocr(policy, timeout_ceiling=2)
+
+    def test_configured_policy_verifies_pins_and_caps_remaining_timeout(self):
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            executable = directory / "fixture-engine"
+            model = directory / "fas.traineddata"
+            executable.write_bytes(b"engine fixture")
+            model.write_bytes(b"model fixture")
+            policy = {"engine": {"executable": str(executable), "executable_sha256": sha256(executable.read_bytes()).hexdigest(),
+                                 "tessdata_directory": str(directory), "model_sha256": sha256(model.read_bytes()).hexdigest()},
+                      "limits": dict(vars(self.limits))}
+            engine, limits = configured_ocr(policy, timeout_ceiling=1.5)
+            self.assertEqual(engine.executable, executable)
+            self.assertGreater(limits.timeout_seconds, 0)
+            self.assertLessEqual(limits.timeout_seconds, 1.5)
+            self.assertEqual(limits.max_pages, self.limits.max_pages)
+            model.write_bytes(b"changed fixture")
+            with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_pin_mismatch"):
+                configured_ocr(policy, timeout_ceiling=1.5)
+    def test_total_pixel_and_output_budget_is_shared_between_pages(self):
+        engine = FixtureEngine((b"a", b"b"))
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_page_pixel_limit"):
+            self.extract(engine=engine, numbers=[1, 2], limits=replace(self.limits, max_total_pixels=40000))
+        self.assertEqual(len(engine.pngs), 1)
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_output_limit"):
+            self.extract(engine=FixtureEngine((b"abc", b"def")), numbers=[1, 2], limits=replace(self.limits, max_output_bytes=5))
+
+
+if __name__ == "__main__":
+    unittest.main()
