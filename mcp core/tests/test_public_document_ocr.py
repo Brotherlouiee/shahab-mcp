@@ -18,6 +18,7 @@ from shahab_mcp_core.public_document_ocr import (
     extract_public_pdf_ocr,
     configured_ocr,
     validate_ocr_policy,
+    numeric_word_conflicts,
 )
 
 
@@ -78,6 +79,84 @@ class PublicDocumentOCRTests(unittest.TestCase):
         self.assertNotEqual(page["page_evidence_sha256"], result["pages"][1]["page_evidence_sha256"])
         self.assertEqual(result["engine"]["model_sha256"], "b" * 64)
         self.assertEqual(engine.budgets[1][1], self.limits.max_output_bytes - len(content.encode()))
+
+    def test_numeric_redundancy_and_dual_model_disagreement_never_rewrite_text(self):
+        # Real failure shape: words and adjacent printed digits disagree.
+        primary = ("\u06cc\u06a9\u0635\u062f \u0648 \u0628\u06cc\u0633\u062a \u0648\n"
+                   "\u0633\u0648\u0645 (\u06f1\u06f3\u06f3) 1302/3/30")
+        review = primary.replace("1302/3/30", "1402/3/30")
+        conflicts = numeric_word_conflicts(primary)
+        self.assertEqual(conflicts[0]["words_candidate"], "123")
+        self.assertEqual(conflicts[0]["observed_digits"], "\u06f1\u06f3\u06f3")
+        self.assertEqual(numeric_word_conflicts(primary.replace("\u06f1\u06f3\u06f3", "\u06f1\u06f2\u06f3")), [])
+        self.assertEqual(numeric_word_conflicts("material (123)"), [])
+        self.assertEqual(numeric_word_conflicts("one (123)"), [])
+        engine = FixtureEngine((primary.encode(),))
+        original = engine.recognize
+
+        def dual(png, **kwargs):
+            return replace(original(png, **kwargs), review_text=review.encode(), review_model_sha256="c" * 64)
+
+        engine.recognize = dual
+        result = self.extract(engine=engine)
+        page = result["pages"][0]
+        self.assertEqual(page["text_verbatim"], primary)
+        self.assertEqual(page["numeric_word_conflicts"], conflicts)
+        self.assertEqual(page["review_observation"]["primary_only_tokens"], ["1302/3/30"])
+        self.assertEqual(page["review_observation"]["review_only_tokens"], ["1402/3/30"])
+        self.assertTrue(page["review_observation"]["agreement_is_not_verification"])
+        self.assertEqual(page["review_observation"]["text_verbatim"], review)
+        self.assertEqual(result["output_bytes"], len(primary.encode()) + len(review.encode()))
+        self.assertFalse(result["legal_acceptance"])
+
+    def test_dual_model_both_outputs_share_budget_and_identity(self):
+        engine = FixtureEngine((b"primary", b"second"))
+        original = engine.recognize
+        count = 0
+
+        def dual(png, **kwargs):
+            nonlocal count
+            count += 1
+            return replace(original(png, **kwargs), review_text=b"review",
+                           review_model_sha256=("c" if count == 1 else "d") * 64)
+
+        engine.recognize = dual
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_identity_changed"):
+            self.extract(engine=engine, numbers=[1, 2])
+        other = FixtureEngine((b"primary",))
+        first = other.recognize
+        other.recognize = lambda png, **kwargs: replace(first(png, **kwargs), review_text=b"review",
+                                                        review_model_sha256="c" * 64)
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_output_limit"):
+            self.extract(engine=other, limits=replace(self.limits, max_output_bytes=10))
+
+    def test_signed_alternate_model_and_dll_inventory_fail_closed(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            executable = root / "tesseract.exe"
+            executable.write_bytes(b"fixture")
+            (root / "fas.traineddata").write_bytes(b"primary")
+            (root / "script").mkdir()
+            model = root / "script" / "Arabic.traineddata"
+            model.write_bytes(b"review")
+            dll = root / "runtime.dll"
+            dll.write_bytes(b"dll")
+            digest = lambda path: sha256(path.read_bytes()).hexdigest()
+            policy = {"engine": {"executable": str(executable), "executable_sha256": digest(executable),
+                                 "tessdata_directory": str(root), "model_sha256": digest(root / "fas.traineddata"),
+                                 "review_model_sha256": digest(model), "runtime_dll_sha256": {"runtime.dll": digest(dll)}},
+                      "limits": dict(vars(self.limits))}
+            engine, _ = configured_ocr(policy, timeout_ceiling=2)
+            self.assertEqual(engine.review_model_sha256, digest(model))
+            validated = validate_ocr_policy(policy)
+            self.assertIsNot(validated["engine"]["runtime_dll_sha256"], policy["engine"]["runtime_dll_sha256"])
+            dll.write_bytes(b"changed")
+            with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_runtime_dependency_pin_mismatch"):
+                configured_ocr(policy, timeout_ceiling=2)
+            dll.write_bytes(b"dll")
+            model.write_bytes(b"changed")
+            with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_pin_mismatch"):
+                configured_ocr(policy, timeout_ceiling=2)
 
     def test_wrong_source_and_resource_limits_fail_before_engine(self):
         engine = FixtureEngine()

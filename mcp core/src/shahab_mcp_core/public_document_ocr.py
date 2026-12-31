@@ -14,6 +14,8 @@ import re
 import subprocess
 import tempfile
 import time
+import unicodedata
+from collections import Counter
 from contextlib import closing
 from dataclasses import dataclass, replace
 from hashlib import sha256
@@ -57,6 +59,8 @@ class OCRObservation:
     engine_sha256: str
     model_sha256: str
     language: str
+    review_text: bytes | None = None
+    review_model_sha256: str | None = None
 
 
 class OCREngine(Protocol):
@@ -99,6 +103,8 @@ class TesseractEngine:
     tessdata_directory: Path
     model_sha256: str
     library_directory: Path | None = None
+    review_model_sha256: str | None = None
+    runtime_dll_sha256: dict[str, str] | None = None
 
     def _verified(self) -> tuple[Path, Path]:
         try:
@@ -115,11 +121,26 @@ class TesseractEngine:
                 raise PublicDocumentOCRError("ocr_engine_configuration_invalid")
             if _file_sha(executable) != self.executable_sha256 or _file_sha(model) != self.model_sha256:
                 raise PublicDocumentOCRError("ocr_engine_pin_mismatch")
+            if self.review_model_sha256 is not None:
+                review = directory / "script" / "Arabic.traineddata"
+                if (review.parent.is_symlink() or review.is_symlink() or not review.is_file()
+                        or not _digest(self.review_model_sha256)
+                        or _file_sha(review) != self.review_model_sha256):
+                    raise PublicDocumentOCRError("ocr_engine_pin_mismatch")
+            if self.runtime_dll_sha256 is not None:
+                actual = {entry.name.lower(): entry for entry in executable.parent.iterdir()
+                          if entry.suffix.lower() == ".dll"}
+                if set(actual) != set(self.runtime_dll_sha256) or any(
+                    entry.is_symlink() or not entry.is_file() or _file_sha(entry) != self.runtime_dll_sha256[name]
+                    for name, entry in actual.items()
+                ):
+                    raise PublicDocumentOCRError("ocr_runtime_dependency_pin_mismatch")
             return executable, directory
         except (OSError, TypeError, RuntimeError) as exc:
             raise PublicDocumentOCRError("ocr_engine_unavailable") from exc
 
-    def recognize(self, png: bytes, *, timeout_seconds: float, max_output_bytes: int) -> OCRObservation:
+    def _recognize_pass(self, png: bytes, *, timeout_seconds: float, max_output_bytes: int,
+                        language: str, psm: str) -> bytes:
         if type(max_output_bytes) is not int or max_output_bytes <= 0 or type(timeout_seconds) not in (int, float) or not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
             raise PublicDocumentOCRError("ocr_invalid_limits")
         deadline = time.monotonic() + timeout_seconds
@@ -143,7 +164,7 @@ class TesseractEngine:
                 raster.seek(0)
                 # A file-backed input avoids pipe deadlock. Retained output is
                 # bounded to the authorized limit + one byte, even on failure.
-                command = [str(executable), "stdin", "stdout", "--tessdata-dir", str(directory), "-l", "fas", "--psm", "3"]
+                command = [str(executable), "stdin", "stdout", "--tessdata-dir", str(directory), "-l", language, "--oem", "1", "--psm", psm]
                 with subprocess.Popen(command, stdin=raster, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                       shell=False, cwd=workspace, env=env) as process:
                     result: list[bytes] = []
@@ -177,9 +198,31 @@ class TesseractEngine:
                         reader.join()
                 self._verified()
                 _remaining(deadline)
-                return OCRObservation(result[0], "tesseract", self.executable_sha256, self.model_sha256, "fas")
+                return result[0]
         except OSError as exc:
             raise PublicDocumentOCRError("ocr_engine_unavailable") from exc
+
+
+    def recognize(self, png: bytes, *, timeout_seconds: float, max_output_bytes: int) -> OCRObservation:
+        if (type(max_output_bytes) is not int or max_output_bytes <= 0
+                or type(timeout_seconds) not in (int, float)
+                or not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
+            raise PublicDocumentOCRError("ocr_invalid_limits")
+        deadline = time.monotonic() + timeout_seconds
+        primary = self._recognize_pass(png, timeout_seconds=_remaining(deadline),
+                                       max_output_bytes=max_output_bytes, language="fas", psm="3")
+        review_text = None
+        if self.review_model_sha256 is not None:
+            remaining_bytes = max_output_bytes - len(primary)
+            if remaining_bytes <= 0:
+                raise PublicDocumentOCRError("ocr_output_limit")
+            # A second independently trained script model has different errors;
+            # agreement is still not proof and its raw output never replaces the primary.
+            review_text = self._recognize_pass(png, timeout_seconds=_remaining(deadline),
+                                              max_output_bytes=remaining_bytes,
+                                              language="script/Arabic", psm="6")
+        return OCRObservation(primary, "tesseract", self.executable_sha256, self.model_sha256,
+                              "fas", review_text, self.review_model_sha256)
 
 
 def _policy_absolute_path(value: object) -> bool:
@@ -207,16 +250,27 @@ def validate_ocr_policy(policy: dict) -> dict:
         raise PublicDocumentOCRError("ocr_policy_invalid")
     engine, limits = policy["engine"], policy["limits"]
     required_engine = {"executable", "executable_sha256", "tessdata_directory", "model_sha256"}
-    if type(engine) is not dict or not required_engine.issubset(engine) or set(engine) - (required_engine | {"library_directory"}):
+    if type(engine) is not dict or not required_engine.issubset(engine) or set(engine) - (required_engine | {"library_directory", "review_model_sha256", "runtime_dll_sha256"}):
         raise PublicDocumentOCRError("ocr_policy_invalid")
     if any(not _policy_absolute_path(engine[key]) for key in ("executable", "tessdata_directory")) or (
         "library_directory" in engine and not _policy_absolute_path(engine["library_directory"])
     ) or any(not _digest(engine[key]) for key in ("executable_sha256", "model_sha256")):
         raise PublicDocumentOCRError("ocr_policy_invalid")
+    if "review_model_sha256" in engine and not _digest(engine["review_model_sha256"]):
+        raise PublicDocumentOCRError("ocr_policy_invalid")
+    if "runtime_dll_sha256" in engine:
+        dlls = engine["runtime_dll_sha256"]
+        if (type(dlls) is not dict or not dlls or any(
+                not isinstance(name, str) or re.fullmatch(r"[a-z0-9_.-]+\.dll", name) is None
+                or not _digest(digest) for name, digest in dlls.items())):
+            raise PublicDocumentOCRError("ocr_policy_invalid")
     if type(limits) is not dict or set(limits) != set(OCRLimits.__dataclass_fields__):
         raise PublicDocumentOCRError("ocr_policy_invalid")
     OCRLimits(**limits).validate()
-    return {"engine": dict(engine), "limits": dict(limits)}
+    detached = dict(engine)
+    if "runtime_dll_sha256" in detached:
+        detached["runtime_dll_sha256"] = dict(detached["runtime_dll_sha256"])
+    return {"engine": detached, "limits": dict(limits)}
 
 
 def configured_ocr(policy: dict, *, timeout_ceiling: float) -> tuple[TesseractEngine, OCRLimits]:
@@ -230,13 +284,81 @@ def configured_ocr(policy: dict, *, timeout_ceiling: float) -> tuple[TesseractEn
     args = config["engine"]
     engine = TesseractEngine(executable=Path(args["executable"]), executable_sha256=args["executable_sha256"],
                             tessdata_directory=Path(args["tessdata_directory"]), model_sha256=args["model_sha256"],
-                            library_directory=Path(args["library_directory"]) if "library_directory" in args else None)
+                            library_directory=Path(args["library_directory"]) if "library_directory" in args else None,
+                            review_model_sha256=args.get("review_model_sha256"),
+                            runtime_dll_sha256=args.get("runtime_dll_sha256"))
     # Validation can be performed on a different publishing platform; if a
     # runtime does not provide the configured native executable fail explicitly.
     if not engine.executable.is_absolute() or not engine.tessdata_directory.is_absolute():
         raise PublicDocumentOCRError("ocr_engine_unavailable")
     engine._verified()
     return engine, replace(limits, timeout_seconds=_remaining(deadline))
+
+
+# A conservative Arabic/Persian digit normalizer, not a numeric correction.
+_NUMERIC_TOKEN = re.compile(r"\d+(?:[./\-٫٬،:]\d+)*")
+_WORD_VALUES: dict[str, int] = {}
+for _value, _forms in (
+    (0, "صفر"), (1, "یک اول یکم"), (2, "دو دوم"), (3, "سه سوم"), (4, "چهار چهارم"),
+    (5, "پنج پنجم"), (6, "شش ششم"), (7, "هفت هفتم"), (8, "هشت هشتم"), (9, "نه نهم"),
+    (10, "ده دهم"), (11, "یازده یازدهم"), (12, "دوازده دوازدهم"),
+    (13, "سیزده سیزدهم"), (14, "چهارده چهاردهم"), (15, "پانزده پانزدهم"),
+    (16, "شانزده شانزدهم"), (17, "هفده هفدهم"), (18, "هجده هجدهم"),
+    (19, "نوزده نوزدهم"), (20, "بیست بیستم"), (30, "سی سیم سی‌ام"),
+    (40, "چهل چهلم"), (50, "پنجاه پنجاهم"), (60, "شصت شصتم"), (70, "هفتاد هفتادم"),
+    (80, "هشتاد هشتادم"), (90, "نود نودم"), (100, "صد صدم یکصد یکصدم"),
+    (200, "دویست دویستم"), (300, "سیصد سیصدم"), (400, "چهارصد چهارصدم"),
+    (500, "پانصد پانصدم"), (600, "ششصد ششصدم"), (700, "هفتصد هفتصدم"),
+    (800, "هشتصد هشتصدم"), (900, "نهصد نهصدم"),
+):
+    for _word in _forms.split():
+        _WORD_VALUES[_word] = _value
+_WORD = "(?:" + "|".join(map(re.escape, sorted(_WORD_VALUES, key=len, reverse=True))) + ")"
+_WRITTEN_DIGITS = re.compile(r"(?<![\w])(?P<words>" + _WORD + r"(?:[\s\u200c]+و[\s\u200c]+" + _WORD +
+                             r"){0,2})[\s\u200c]*\((?P<digits>\d{1,3})\)")
+
+
+def _normalize_digits(text: str) -> str:
+    return "".join(str(unicodedata.decimal(char)) if char.isdecimal() else char for char in text)
+
+
+def numeric_word_conflicts(text: str) -> list[dict]:
+    """Flag redundant printed number-words contradicting adjacent parenthesized digits.
+
+    Only simple 0..999 additive Persian forms with unambiguous descending place
+    values are recognized. A mismatch creates candidates, never a correction.
+    """
+    normalized = text.translate(str.maketrans({"ي": "ی", "ك": "ک"}))
+    result = []
+    for match in _WRITTEN_DIGITS.finditer(normalized):
+        words = re.split(r"[\s\u200c]+و[\s\u200c]+", match["words"])
+        values = [_WORD_VALUES[word] for word in words]
+        if len(values) > 1 and not (
+            all(a > b > 0 for a, b in zip(values, values[1:]))
+            and all(a >= 100 and a % 100 == 0 or a >= 20 and a % 10 == 0 for a in values[:-1])
+            and len({3 if v >= 100 else 2 if v >= 10 else 1 for v in values}) == len(values)
+        ):
+            continue
+        digits = int(_normalize_digits(match["digits"]))
+        candidate = sum(values)
+        if digits != candidate:
+            result.append({"observed_words": text[match.start("words"):match.end("words")],
+                           "observed_digits": text[match.start("digits"):match.end("digits")],
+                           "words_candidate": str(candidate), "reason": "number_words_disagree_with_digits",
+                           "independent_adjudication_required": True})
+    return result
+
+
+def _numeric_review(primary: str, secondary: str) -> dict:
+    first = Counter(_normalize_digits(m.group()) for m in _NUMERIC_TOKEN.finditer(primary))
+    second = Counter(_normalize_digits(m.group()) for m in _NUMERIC_TOKEN.finditer(secondary))
+    return {
+        "primary_only_tokens": sorted((first - second).elements()),
+        "review_only_tokens": sorted((second - first).elements()),
+        "comparison": "numeric_token_multiset_not_field_alignment",
+        "agreement_is_not_verification": True,
+    }
+
 
 def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numbers: Sequence[int],
                            engine: OCREngine, limits: OCRLimits) -> dict:
@@ -313,7 +435,7 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                                     raise PublicDocumentOCRError("ocr_page_pixel_limit", number)
                                 total_pixels += actual_pixels
                                 buf = BytesIO()
-                                image.save(buf, format="PNG")
+                                image.save(buf, format="PNG", dpi=(limits.dpi, limits.dpi))
                                 png = buf.getvalue()
                     # PDFium contexts and Pillow backing bitmap are closed
                     # before invoking the local engine. Keep only exact PNG.
@@ -329,20 +451,28 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                     _remaining(deadline)
                     if not isinstance(observed, OCRObservation) or not isinstance(observed.text, bytes) or not _digest(observed.engine_sha256) or not _digest(observed.model_sha256) or not isinstance(observed.engine_name, str) or not observed.engine_name or observed.language != "fas":
                         raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
-                    current = (observed.engine_name, observed.engine_sha256, observed.model_sha256, observed.language)
+                    if ((observed.review_text is None) != (observed.review_model_sha256 is None)
+                            or observed.review_text is not None and
+                            (not isinstance(observed.review_text, bytes) or not _digest(observed.review_model_sha256))):
+                        raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                    current = (observed.engine_name, observed.engine_sha256, observed.model_sha256, observed.language,
+                               observed.review_model_sha256)
                     if identity is not None and current != identity:
                         raise PublicDocumentOCRError("ocr_engine_identity_changed", number)
                     identity = current
-                    if len(observed.text) > available:
+                    actual_output = len(observed.text) + len(observed.review_text or b"")
+                    if actual_output > available:
                         raise PublicDocumentOCRError("ocr_output_limit", number)
-                    text_bytes += len(observed.text)
+                    text_bytes += actual_output
                     try:
                         text = observed.text.decode("utf-8", errors="strict")
+                        review_text = (observed.review_text.decode("utf-8", errors="strict")
+                                       if observed.review_text is not None else None)
                     except UnicodeDecodeError as exc:
                         raise PublicDocumentOCRError("ocr_output_invalid_utf8", number) from exc
                     raster_hash = sha256(png).hexdigest()
                     evidence = sha256(f"shahab-ocr-page-v1\n{source_hash}\n{number}\n{raster_hash}".encode("ascii")).hexdigest()
-                    pages.append({
+                    projection = {
                         "page_number": number, "source_sha256": source_hash,
                         "page_evidence_sha256": evidence, "raster_sha256": raster_hash,
                         "width_pixels": actual_width, "height_pixels": actual_height,
@@ -354,7 +484,20 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                         "independent_adjudication_required": True,
                         "uncertainty": ["all_ocr_text_unverified", "dates_numbers_and_article_references_require_independent_adjudication",
                                         "omitted_or_nonnumeric_misrecognized_fields_may_not_appear_in_numeric_spans"],
-                    })
+                    }
+                    conflicts = numeric_word_conflicts(text)
+                    if conflicts:
+                        projection["numeric_word_conflicts"] = conflicts
+                    if review_text is not None:
+                        assert observed.review_text is not None
+                        projection["review_observation"] = {
+                            "language": "script/Arabic", "psm": 6,
+                            "model_sha256": observed.review_model_sha256,
+                            "text_verbatim": review_text, "text_sha256": sha256(observed.review_text).hexdigest(),
+                            "numeric_word_conflicts": numeric_word_conflicts(review_text),
+                            **_numeric_review(text, review_text),
+                        }
+                    pages.append(projection)
         finally:
             _pdfium_lock.release()
     except PublicDocumentOCRError:
@@ -368,6 +511,7 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
     return {"document_type": "pdf_ocr", "source_sha256": source_hash, "pages_total": count,
             "pages_selected": list(page_numbers), "pages": pages, "total_pixels": total_pixels,
             "output_bytes": text_bytes, "engine": {"name": identity[0], "sha256": identity[1],
-                                                     "model_sha256": identity[2], "language": identity[3]},
+                                                     "model_sha256": identity[2], "language": identity[3],
+                                                     **({"review_model_sha256": identity[4]} if identity[4] else {})},
             "status": "ocr_unverified", "ocr_performed": True, "network_authority": False,
             "legal_acceptance": False, "independent_adjudication_required": True}
