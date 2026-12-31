@@ -66,13 +66,22 @@ try:
     assert portfile.is_file(), "local Chrome DevTools did not start"
     port=int(portfile.read_text().splitlines()[0])
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    text=""; last_url=""
+    text=""; last_url=""; navigated=False
     while time.monotonic()<deadline:
         with opener.open(f"http://127.0.0.1:{port}/json/list",timeout=2) as response:
             targets=json.load(response)
         target=next((t for t in targets if t.get("type")=="page" and t.get("url")=="chrome://sandbox/"),None)
         if target is None:
-            last_url=",".join(t.get("url","") for t in targets if t.get("type")=="page")[:200]
+            pages=[t for t in targets if t.get("type")=="page"]
+            last_url=",".join(t.get("url","") for t in pages)[:200]
+            if len(pages)==1 and not navigated:
+                with connect(pages[0]["webSocketDebuggerUrl"],proxy=None,open_timeout=2,close_timeout=1) as ws:
+                    ws.send(json.dumps({"id":2,"method":"Page.navigate","params":{"url":"chrome://sandbox/"}}))
+                    while time.monotonic()<deadline:
+                        msg=json.loads(ws.recv(timeout=2))
+                        if msg.get("id")==2:
+                            assert not msg.get("error") and not msg.get("result",{}).get("errorText"), "internal sandbox WebUI navigation failed"
+                            navigated=True; break
             time.sleep(.1); continue
         with connect(target["webSocketDebuggerUrl"],proxy=None,open_timeout=2,close_timeout=1) as ws:
             ws.send(json.dumps({"id":1,"method":"Runtime.evaluate","params":{"expression":"document.body?.innerText || ''","returnByValue":True}}))
