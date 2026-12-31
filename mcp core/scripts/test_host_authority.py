@@ -781,7 +781,7 @@ class Host:
         scope=(self.p.get("discovery_scope") or {}).get("ordinary_browser")
         if (not state or state["closed"] or scope is None or not isinstance(context,tuple) or len(context)!=4
                 or context[:3]!=("site_ordinary_browser",self.p["bank_id"],state["context"]) or size!=0
-                or limit>self.p["response_bytes"] or timeout>self.remaining()
+                or limit>self.p["response_bytes"] or self.remaining()<=0
                 or expiry_timestamp(scope["expires_at"])<=time.time()):
             return False
         rid=context[3]
@@ -1661,8 +1661,15 @@ class Host:
                 return False
             url, verb, size = a["exact_url"], a["method"], a["request_bytes"]
             limit, timeout = a["max_response_bytes"], a["deadline_seconds"]
+            # A trusted ordinary CDP event uses the existing Host deadline;
+            # clamp to the current signed remaining time, not an extra cap or
+            # a fractional guard timer. No other request contract changes.
+            remaining=self.remaining()
+            if (isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_ordinary_browser"
+                    and number(timeout)):
+                timeout=min(timeout,remaining)
             if not (type(size) is int and type(limit) is int and 0 < limit <= p["response_bytes"]
-                    and number(timeout) and timeout <= self.remaining()
+                    and number(timeout) and timeout <= remaining
                     and self.requests < p["requests"] and self.used+self.reserved+limit <= p["total_bytes"]):
                 return False
             expected = self.pending.get(owner)

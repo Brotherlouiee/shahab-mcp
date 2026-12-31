@@ -407,7 +407,10 @@ class DefaultDenyCdpController:
     types cannot silently get external connectivity (network-none + empty
     proxy lease queue). Missing/unsupported CDP safety primitives fail startup.
     """
-    _NETWORK_TYPES={"page","iframe","worker","shared_worker","service_worker"}
+    # Chromium 156 introduces browser-owned UI frames (browser_ui). They are
+    # NOT public pages; nevertheless arm Network/Fetch before resume and deny
+    # every request just like other frame targets. Never treat one as content.
+    _NETWORK_TYPES={"page","iframe","worker","shared_worker","service_worker","browser_ui"}
     _CONTROL_TYPES={"tab"}
     _ALLOWED_METHODS={"Target.setAutoAttach","Target.setDiscoverTargets","Target.getTargets",
                       "Network.enable","Fetch.enable","Fetch.failRequest",

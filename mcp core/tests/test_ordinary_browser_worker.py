@@ -142,6 +142,14 @@ class DefaultDenyCdpFixtureTests(unittest.TestCase):
                     c.arm()
                 self.assertFalse(c.ready)
 
+    def test_browser_owned_ui_frame_is_gated_but_never_counts_as_public_page(self):
+        ws,c=self._controller(kind="browser_ui")
+        with self.assertRaises(OrdinaryBrowserProviderError):c.arm()
+        methods=[x["method"] for x in ws.sent]
+        self.assertLess(methods.index("Fetch.enable"),methods.index("Runtime.runIfWaitingForDebugger"))
+        self.assertNotIn("Fetch.continueRequest",methods)
+        self.assertFalse(c.ready)
+
     def test_default_deny_cdp_rejects_continue_and_disarming_commands(self):
         ws,c=self._controller()
         c.arm()
