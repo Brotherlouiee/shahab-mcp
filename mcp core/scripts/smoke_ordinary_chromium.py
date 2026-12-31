@@ -51,6 +51,8 @@ sandbox = browser_run([*args, "chrome://sandbox"])
 text = " ".join(BeautifulSoup(sandbox, "html.parser").get_text(" ", strip=True).split())
 # Require real report of Chromium's internal isolation; do not infer simply
 # because the process starts as nonroot.
-assert re.search(r"(?:Namespace sandbox|SUID sandbox)\s*:?\s*Yes", text, re.I), "Chromium namespace/SUID sandbox not verified"
+print("Chromium internal sandbox report:", text[:1800], flush=True)
+assert re.search(r"PID namespaces?\s*:?\s*Yes", text, re.I), "Chromium PID namespace sandbox not verified"
+assert re.search(r"Network namespaces?\s*:?\s*Yes", text, re.I), "Chromium network namespace sandbox not verified"
 assert re.search(r"Seccomp-BPF sandbox\s*:?\s*Yes", text, re.I), "Chromium seccomp sandbox not verified"
 print("Pinned Chromium executable and native sandbox: verified in network-none OCI fixture")
