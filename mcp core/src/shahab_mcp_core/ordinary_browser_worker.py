@@ -84,6 +84,7 @@ class ChromiumWorkerConfig:
     control_socket: Path | None = None
     ordinary_scope: dict | None = None
     verified_scope_sha256: str | None = None
+    initial_probe: bool = False
 
     def __repr__(self):
         return "<ChromiumWorkerConfig redacted>"
@@ -549,6 +550,7 @@ class DefaultDenyCdpController:
         self._control=None
         self._initial_url=None
         self._initial_started=False
+        self._initial_settlement=None
         self._armed=set()
         self._denied=set()
         self.ready=False
@@ -661,8 +663,12 @@ class DefaultDenyCdpController:
         if len(pages)!=1:_unavailable()
         self._initial_started=True
         result=self._send("Page.navigate",{"url":self._initial_url},session_id=pages[0])
-        if result.get("errorText"):_unavailable()
-        return result.get("frameId")
+        if result.get("errorText"):
+            while self._active_http and self._remaining()>0:
+                try:self._pump(timeout=min(.2,self._remaining()))
+                except TimeoutError:continue
+            return "transport_error"
+        return "navigation_started"
 
     @staticmethod
     def _response_metadata(response):
@@ -681,6 +687,7 @@ class DefaultDenyCdpController:
         self._control.settle(request_id=row["id"],response_bytes=row["count"],outcome=outcome,
                              tls_secure=tls,cached=cached,status=status)
         self._active_http.pop(key)
+        if row["url"]==self._initial_url:self._initial_settlement=outcome
 
     def _network_event(self,method,sid,params):
         key=(sid,params.get("requestId"))
@@ -820,6 +827,7 @@ class ChromiumIsolatedRuntime:
         self._profile=None
         self._guard_directory=None
         self._guard_verified=False
+        self._initial_probe_outcome=None
         self._control=None
         self._process=None
         self._connection=None
@@ -834,6 +842,12 @@ class ChromiumIsolatedRuntime:
     def deny_ready(self):
         return (not self._stopped and self._controller is not None and self._controller.ready
                 and self._process is not None and self._process.poll() is None)
+
+    @property
+    def initial_probe_outcome(self):
+        if self._controller is not None and self._controller._initial_settlement is not None:
+            return self._controller._initial_settlement
+        return self._initial_probe_outcome
 
     @property
     def guard_verified(self):
@@ -873,6 +887,7 @@ class ChromiumIsolatedRuntime:
                 plan=compile_native_guard(self._config.ordinary_scope,verified_scope_sha256=self._config.verified_scope_sha256)
                 self._guard_directory=tempfile.TemporaryDirectory(prefix="shahab-native-guard-",dir=self._config.profile_tmpfs)
                 materialize_native_guard(plan,Path(self._guard_directory.name))
+            if type(self._config.initial_probe) is not bool or (self._config.initial_probe and self._config.control_socket is None):_unavailable()
             if self._config.control_socket is not None and plan is None:_unavailable()
             home=Path(self._profile.name)
             env=dict(os.environ,HOME=str(home),XDG_CONFIG_HOME=str(home/"config"),XDG_CACHE_HOME=str(home/"cache"))
@@ -907,6 +922,8 @@ class ChromiumIsolatedRuntime:
                                     chromium_sha256=self._config.executable_sha256)
                 self._controller.activate_control(self._control,self._config.ordinary_scope["initial_url"])
                 self._bridge.activate_control(self._control)
+                if self._config.initial_probe:
+                    self._initial_probe_outcome=self._controller.navigate_initial()
             self._monitor_thread=threading.Thread(target=self._monitor,daemon=True)
             self._monitor_thread.start()
         except Exception:
