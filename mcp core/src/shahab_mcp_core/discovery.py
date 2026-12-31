@@ -21,6 +21,7 @@ from .parsers import (
 from .profile import LoadedSiteProfile, build_observed_bank_profile, validate_observed_bank_profile, _draft_json
 from .source import SourceClient, SourceError
 from .discovery_config import configured_candidates
+from .public_interstitial import is_public_access_interstitial, INTERSTITIAL_WARNING
 
 # These names identify credential-like fields, not product-specific filters.
 # Observations report the existence of a form or link, never raw hidden values.
@@ -284,7 +285,10 @@ class SiteDiscoveryAdapter(AdapterBase):
         if not isinstance(deadline, (float,int)) or deadline <= time.monotonic():
             return response("not_supported", warnings=["browser_authority_deadline_unavailable"])
         sources, failures, pending = [], [], {}
+        intermediary_seen = False
         def load_resource(uri, kind, cors=None):
+            nonlocal intermediary_seen
+            if intermediary_seen:raise SourceError(INTERSTITIAL_WARNING)
             if uri in pending and cors is None:
                 return pending.pop(uri)
             try:
@@ -294,6 +298,11 @@ class SiteDiscoveryAdapter(AdapterBase):
                 failures.append((uri, exc, cors.get("method") if cors else "GET"))
                 raise
             sources.append(result.source_ref())
+            if result.content_type.split(";",1)[0].strip().lower() in ("text/html","application/xhtml+xml") and is_public_access_interstitial(result.body,result.response_charset):
+                # Never execute a transfer/challenge page in the synthetic
+                # mediated renderer. An ordinary public browser provider is needed.
+                intermediary_seen=True
+                raise SourceError(INTERSTITIAL_WARNING)
             headers = result.browser_headers or (("Content-Type", result.content_type),)
             final = RenderResource(result.status_code, result.body, headers)
             if result.redirect_chain:
@@ -321,9 +330,12 @@ class SiteDiscoveryAdapter(AdapterBase):
                 return response("not_supported", warnings=[exc.code])
             rendering_error = exc.code
         warnings = []
+        if intermediary_seen:
+            view=None
+            warnings.append(INTERSTITIAL_WARNING)
         if view is None or not view.complete or failures:
             warnings.append("browser_render_partial")
-        if rendering_error:
+        if rendering_error and rendering_error not in warnings:
             warnings.append(rendering_error)
         # Status codes remain exact; never include bodies or request headers.
         failure_data = [{"url":uri,"code":exc.code,"status_code":exc.status_code,
@@ -393,6 +405,12 @@ class SiteDiscoveryAdapter(AdapterBase):
         status = "ok"
         domains = set(self.bank.official_domains)
         if mime in ("text/html", "application/xhtml+xml"):
+            if is_public_access_interstitial(body, result.response_charset):
+                # Do not register this as fetched content or expose script or
+                # challenge identifiers. Preserve only the actual source receipt.
+                return response("partial", {**data,"public_access_intermediary":True,"text":"","links":[],"forms":[]},
+                                sources=[src],freshness=result.freshness,warnings=[INTERSTITIAL_WARNING],
+                                coverage={"public_content_available":False,"automatic_traversal":False})
             parsed = parse_html(body, url=final, allowed_domains=domains, max_text=max_chars,
                                 source_encoding=result.response_charset,reviewed_display_selectors=tuple(self.bank.reviewed_display_selectors))
             data.update(title=parsed["title"], text=parsed["text"], headings=parsed["heading_rows"],
