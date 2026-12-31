@@ -6,6 +6,7 @@ on:
       - 'mcp core/src/shahab_mcp_core/ordinary_browser_worker.py'
       - 'mcp core/tests/test_ordinary_browser_worker.py'
       - 'mcp core/scripts/smoke_ordinary_chromium.py'
+      - 'mcp core/scripts/verify_ordinary_browser_native_guard.py'
       - '.github/workflows/ordinary-chromium-image.yml'
 permissions:
   contents: read
@@ -75,3 +76,14 @@ jobs:
             --env SHAHAB_CHROMIUM_EXE=/usr/lib/chromium/chromium --env SHAHAB_GATEWAY_SOCKET=/run/shahab-ordinary-browser/gateway.sock \
             --env SHAHAB_PROFILE_TMPFS=/tmp shahab-browser-ci:dev50 \
             sh -c 'export SHAHAB_CHROMIUM_SHA256=$(cut -d " " -f1 /opt/shahab/browser-binary.sha256); python -I -B /run/shahab-ordinary-browser/test_ordinary_browser_worker.py -v RealChromiumDenySmoke'
+      - name: Native Chromium rule guard synthetic network-none probe
+        run: |
+          fixture=$(mktemp -d)
+          chmod 755 "$fixture"
+          cp scripts/verify_ordinary_browser_native_guard.py "$fixture/"
+          chmod 644 "$fixture/verify_ordinary_browser_native_guard.py"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --security-opt "seccomp=$(realpath containers/ordinary-browser/chromium-seccomp.json)" \
+            --ipc private --cgroupns private --user 10001:10001 --memory 1g --memory-swap 1g --pids-limit 256 --cpus 2 \
+            --shm-size 128m --tmpfs /tmp:rw,noexec,nosuid,nodev,size=268435456 \
+            --mount "type=bind,source=$fixture,target=/run/shahab-ordinary-browser,readonly" \
+            shahab-browser-ci:dev50 python -I -B /run/shahab-ordinary-browser/verify_ordinary_browser_native_guard.py
