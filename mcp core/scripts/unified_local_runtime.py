@@ -28,11 +28,14 @@ import independent_mcp_launcher as launcher
 from mission_catalog import (digest, expiry, identifier, open_catalog, parse,
                              pin, positive, require, safe_bundle)
 from local_mission_server import execute_local, private_save
-from shahab_mcp_core.contracts import TOOLS, SITE_DISCOVERY_TOOLS, BROWSER_DISCOVERY_TOOLS
+from shahab_mcp_core.contracts import TOOLS, SITE_DISCOVERY_TOOLS, BROWSER_DISCOVERY_TOOLS, discovery_tools
 
 SPECS = {s.name:s for s in TOOLS}
 DISCOVERY_SPECS = {s.name:s for s in SITE_DISCOVERY_TOOLS}
 BROWSER_DISCOVERY_SPECS = {s.name:s for s in BROWSER_DISCOVERY_TOOLS}
+
+def discovery_specs(profile):
+    return {s.name:s for s in discovery_tools(profile)}
 
 
 def regular(path):

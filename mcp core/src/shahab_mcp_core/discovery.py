@@ -12,13 +12,13 @@ from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .adapter_base import AdapterBase
-from .contracts import SITE_DISCOVERY_TOOLS
+from .contracts import discovery_tools
 from .models import response
 from .parsers import (
     entity_id, normalize, normalize_search, parse_html, parse_structured_json,
     parse_document, parse_sitemap_xml, searchable_content,
 )
-from .profile import LoadedSiteProfile
+from .profile import LoadedSiteProfile, build_observed_bank_profile, validate_observed_bank_profile, _draft_json
 from .source import SourceClient, SourceError
 from .discovery_config import configured_candidates
 
@@ -161,14 +161,34 @@ class SiteDiscoveryAdapter(AdapterBase):
     """Public-site tools backed by the same Core parser, registry and transport."""
 
     def __init__(self, profile: LoadedSiteProfile, client=None, registry=None,
-                 tool_specs=SITE_DISCOVERY_TOOLS, *, authorization_provider=None):
+                 tool_specs=None, *, authorization_provider=None):
         if not isinstance(profile, LoadedSiteProfile):
             raise TypeError("discovery_requires_site_profile")
         # A SiteProfile alone never grants network access.
         if authorization_provider is None:
             raise ValueError("discovery_requires_host_authority")
-        super().__init__(profile, client, registry, tool_specs,
+        super().__init__(profile, client, registry, discovery_tools(profile.profile) if tool_specs is None else tool_specs,
                          authorization_provider=authorization_provider)
+
+    def _profile_draft_result(self, action):
+        coverage={"observed_only":True,"network_dispatches":0,"operational_bank_profile":False}
+        try:
+            artifact=action()
+        except (TypeError, ValueError) as exc:
+            reason=str(exc)
+            reason=reason if re.fullmatch(r"[a-z0-9_]+",reason) else "profile_draft_schema_invalid"
+            return response("partial", {"artifact":None,"issues":[reason]}, freshness="cached", coverage=coverage)
+        return response("ok", {"artifact":artifact,"issues":[]}, freshness="cached", coverage=coverage)
+
+    def _draft_bank_profile(self, tool_prefix, source_routes_json, category_routes_json="{}"):
+        return self._profile_draft_result(lambda: build_observed_bank_profile(
+            self.bank, lambda ident: self.registry.get("pages",ident),
+            tool_prefix=tool_prefix, source_routes=_draft_json(source_routes_json),
+            category_routes=_draft_json(category_routes_json)))
+
+    def _validate_bank_profile_draft(self, artifact_json):
+        return self._profile_draft_result(lambda: validate_observed_bank_profile(
+            self.bank, lambda ident: self.registry.get("pages",ident), _draft_json(artifact_json)))
 
     def _open_site(self):
         return self._read_url(self.bank.base_url, max_chars=None)

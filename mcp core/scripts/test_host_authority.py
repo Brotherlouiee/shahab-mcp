@@ -172,7 +172,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     and p["module"] == "public_read_contract"
                     and _safe_observation(scope["seed"],root,set(p["domains"])) == (scope["seed"],True)
                     and p["seeds"] == [scope["seed"]] and len(p["reads"]) == 1
-                    and not profile.configured_gets and profile.browser_render is None
+                    and not profile.configured_gets and profile.browser_render is None and not profile.bank_profile_candidate
                     and profile.source_routes == {"public_form":[scope["seed"]]}
                     and profile.read_contracts == {p["reads"][0]["operation"]:p["reads"][0]["contract"]}
                     and p["reads"][0]["effect"] == "public_read_only"
@@ -181,9 +181,10 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     "invalid reviewed transient public POST")
             seeds = {scope["seed"]}
         else:
-            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets","browser_render"}
+            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets","browser_render","bank_profile_candidate"}
                     and {"root","mode"} <= set(scope)
                     and scope.get("browser_render") == profile.browser_render
+                    and scope.get("bank_profile_candidate", False) is profile.bank_profile_candidate
                     and scope.get("reviewed_configured_gets", []) == profile.configured_gets
                     and validate_configured_gets(profile.configured_gets, root, set(p["domains"])) == profile.configured_gets
                     and scope.get("mode") == "observed_public_get"
