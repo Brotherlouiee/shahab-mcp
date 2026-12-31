@@ -183,6 +183,10 @@ class RealChromiumDenySmoke(unittest.TestCase):
         def trace(frame,event,arg):
             if event=="exception" and frame.f_globals.get("__name__")=="shahab_mcp_core.ordinary_browser_worker":
                 faults.append((frame.f_code.co_name,frame.f_lineno,arg[0].__name__))
+                if frame.f_code.co_name=="_pump":
+                    kind=frame.f_locals.get("kind")
+                    if isinstance(kind,str) and kind.isascii() and kind.replace("_", "").isalnum():
+                        faults.append(("target-kind",kind,"duplicate",frame.f_locals.get("sid") in frame.f_locals["self"]._sessions))
             return trace
         sys.settrace(trace)
         try:
