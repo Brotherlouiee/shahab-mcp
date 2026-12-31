@@ -191,6 +191,7 @@ class SiteProfile(BaseModel):
     # Reviewed source facts are not authority; the Host requires the same signed recipe.
     configured_gets: list[dict[str, Any]] = Field(default_factory=list, exclude_if=lambda value: not value)
     browser_render: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
+    ordinary_browser: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
     # Explicitly trusted discovery eligibility, never a caller-selected permission.
     bank_profile_candidate: bool = Field(default=False, strict=True, exclude_if=lambda value: not value)
     # Reviewed by the signed public-source publisher, never a tool argument.
@@ -253,6 +254,8 @@ class SiteProfile(BaseModel):
         validate_configured_gets(self.configured_gets, self.base_url, domains)
         from .browser_render import validate_browser_policy
         validate_browser_policy(self.browser_render, self.base_url, domains)
+        from .ordinary_browser_policy import validate_ordinary_browser_policy
+        validate_ordinary_browser_policy(self.ordinary_browser, self.base_url, domains)
         from .public_search_contract import PublicSearchContract
         for search_id, contract in self.public_search_contracts.items():
             if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", search_id):
@@ -267,6 +270,8 @@ class SiteProfile(BaseModel):
         validate_public_referrer_pairs(self.public_referrer_pairs, domains)
         if self.read_contracts and (self.tls_trust_store!="certifi" or self.reviewed_display_selectors or self.public_search_contracts or self.public_ocr is not None or self.public_referrer_pairs):
             raise ValueError("reviewed_display_or_tls_not_post_contract")
+        if self.ordinary_browser is not None and self.read_contracts:
+            raise ValueError("ordinary_browser_not_post_contract")
         if self.browser_render is not None and self.read_contracts:
             raise ValueError("browser_render_not_post_contract")
         if self.configured_gets and self.read_contracts:

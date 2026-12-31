@@ -181,7 +181,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     "invalid reviewed transient public POST")
             seeds = {scope["seed"]}
         else:
-            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets","browser_render","bank_profile_candidate","tls_trust_store","reviewed_display_selectors","public_search_contracts","public_ocr","public_referrer_pairs"}
+            require(set(scope) <= {"root","mode","reviewed_api_gets","reviewed_configured_gets","browser_render","bank_profile_candidate","tls_trust_store","reviewed_display_selectors","public_search_contracts","public_ocr","public_referrer_pairs","ordinary_browser"}
                     and {"root","mode"} <= set(scope)
                     and scope.get("browser_render") == profile.browser_render
                     and scope.get("bank_profile_candidate", False) is profile.bank_profile_candidate
@@ -189,6 +189,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
                     and scope.get("reviewed_display_selectors", []) == profile.reviewed_display_selectors
                     and scope.get("public_search_contracts", {}) == profile.public_search_contracts
                     and scope.get("public_ocr") == profile.public_ocr
+                    and scope.get("ordinary_browser") == profile.ordinary_browser
                     and scope.get("public_referrer_pairs", []) == profile.public_referrer_pairs
                     and scope.get("reviewed_configured_gets", []) == profile.configured_gets
                     and validate_configured_gets(profile.configured_gets, root, set(p["domains"])) == profile.configured_gets
@@ -393,6 +394,8 @@ class Host:
         # observations after a technical generation retires. No reservation,
         # request budget, cookies, or authorization carries over.
         self.discovery_history = {}
+        # Trusted in-process Backend only, never registered via worker RPC.
+        self.ordinary_browser_bindings = {}
         self.browser_started = set()
         self.browser_parent_sources = {}
         self.browser_selected_urls = {}
@@ -429,6 +432,7 @@ class Host:
             if (self.p["version"] != 1 or self.resource_runtime is not None
                     or self.remaining() > 0 or self.failure or self.active
                     or self.reserved or self.pending or self.flows
+                    or any(not b["closed"] for b in self.ordinary_browser_bindings.values())
                     or any((Path(folder.name)/name).exists()
                            for _, folder in self.workers
                            for name in ("request.json", "response.json"))):
@@ -499,6 +503,8 @@ class Host:
             if len(pending) == 7:  # R3 one-use selected grant; never carry it to another generation.
                 self.pending.pop(owner, None)
                 self.log("selected_pending_discarded", worker=owner)
+        for owner in self.ordinary_browser_bindings:
+            self.close_ordinary_browser_binding(owner=owner)
         self.log("closed", failure=self.failure, unsettled=len(self.active))
 
     def serve(self, path, owner):
@@ -716,6 +722,133 @@ class Host:
             return derive_public_referrer(data,row["source_url"],url,matching[0].get("response_referrer_policy"),pairs,set(self.p["domains"]))
         except (KeyError,ValueError,TypeError,OSError):
             return None
+
+    def bind_ordinary_browser(self, *, owner, context_id, verified_scope_sha256, isolation_proof_sha256):
+        """Trusted in-process Backend only, after independent OCI proof and C02 verification."""
+        with self.lock:
+            scope=(self.p.get("discovery_scope") or {}).get("ordinary_browser")
+            if (not isinstance(scope,dict) or self.loaded is None
+                    or scope!=self.loaded.profile.ordinary_browser
+                    or self.remaining()<=0 or expiry_timestamp(scope["expires_at"])<=time.time()
+                    or self.p.get("mode")!="live" or self.failure
+                    or owner in self.ordinary_browser_bindings or not isinstance(context_id,str) or not context_id
+                    or not isinstance(isolation_proof_sha256,str) or not re.fullmatch("[a-f0-9]{64}",isolation_proof_sha256)):
+                return False
+            expected=hashlib.sha256(json.dumps(scope,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+            if verified_scope_sha256!=expected:return False
+            self.ordinary_browser_bindings[owner]=dict(context=context_id,scope_sha256=expected,
+                proof=isolation_proof_sha256,pending={},seen=set(),active=set(),wire_active={},wire_used=0,wire_reserved=0,peer_proven=False,
+                closed=False)
+            return True
+
+    def prepare_ordinary_browser_request(self, *, owner, context_id, request_id, url, verb, resource_type,
+                                         navigation_authorization=None):
+        """One-shot trusted CDP event admission, never called through agent/worker RPC.
+
+        New document targets require an actual approved visible-link authorization;
+        only the signed public root is eligible for ordinary browser bootstrap.
+        """
+        with self.lock:
+            state=self.ordinary_browser_bindings.get(owner)
+            scope=(self.p.get("discovery_scope") or {}).get("ordinary_browser")
+            if (not state or state["closed"] or self.remaining()<=0 or self.failure or scope is None
+                    or expiry_timestamp(scope["expires_at"])<=time.time()
+                    or state["context"]!=context_id or not isinstance(request_id,str) or not request_id
+                    or request_id in state["seen"]):
+                return False
+            from shahab_mcp_core.ordinary_browser_policy import ordinary_browser_allows_request
+            if not ordinary_browser_allows_request(scope,url,verb,resource_type):return False
+            if resource_type=="Document" and url!=scope["initial_url"]:
+                from shahab_mcp_core.public_navigation_adapter import BrowserClickAuthorization
+                if (type(navigation_authorization) is not BrowserClickAuthorization
+                        or navigation_authorization.context_id!=context_id
+                        or not navigation_authorization.host_admitted_exact_destination(url,scope["public_ip"])):
+                    return False
+            state["seen"].add(request_id)
+            state["pending"][request_id]=(url,verb,resource_type)
+            return True
+
+    def cancel_ordinary_browser_request(self, *, owner, context_id, request_id):
+        """Discard a never-dispatched event, without reusing its identity."""
+        with self.lock:
+            state=self.ordinary_browser_bindings.get(owner)
+            if not state or state["context"]!=context_id or request_id in state["active"]:
+                return False
+            return state["pending"].pop(request_id,None) is not None
+
+    def ordinary_browser_allowed(self,url,limit,timeout,*,owner,context,verb,size):
+        state=self.ordinary_browser_bindings.get(owner)
+        scope=(self.p.get("discovery_scope") or {}).get("ordinary_browser")
+        if (not state or state["closed"] or scope is None or not isinstance(context,tuple) or len(context)!=4
+                or context[:3]!=("site_ordinary_browser",self.p["bank_id"],state["context"]) or size!=0
+                or limit>self.p["response_bytes"] or timeout>self.remaining()
+                or expiry_timestamp(scope["expires_at"])<=time.time()):
+            return False
+        rid=context[3]
+        selected=state["pending"].pop(rid,None)
+        if selected is None or selected[:2]!=(url,verb):return False
+        from shahab_mcp_core.ordinary_browser_policy import ordinary_browser_allows_request
+        return ordinary_browser_allows_request(scope,url,verb,selected[2])
+
+    def reserve_ordinary_wire(self, *, owner, context_id, request_id, host, public_ip, max_wire_bytes):
+        """Independent encrypted-stream budget from the signed policy, not HTTP bytes."""
+        with self.lock:
+            state=self.ordinary_browser_bindings.get(owner)
+            scope=(self.p.get("discovery_scope") or {}).get("ordinary_browser")
+            if (not state or state["closed"] or self.failure or self.remaining()<=0 or scope is None
+                    or expiry_timestamp(scope["expires_at"])<=time.time()
+                    or state["context"]!=context_id or request_id not in state["seen"] or request_id not in state["active"]
+                    or host!=scope["origin"].removeprefix("https://") or public_ip!=scope["public_ip"]
+                    or type(max_wire_bytes) is not int or not 0<max_wire_bytes<=scope["wire_budget"]["per_connection_bytes"]
+                    or state["wire_used"]+state["wire_reserved"]+max_wire_bytes>scope["wire_budget"]["total_bytes"]):
+                return None
+            token=uuid4().hex
+            state["wire_active"][token]=dict(max_bytes=max_wire_bytes,connected=False)
+            state["wire_reserved"]+=max_wire_bytes
+            self.log("ordinary_browser_wire_reserved",worker=owner,ceiling=max_wire_bytes)
+            return token
+
+    def record_ordinary_wire_peer(self, *, owner, context_id, token, public_ip):
+        """Called only by trusted Host gateway after actual pinned socket connect."""
+        with self.lock:
+            state=self.ordinary_browser_bindings.get(owner)
+            scope=(self.p.get("discovery_scope") or {}).get("ordinary_browser")
+            row=state["wire_active"].get(token) if state else None
+            if (not state or not row or not scope or row["connected"] or state["closed"] or self.failure
+                    or state["context"]!=context_id or self.remaining()<=0 or public_ip!=scope["public_ip"]
+                    or expiry_timestamp(scope["expires_at"])<=time.time()):
+                self.failure=self.failure or "ordinary_browser_peer_unverified"
+                return False
+            row["connected"]=True
+            state["peer_proven"]=True
+            self.log("ordinary_browser_pinned_peer_verified",worker=owner)
+            return True
+
+    def settle_ordinary_wire(self, *, owner, context_id, token, sent, received, outcome):
+        with self.lock:
+            state=self.ordinary_browser_bindings.get(owner)
+            if (not state or state["context"]!=context_id or token not in state["wire_active"]
+                    or type(sent) is not int or type(received) is not int or min(sent,received)<0
+                    or sent+received>state["wire_active"][token]["max_bytes"]
+                    or (sent+received>0 and not state["wire_active"][token]["connected"])
+                    or outcome not in {"complete","denied","expired","closed","transport_error","wire_budget_exhausted"}):
+                self.failure=self.failure or "ordinary_browser_wire_settlement_invalid"
+                return False
+            maximum=state["wire_active"].pop(token)["max_bytes"]
+            state["wire_reserved"]-=maximum
+            state["wire_used"]+=sent+received
+            self.log("ordinary_browser_wire_settled",worker=owner,sent=sent,received=received,outcome=outcome)
+            return True
+
+    def close_ordinary_browser_binding(self,*,owner):
+        with self.lock:
+            state=self.ordinary_browser_bindings.get(owner)
+            if not state:return True
+            state["closed"]=True
+            if state["active"] or state["wire_active"] or state["wire_reserved"] or state["pending"]:
+                self.failure=self.failure or "ordinary_browser_unresolved"
+                return False
+            return True
 
     def discovery_allowed(self, url, limit, timeout, *, owner, context):
         """Trust only the in-process Backend's selected tool/ID; recheck raw parent."""
@@ -1506,6 +1639,8 @@ class Host:
                             hop["source_token"] = None
                         else:
                             self.pending.pop(owner, None)
+                if "ordinary_browser_request_id" in row:
+                    self.ordinary_browser_bindings[owner]["active"].discard(row["ordinary_browser_request_id"])
                 del self.active[token]
                 self.log("settled", index=row["index"], count=n, outcome=a["outcome"])
             return True
@@ -1534,7 +1669,11 @@ class Host:
             hop = (expected[6] if expected and len(expected) == 7
                    and isinstance(expected[6], dict) and expected[6].get("kind") == "catalog_redirect" else None)
             if p.get("discovery_scope"):
-                if isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_browser":
+                if isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_ordinary_browser":
+                    direct=(not v2 and op==SEED and browser_cors is None and public_referrer is None
+                            and self.ordinary_browser_allowed(url,limit,timeout,owner=owner,context=catalog_context,verb=verb,size=size))
+                    if not direct:return False
+                elif isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_browser":
                     direct=(not v2 and op==SEED and size==0 and self.browser_allowed(
                         url,limit,timeout,owner=owner,context=catalog_context,verb=verb,browser_cors=browser_cors))
                 else:
@@ -1576,6 +1715,11 @@ class Host:
                 self.browser_started.add((owner,catalog_context))
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
+            if isinstance(catalog_context,tuple) and catalog_context and catalog_context[0]=="site_ordinary_browser":
+                rid=catalog_context[3]
+                self.active[token]["ordinary_browser_request_id"]=rid
+                self.ordinary_browser_bindings[owner]["active"].add(rid)
+
             if public_referrer is not None:self.active[token]["public_referrer"]=True
             if not v2 and op == SEED and catalog_context is not None:
                 self.active[token].update(catalog_url=url, catalog_context=catalog_context,
@@ -1587,7 +1731,7 @@ class Host:
             legacy_parent = (url in p["seeds"] and any(
                 r.get("parent_evidence") == "same_session" and r["parent"] == url
                 for r in (*p.get("catalog_reads", []), *p.get("catalog_scopes", []), *p.get("selected_scopes", []))))
-            if not v2 and op == SEED and verb == "GET" and size == 0 and (p.get("discovery_scope") or legacy_parent):
+            if not v2 and op == SEED and verb == "GET" and size == 0 and (p.get("discovery_scope") or legacy_parent) and "ordinary_browser_request_id" not in self.active[token]:
                 self.catalog_parents.pop((owner,url), None)
                 self.active[token].update(catalog_parent=url, started=_catalog_observation_time())
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,

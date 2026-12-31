@@ -94,10 +94,11 @@ try:
     print("Chromium internal sandbox report:",text[:1800],"last target:",last_url,flush=True)
     # Pinned Chromium WebUI requires user/SUID + PID and network namespaces
     # AND seccomp. No permissive inference from startup alone.
-    assert re.search(r"(?:User namespaces?|SUID sandbox)\s*:?\s*Yes",text,re.I), "Chromium user namespace sandbox not verified"
+    assert re.search(r"Layer 1 Sandbox\s*:?\s*Namespace",text,re.I), "Chromium user namespace sandbox not verified"
     assert re.search(r"PID namespaces?\s*:?\s*Yes",text,re.I), "Chromium PID namespace sandbox not verified"
     assert re.search(r"Network namespaces?\s*:?\s*Yes",text,re.I), "Chromium network namespace sandbox not verified"
     assert re.search(r"Seccomp-BPF sandbox\s*:?\s*Yes",text,re.I), "Chromium seccomp sandbox not verified"
+    assert "You are adequately sandboxed." in text, "Native Chromium security verdict missing"
 finally:
     proc.terminate()
     try: proc.wait(timeout=5)

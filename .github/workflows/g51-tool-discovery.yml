@@ -1,4 +1,4 @@
-name: Unified Core DEV48 G51-G53
+name: Unified Core DEV49 G51-G53
 on:
   pull_request:
     paths:
@@ -31,9 +31,9 @@ on:
       - 'mcp core/tests/test_site_profile.py'
       - 'mcp core/tests/test_observed_bank_profile.py'
       - 'mcp core/pyproject.toml'
-      - 'mcp core/requirements-0.2.7.dev48.lock'
-      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev48-py3-none-any.whl'
-      - 'mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev48-manifest.json'
+      - 'mcp core/requirements-0.2.7.dev49.lock'
+      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev49-py3-none-any.whl'
+      - 'mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev49-manifest.json'
       - '.github/workflows/g51-tool-discovery.yml'
 permissions:
   contents: read
@@ -55,15 +55,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install existing lock and one canonical DEV48 wheel
+      - name: Install existing lock and one canonical DEV49 wheel
         run: |
           python -m venv "$RUNNER_TEMP/g51-ci-venv"
           if [[ -f "$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe" ]]; then PY="$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe"; else PY="$RUNNER_TEMP/g51-ci-venv/bin/python"; fi
           echo "G51_PY=$PY" >> "$GITHUB_ENV"
-          "$PY" -m pip install -r requirements-0.2.7.dev48.lock -r requirements-browser-render.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
-          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev48-py3-none-any.whl
+          "$PY" -m pip install -r requirements-0.2.7.dev49.lock -r requirements-browser-render.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev49-py3-none-any.whl
           "$PY" -m pip check
-          "$PY" -I -B -c "from hashlib import sha256; from pathlib import Path; assert sha256(Path('dist/shahab_mcp_core-0.2.7.dev48-py3-none-any.whl').read_bytes()).hexdigest()=='2966185a17671e105ef8d71f1311522efd33a40728aa43e939a087ad60112416'; assert sha256(Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev48-manifest.json').read_bytes()).hexdigest()=='cba92feedaaa48d6fdb115985238b9e19cd3bfe18bddbeadac8b94aaf664f30e'; import sys; sys.path[:0]=['scripts','tests_candidate']; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; verify(**artifact())"
+          "$PY" -I -B -c "from hashlib import sha256; from pathlib import Path; assert sha256(Path('dist/shahab_mcp_core-0.2.7.dev49-py3-none-any.whl').read_bytes()).hexdigest()=='e8bb2a45987dd1052fb17c84c2dd0f23db105cf575aa07203b8adee7b51822e7'; assert sha256(Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev49-manifest.json').read_bytes()).hexdigest()=='44c6d27b9b73b70cc108416e255bcf3461c20775520a21ae0641c8e1cde40681'; import sys; sys.path[:0]=['scripts','tests_candidate']; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; verify(**artifact())"
       - name: Select existing Chromium binary for real offline render
         run: |
           if [[ "$RUNNER_OS" == "Windows" ]]; then CHROME="C:/Program Files/Google/Chrome/Application/chrome.exe"; else CHROME="$(command -v google-chrome)"; fi
@@ -71,4 +71,4 @@ jobs:
           echo "SHAHAB_BROWSER_TEST_EXE=$CHROME" >> "$GITHUB_ENV"
       - name: G51/G52/G53 and affected installed toolbox regressions (offline)
         run: |
-          "$G51_PY" -I -B -c "import sys,unittest; sys.path[:0]=['.','scripts','tests_candidate','tests']; s=unittest.defaultTestLoader.loadTestsFromNames(['test_public_interstitial','test_public_search_contract','test_public_document_ocr','test_persian_onnx.PersianONNXPolicyTests','test_public_navigation','test_public_navigation_adapter','test_public_referral','test_legal_discovery_integration','test_legal_public_content','test_observed_bank_profile','test_browser_render','test_site_discovery','test_site_profile','test_g51_tool_choice','test_g52_host_generation_expiry','test_g53_execution_bounds','test_read_flow','test_p08_r2_policy','test_stdio','test_mission_public_get','test_independent_mcp_launcher','test_public_content_extraction','test_core','test_core_r02','test_step02_content_documents_systems','test_g49_launcher_routing','test_p17_get_page_count','test_r17_paging','test_task041_public_dns_pinning','test_wire.WireTests','test_session_cookie_policy.Policy','test_session_cookie_policy.FourCookiePeer','test_p17_archives.ArchiveDiagnostics','test_p17_archives.ArchiveNative.test_native_rar_missing_decoder_reports_primary']); r=unittest.TextTestRunner(verbosity=2).run(s); sys.exit(not r.wasSuccessful())"
+          "$G51_PY" -I -B -c "import sys,unittest; sys.path[:0]=['.','scripts','tests_candidate','tests']; s=unittest.defaultTestLoader.loadTestsFromNames(['test_ordinary_browser_policy','test_ordinary_browser_worker','test_public_interstitial','test_public_search_contract','test_public_document_ocr','test_persian_onnx.PersianONNXPolicyTests','test_public_navigation','test_public_navigation_adapter','test_public_referral','test_legal_discovery_integration','test_legal_public_content','test_observed_bank_profile','test_browser_render','test_site_discovery','test_site_profile','test_g51_tool_choice','test_g52_host_generation_expiry','test_g53_execution_bounds','test_read_flow','test_p08_r2_policy','test_stdio','test_mission_public_get','test_independent_mcp_launcher','test_public_content_extraction','test_core','test_core_r02','test_step02_content_documents_systems','test_g49_launcher_routing','test_p17_get_page_count','test_r17_paging','test_task041_public_dns_pinning','test_wire.WireTests','test_session_cookie_policy.Policy','test_session_cookie_policy.FourCookiePeer','test_p17_archives.ArchiveDiagnostics','test_p17_archives.ArchiveNative.test_native_rar_missing_decoder_reports_primary']); r=unittest.TextTestRunner(verbosity=2).run(s); sys.exit(not r.wasSuccessful())"

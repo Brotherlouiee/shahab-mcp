@@ -26,7 +26,7 @@ def inputs():
     runtime_scripts = [ROOT / "scripts" / name for name in ("post_candidate.py", "build_core_wheel.py",
         "run_post_candidate.py", "test_host_authority.py", "resource_runtime.py",
         "resource_gate.py", "resource_verify.py", "resource_reconcile.py")]
-    return [ROOT / "pyproject.toml", ROOT / "LICENSE", ROOT / "requirements-browser-render.lock", ROOT / "requirements-ocr-windows-5.5.6.json", ROOT / "requirements-ocr-onnx.lock", ROOT / "scripts/prepare_persian_ocr_models.py", *runtime_scripts, *sorted(
+    return [ROOT / "pyproject.toml", ROOT / "LICENSE", ROOT / "requirements-browser-render.lock", ROOT / "requirements-ocr-windows-5.5.6.json", ROOT / "requirements-ocr-onnx.lock", ROOT / "scripts/prepare_persian_ocr_models.py", ROOT / "containers/ordinary-browser/Dockerfile", ROOT / "containers/ordinary-browser/chromium-seccomp.json", *runtime_scripts, *sorted(
         (p for p in source.rglob("*") if p.is_file() and p.suffix in {".py", ".json"}),
         key=lambda p: p.as_posix())]
 

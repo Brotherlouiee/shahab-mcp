@@ -203,6 +203,14 @@ class BrowserClickAuthorization(_Private):
                 self._violated = True
                 _deny("ordinary_browser_scope_denied")
 
+    def host_admitted_exact_destination(self, url: str, public_ip: str) -> bool:
+        """Private trusted Host comparison; no new authority or URL exposure."""
+        with self._lock:
+            now = self._clock()
+            return (not self._closed and not self._violated and bool(self._admitted)
+                    and self._scope.approved_at <= now < self._scope.expires_at
+                    and self._admitted[-1] == (url, public_ip))
+
     def _matches_receipt(self, hops: tuple[BrowserNavigationHop, ...]) -> bool:
         with self._lock:
             return (not self._violated and bool(self._admitted)
