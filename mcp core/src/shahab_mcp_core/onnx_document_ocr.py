@@ -22,7 +22,7 @@ from .public_document_ocr import (
 KETAB_SHA = "98208e30cc78d10baa4db833f6152904b70ff36d9690fb96dc310ae23e15d144"
 DETECTOR_SHA = "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d"
 PARISA_SHA = "a0d39efdbd6c845c46dec9974014eeaae78605ebe4de2435364e458437c0bee5"
-RUNTIME_VERSIONS = {"onnxruntime": "1.32.0", "numpy": "2.6.0", "python-bidi": "0.7.0", "Pillow": "13.0.0", "protobuf": "7.37.1", "flatbuffers": "26.12.11", "packaging": "26.4"}
+RUNTIME_VERSIONS = {"onnxruntime": "1.32.0", "numpy": "2.6.0", "python-bidi": "0.7.0", "Pillow": "13.0.0", "protobuf": "7.37.0", "flatbuffers": "26.12.11", "packaging": "26.4"}
 
 
 @dataclass(frozen=True)

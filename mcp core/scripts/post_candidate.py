@@ -31,7 +31,34 @@ def inputs():
         key=lambda p: p.as_posix())]
 
 
+def _exact_pins(path):
+    pins = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#") or "==" not in line:
+            continue
+        name, pin = line.split()[0].split("==", 1)
+        name = re.sub(r"[-_.]+", "-", name).lower()
+        pin = pin.split(";", 1)[0]
+        if name in pins and pins[name] != pin:
+            raise ValueError("conflicting dependency lock: " + name)
+        pins[name] = pin
+    return pins
+
+
+def _verify_shared_ocr_pins():
+    ocr = _exact_pins(ROOT / "requirements-ocr-onnx.lock")
+    for path in (LOCK, ROOT / "requirements-browser-render.lock",
+                 ROOT / "scripts/requirements-post-optional-v2.lock",
+                 ROOT / "scripts/requirements-post-legacy.lock",
+                 ROOT / "scripts/requirements-post-formats.lock"):
+        previous = _exact_pins(path)
+        for name in ocr.keys() & previous.keys():
+            if ocr[name] != previous[name]:
+                raise ValueError("OCR dependency differs from unified lock: " + name)
+
+
 def manifest():
+    _verify_shared_ocr_pins()
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     if (project["project"]["version"] != VERSION or
             project["build-system"]["requires"] != ["setuptools==84.2.1"] or
