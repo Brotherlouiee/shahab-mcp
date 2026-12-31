@@ -85,6 +85,7 @@ class ChromiumWorkerConfig:
     ordinary_scope: dict | None = None
     verified_scope_sha256: str | None = None
     initial_probe: bool = False
+    capture_projection: bool = False
 
     def __repr__(self):
         return "<ChromiumWorkerConfig redacted>"
@@ -376,6 +377,12 @@ class UnixBrowserControlClient:
         reply=self._invoke("settle",dict(request_id=request_id,response_bytes=response_bytes,outcome=outcome,tls_secure=tls_secure,cached=cached,status=status))
         if reply is None or set(reply)!={"sequence","ok"}: self.close(); _scope_denied()
 
+    def confirm_projection(self,*,request_id,projection_sha256,projection_bytes,visible_links):
+        if not _ident(request_id) or not isinstance(projection_sha256,str) or not _SHA.fullmatch(projection_sha256) or type(projection_bytes) is not int or projection_bytes<=0 or type(visible_links) is not int or visible_links<=0:
+            _scope_denied()
+        reply=self._invoke("projection",dict(request_id=request_id,projection_sha256=projection_sha256,projection_bytes=projection_bytes,visible_links=visible_links))
+        if reply is None or set(reply)!={"sequence","ok"}:self.close();_scope_denied()
+
     def close(self):
         with self._lock:self._closed=True
 
@@ -551,6 +558,7 @@ class DefaultDenyCdpController:
         self._initial_url=None
         self._initial_started=False
         self._initial_settlement=None
+        self._initial_receipt=None
         self._armed=set()
         self._denied=set()
         self.ready=False
@@ -636,7 +644,8 @@ class DefaultDenyCdpController:
                 return
             # Only the exact paused CDP request may continue. No URL/header/
             # method substitution, no direct socket and no arbitrary command.
-            self._active_http[(sid,network_id)]={"id":request_id,"url":url,"ceiling":ceiling,"count":0,"seq":1,"response":None}
+            if url==self._initial_url and kind=="Document":self._initial_receipt=None
+            self._active_http[(sid,network_id)]={"id":request_id,"url":url,"kind":kind,"ceiling":ceiling,"count":0,"seq":1,"response":None,"loader_id":None}
             self._network_urls[(sid,network_id)]=url
             self._send("Fetch.continueRequest",{"requestId":rid},session_id=sid)
         elif method=="Target.detachedFromTarget":
@@ -687,7 +696,11 @@ class DefaultDenyCdpController:
         self._control.settle(request_id=row["id"],response_bytes=row["count"],outcome=outcome,
                              tls_secure=tls,cached=cached,status=status)
         self._active_http.pop(key)
-        if row["url"]==self._initial_url:self._initial_settlement=outcome
+        if row["url"]==self._initial_url and row["kind"]=="Document":
+            self._initial_settlement=outcome
+            if outcome=="response" and 200<=status<300 and tls and not cached and _ident(row["loader_id"]):
+                self._initial_receipt=dict(request_id=row["id"],loader_id=row["loader_id"],ceiling=row["ceiling"],status=status)
+            else:self._initial_receipt=None
 
     def _network_event(self,method,sid,params):
         key=(sid,params.get("requestId"))
@@ -704,6 +717,7 @@ class DefaultDenyCdpController:
                 row=self._active_http[key]
                 if url!=row["url"]:_unavailable()
                 row["response"]=self._response_metadata(response)
+                row["loader_id"]=params.get("loaderId")
             elif isinstance(url,str) and url.startswith(("http://","https://")):
                 # Never accept uncorrelated real browser traffic.
                 _unavailable()
@@ -718,6 +732,7 @@ class DefaultDenyCdpController:
                 _unavailable()
         elif method=="Network.loadingFinished":
             if key in self._active_http:self._settle_network(key,"response")
+            elif str(self._network_urls.get(key,"")).startswith(("http://","https://")):_unavailable()
             self._network_urls.pop(key,None)
         elif method=="Network.loadingFailed":
             if key in self._active_http:self._settle_network(key,"transport_error")
@@ -726,6 +741,31 @@ class DefaultDenyCdpController:
             # Native rules deny these before the wire; any actual established
             # alternate transport proves enforcement broken, terminate.
             _unavailable()
+
+    def observe_initial_public_projection(self):
+        """Fixed DOM-only projection of the current native TLS root receipt.
+        No script/source HTML, storage, cookie, hidden fields or arbitrary URL.
+        Caller may wait for the browser's ordinary automatic transfer.
+        """
+        from .ordinary_browser_projection import VISIBLE_DOM_EXPRESSION,project_initial_public_dom
+        receipt=self._initial_receipt
+        if self._control is None or receipt is None or self._active_http:return None
+        pages=[sid for sid,kind in self._kinds.items() if kind=="page" and sid in self._armed]
+        if len(pages)!=1:_unavailable()
+        sid=pages[0]
+        frame=self._send("Page.getFrameTree",{},session_id=sid).get("frameTree",{}).get("frame",{})
+        if frame.get("url")!=self._initial_url or frame.get("loaderId")!=receipt["loader_id"]:return None
+        world=self._send("Page.createIsolatedWorld",{"frameId":frame["id"],"worldName":"shahab-visible-public","grantUniveralAccess":False},session_id=sid)
+        context_id=world.get("executionContextId")
+        if type(context_id) is not int:_unavailable()
+        result=self._send("Runtime.evaluate",{"expression":VISIBLE_DOM_EXPRESSION,"contextId":context_id,"returnByValue":True},session_id=sid)
+        if result.get("exceptionDetails"):_unavailable()
+        if receipt is not self._initial_receipt or self._active_http:return None
+        projection=project_initial_public_dom(result.get("result",{}).get("value"),expected_url=self._initial_url,ceiling=receipt["ceiling"])
+        if projection is None:return None
+        self._control.confirm_projection(request_id=receipt["request_id"],projection_sha256=projection.projection_sha256,
+            projection_bytes=projection.projection_bytes,visible_links=projection.data["visible_link_count"])
+        return projection
 
     def arm(self):
         self.call("Target.setAutoAttach",{"autoAttach":True,"waitForDebuggerOnStart":True,"flatten":True})
@@ -828,6 +868,7 @@ class ChromiumIsolatedRuntime:
         self._guard_directory=None
         self._guard_verified=False
         self._initial_probe_outcome=None
+        self._initial_projection=None
         self._control=None
         self._process=None
         self._connection=None
@@ -842,6 +883,10 @@ class ChromiumIsolatedRuntime:
     def deny_ready(self):
         return (not self._stopped and self._controller is not None and self._controller.ready
                 and self._process is not None and self._process.poll() is None)
+
+    @property
+    def initial_projection(self):
+        return self._initial_projection
 
     @property
     def initial_probe_outcome(self):
@@ -887,7 +932,9 @@ class ChromiumIsolatedRuntime:
                 plan=compile_native_guard(self._config.ordinary_scope,verified_scope_sha256=self._config.verified_scope_sha256)
                 self._guard_directory=tempfile.TemporaryDirectory(prefix="shahab-native-guard-",dir=self._config.profile_tmpfs)
                 materialize_native_guard(plan,Path(self._guard_directory.name))
-            if type(self._config.initial_probe) is not bool or (self._config.initial_probe and self._config.control_socket is None):_unavailable()
+            if (type(self._config.initial_probe) is not bool or type(self._config.capture_projection) is not bool
+                    or (self._config.initial_probe and self._config.control_socket is None)
+                    or (self._config.capture_projection and not self._config.initial_probe)):_unavailable()
             if self._config.control_socket is not None and plan is None:_unavailable()
             home=Path(self._profile.name)
             env=dict(os.environ,HOME=str(home),XDG_CONFIG_HOME=str(home/"config"),XDG_CACHE_HOME=str(home/"cache"))
@@ -924,6 +971,13 @@ class ChromiumIsolatedRuntime:
                 self._bridge.activate_control(self._control)
                 if self._config.initial_probe:
                     self._initial_probe_outcome=self._controller.navigate_initial()
+                    if self._config.capture_projection:
+                        while self._remaining()>0 and self._initial_probe_outcome!="transport_error":
+                            self._initial_projection=self._controller.observe_initial_public_projection()
+                            if self._initial_projection is not None:break
+                            try:self._controller._pump(timeout=min(.1,self._remaining()))
+                            except TimeoutError:continue
+                        if self._initial_projection is None:_unavailable()
             self._monitor_thread=threading.Thread(target=self._monitor,daemon=True)
             self._monitor_thread.start()
         except Exception:

@@ -20,6 +20,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from websockets.sync.client import connect
+from shahab_mcp_core.ordinary_browser_projection import VISIBLE_DOM_EXPRESSION, project_initial_public_dom
 from shahab_mcp_core.ordinary_browser_native_guard import (NativeGuardPlan, _rules_for, _manifest, _encode, materialize_native_guard, verify_native_guard_report, GUARD_VERIFICATION_URL)
 
 BROWSER=Path("/usr/lib/chromium/chromium")
@@ -28,7 +29,7 @@ lock=threading.Lock()
 
 # To exercise the actual network stack, deliberately include denied attempts
 # to the same allowed URL; success requires not a single disallowed server hit.
-HTML=b"""<!doctype html><html><body>fixture<script>
+HTML=b"""<!doctype html><html><head><title>fixture title</title></head><body>fixture<a href="/allowed">fixture read label</a><script>
 (async()=>{
  let result={};
  async function read(label,path,opts){try{let r=await fetch(path,opts);result[label]=await r.text();}
@@ -122,6 +123,15 @@ def main():
                     value=r.get('result',{}).get('result',{}).get('value','')
                     if value:result=json.loads(value);break
                     time.sleep(.1)
+                # Real isolated-world DOM projection, only synthetic fixture.
+                frame=call("Page.getFrameTree",{}).get("result",{}).get("frameTree",{}).get("frame",{})
+                world=call("Page.createIsolatedWorld",{"frameId":frame["id"],"worldName":"shahab-visible-public","grantUniveralAccess":False})
+                context_id=world["result"]["executionContextId"]
+                obs=call("Runtime.evaluate",{"expression":VISIBLE_DOM_EXPRESSION,"contextId":context_id,"returnByValue":True})
+                projection=project_initial_public_dom(obs["result"]["result"]["value"],expected_url=origin+"/",ceiling=8192)
+                assert projection and projection.data["title"]=="fixture title" and projection.data["visible_link_labels"]==["fixture read label"]
+                assert origin not in str(projection.data)
+                print("Synthetic real isolated-world DOM projection verified",flush=True)
             time.sleep(.2)
             with lock:witness=list(seen)
             print('Native guard synthetic witness:',result,witness,flush=True)

@@ -31,7 +31,8 @@ def main():
         if len(raw)>_FRAME_LIMIT or not raw.endswith(b"\n"):
             raise ValueError()
         a=json.loads(raw.decode("utf8"),object_pairs_hook=_unique)
-        if type(a) is not dict or set(a)!={"context_id","worker_uid","host_network_namespace_inode","executable_sha256","gateway_secret","expires_at","ordinary_scope","verified_scope_sha256","initial_probe"} or a["initial_probe"] is not True:
+        required={"context_id","worker_uid","host_network_namespace_inode","executable_sha256","gateway_secret","expires_at","ordinary_scope","verified_scope_sha256","initial_probe"}
+        if type(a) is not dict or not required<=set(a) or set(a)-required not in (set(),{"capture_projection"}) or a["initial_probe"] is not True or type(a.get("capture_projection",False)) is not bool:
             raise ValueError()
         mount=Path("/run/shahab-ordinary-browser")
         config=ChromiumWorkerConfig(
@@ -39,7 +40,7 @@ def main():
             executable=Path("/usr/lib/chromium/chromium"),executable_sha256=a["executable_sha256"],
             gateway_socket=mount/"gateway.sock",gateway_secret=a["gateway_secret"],profile_tmpfs=Path("/tmp"),
             expires_at=a["expires_at"],control_socket=mount/"control.sock",ordinary_scope=a["ordinary_scope"],
-            verified_scope_sha256=a["verified_scope_sha256"],initial_probe=True)
+            verified_scope_sha256=a["verified_scope_sha256"],initial_probe=True,capture_projection=a.get("capture_projection",False))
         runtime=ChromiumIsolatedRuntime(config)
         runtime.start()
         while runtime.initial_probe_outcome in {None,"navigation_started"} and runtime.deny_ready and time.time()<config.expires_at:
@@ -47,7 +48,14 @@ def main():
         result=runtime.initial_probe_outcome
         if result not in {"response","redirect","transport_error"}:
             raise ValueError()
-        print(json.dumps({"probe_outcome":result,"guard_verified":runtime.guard_verified}),flush=True)
+        output={"probe_outcome":result,"guard_verified":runtime.guard_verified}
+        if config.capture_projection:
+            projection=runtime.initial_projection
+            if projection is None:raise ValueError()
+            output["public_projection"]={"data":projection.data,"projection_sha256":projection.projection_sha256,"projection_bytes":projection.projection_bytes}
+        # Private Host process captures stdout; never emit visible content on
+        # public CI logs. Synthetic refusal fixture has no projection.
+        print(json.dumps(output,ensure_ascii=False),flush=True)
         runtime.close()
         return 0 if runtime.cleanup_complete else 1
     except Exception:

@@ -138,3 +138,17 @@ class NativeGuardCompilerTests(unittest.TestCase):
         with self.assertRaises(ValueError):compile_native_guard(p,verified_scope_sha256="0"*64)
         p["resource_rules"][0]["resource_types"]=["Other"]
         with self.assertRaises(ValueError):compile_native_guard(p,verified_scope_sha256=self.digest(p))
+
+
+class OrdinaryDomProjectionTests(unittest.TestCase):
+    def test_visible_public_projection_and_query_session_redaction(self):
+        from shahab_mcp_core.ordinary_browser_projection import project_initial_public_dom
+        obs=dict(url=ROOT,title="قانون",text="متن عمومی token=secretvalue public.example.com",anchors=[{"href":ROOT+"law?id=secretvalue","label":"قانون بانک مرکزی"}],challenge=False)
+        p=project_initial_public_dom(obs,expected_url=ROOT,ceiling=4096)
+        self.assertEqual(p.data["visible_link_labels"],["قانون بانک مرکزی"])
+        self.assertNotIn("secretvalue",str(p.data))
+        self.assertNotIn(ROOT,str(p.data))
+        self.assertEqual(p.data["visible_link_count"],1)
+        with self.assertRaises(ValueError):project_initial_public_dom(dict(obs,challenge=True),expected_url=ROOT,ceiling=4096)
+        with self.assertRaises(ValueError):project_initial_public_dom(obs,expected_url=ROOT,ceiling=10)
+        self.assertIsNone(project_initial_public_dom(dict(obs,text="در حال انتقال به وب سایت",anchors=[]),expected_url=ROOT,ceiling=4096))
