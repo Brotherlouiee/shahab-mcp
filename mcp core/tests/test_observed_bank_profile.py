@@ -139,3 +139,67 @@ class DraftWireTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(r.is_error)
                 self.assertEqual(r.structured_content["status"],"ok")
                 self.assertFalse(r.structured_content["data"]["artifact"]["network_authority"])
+
+class LiveTopologyRegressionTests(unittest.TestCase):
+    def test_reobserved_navigation_and_assets_keep_fetched_provenance(self):
+        """Offline regression for R76: reciprocal navigation and asset references."""
+        import tempfile
+        from pathlib import Path
+        import httpx
+        from shahab_mcp_core.profile import RuntimeConfig, LoadedSiteProfile
+        from shahab_mcp_core.source import SourceClient
+        from shahab_mcp_core.discovery import SiteDiscoveryAdapter
+        from shahab_mcp_core.registry import PublicRegistry
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            site = SiteProfile(site_id="example_bank", site_name="Example Bank",
+                official_domains=["example.test"], base_url="https://example.test/",
+                bank_profile_candidate=True, runtime=RuntimeConfig(evidence_dir="evidence",
+                    state_dir="state", cache_ttl_seconds=0))
+            loaded = LoadedSiteProfile(site,root/"site.json",root)
+            calls=[]
+            contents={
+                "/": b'<html><title>Home</title><main><a href="/branches">Branches</a><a href="/loans">Loans</a><script src="/bundle.js"></script></main></html>',
+                "/branches": b'<html><title>Branch directory</title><main><a href="/">Home</a><a href="/loans">Loans</a><p>Branch evidence</p></main></html>',
+                "/loans": b'<html><title>Loan products</title><main><a href="/">Home</a><a href="/branches">Branches</a><script src="/bundle.js"></script><p>Loan evidence</p></main></html>',
+                "/bundle.js": b'const data = "public";',
+            }
+            def dispatch(req):
+                calls.append(req.url.path)
+                mime="application/javascript" if req.url.path.endswith(".js") else "text/html"
+                return httpx.Response(200,headers={"content-type":mime},content=contents[req.url.path])
+            class Provider:
+                def reserve_dispatch(self, **kw): return "reserved"
+                def record_response_bytes(self, reservation, count): return True
+                def settle_dispatch(self, reservation, **kw): pass
+                def authorize_redirect(self, **kw): return False
+                def authorize_cache(self, **kw): return False
+                def authorize_replay(self, **kw): return False
+            client=SourceClient(loaded,transport=httpx.MockTransport(dispatch))
+            self.addCleanup(client.close)
+            adapter=SiteDiscoveryAdapter(loaded,client=client,authorization_provider=Provider())
+            home=adapter.call("open_site",{})
+            self.assertEqual(home.status,"ok")
+            get_id=lambda path: next(x["page_id"] for x in home.data["links"] if x.get("url")=="https://example.test"+path)
+            home_id=home.data["page_id"]
+            branches_id,loans_id,bundle_id=(get_id(x) for x in ("/branches","/loans","/bundle.js"))
+            home_witness=adapter.registry.get("pages",home_id).copy()
+            branches=adapter.call("read_page",{"page_id":branches_id})
+            first_branch_witness=adapter.registry.get("pages",branches_id).copy()
+            bundle=adapter.call("read_page",{"page_id":bundle_id})
+            first_bundle_witness=adapter.registry.get("pages",bundle_id).copy()
+            loans=adapter.call("read_page",{"page_id":loans_id})
+            self.assertEqual([home.status,branches.status,loans.status],["ok"]*3)
+            self.assertEqual(bundle.status,"partial")
+            restored=PublicRegistry(loaded)
+            for pid,expected in ((home_id,home_witness),(branches_id,first_branch_witness),(bundle_id,first_bundle_witness)):
+                self.assertEqual(restored.get("pages",pid),expected)
+                self.assertEqual(restored.get("pages",pid)["evidence_status"],"fetched")
+            draft=adapter.call("draft_bank_profile",{"tool_prefix":"exbank","source_routes_json":
+                json.dumps({"home":[home_id],"branches":[branches_id],"services":[loans_id]})})
+            self.assertEqual(draft.status,"ok",draft.model_dump())
+            valid=adapter.call("validate_bank_profile_draft",{"artifact_json":json.dumps(draft.data["artifact"])})
+            self.assertEqual(valid.status,"ok")
+            self.assertEqual(valid.data,draft.data)
+            self.assertEqual(calls,["/","/branches","/bundle.js","/loans"])

@@ -363,11 +363,10 @@ class SiteDiscoveryAdapter(AdapterBase):
                 # Record only actual same-scope links as read-page candidates;
                 # Host must independently validate a selected candidate.
                 if eligible and visible and target != final:
-                    existing = self.registry.get("pages", entity_id(self.scope_id, "page", target))
                     stored = self.registry.put("pages","page",target,
                         {"title":link.get("text"),"source_url":final,"source_sha256":result.sha256,
                          "observed_at":result.observed_at,"link_occurrence_id":link["occurrence_id"],
-                         "evidence_status":"fetched" if existing and existing.get("content_source_sha256") else "observed_link"},"page_id")
+                         "evidence_status":"observed_link"},"page_id", observation_only=True)
                     item["page_id"] = stored["page_id"]
                     item["destination_fetched"] = stored.get("evidence_status") == "fetched"
                 candidates.append(item)
@@ -477,12 +476,11 @@ class SiteDiscoveryAdapter(AdapterBase):
             # API references can be identified without dispatch. Host must
             # validate the exact independently reviewed GET and raw occurrence.
             if (asset["eligible"] or review) and asset["url"] != final:
-                existing = self.registry.get("pages", entity_id(self.scope_id, "page", asset["url"]))
                 stored = self.registry.put("pages", "page", asset["url"],
                     {"title": asset["kind"], "source_url": final, "source_sha256": result.sha256,
                      "observed_at": result.observed_at, "link_occurrence_id": asset["occurrence_id"],
-                     "evidence_status": "fetched" if existing and existing.get("content_source_sha256") else (
-                         "observed_api_candidate" if review else "observed_asset")}, "page_id")
+                     "evidence_status": "observed_api_candidate" if review else "observed_asset"},
+                    "page_id", observation_only=True)
                 item["page_id"] = stored["page_id"]
                 item["destination_fetched"] = stored.get("evidence_status") == "fetched"
             candidates.append(item)

@@ -96,7 +96,7 @@ class PublicRegistry:
                 raise StateError("registry_relation_identity_invalid")
             self._validate_relation_record(row, verify_endpoints=True)
 
-    def put(self,bucket: str,kind: str,url: str,row: dict[str,Any],id_field: str,*,identity_key: str|None=None) -> dict:
+    def put(self,bucket: str,kind: str,url: str,row: dict[str,Any],id_field: str,*,identity_key: str|None=None,observation_only: bool=False) -> dict:
         if bucket not in self.BUCKETS:raise StateError("registry_bucket_invalid")
         if not isinstance(url,str) or not url:raise StateError("registry_url_invalid")
         if identity_key is not None and (bucket!="categories" or kind!="category"):
@@ -107,8 +107,22 @@ class PublicRegistry:
             clean.setdefault("search_index_version", 2)
         clean["url"]=url;clean[id_field]=identifier;clean["bank_id"]=self.bank_id
         if identity_key is not None:clean["category_key"]=identity_key
+        if observation_only and (bucket != "pages" or kind != "page"
+                or clean.get("evidence_status") not in {"observed_link", "observed_asset", "observed_api_candidate"}):
+            raise StateError("registry_observation_kind_invalid")
         with self.lock:
             self._refresh_if_changed()
+            if observation_only:
+                old = self.data[bucket].get(identifier)
+                # A link or asset occurrence is not a content fetch. Retain the
+                # exact previously fetched record under the shared registry lock;
+                # the new occurrence is returned independently with its own
+                # source witness by SiteDiscoveryAdapter.
+                if (old and old.get("evidence_status") == "fetched"
+                        and all(old.get(field) for field in (
+                            "content_source_url", "content_source_sha256",
+                            "content_observed_at", "actual_content_type"))):
+                    return old.copy()
             if bucket=="categories" and identity_key is not None:
                 old=self.data[bucket].get(identifier,{})
                 incoming=list(clean.get("source_urls",[]))
