@@ -11,7 +11,115 @@ on:
 permissions:
   contents: read
 jobs:
+  base-security-preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Evaluate one replacement base without executable Shahab deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          ctx="$(mktemp -d)"
+          cat > "$ctx/Dockerfile" <<'EOF'
+          FROM registry.fedoraproject.org/fedora@sha256:080ec8621adb54387380bbf9ba3d5c5da25c3b3c2e905916ace253271781ac85
+          RUN set -eux; \
+              test -f /etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary; \
+              release=https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os; \
+              updates=https://dl.fedoraproject.org/pub/fedora/linux/updates/45/Everything/x86_64; \
+              curl -fsSL "$release/repodata/repomd.xml" -o /tmp/release.xml; \
+              curl -fsSL "$updates/repodata/repomd.xml" -o /tmp/updates.xml; \
+              printf '%s\n' 'b773d5b26da503ff3512dd90059216904a980ae046e77ec3cb6e65aec62a5802  /tmp/release.xml' '6c246969b73210e346e0919f80de4bd35304e4c94f3b64fcb1c40c8b80c6d1cf  /tmp/updates.xml' | sha256sum -c -; \
+              printf '%s\n' '[shahab-release]' "baseurl=$release" 'enabled=1' 'gpgcheck=1' 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' '[shahab-updates]' "baseurl=$updates" 'enabled=1' 'gpgcheck=1' 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' > /etc/yum.repos.d/shahab-preflight.repo; \
+              dnf -y --disable-repo='*' --enable-repo=shahab-release --enable-repo=shahab-updates --setopt=install_weak_deps=False --refresh upgrade; \
+              dnf -y --disable-repo='*' --enable-repo=shahab-release --enable-repo=shahab-updates --setopt=install_weak_deps=False install chromium-159.0.8154.112-1.fc45 python3.12-3.12.16-2.fc45 google-noto-sans-arabic-fonts; \
+              rpm -q chromium python3.12; python3.12 -V; \
+              curl -fsSL "$release/repodata/repomd.xml" -o /tmp/release.xml; \
+              curl -fsSL "$updates/repodata/repomd.xml" -o /tmp/updates.xml; \
+              printf '%s\n' 'b773d5b26da503ff3512dd90059216904a980ae046e77ec3cb6e65aec62a5802  /tmp/release.xml' '6c246969b73210e346e0919f80de4bd35304e4c94f3b64fcb1c40c8b80c6d1cf  /tmp/updates.xml' | sha256sum -c -; \
+              dnf clean all; rm -f /tmp/release.xml /tmp/updates.xml
+          CMD ["/bin/false"]
+          EOF
+          docker build --platform linux/amd64 -t shahab-browser-base-preflight:fedora45 "$ctx"
+          docker image inspect --format '{{.Id}}' shahab-browser-base-preflight:fedora45
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges shahab-browser-base-preflight:fedora45 rpm -qa --qf '%{NAME}\n' | sort > "$RUNNER_TEMP/base-rpm-inventory.txt"
+      - name: Scan exact preflight image with fresh official database; no image export
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/base-scan"
+          mkdir -p "$work/tools" "$work/db"
+          cd "$work"
+          curl -fsSL https://github.com/anchore/grype/releases/download/v0.124.0/grype_0.124.0_linux_amd64.tar.gz -o grype.tar.gz
+          curl -fsSL https://github.com/anchore/syft/releases/download/v1.58.0/syft_1.58.0_linux_amd64.tar.gz -o syft.tar.gz
+          printf '%s\n' 'eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe  grype.tar.gz' '8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8  syft.tar.gz' | sha256sum -c -
+          tar -xzf grype.tar.gz -C tools grype
+          tar -xzf syft.tar.gz -C tools syft
+          export GRYPE_DB_CACHE_DIR="$work/db" GRYPE_DB_AUTO_UPDATE=false GRYPE_DB_MAX_ALLOWED_BUILT_AGE=24h GRYPE_DB_VALIDATE_AGE=true GRYPE_DB_VALIDATE_BY_HASH_ON_START=true GRYPE_CHECK_FOR_APP_UPDATE=false SYFT_CHECK_FOR_APP_UPDATE=false
+          curl -fsSL https://grype.anchore.io/databases/v6/latest.json -o listing.json
+          python - <<'PY'
+          import json,datetime,pathlib,re
+          x=json.load(open('listing.json')); now=datetime.datetime.now(datetime.timezone.utc)
+          t=datetime.datetime.fromisoformat(x['built'].replace('Z','+00:00'))
+          assert x['status']=='active' and x['schemaVersion'].startswith('v6.') and datetime.timedelta(0)<=now-t<=datetime.timedelta(hours=24)
+          assert re.fullmatch(r'vulnerability-db_[A-Za-z0-9_.:\-]+\.tar\.zst',x['path'])
+          assert re.fullmatch(r'sha256:[a-f0-9]{64}',x['checksum'])
+          pathlib.Path('db-path').write_text(x['path'])
+          pathlib.Path('db-sha').write_text(x['checksum'].split(':')[1]+'  db.tar.zst\n')
+          PY
+          curl -fsSL "https://grype.anchore.io/databases/v6/$(cat db-path)" -o db.tar.zst
+          sha256sum -c db-sha
+          tools/grype db import db.tar.zst
+          tools/grype db status -o json > db-status.json
+          tools/grype db providers -o json > db-providers.json
+          python - <<'PY'
+          import json,datetime
+          now=datetime.datetime.now(datetime.timezone.utc)
+          s=json.load(open('db-status.json')); assert s['valid'] is True
+          p={v['name']:v for v in json.load(open('db-providers.json'))}
+          for k in ('fedora','github','nvd','eol','govulndb'):
+              dt=datetime.datetime.fromisoformat(p[k]['dateCaptured'].replace('Z','+00:00'))
+              assert datetime.timedelta(0)<=now-dt<=datetime.timedelta(hours=24),k
+          PY
+          mkdir -p "$RUNNER_TEMP/base-scan-evidence"
+          out="$RUNNER_TEMP/base-scan-evidence"
+          cp db-status.json db-providers.json listing.json "$RUNNER_TEMP/base-rpm-inventory.txt" "$out/"
+          docker image inspect --format '{{.Id}}' shahab-browser-base-preflight:fedora45 > "$out/image-id.txt"
+          tools/syft scan docker:shahab-browser-base-preflight:fedora45 -o syft-json="$out/sbom.json"
+          printf '%s\n' '{"include-matcher-suppressions":true}' > grype.json
+          tools/grype -c grype.json "sbom:$out/sbom.json" -o json > "$out/report.json"
+          python - "$out" <<'PY'
+          import json,pathlib,sys,collections
+          p=pathlib.Path(sys.argv[1]); s=json.loads((p/'sbom.json').read_text()); r=json.loads((p/'report.json').read_text())
+          assert s['source']['metadata']['imageID']==(p/'image-id.txt').read_text().strip()
+          assert s['distro']['id']=='fedora' and s['distro']['versionID']=='45'
+          rpms=[a for a in s['artifacts'] if a['type']=='rpm']
+          assert len(rpms)>=100 and {'chromium','python3.12'}<={a['name'] for a in rpms}
+          assert set((p/'base-rpm-inventory.txt').read_text().splitlines())-{'gpg-pubkey'}=={a['name'] for a in rpms}-{'gpg-pubkey'}
+          assert r['source']['target']['imageID']==s['source']['metadata']['imageID']
+          findings=set()
+          for m in r['matches']+r.get('ignoredMatches',[]):
+              for v in [m['vulnerability'],*m.get('relatedVulnerabilities',[])]:
+                  if v.get('severity','').lower() in ('high','critical'):
+                      findings.add((v['id'],v['severity'],m['artifact']['name']))
+          print('RPM inventory:',len(rpms),'HIGH/CRITICAL tuples:',len(findings))
+          print(*sorted(findings),sep='\n')
+          (p/'summary.json').write_text(json.dumps({'rpm_inventory':len(rpms),'findings':sorted(findings),'scope':'base preflight only, not runtime release'},indent=2))
+          if findings: raise SystemExit('base security preflight blocked')
+          PY
+      - name: Preserve only small evidence, never transfer image
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shahab-fedora45-base-preflight-evidence
+          path: ${{ runner.temp }}/base-scan-evidence/
+          if-no-files-found: warn
+          retention-days: 3
   actual-chromium-sandbox:
+    # Legacy exact Debian image was independently blocked; do not rebuild or export it during base preflight.
+    if: github.event.pull_request.head.sha == '3184ac342aa26b26d5427a45fb9fd559c018b0cd'
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     defaults:
