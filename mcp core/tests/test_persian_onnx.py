@@ -84,6 +84,31 @@ class RealPersianONNXTests(unittest.TestCase):
         from shahab_mcp_core.onnx_document_ocr import _logical_visual
         self.assertIn("۱,۰۰۰.۰۰۰", _logical_visual("لایر )۱,۰۰۰.۰۰۰( نویلیم کی غلبم ات", get_display))
 
+    def test_foreground_alternate_preserves_raw_and_sparse_warning(self):
+        import numpy as np
+        from shahab_mcp_core.onnx_document_ocr import (
+            _foreground_contrast_candidate, _sparse_dark_foreground, _numeric_review_needed,
+        )
+        # Pale background with an incidental small dark edge is a warning,
+        # not a deletion. True dark glyph strokes survive the alternate.
+        pale = np.full((100, 100), 255, dtype=np.uint8)
+        pale[10:80, 10:60] = 220
+        pale[0, 0] = 0
+        self.assertIsNotNone(_sparse_dark_foreground(pale, 255, 255))
+        self.assertIsNone(_foreground_contrast_candidate(pale, 255, 255))
+        dark = pale.copy()
+        dark[20:70, 20:30] = 0
+        original = dark.copy()
+        alternate = _foreground_contrast_candidate(dark, 255, 255)
+        self.assertIsNotNone(alternate)
+        self.assertTrue(np.array_equal(dark, original))
+        self.assertEqual(int(alternate[12, 12]), 255)
+        self.assertEqual(int(alternate[40, 25]), 0)
+        self.assertIsNone(_sparse_dark_foreground(dark, 255, 255))
+        self.assertTrue(_numeric_review_needed("یک درصد (۱)", "یک درصد (۱٪)"))
+        self.assertTrue(_numeric_review_needed("هفتاد و هفتم (W۷)", "هفتاد و هفتم (۷۷)"))
+        self.assertFalse(_numeric_review_needed("سه درصد (۳%)", "سه درصد (۳٪)"))
+
     def test_real_cpu_models_exact_digits_in_synthetic_document(self):
         from PIL import Image
         root = Path(os.environ["SHAHAB_OCR_MODEL_DIR"]).resolve()

@@ -16,7 +16,7 @@ from pathlib import Path
 from threading import Timer
 
 from .public_document_ocr import (
-    OCRObservation, PublicDocumentOCRError, _file_sha, _remaining, _NUMERIC_TOKEN, _numeric_tokens,
+    OCRObservation, PublicDocumentOCRError, _file_sha, _remaining, _NUMERIC_TOKEN, _numeric_tokens, _percentage_tokens, numeric_notation_issues,
 )
 
 KETAB_SHA = "98208e30cc78d10baa4db833f6152904b70ff36d9690fb96dc310ae23e15d144"
@@ -147,6 +147,10 @@ class PersianONNXEngine:
             candidates = []
             weak_lines = []
             review_lines = []
+            page_pixels = np.asarray(gray)
+            page_bg = int(round(float(np.percentile(page_pixels, 90))))
+            page_dark = int(round(float(np.percentile(page_pixels, 1))))
+            page_contrast = max(0, page_bg - page_dark)
             if self.review_model_path is not None:
                 remaining = max_output_bytes - len(primary)
                 if remaining <= 0:
@@ -158,7 +162,7 @@ class PersianONNXEngine:
                 # Never replace either original observation, even if alternatives agree.
                 for index, (first, second, box) in enumerate(zip(primary_lines, review_lines, boxes), start=1):
                     a, b = first.decode("utf-8"), second.decode("utf-8")
-                    if _numeric_tokens(a) == _numeric_tokens(b):
+                    if not _numeric_review_needed(a, b):
                         continue
                     def record(pa, pb, method, expanded):
                         if pa == a and pb == b:
@@ -189,13 +193,20 @@ class PersianONNXEngine:
                                 pa = read_one(primary_reader, primary_alphabet, box, 48, 1600, 16, alternate)
                                 pb = read_one(review_reader, review_alphabet, box, 64, 2400, 0, alternate)
                             record(pa, pb, "thin_ruling_review", box)
+                    # A second, independently observed foreground contrast pass
+                    # can recover a percent sign or repeated digit obscured by
+                    # a light background. The original observation is immutable.
+                    if page_contrast >= 64:
+                        with gray.crop(box) as original:
+                            foreground = _foreground_contrast_candidate(np.asarray(original), page_bg, page_contrast)
+                        if foreground is not None:
+                            with Image.fromarray(foreground) as alternate:
+                                pa = read_one(primary_reader, primary_alphabet, box, 48, 1600, 16, alternate)
+                                pb = read_one(review_reader, review_alphabet, box, 64, 2400, 0, alternate)
+                            record(pa, pb, "foreground_contrast_review", box)
             # A pale watermark can be detected as a line and guessed as a
             # number. Record observable relative contrast of the exact crop,
             # never erase characters or label a region as definitively nontext.
-            page_pixels = np.asarray(gray)
-            page_bg = int(round(float(np.percentile(page_pixels, 90))))
-            page_dark = int(round(float(np.percentile(page_pixels, 1))))
-            page_contrast = max(0, page_bg - page_dark)
             if page_contrast >= 64:
                 for index, (first, box) in enumerate(zip(primary_lines, boxes), start=1):
                     second = review_lines[index-1] if review_lines else b""
@@ -203,11 +214,16 @@ class PersianONNXEngine:
                         continue
                     _remaining(deadline)
                     with gray.crop(box) as crop:
-                        crop_dark = int(round(float(np.percentile(np.asarray(crop), 1))))
+                        pixels = np.asarray(crop)
+                        crop_dark = int(round(float(np.percentile(pixels, 1))))
+                        sparse = _sparse_dark_foreground(pixels, page_bg, page_contrast)
                     crop_contrast = max(0, page_bg - crop_dark)
+                    evidence = {"line_number": index, "box": list(box), "page_contrast": page_contrast,
+                                "crop_contrast": crop_contrast}
                     if _weak_numeric_contrast(page_contrast, crop_contrast):
-                        weak_lines.append({"line_number": index, "box": list(box), "page_contrast": page_contrast,
-                                           "crop_contrast": crop_contrast, "status": "suspected_low_contrast_numeric"})
+                        weak_lines.append({**evidence, "status": "suspected_low_contrast_numeric"})
+                    elif sparse is not None:
+                        weak_lines.append({**evidence, **sparse, "status": "suspected_sparse_dark_foreground_numeric"})
             extra_bytes = sum(len(json.dumps(value, ensure_ascii=False, sort_keys=True,
                                              separators=(",", ":"), allow_nan=False).encode("utf-8"))
                               for value in (candidates, weak_lines) if value)
@@ -228,6 +244,46 @@ class PersianONNXEngine:
         return OCRObservation(primary, "ketab_onnx", engine_identity, self.model_sha256, "fas",
                               review, self.review_model_sha256, self.detector_sha256, tuple(candidates), tuple(weak_lines))
 
+
+
+def _numeric_review_needed(primary, review):
+    return (_numeric_tokens(primary) != _numeric_tokens(review) or
+            _percentage_tokens(primary) != _percentage_tokens(review) or
+            bool(numeric_notation_issues(primary) or numeric_notation_issues(review)))
+
+
+def _ink_fractions(pixels, page_bg, page_contrast):
+    import numpy as np
+    if pixels.ndim != 2 or not pixels.size or page_contrast < 64:
+        return None
+    strong = pixels < page_bg - .65 * page_contrast
+    pale = (pixels < page_bg - .05 * page_contrast) & ~strong
+    return float(np.mean(strong)), float(np.mean(pale))
+
+
+def _sparse_dark_foreground(pixels, page_bg, page_contrast):
+    """Flag possible low-ink fragments without hiding even genuine small numbers."""
+    fractions = _ink_fractions(pixels, page_bg, page_contrast)
+    if fractions is None:
+        return None
+    strong, pale = fractions
+    h, w = pixels.shape
+    if strong <= .02 and pale >= .01 and w <= 2.5 * h:
+        return {"dark_pixels_per_mille": round(strong * 1000), "pale_pixels_per_mille": round(pale * 1000)}
+    return None
+
+
+def _foreground_contrast_candidate(pixels, page_bg, page_contrast):
+    """Alternative observation only; do not make a new raster identity or replace raw OCR."""
+    import numpy as np
+    fractions = _ink_fractions(pixels, page_bg, page_contrast)
+    if fractions is None or fractions[0] <= .02 or fractions[1] < .01:
+        return None
+    cutoff = page_bg - .55 * page_contrast
+    foreground = np.where(pixels < cutoff, pixels, 255).astype(np.uint8)
+    if np.array_equal(foreground, pixels):
+        return None
+    return foreground
 
 def _weak_numeric_contrast(page_contrast, crop_contrast):
     """Conservative relative warning on a dark-text page, never a text filter."""

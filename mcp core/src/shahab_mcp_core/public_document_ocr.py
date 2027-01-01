@@ -347,7 +347,7 @@ for _value, _forms in (
         _WORD_VALUES[_word] = _value
 _WORD = "(?:" + "|".join(map(re.escape, sorted(_WORD_VALUES, key=len, reverse=True))) + ")"
 _WRITTEN_DIGITS = re.compile(r"(?<![\w])(?P<words>" + _WORD + r"(?:[\s\u200c]+و[\s\u200c]+" + _WORD +
-                             r"){0,2})[\s\u200c]*\((?P<digits>\d{1,3})\)")
+                             r"){0,2})[\s\u200c]*\((?P<digits>[\dA-Za-z]{1,6})\)")
 _SCALE_VALUES = {"هزار": 1000, "میلیون": 1000000, "میلیارد": 1000000000}
 _WRITTEN_SCALED = re.compile(
     r"(?<![\w])(?P<words>(?P<coefficient>" + _WORD + r")[\s\u200c]+(?P<scale>هزار|میلیون|میلیارد))"
@@ -364,6 +364,52 @@ def _numeric_tokens(text: str) -> list[str]:
     """Comparison only: preserve explicit separators and order, ignore adjacent horizontal spaces."""
     return [re.sub(r"[ \t]+", "", _normalize_digits(m.group())) for m in _NUMERIC_TOKEN.finditer(text)]
 
+
+
+# Preserve numeric units separately from digit tokens. ASCII and Persian percent
+# glyphs express the same observed unit, but omission is not numeric agreement.
+def _percentage_tokens(text: str) -> list[str]:
+    found = []
+    for match in _NUMERIC_TOKEN.finditer(text):
+        left, right = match.start() - 1, match.end()
+        while left >= 0 and text[left] in " \t":
+            left -= 1
+        while right < len(text) and text[right] in " \t":
+            right += 1
+        if (left >= 0 and text[left] in "%٪") or (right < len(text) and text[right] in "%٪"):
+            found.append(re.sub(r"[ \t]+", "", _normalize_digits(match.group())))
+    return found
+
+
+_MIXED_GLYPH = re.compile(r"(?<![\w])(?:[A-Za-z]+[۰-۹٠-٩]+|[۰-۹٠-٩]+[A-Za-z]+)[A-Za-z۰-۹٠-٩]*")
+_PERCENT_WORD_WITH_FIELD = re.compile(r"درصد[ \t\u200c]*\((?P<value>[^()\n]{1,30})\)")
+
+
+def numeric_notation_issues(text: str) -> list[dict]:
+    """Flag malformed numeric glyphs and omitted observed units, never fix a value."""
+    result = []
+
+    def flag(start, end, reason):
+        result.append({"start": start, "end": end, "text": text[start:end], "reason": reason,
+                       "independent_adjudication_required": True})
+
+    for match in _MIXED_GLYPH.finditer(text):
+        flag(match.start(), match.end(), "mixed_latin_persian_numeric_glyph")
+    for match in _PERCENT_WORD_WITH_FIELD.finditer(text):
+        value = match["value"]
+        if _numeric_tokens(value) and not _percentage_tokens(value):
+            flag(match.start("value"), match.end("value"), "parenthesized_percent_unit_not_observed")
+    for match in _NUMERIC_TOKEN.finditer(text):
+        # A compact 5/6 digit year-month resembling a Persian date is ambiguous.
+        # Do not silently split an identifier or guess the intended date.
+        raw = re.sub(r"[ \t]+", "", _normalize_digits(match.group()))
+        if re.fullmatch(r"(?:12|13|14|15)\d{3,4}/\d{1,2}", raw):
+            flag(match.start(), match.end(), "compact_date_like_separator_missing")
+        elif re.fullmatch(r"\d{3,4}/\d{1,2}/\d{1,3}", raw):
+            a, b, c = raw.split("/")
+            if len(a) != 4 or len(c) > 2 or not (1 <= int(b) <= 12 and 1 <= int(c) <= 31):
+                flag(match.start(), match.end(), "date_like_shape_requires_review")
+    return sorted(result, key=lambda x: (x["start"], x["end"], x["reason"]))
 
 def numeric_word_conflicts(text: str) -> list[dict]:
     """Flag redundant printed number-words contradicting adjacent parenthesized digits.
@@ -383,8 +429,18 @@ def numeric_word_conflicts(text: str) -> list[dict]:
             and len({3 if v >= 100 else 2 if v >= 10 else 1 for v in values}) == len(values)
         ):
             continue
-        digits = int(_normalize_digits(match["digits"]))
+        raw_digits = match["digits"]
         candidate = sum(values)
+        if any(c.isalpha() for c in raw_digits):
+            if any(c.isdecimal() for c in raw_digits):
+                result.append({"observed_words": text[match.start("words"):match.end("words")],
+                               "observed_digits": text[match.start("digits"):match.end("digits")],
+                               "words_candidate": str(candidate), "reason": "number_words_conflict_with_mixed_glyphs",
+                               "independent_adjudication_required": True})
+            continue
+        if len(raw_digits) > 3:
+            continue
+        digits = int(_normalize_digits(raw_digits))
         if digits != candidate:
             result.append({"observed_words": text[match.start("words"):match.end("words")],
                            "observed_digits": text[match.start("digits"):match.end("digits")],
@@ -411,12 +467,17 @@ def numeric_word_conflicts(text: str) -> list[dict]:
 def _numeric_review(primary: str, secondary: str) -> dict:
     first_ordered, second_ordered = _numeric_tokens(primary), _numeric_tokens(secondary)
     first, second = Counter(first_ordered), Counter(second_ordered)
+    percent_first, percent_second = _percentage_tokens(primary), _percentage_tokens(secondary)
+    pfirst, psecond = Counter(percent_first), Counter(percent_second)
     answer = {
         "primary_only_tokens": sorted((first - second).elements()),
         "review_only_tokens": sorted((second - first).elements()),
         "comparison": "numeric_token_multiset_not_field_alignment",
         "ordered_tokens_agree": first_ordered == second_ordered,
         "agreement_is_not_verification": True,
+        "percent_notation_agree": percent_first == percent_second,
+        "primary_only_percent_tokens": sorted((pfirst - psecond).elements()),
+        "review_only_percent_tokens": sorted((psecond - pfirst).elements()),
     }
     # The same multiset can conceal swapped article/date fields; no claim of
     # semantic alignment and no automatic correction. Report first disagreement.
@@ -540,7 +601,7 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                     for alternative in alternatives:
                         if not isinstance(alternative, dict) or set(alternative) != {
                                 "line_number", "original_box", "expanded_box", "primary_candidate",
-                                "review_candidate", "method", "status"} or alternative["status"] != "ocr_unverified" or alternative["method"] not in {"expanded_crop", "thin_ruling_review"}:
+                                "review_candidate", "method", "status"} or alternative["status"] != "ocr_unverified" or alternative["method"] not in {"expanded_crop", "thin_ruling_review", "foreground_contrast_review"}:
                             raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
                         if type(alternative["line_number"]) is not int or alternative["line_number"] < 1:
                             raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
@@ -561,8 +622,19 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                         raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
                     weak_line_numbers = set()
                     for item in weak_lines:
-                        if not isinstance(item, dict) or set(item) != {"line_number", "box", "page_contrast",
-                                "crop_contrast", "status"} or item["status"] != "suspected_low_contrast_numeric":
+                        base_fields = {"line_number", "box", "page_contrast", "crop_contrast", "status"}
+                        if not isinstance(item, dict):
+                            raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        status = item.get("status")
+                        if status == "suspected_low_contrast_numeric":
+                            if set(item) != base_fields:
+                                raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        elif status == "suspected_sparse_dark_foreground_numeric":
+                            if (set(item) != base_fields | {"dark_pixels_per_mille", "pale_pixels_per_mille"}
+                                or any(type(item[k]) is not int or not 0 <= item[k] <= 1000
+                                       for k in ("dark_pixels_per_mille", "pale_pixels_per_mille"))):
+                                raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        else:
                             raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
                         n = item["line_number"]
                         box = item["box"]
@@ -610,7 +682,13 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                         for span in projection["numeric_spans_unverified"]:
                             line_number = bisect_right(newlines, span["start"]) + 1
                             if line_number in weak_line_numbers:
-                                span["visual_support"] = "suspected_low_contrast_review_required"
+                                evidence_row = next(x for x in weak_lines if x["line_number"] == line_number)
+                                span["visual_support"] = ("suspected_sparse_dark_foreground_review_required"
+                                    if evidence_row["status"] == "suspected_sparse_dark_foreground_numeric"
+                                    else "suspected_low_contrast_review_required")
+                    notation = numeric_notation_issues(text)
+                    if notation:
+                        projection["numeric_notation_issues_unverified"] = notation
                     conflicts = numeric_word_conflicts(text)
                     if conflicts:
                         projection["numeric_word_conflicts"] = conflicts
@@ -621,8 +699,20 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                             "model_sha256": observed.review_model_sha256,
                             "text_verbatim": review_text, "text_sha256": sha256(observed.review_text).hexdigest(),
                             "numeric_word_conflicts": numeric_word_conflicts(review_text),
+                            "numeric_notation_issues_unverified": numeric_notation_issues(review_text),
                             **_numeric_review(text, review_text),
                         }
+                    # Charge new derived diagnostics to the same signed output budget.
+                    extra_diagnostics = {"primary_notation": notation}
+                    if review_text is not None:
+                        extra_diagnostics["review_notation"] = projection["review_observation"]["numeric_notation_issues_unverified"]
+                        for k in ("percent_notation_agree", "primary_only_percent_tokens", "review_only_percent_tokens"):
+                            extra_diagnostics[k] = projection["review_observation"][k]
+                    extra_diagnostic_bytes = len(json.dumps(extra_diagnostics, ensure_ascii=False,
+                        sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")) if (notation or review_text is not None) else 0
+                    if text_bytes + extra_diagnostic_bytes > limits.max_output_bytes:
+                        raise PublicDocumentOCRError("ocr_output_limit", number)
+                    text_bytes += extra_diagnostic_bytes
                     pages.append(projection)
         finally:
             _pdfium_lock.release()

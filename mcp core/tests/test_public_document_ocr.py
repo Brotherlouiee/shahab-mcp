@@ -33,6 +33,15 @@ def _pdf(*, pages=2, width=120, height=72, encrypted=False):
     return stream.getvalue()
 
 
+def _notation_budget(page):
+    import json
+    review = page["review_observation"]
+    extra = {"primary_notation": page.get("numeric_notation_issues_unverified", []),
+             "review_notation": review["numeric_notation_issues_unverified"],
+             **{k: review[k] for k in ("percent_notation_agree", "primary_only_percent_tokens", "review_only_percent_tokens")}}
+    return len(json.dumps(extra, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+
+
 class FixtureEngine:
     def __init__(self, outputs=("\u0645\u0627\u062f\u0647 \u06f5\u06f8 \n\u06f1\u06f4\u06f0\u06f4/\u06f8/\u06f1\u06f1\n".encode(),)):
         self.outputs = list(outputs)
@@ -106,7 +115,7 @@ class PublicDocumentOCRTests(unittest.TestCase):
         self.assertEqual(page["review_observation"]["review_only_tokens"], ["1402/3/30"])
         self.assertTrue(page["review_observation"]["agreement_is_not_verification"])
         self.assertEqual(page["review_observation"]["text_verbatim"], review)
-        self.assertEqual(result["output_bytes"], len(primary.encode()) + len(review.encode()))
+        self.assertEqual(result["output_bytes"], len(primary.encode()) + len(review.encode()) + _notation_budget(page))
         self.assertFalse(result["legal_acceptance"])
 
     def test_dual_model_both_outputs_share_budget_and_identity(self):
@@ -168,7 +177,7 @@ class PublicDocumentOCRTests(unittest.TestCase):
         self.assertEqual(page["numeric_crop_candidates_unverified"], [alternate])
         self.assertFalse(result["legal_acceptance"])
         size = len(json.dumps([alternate], ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
-        self.assertEqual(result["output_bytes"], len("۴۰۲ /۹/۰۱۱".encode()) + len("۴۴۰۲ /۹/۱۱".encode()) + size)
+        self.assertEqual(result["output_bytes"], len("۴۰۲ /۹/۰۱۱".encode()) + len("۴۴۰۲ /۹/۱۱".encode()) + size + _notation_budget(page))
         engine.outputs.append("۴۰۲ /۹/۰۱۱".encode())
         with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_output_limit"):
             self.extract(engine=engine, limits=replace(self.limits, max_output_bytes=size))
@@ -210,6 +219,47 @@ class PublicDocumentOCRTests(unittest.TestCase):
         self.assertEqual(warning["observed_digits"], "۱,۰۰۰.۰۰۰")
         self.assertEqual(numeric_word_conflicts("یک میلیون (۱۰۰,۰۰۰) ریال")[0]["reason"],
                          "number_words_disagree_with_digits")
+
+    def test_numeric_unit_and_mixed_glyph_diagnostics_preserve_raw(self):
+        from shahab_mcp_core.public_document_ocr import numeric_notation_issues, _numeric_review
+        observed = "هفتاد و هفتم (W۷) و یک درصد (۱) ۱۴۰۲۸/۱۷"
+        review = "هفتاد و هفتم (۷۷) و یک درصد (۱٪) ۱۴۰۲/۸/۱۷"
+        reasons = {x["reason"] for x in numeric_notation_issues(observed)}
+        self.assertEqual(reasons, {"mixed_latin_persian_numeric_glyph", "parenthesized_percent_unit_not_observed",
+                                  "compact_date_like_separator_missing"})
+        self.assertEqual(numeric_word_conflicts(observed)[0]["words_candidate"], "77")
+        self.assertEqual(numeric_word_conflicts(observed)[0]["observed_digits"], "W۷")
+        self.assertEqual(numeric_notation_issues("یک درصد (۱٪) ۱۴۰۲/۸/۱۷"), [])
+        self.assertFalse(_numeric_review("یک درصد (۱)", "یک درصد (۱٪)")["percent_notation_agree"])
+        self.assertTrue(_numeric_review("(۳%)", "(۳٪)")["percent_notation_agree"])
+        self.assertTrue(_numeric_review("(٪ ۰/۵)", "(۰/۵ %)" )["percent_notation_agree"])
+        engine = FixtureEngine((observed.encode(),))
+        original = engine.recognize
+        def recognize(png, **kwargs):
+            return replace(original(png, **kwargs), review_text=review.encode(), review_model_sha256="c" * 64)
+        engine.recognize = recognize
+        out = self.extract(engine=engine)
+        page = out["pages"][0]
+        self.assertEqual(page["text_verbatim"], observed)
+        self.assertEqual(page["review_observation"]["text_verbatim"], review)
+        self.assertIn("1", page["review_observation"]["review_only_percent_tokens"])
+        self.assertFalse(out["legal_acceptance"])
+
+    def test_sparse_dark_foreground_is_review_evidence_not_deletion(self):
+        content = "ماده ۲۱\n۲۵"
+        engine = FixtureEngine((content.encode(),))
+        original = engine.recognize
+        row = {"line_number": 2, "box": [100, 50, 130, 70], "page_contrast": 250,
+               "crop_contrast": 215, "dark_pixels_per_mille": 2, "pale_pixels_per_mille": 150,
+               "status": "suspected_sparse_dark_foreground_numeric"}
+        def recognize(png, **kwargs):
+            return replace(original(png, **kwargs), engine_name="ketab_onnx", weak_contrast_numeric_lines=(row,))
+        engine.recognize = recognize
+        page = self.extract(engine=engine)["pages"][0]
+        self.assertEqual(page["text_verbatim"], content)
+        self.assertEqual(page["numeric_spans_unverified"][1]["visual_support"],
+                         "suspected_sparse_dark_foreground_review_required")
+        self.assertEqual(page["weak_contrast_numeric_lines_unverified"], [row])
 
     def test_signed_alternate_model_and_dll_inventory_fail_closed(self):
         with TemporaryDirectory() as tmp:
