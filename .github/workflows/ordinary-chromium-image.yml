@@ -87,3 +87,26 @@ jobs:
             --shm-size 128m --tmpfs /tmp:rw,noexec,nosuid,nodev,size=268435456 \
             --mount "type=bind,source=$fixture,target=/run/shahab-ordinary-browser,readonly" \
             shahab-browser-ci:dev53 python -I -B /run/shahab-ordinary-browser/verify_ordinary_browser_native_guard.py
+      - name: Export the tested immutable DEV53 image for owner retrieval
+        if: github.event.pull_request.number == 52 && github.run_attempt == 1
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse 'HEAD:mcp core')" = '6c1bec14db2e6601e1c8f0cd867bbfaa0aca8844'
+          output="$RUNNER_TEMP/shahab-dev53-oci"
+          mkdir -p "$output"
+          image=shahab-ordinary-dev53:staged
+          docker tag shahab-browser-ci:dev53 "$image"
+          docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{.Size}}' "$image" > "$output/image-identity.txt"
+          docker run --rm --pull never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 10001:10001 "$image" sh -c 'sha256sum -c /opt/shahab/browser-binary.sha256 >&2 && cat /opt/shahab/browser-binary.sha256' > "$output/browser-binary.sha256"
+          printf '%s\n' 'core_source=f59a3f4a0fc896256402456793f5638baf0c77cf' 'core_tree=6c1bec14db2e6601e1c8f0cd867bbfaa0aca8844' 'wheel_sha256=2314937e93f89c019382a12e926d2a7cb934be81e7c579d2278e5ef6c569d9ed' "workflow_head=${{ github.event.pull_request.head.sha }}" "run_id=$GITHUB_RUN_ID" > "$output/source-identity.txt"
+          docker save "$image" | gzip -1 > "$output/image.tar.gz"
+          (cd "$output" && sha256sum image.tar.gz image-identity.txt browser-binary.sha256 source-identity.txt > SHA256SUMS)
+      - name: Upload exact tested DEV53 image, short retention
+        if: github.event.pull_request.number == 52 && github.run_attempt == 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shahab-ordinary-dev53-oci
+          path: ${{ runner.temp }}/shahab-dev53-oci/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
