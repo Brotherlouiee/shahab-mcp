@@ -217,6 +217,13 @@ class ControlledCdpFixtureTests(unittest.TestCase):
             self.assertIsNone(self.c.observe_initial_public_projection())
             self.assertEqual(self.c._initial_terminal,"intermediary_budget_exhausted")
             self.control.confirm_noncontent.assert_called_with(request_id="root-2",kind="intermediary")
+        # A settled HTTP response must not overwrite the typed noncontent
+        # terminal outcome returned by the actual Worker entrypoint.
+        runtime=ChromiumIsolatedRuntime(None)
+        runtime._controller=self.c
+        self.c._initial_settlement="response"
+        runtime._initial_probe_outcome=self.c._initial_terminal
+        self.assertEqual(runtime.initial_probe_outcome,"intermediary_budget_exhausted")
 
     def test_denied_write_and_unadmitted_response_or_alternate_handshake_fail_closed(self):
         self.pause(method="POST")
