@@ -9,6 +9,7 @@ checked before/after it, not a substitute for the Host's worker deadline.
 from __future__ import annotations
 
 import math
+import json
 import os
 import re
 import subprocess
@@ -16,6 +17,7 @@ import tempfile
 import time
 import unicodedata
 from collections import Counter
+from bisect import bisect_right
 from contextlib import closing
 from dataclasses import dataclass, replace
 from hashlib import sha256
@@ -62,6 +64,8 @@ class OCRObservation:
     review_text: bytes | None = None
     review_model_sha256: str | None = None
     detector_sha256: str | None = None
+    numeric_crop_candidates: tuple[dict, ...] = ()
+    weak_contrast_numeric_lines: tuple[dict, ...] = ()
 
 
 class OCREngine(Protocol):
@@ -321,7 +325,8 @@ def configured_ocr(policy: dict, *, timeout_ceiling: float) -> tuple[OCREngine, 
 
 
 # A conservative Arabic/Persian digit normalizer, not a numeric correction.
-_NUMERIC_TOKEN = re.compile(r"\d+(?:[./\-٫٬،:]\d+)*")
+_NUMERIC_SEPARATOR = r"[./\-‐‑‒–—٫٬،:]"
+_NUMERIC_TOKEN = re.compile(r"\d+(?:[ \t]*" + _NUMERIC_SEPARATOR + r"[ \t]*\d+)*")
 _WORD_VALUES: dict[str, int] = {}
 for _value, _forms in (
     (0, "صفر"), (1, "یک اول یکم"), (2, "دو دوم"), (3, "سه سوم"), (4, "چهار چهارم"),
@@ -345,6 +350,11 @@ _WRITTEN_DIGITS = re.compile(r"(?<![\w])(?P<words>" + _WORD + r"(?:[\s\u200c]+و
 
 def _normalize_digits(text: str) -> str:
     return "".join(str(unicodedata.decimal(char)) if char.isdecimal() else char for char in text)
+
+
+def _numeric_tokens(text: str) -> list[str]:
+    """Comparison only: preserve explicit separators and order, ignore adjacent horizontal spaces."""
+    return [re.sub(r"[ \t]+", "", _normalize_digits(m.group())) for m in _NUMERIC_TOKEN.finditer(text)]
 
 
 def numeric_word_conflicts(text: str) -> list[dict]:
@@ -375,14 +385,26 @@ def numeric_word_conflicts(text: str) -> list[dict]:
 
 
 def _numeric_review(primary: str, secondary: str) -> dict:
-    first = Counter(_normalize_digits(m.group()) for m in _NUMERIC_TOKEN.finditer(primary))
-    second = Counter(_normalize_digits(m.group()) for m in _NUMERIC_TOKEN.finditer(secondary))
-    return {
+    first_ordered, second_ordered = _numeric_tokens(primary), _numeric_tokens(secondary)
+    first, second = Counter(first_ordered), Counter(second_ordered)
+    answer = {
         "primary_only_tokens": sorted((first - second).elements()),
         "review_only_tokens": sorted((second - first).elements()),
         "comparison": "numeric_token_multiset_not_field_alignment",
+        "ordered_tokens_agree": first_ordered == second_ordered,
         "agreement_is_not_verification": True,
     }
+    # The same multiset can conceal swapped article/date fields; no claim of
+    # semantic alignment and no automatic correction. Report first disagreement.
+    if first_ordered != second_ordered:
+        i = next((i for i, (a, b) in enumerate(zip(first_ordered, second_ordered)) if a != b),
+                 min(len(first_ordered), len(second_ordered)))
+        answer["first_ordered_mismatch"] = {
+            "token_index": i + 1,
+            "primary": first_ordered[i] if i < len(first_ordered) else None,
+            "review": second_ordered[i] if i < len(second_ordered) else None,
+        }
+    return answer
 
 
 def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numbers: Sequence[int],
@@ -487,7 +509,49 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                     if identity is not None and current != identity:
                         raise PublicDocumentOCRError("ocr_engine_identity_changed", number)
                     identity = current
-                    actual_output = len(observed.text) + len(observed.review_text or b"")
+                    alternatives = observed.numeric_crop_candidates
+                    if not isinstance(alternatives, tuple) or (alternatives and
+                            (observed.engine_name != "ketab_onnx" or observed.review_text is None)):
+                        raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                    for alternative in alternatives:
+                        if not isinstance(alternative, dict) or set(alternative) != {
+                                "line_number", "original_box", "expanded_box", "primary_candidate",
+                                "review_candidate", "method", "status"} or alternative["status"] != "ocr_unverified" or alternative["method"] not in {"expanded_crop", "thin_ruling_review"}:
+                            raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        if type(alternative["line_number"]) is not int or alternative["line_number"] < 1:
+                            raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        if any(not isinstance(alternative[k], str) for k in ("primary_candidate", "review_candidate")):
+                            raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        for key in ("original_box", "expanded_box"):
+                            box = alternative[key]
+                            if (not isinstance(box, list) or len(box) != 4 or
+                                any(type(v) is not int for v in box) or
+                                not 0 <= box[0] < box[2] <= actual_width or
+                                not 0 <= box[1] < box[3] <= actual_height):
+                                raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        a, b = alternative["original_box"], alternative["expanded_box"]
+                        if not (b[0] <= a[0] < a[2] <= b[2] and b[1] <= a[1] < a[3] <= b[3]):
+                            raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                    weak_lines = observed.weak_contrast_numeric_lines
+                    if not isinstance(weak_lines, tuple) or (weak_lines and observed.engine_name != "ketab_onnx"):
+                        raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                    weak_line_numbers = set()
+                    for item in weak_lines:
+                        if not isinstance(item, dict) or set(item) != {"line_number", "box", "page_contrast",
+                                "crop_contrast", "status"} or item["status"] != "suspected_low_contrast_numeric":
+                            raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        n = item["line_number"]
+                        box = item["box"]
+                        if (type(n) is not int or n < 1 or n in weak_line_numbers or
+                            any(type(item[k]) is not int or not 0 <= item[k] <= 255 for k in ("page_contrast", "crop_contrast")) or
+                            not isinstance(box, list) or len(box) != 4 or any(type(v) is not int for v in box) or
+                            not 0 <= box[0] < box[2] <= actual_width or not 0 <= box[1] < box[3] <= actual_height):
+                            raise PublicDocumentOCRError("ocr_engine_observation_invalid", number)
+                        weak_line_numbers.add(n)
+                    extra_bytes = sum(len(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                                 separators=(",", ":"), allow_nan=False).encode("utf-8"))
+                                      for value in (alternatives, weak_lines) if value)
+                    actual_output = len(observed.text) + len(observed.review_text or b"") + extra_bytes
                     if actual_output > available:
                         raise PublicDocumentOCRError("ocr_output_limit", number)
                     text_bytes += actual_output
@@ -507,11 +571,22 @@ def extract_public_pdf_ocr(raw: bytes, *, expected_source_sha256: str, page_numb
                         "text_sha256": sha256(observed.text).hexdigest(),
                         "status": "ocr_unverified" if text.strip() else "ocr_no_text",
                         "numeric_spans_unverified": [{"start": m.start(), "end": m.end(), "text": m.group()}
-                                                     for m in re.finditer(r"\d+(?:[./\-٫٬،:]\d+)*", text)],
+                                                     for m in _NUMERIC_TOKEN.finditer(text)],
                         "independent_adjudication_required": True,
                         "uncertainty": ["all_ocr_text_unverified", "dates_numbers_and_article_references_require_independent_adjudication",
                                         "omitted_or_nonnumeric_misrecognized_fields_may_not_appear_in_numeric_spans"],
                     }
+                    if alternatives:
+                        projection["numeric_crop_candidates_unverified"] = list(alternatives)
+                    if weak_lines:
+                        projection["weak_contrast_numeric_lines_unverified"] = list(weak_lines)
+                        # Preserve raw recognition including suspect glyphs. Do
+                        # not let faint watermark fragments masquerade as facts.
+                        newlines = [m.start() for m in re.finditer("\n", text)]
+                        for span in projection["numeric_spans_unverified"]:
+                            line_number = bisect_right(newlines, span["start"]) + 1
+                            if line_number in weak_line_numbers:
+                                span["visual_support"] = "suspected_low_contrast_review_required"
                     conflicts = numeric_word_conflicts(text)
                     if conflicts:
                         projection["numeric_word_conflicts"] = conflicts

@@ -130,6 +130,100 @@ class PublicDocumentOCRTests(unittest.TestCase):
         with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_output_limit"):
             self.extract(engine=other, limits=replace(self.limits, max_output_bytes=10))
 
+    def test_compound_numeric_order_and_spacing_does_not_hide_swaps(self):
+        from shahab_mcp_core.public_document_ocr import _numeric_review
+        a = "ماده (۱۲۳) تاریخ ۱۴۰۲ /۹/ ۱۱ شماره ۵۸–۱۱/۷۲۱۱۵"
+        b = "ماده (۱۲۳) تاریخ ۱۴۰۲/۹/۱۱ شماره ۵۸–۱۱/۷۲۱۱۵"
+        agreement = _numeric_review(a, b)
+        self.assertEqual(agreement["primary_only_tokens"], [])
+        self.assertTrue(agreement["ordered_tokens_agree"])
+        swapped = _numeric_review("ماده ۲ و ماده ۳", "ماده ۳ و ماده ۲")
+        self.assertEqual(swapped["primary_only_tokens"], [])
+        self.assertFalse(swapped["ordered_tokens_agree"])
+        self.assertEqual(swapped["first_ordered_mismatch"], {"token_index": 1, "primary": "2", "review": "3"})
+
+    def test_visual_numeric_group_preserves_observed_glyphs_and_order(self):
+        from bidi.algorithm import get_display
+        from shahab_mcp_core.onnx_document_ocr import _logical_visual
+        # Observed real OCR line fragments, not inferred dates.
+        self.assertEqual(_logical_visual("۱۴۰۴/۸/ ۲۸", get_display), "۱۴۰۴/۸/ ۲۸")
+        s = "بوصم ۱۳۸۶ /۱۱/۸ خیرات"
+        self.assertIn("۱۳۸۶ /۱۱/۸", _logical_visual(s, get_display))
+        self.assertIn("۵۸–۱۱/۷۲۱۱۵", _logical_visual("خروم ۵۸–۱۱/۷۲۱۱۵ هرامش", get_display))
+        self.assertIn("۴۰۲ /۹/۰۱۱", _logical_visual("۴۰۲ /۹/۰۱۱", get_display))  # never invent the missing digit
+
+    def test_candidate_crop_stays_in_page_and_does_not_extend_into_other_line(self):
+        from shahab_mcp_core.onnx_document_ocr import _expanded_numeric_box, _compound_numeric_disagreement
+        b = (20, 20, 100, 40)
+        other = (101, 19, 130, 41)
+        self.assertEqual(_expanded_numeric_box(b, [b, other], 150, 100), (17, 19, 101, 41))
+        self.assertTrue(_compound_numeric_disagreement("۴۰۲ /۹/۰۱۱", "۴۴۰۲ /۹/۱۱"))
+        self.assertFalse(_compound_numeric_disagreement("۸", "۳"))
+        self.assertFalse(_compound_numeric_disagreement("۱۴۰۴/۸/ ۲۸", "۱۴۰۴/۸/۲۸"))
+
+    def test_crop_candidates_are_unverified_and_share_output_budget(self):
+        import json
+        engine = FixtureEngine(("۴۰۲ /۹/۰۱۱".encode(),))
+        original = engine.recognize
+        alternate = {"line_number": 1, "original_box": [10, 10, 60, 30], "expanded_box": [7, 9, 63, 31],
+                     "primary_candidate": "۱۴۰۲ /۹/۰۱۱", "review_candidate": "۱۴۰۲ /۹/۱۱", "method": "expanded_crop", "status": "ocr_unverified"}
+        def dual(png, **kwargs):
+            result = original(png, **kwargs)
+            return replace(result, engine_name="ketab_onnx", review_text="۴۴۰۲ /۹/۱۱".encode(),
+                           review_model_sha256="c"*64, numeric_crop_candidates=(alternate,))
+        engine.recognize = dual
+        result = self.extract(engine=engine)
+        page = result["pages"][0]
+        self.assertEqual(page["text_verbatim"], "۴۰۲ /۹/۰۱۱")
+        self.assertEqual(page["numeric_crop_candidates_unverified"], [alternate])
+        self.assertFalse(result["legal_acceptance"])
+        size = len(json.dumps([alternate], ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+        self.assertEqual(result["output_bytes"], len("۴۰۲ /۹/۰۱۱".encode()) + len("۴۴۰۲ /۹/۱۱".encode()) + size)
+        engine.outputs.append("۴۰۲ /۹/۰۱۱".encode())
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_output_limit"):
+            self.extract(engine=engine, limits=replace(self.limits, max_output_bytes=size))
+        engine.outputs.append("۴۰۲ /۹/۰۱۱".encode())
+        alternate["expanded_box"] = [7, 9, 999, 31]
+        with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_observation_invalid"):
+            self.extract(engine=engine)
+
+    def test_thin_ruling_alternative_is_bounded_and_nonmutating(self):
+        import numpy as np
+        from shahab_mcp_core.onnx_document_ocr import _without_thin_ruling
+        image = np.full((100, 150), 255, dtype=np.uint8)
+        image[20:80, 20:25] = 0  # glyph stem
+        image[48:51, :] = 0  # thin form ruling
+        original = image.copy()
+        alternate = _without_thin_ruling(image)
+        self.assertIsNotNone(alternate)
+        self.assertTrue(np.array_equal(image, original))
+        self.assertEqual(int(alternate[49, 100]), 255)
+        self.assertEqual(int(alternate[49, 22]), 0)
+        thick = image.copy()
+        thick[40:60,:] = 0
+        self.assertIsNone(_without_thin_ruling(thick))
+
+    def test_weak_contrast_numeric_never_deleted_or_adjudicated(self):
+        from shahab_mcp_core.onnx_document_ocr import _weak_numeric_contrast
+        self.assertTrue(_weak_numeric_contrast(250, 22))
+        self.assertFalse(_weak_numeric_contrast(250, 200))
+        self.assertFalse(_weak_numeric_contrast(20, 1))  # faint source: not enough contrast to infer a watermark
+        content = "ماده ۲۱\n۵"
+        engine = FixtureEngine((content.encode(),))
+        original = engine.recognize
+        evidence = {"line_number": 2, "box": [100, 50, 130, 70], "page_contrast": 250,
+                    "crop_contrast": 22, "status": "suspected_low_contrast_numeric"}
+        def recognize(png, **kwargs):
+            return replace(original(png, **kwargs), engine_name="ketab_onnx", weak_contrast_numeric_lines=(evidence,))
+        engine.recognize = recognize
+        result = self.extract(engine=engine)
+        page = result["pages"][0]
+        self.assertEqual(page["text_verbatim"], content)
+        self.assertEqual(page["weak_contrast_numeric_lines_unverified"], [evidence])
+        self.assertNotIn("visual_support", page["numeric_spans_unverified"][0])
+        self.assertEqual(page["numeric_spans_unverified"][1]["visual_support"], "suspected_low_contrast_review_required")
+        self.assertFalse(result["legal_acceptance"])
+
     def test_signed_alternate_model_and_dll_inventory_fail_closed(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

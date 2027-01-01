@@ -16,7 +16,7 @@ from pathlib import Path
 from threading import Timer
 
 from .public_document_ocr import (
-    OCRObservation, PublicDocumentOCRError, _file_sha, _remaining,
+    OCRObservation, PublicDocumentOCRError, _file_sha, _remaining, _NUMERIC_TOKEN, _numeric_tokens,
 )
 
 KETAB_SHA = "98208e30cc78d10baa4db833f6152904b70ff36d9690fb96dc310ae23e15d144"
@@ -114,41 +114,104 @@ class PersianONNXEngine:
             probability = run(detector, {detector.get_inputs()[0].name: np.transpose(pixels, (2, 0, 1))[None]})[0].squeeze()
             boxes = _line_boxes(probability, width, height, deadline)
 
-            def reading(path, line_height, max_width, pad, output_budget):
+            def read_one(reader, alphabet, box, line_height, max_width, pad, image_override=None):
+                _remaining(deadline)
+                with (gray.crop(box) if image_override is None else image_override.copy()) as line:
+                    w = min(max_width, max(8, round(line.width * line_height / line.height)))
+                    image = 1 - np.asarray(line.resize((w, line_height), Image.Resampling.BILINEAR), np.float32) / 255
+                tensor = np.zeros((1, 1, line_height, ((w + pad + 3) // 4) * 4), np.float32)
+                tensor[0, 0, :, :w] = image
+                logits, frames = run(reader, {reader.get_inputs()[0].name: tensor, "widths": np.array([w], np.int64)})
+                visual = _ctc_visual(logits[0, :int(frames[0])].argmax(-1).tolist(), alphabet)
+                return _logical_visual(visual, get_display)
+
+            def reader_for(path):
                 reader = session(path)
                 alphabet = json.loads(reader.get_modelmeta().custom_metadata_map["alphabet"])
+                return reader, alphabet
+
+            def reading(reader, alphabet, line_height, max_width, pad, output_budget):
                 result = []
                 used = 0
                 for box in boxes:
-                    _remaining(deadline)
-                    line = gray.crop(box)
-                    w = min(max_width, max(8, round(line.width * line_height / line.height)))
-                    image = 1 - np.asarray(line.resize((w, line_height), Image.Resampling.BILINEAR), np.float32) / 255
-                    tensor = np.zeros((1, 1, line_height, ((w + pad + 3) // 4) * 4), np.float32)
-                    tensor[0, 0, :, :w] = image
-                    logits, frames = run(reader, {reader.get_inputs()[0].name: tensor, "widths": np.array([w], np.int64)})
-                    visual = _ctc_visual(logits[0, :int(frames[0])].argmax(-1).tolist(), alphabet)
-                    rtl = sum(unicodedata.bidirectional(c) in ("R", "AL") for c in visual)
-                    latin = sum(c.isalpha() and unicodedata.bidirectional(c) == "L" for c in visual)
-                    # Visual -> logical ordering while preserving digit order,
-                    # punctuation and half-spaces; never infer or replace digits.
-                    logical = get_display(visual.replace("\u200c", "\xa6"),
-                                          base_dir="L" if latin > rtl else "R").replace("\xa6", "\u200c")
-                    data = logical.encode("utf-8")
+                    data = read_one(reader, alphabet, box, line_height, max_width, pad).encode("utf-8")
                     used += len(data) + (1 if result else 0)
                     if used > output_budget:
                         raise PublicDocumentOCRError("ocr_output_limit")
                     result.append(data)
-                return b"\n".join(result)
+                return result, b"\n".join(result)
 
-            primary = reading(self.model_path, 48, 1600, 16, max_output_bytes)
+            primary_reader, primary_alphabet = reader_for(self.model_path)
+            primary_lines, primary = reading(primary_reader, primary_alphabet, 48, 1600, 16, max_output_bytes)
             review = None
+            candidates = []
+            weak_lines = []
+            review_lines = []
             if self.review_model_path is not None:
                 remaining = max_output_bytes - len(primary)
                 if remaining <= 0:
                     raise PublicDocumentOCRError("ocr_output_limit")
-                review = reading(self.review_model_path, 64, 2400, 0, remaining)
-            if len(primary) + len(review or b"") > max_output_bytes:
+                review_reader, review_alphabet = reader_for(self.review_model_path)
+                review_lines, review = reading(review_reader, review_alphabet, 64, 2400, 0, remaining)
+                # Re-read only isolated compound numeric lines that disagree.
+                # A slightly expanded crop can recover a clipped leading glyph.
+                # Never replace either original observation, even if alternatives agree.
+                for index, (first, second, box) in enumerate(zip(primary_lines, review_lines, boxes), start=1):
+                    a, b = first.decode("utf-8"), second.decode("utf-8")
+                    if _numeric_tokens(a) == _numeric_tokens(b):
+                        continue
+                    def record(pa, pb, method, expanded):
+                        if pa == a and pb == b:
+                            return
+                        candidates.append({
+                            "line_number": index, "original_box": list(box), "expanded_box": list(expanded),
+                            "primary_candidate": pa, "review_candidate": pb, "method": method,
+                            "status": "ocr_unverified",
+                        })
+                        payload_bytes = len(json.dumps(candidates, ensure_ascii=False, sort_keys=True,
+                                                       separators=(",", ":"), allow_nan=False).encode("utf-8"))
+                        if len(primary) + len(review) + payload_bytes > max_output_bytes:
+                            raise PublicDocumentOCRError("ocr_output_limit")
+                    if _compound_numeric_disagreement(a, b):
+                        expanded = _expanded_numeric_box(box, boxes, width, height)
+                        if expanded != box:
+                            pa = read_one(primary_reader, primary_alphabet, expanded, 48, 1600, 16)
+                            pb = read_one(review_reader, review_alphabet, expanded, 64, 2400, 0)
+                            record(pa, pb, "expanded_crop", expanded)
+                    # Printed form rules crossing hand-written serial numbers
+                    # can merge adjacent digit strokes. Alternative interpolation
+                    # only when a thin long dark horizontal rule is observed.
+                    if _has_compound_numeric(a) or _has_compound_numeric(b):
+                        with gray.crop(box) as original:
+                            ruled = _without_thin_ruling(np.asarray(original))
+                        if ruled is not None:
+                            with Image.fromarray(ruled) as alternate:
+                                pa = read_one(primary_reader, primary_alphabet, box, 48, 1600, 16, alternate)
+                                pb = read_one(review_reader, review_alphabet, box, 64, 2400, 0, alternate)
+                            record(pa, pb, "thin_ruling_review", box)
+            # A pale watermark can be detected as a line and guessed as a
+            # number. Record observable relative contrast of the exact crop,
+            # never erase characters or label a region as definitively nontext.
+            page_pixels = np.asarray(gray)
+            page_bg = int(round(float(np.percentile(page_pixels, 90))))
+            page_dark = int(round(float(np.percentile(page_pixels, 1))))
+            page_contrast = max(0, page_bg - page_dark)
+            if page_contrast >= 64:
+                for index, (first, box) in enumerate(zip(primary_lines, boxes), start=1):
+                    second = review_lines[index-1] if review_lines else b""
+                    if not (_numeric_tokens(first.decode("utf-8")) or _numeric_tokens(second.decode("utf-8"))):
+                        continue
+                    _remaining(deadline)
+                    with gray.crop(box) as crop:
+                        crop_dark = int(round(float(np.percentile(np.asarray(crop), 1))))
+                    crop_contrast = max(0, page_bg - crop_dark)
+                    if _weak_numeric_contrast(page_contrast, crop_contrast):
+                        weak_lines.append({"line_number": index, "box": list(box), "page_contrast": page_contrast,
+                                           "crop_contrast": crop_contrast, "status": "suspected_low_contrast_numeric"})
+            extra_bytes = sum(len(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                             separators=(",", ":"), allow_nan=False).encode("utf-8"))
+                              for value in (candidates, weak_lines) if value)
+            if len(primary) + len(review or b"") + extra_bytes > max_output_bytes:
                 raise PublicDocumentOCRError("ocr_output_limit")
         except PublicDocumentOCRError:
             raise
@@ -163,7 +226,92 @@ class PersianONNXEngine:
                                             "implementation": _file_sha(Path(__file__).resolve())},
                                            sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
         return OCRObservation(primary, "ketab_onnx", engine_identity, self.model_sha256, "fas",
-                              review, self.review_model_sha256, self.detector_sha256)
+                              review, self.review_model_sha256, self.detector_sha256, tuple(candidates), tuple(weak_lines))
+
+
+def _weak_numeric_contrast(page_contrast, crop_contrast):
+    """Conservative relative warning on a dark-text page, never a text filter."""
+    return page_contrast >= 64 and crop_contrast * 100 <= page_contrast * 35
+
+
+def _logical_visual(visual, get_display):
+    """Preserve the recognizer's left-to-right compound digit glyph order.
+
+    Unicode bidi treats whitespace and punctuation as neutral; a date containing
+    spaces around slashes otherwise reverses the numeric components in RTL text.
+    Protect the actual observed sequence; do not normalize, infer or replace it.
+    """
+    rtl = sum(unicodedata.bidirectional(c) in ("R", "AL") for c in visual)
+    latin = sum(c.isalpha() and unicodedata.bidirectional(c) == "L" for c in visual)
+    guarded = _NUMERIC_TOKEN.sub(
+        lambda m: "\u202a" + m.group() + "\u202c" if any(not c.isdecimal() for c in m.group()) else m.group(),
+        visual.replace("\u200c", "\xa6"),
+    )
+    direction = "L" if latin > rtl or (rtl == 0 and any(c.isdecimal() for c in visual)) else "R"
+    return get_display(guarded, base_dir=direction).replace("\xa6", "\u200c")
+
+
+def _has_compound_numeric(value):
+    return any(any(not c.isdecimal() and not c.isspace() for c in t) for t in _numeric_tokens(value))
+
+
+def _without_thin_ruling(pixels):
+    """Offer an alternate reading under a long, thin observed horizontal rule.
+
+    Does not mutate source or original OCR. Interpolation can also affect glyph
+    intersections, so alternate recognition is always explicitly uncertain.
+    """
+    import numpy as np
+    if pixels.ndim != 2 or min(pixels.shape) < 8:
+        return None
+    h, w = pixels.shape
+    dark, light = float(np.percentile(pixels, 1)), float(np.percentile(pixels, 90))
+    if light - dark < 64:
+        return None
+    cutoff = (dark + light) / 2
+    rows = np.where(np.mean(pixels < cutoff, axis=1) >= .5)[0]
+    if not len(rows):
+        return None
+    result = pixels.copy()
+    changed = False
+    for band in np.split(rows, np.where(np.diff(rows) != 1)[0] + 1):
+        first, end = int(band[0]), int(band[-1]) + 1
+        if first < 1 or end >= h or end-first > max(2, round(h*.08)):
+            continue
+        result[first:end] = np.maximum(pixels[first-1], pixels[end])
+        changed = True
+    return result if changed else None
+
+
+def _compound_numeric_disagreement(primary, review):
+    # Exclude sentences and ordinary single-digit noise. Prefer alternative
+    # candidates for a standalone date/identifier, not neighbouring columns.
+    def standalone_compound(value):
+        return (not any(c.isalpha() for c in value) and
+                _has_compound_numeric(value))
+    return (standalone_compound(primary) or standalone_compound(review)) and _numeric_tokens(primary) != _numeric_tokens(review)
+
+
+def _expanded_numeric_box(box, boxes, width, height):
+    x0, y0, x1, y1 = box
+    h = y1 - y0
+    mx, my = max(1, round(h * .15)), max(1, round(h * .06))
+    left, top, right, bottom = max(0, x0-mx), max(0, y0-my), min(width, x1+mx), min(height, y1+my)
+    # Do not let an expanded candidate consume any neighbouring detected line.
+    for a, b, c, d in boxes:
+        if (a, b, c, d) == box:
+            continue
+        if b < bottom and d > top:
+            if c <= x0 < right:
+                left = max(left, c)
+            if a >= x1 > left:
+                right = min(right, a)
+        if a < right and c > left:
+            if d <= y0 < bottom:
+                top = max(top, d)
+            if b >= y1 > top:
+                bottom = min(bottom, b)
+    return left, top, right, bottom
 
 
 def _ctc_visual(indices, alphabet):

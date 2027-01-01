@@ -28,16 +28,16 @@ jobs:
           python-version: '3.12'
       - name: Build exact single canonical Core Worker from immutable packages
         run: |
-          VERSION=0.2.7.dev55
-          SHA=59e1cb4565fbd37ca7c89572251ae6cd6f2a0211b45f18c1ab662aed9148b992
+          VERSION=0.2.7.dev56
+          SHA=6733e668345ec6ea4db63bc9e524c13109174f8136230259c5fc54c8d38d1b1e
           printf '%s  %s\n' "$SHA" "dist/shahab_mcp_core-$VERSION-py3-none-any.whl" | sha256sum -c -
           ctx=$(mktemp -d)
           mkdir -p "$ctx/dist"
-          printf '%s  %s\n' "36efddd949712d2085a60a3b22dd1f8eb10e3486bbc6795e0f3bf113b9dbdfd6" "reports/POST-READ-UNIFIED/wheel-$VERSION-manifest.json" "0ba102ccf824958e465e13131dee4fbf2bd70ba180000cefb99adc814c1f231f" "requirements-$VERSION.lock" | sha256sum -c -
+          printf '%s  %s\n' "7a2616b264698664234a476de1af5141fe6b824605b46ad6ad671683db73302f" "reports/POST-READ-UNIFIED/wheel-$VERSION-manifest.json" "289e1f0bd1a67c9d2efef7d6958c6ec5498a3d996b462100f3b61c86d7ff3407" "requirements-$VERSION.lock" | sha256sum -c -
           cp "requirements-$VERSION.lock" requirements-browser-render.lock "$ctx/"
           cp "dist/shahab_mcp_core-$VERSION-py3-none-any.whl" "$ctx/dist/"
           cp containers/ordinary-browser/Dockerfile "$ctx/Dockerfile"
-          docker build --platform linux/amd64 --build-arg CORE_VERSION="$VERSION" --build-arg CORE_WHEEL_SHA256="$SHA" -t shahab-browser-ci:dev55 "$ctx"
+          docker build --platform linux/amd64 --build-arg CORE_VERSION="$VERSION" --build-arg CORE_WHEEL_SHA256="$SHA" -t shahab-browser-ci:dev56 "$ctx"
       - name: Scan exact assembled image with fresh official database before any image export
         shell: bash
         run: |
@@ -68,8 +68,8 @@ jobs:
           tools/grype db status -o json > db-status.json
           tools/grype db providers -o json > db-providers.json
           mkdir -p "$RUNNER_TEMP/runtime-scan-evidence"
-          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges shahab-browser-ci:dev55 rpm -qa --qf '%{NAME}\n' | sort > "$RUNNER_TEMP/runtime-rpm-inventory.txt"
-          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges shahab-browser-ci:dev55 python -I -B -c 'import importlib.metadata as m,json;print(json.dumps(sorted((d.metadata["Name"],d.version) for d in m.distributions())))' > "$RUNNER_TEMP/runtime-scan-evidence/runtime-python-inventory.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges shahab-browser-ci:dev56 rpm -qa --qf '%{NAME}\n' | sort > "$RUNNER_TEMP/runtime-rpm-inventory.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges shahab-browser-ci:dev56 python -I -B -c 'import importlib.metadata as m,json;print(json.dumps(sorted((d.metadata["Name"],d.version) for d in m.distributions())))' > "$RUNNER_TEMP/runtime-scan-evidence/runtime-python-inventory.json"
           cp db-status.json db-providers.json listing.json "$RUNNER_TEMP/runtime-rpm-inventory.txt" "$RUNNER_TEMP/runtime-scan-evidence/"
           python - <<'PY'
           import json,datetime
@@ -83,8 +83,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/runtime-scan-evidence"
           out="$RUNNER_TEMP/runtime-scan-evidence"
           cp db-status.json db-providers.json listing.json "$RUNNER_TEMP/runtime-rpm-inventory.txt" "$out/"
-          docker image inspect --format '{{.Id}}' shahab-browser-ci:dev55 > "$out/image-id.txt"
-          tools/syft scan docker:shahab-browser-ci:dev55 -o syft-json="$out/sbom.json"
+          docker image inspect --format '{{.Id}}' shahab-browser-ci:dev56 > "$out/image-id.txt"
+          tools/syft scan docker:shahab-browser-ci:dev56 -o syft-json="$out/sbom.json"
           printf '%s\n' '{"include-matcher-suppressions":true}' > grype.json
           tools/grype -c grype.json "sbom:$out/sbom.json" -o json > "$out/report.json"
           python - "$out" <<'PY'
@@ -99,7 +99,7 @@ jobs:
           runtime={(norm(n),v) for n,v in json.loads((p/'runtime-python-inventory.json').read_text())}
           scanned={(norm(a['name']),a['version']) for a in s['artifacts'] if a['type']=='python'}
           assert len(runtime)>=30 and runtime<=scanned, sorted(runtime-scanned)
-          assert ('shahab-mcp-core','0.2.7.dev55') in runtime
+          assert ('shahab-mcp-core','0.2.7.dev56') in runtime
           assert r['source']['target']['imageID']==s['source']['metadata']['imageID']
           findings=set()
           for m in r['matches']+r.get('ignoredMatches',[]):
@@ -108,14 +108,14 @@ jobs:
                       findings.add((v['id'],v['severity'],m['artifact']['name']))
           print('RPM inventory:',len(rpms),'Python runtime:',len(runtime),'HIGH/CRITICAL tuples:',len(findings))
           print(*sorted(findings),sep='\n')
-          (p/'summary.json').write_text(json.dumps({'rpm_inventory':len(rpms),'python_runtime':len(runtime),'findings':sorted(findings),'scope':'assembled DEV55 development image only, not production release'},indent=2))
+          (p/'summary.json').write_text(json.dumps({'rpm_inventory':len(rpms),'python_runtime':len(runtime),'findings':sorted(findings),'scope':'assembled DEV56 development image only, not production release'},indent=2))
           if findings: raise SystemExit('assembled image security gate blocked')
           PY
       - name: Preserve runtime scan evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: shahab-dev55-runtime-security-evidence
+          name: shahab-dev56-runtime-security-evidence
           path: ${{ runner.temp }}/runtime-scan-evidence/
           if-no-files-found: warn
           retention-days: 3
@@ -135,7 +135,7 @@ jobs:
             --ipc private --cgroupns private --user 10001:10001 --memory 1g --memory-swap 1g --pids-limit 256 --cpus 2 \
             --shm-size 128m --tmpfs /tmp:rw,noexec,nosuid,nodev,size=268435456 \
             --mount "type=bind,source=$fixture,target=/run/shahab-ordinary-browser,readonly" \
-            shahab-browser-ci:dev55 python -I -B /run/shahab-ordinary-browser/smoke_ordinary_chromium.py
+            shahab-browser-ci:dev56 python -I -B /run/shahab-ordinary-browser/smoke_ordinary_chromium.py
       - name: Actual canonical Worker bootstrap with no source authority
         run: |
           fixture=$(mktemp -d)
@@ -157,7 +157,7 @@ jobs:
             --env HOME=/tmp --env XDG_CONFIG_HOME=/tmp/chromium-config --env XDG_CACHE_HOME=/tmp/chromium-cache \
             --env SHAHAB_ORDINARY_WORKER_SMOKE=1 --env SHAHAB_HOST_NETNS_INODE="$host_ns" \
             --env SHAHAB_CHROMIUM_EXE=/usr/lib64/chromium-browser/chromium-browser --env SHAHAB_GATEWAY_SOCKET=/run/shahab-ordinary-browser/gateway.sock \
-            --env SHAHAB_PROFILE_TMPFS=/tmp shahab-browser-ci:dev55 \
+            --env SHAHAB_PROFILE_TMPFS=/tmp shahab-browser-ci:dev56 \
             sh -c 'export SHAHAB_CHROMIUM_SHA256=$(cut -d " " -f1 /opt/shahab/browser-binary.sha256); python -I -B /run/shahab-ordinary-browser/test_ordinary_browser_worker.py -v RealChromiumDenySmoke'
       - name: Native Chromium rule guard synthetic network-none probe
         run: |
@@ -169,8 +169,8 @@ jobs:
             --ipc private --cgroupns private --user 10001:10001 --memory 1g --memory-swap 1g --pids-limit 256 --cpus 2 \
             --shm-size 128m --tmpfs /tmp:rw,noexec,nosuid,nodev,size=268435456 \
             --mount "type=bind,source=$fixture,target=/run/shahab-ordinary-browser,readonly" \
-            shahab-browser-ci:dev55 python -I -B /run/shahab-ordinary-browser/verify_ordinary_browser_native_guard.py
-      - name: Export the tested immutable DEV55 image for owner retrieval
+            shahab-browser-ci:dev56 python -I -B /run/shahab-ordinary-browser/verify_ordinary_browser_native_guard.py
+      - name: Export the tested immutable DEV56 image for owner retrieval
         if: github.event.pull_request.number == 52 && github.run_attempt == 1
         run: |
           set -euo pipefail
@@ -178,22 +178,22 @@ jobs:
           git rev-parse 'HEAD:mcp core' > "$RUNNER_TEMP/core-tree.txt"
           test -s "$RUNNER_TEMP/runtime-scan-evidence/summary.json"
           python -c 'import json,sys; assert json.load(open(sys.argv[1]))["findings"]==[]' "$RUNNER_TEMP/runtime-scan-evidence/summary.json"
-          output="$RUNNER_TEMP/shahab-dev55-oci"
+          output="$RUNNER_TEMP/shahab-dev56-oci"
           mkdir -p "$output"
-          image=shahab-ordinary-dev55:staged
-          docker tag shahab-browser-ci:dev55 "$image"
+          image=shahab-ordinary-dev56:staged
+          docker tag shahab-browser-ci:dev56 "$image"
           docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{.Size}}' "$image" > "$output/image-identity.txt"
           docker run --rm --pull never --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 10001:10001 "$image" sh -c 'sha256sum -c /opt/shahab/browser-binary.sha256 >&2 && cat /opt/shahab/browser-binary.sha256' > "$output/browser-binary.sha256"
-          printf '%s\n'  "core_source=$(git rev-parse HEAD)" "core_tree=$(cat "$RUNNER_TEMP/core-tree.txt")" 'wheel_sha256=59e1cb4565fbd37ca7c89572251ae6cd6f2a0211b45f18c1ab662aed9148b992' "workflow_head=${{ github.event.pull_request.head.sha }}" "run_id=$GITHUB_RUN_ID" > "$output/source-identity.txt"
+          printf '%s\n'  "core_source=$(git rev-parse HEAD)" "core_tree=$(cat "$RUNNER_TEMP/core-tree.txt")" 'wheel_sha256=6733e668345ec6ea4db63bc9e524c13109174f8136230259c5fc54c8d38d1b1e' "workflow_head=${{ github.event.pull_request.head.sha }}" "run_id=$GITHUB_RUN_ID" > "$output/source-identity.txt"
           cp "$RUNNER_TEMP/runtime-scan-evidence/summary.json" "$output/security-summary.json"
           docker save "$image" | gzip -1 > "$output/image.tar.gz"
           (cd "$output" && sha256sum image.tar.gz image-identity.txt browser-binary.sha256 source-identity.txt security-summary.json > SHA256SUMS)
-      - name: Upload exact tested DEV55 image, short retention
+      - name: Upload exact tested DEV56 image, short retention
         if: github.event.pull_request.number == 52 && github.run_attempt == 1
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: shahab-ordinary-dev55-oci
-          path: ${{ runner.temp }}/shahab-dev55-oci/
+          name: shahab-ordinary-dev56-oci
+          path: ${{ runner.temp }}/shahab-dev56-oci/
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
