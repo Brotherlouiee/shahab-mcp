@@ -23,7 +23,11 @@ from websockets.sync.client import connect
 from shahab_mcp_core.ordinary_browser_projection import VISIBLE_DOM_EXPRESSION, project_initial_public_dom
 from shahab_mcp_core.ordinary_browser_native_guard import (NativeGuardPlan, _rules_for, _manifest, _encode, materialize_native_guard, verify_native_guard_report, GUARD_VERIFICATION_URL)
 
-BROWSER=Path("/usr/lib/chromium/chromium")
+PIN=Path("/opt/shahab/browser-binary.sha256").read_text().split()
+assert len(PIN)==2
+BROWSER=Path(PIN[1])
+assert BROWSER.is_absolute() and BROWSER.resolve()==BROWSER and not BROWSER.is_symlink()
+assert hashlib.sha256(BROWSER.read_bytes()).hexdigest()==PIN[0]
 seen=[]
 lock=threading.Lock()
 

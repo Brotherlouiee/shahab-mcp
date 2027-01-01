@@ -35,9 +35,15 @@ def main():
         if type(a) is not dict or not required<=set(a) or set(a)-required not in (set(),{"capture_projection"}) or a["initial_probe"] is not True or type(a.get("capture_projection",False)) is not bool:
             raise ValueError()
         mount=Path("/run/shahab-ordinary-browser")
+        pin=Path("/opt/shahab/browser-binary.sha256").read_text(encoding="ascii").split()
+        if len(pin)!=2 or pin[0]!=a["executable_sha256"]:
+            raise ValueError()
+        executable=Path(pin[1])
+        if not executable.is_absolute() or executable.is_symlink() or executable.resolve()!=executable:
+            raise ValueError()
         config=ChromiumWorkerConfig(
             context_id=a["context_id"],worker_uid=a["worker_uid"],host_network_namespace_inode=a["host_network_namespace_inode"],
-            executable=Path("/usr/lib/chromium/chromium"),executable_sha256=a["executable_sha256"],
+            executable=executable,executable_sha256=a["executable_sha256"],
             gateway_socket=mount/"gateway.sock",gateway_secret=a["gateway_secret"],profile_tmpfs=Path("/tmp"),
             expires_at=a["expires_at"],control_socket=mount/"control.sock",ordinary_scope=a["ordinary_scope"],
             verified_scope_sha256=a["verified_scope_sha256"],initial_probe=True,capture_projection=a.get("capture_projection",False))

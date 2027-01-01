@@ -22,9 +22,10 @@ except PermissionError:
 else:
     raise RuntimeError("outer Worker unexpectedly possessed chroot capability")
 
-binary = Path("/usr/lib/chromium/chromium")
 digest_line = Path("/opt/shahab/browser-binary.sha256").read_text().split()
-assert len(digest_line) == 2 and digest_line[1] == str(binary)
+assert len(digest_line) == 2
+binary = Path(digest_line[1])
+assert binary.is_absolute() and binary.resolve()==binary and not binary.is_symlink()
 assert hashlib.sha256(binary.read_bytes()).hexdigest() == digest_line[0]
 # All writable browser state is private inside the approved tmpfs.
 home = Path(tempfile.mkdtemp(prefix="chromium-home-"))

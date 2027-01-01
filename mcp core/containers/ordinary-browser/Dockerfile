@@ -1,43 +1,39 @@
-# One ordinary browser component for the canonical Core, not a separate MCP or Backend.
-# Production deployment is gated on actual sandbox, Host C02 and receipt acceptance.
-FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+# Single ordinary browser component for canonical Core, not a separate MCP or Backend.
+# Fedora 45 exact base package preflight passed 53140695926; full runtime scan still mandatory.
+FROM registry.fedoraproject.org/fedora@sha256:080ec8621adb54387380bbf9ba3d5c5da25c3b3c2e905916ace253271781ac85
+RUN set -eux; \
+    printf '%s\n' '846912c73a910dab32da8ef0c0d68cb89d11ff514f598d2d1dd96d04d58b2425  /usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' | sha256sum -c -; \
+    release=https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os; \
+    updates=https://dl.fedoraproject.org/pub/fedora/linux/updates/45/Everything/x86_64; \
+    curl -fsSL "$release/repodata/repomd.xml" -o /tmp/release.xml; \
+    curl -fsSL "$updates/repodata/repomd.xml" -o /tmp/updates.xml; \
+    printf '%s\n' 'b773d5b26da503ff3512dd90059216904a980ae046e77ec3cb6e65aec62a5802  /tmp/release.xml' '6c246969b73210e346e0919f80de4bd35304e4c94f3b64fcb1c40c8b80c6d1cf  /tmp/updates.xml' | sha256sum -c -; \
+    printf '%s\n' '[shahab-release]' "baseurl=$release" 'enabled=1' 'gpgcheck=1' 'gpgkey=file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' '[shahab-updates]' "baseurl=$updates" 'enabled=1' 'gpgcheck=1' 'gpgkey=file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' > /etc/yum.repos.d/shahab-preflight.repo; \
+    dnf -y --disable-repo='*' --enable-repo=shahab-release --enable-repo=shahab-updates --setopt=install_weak_deps=False --refresh upgrade; \
+    dnf -y --disable-repo='*' --enable-repo=shahab-release --enable-repo=shahab-updates --setopt=install_weak_deps=False install chromium-159.0.8154.112-1.fc45 python3.12-3.12.16-2.fc45 google-noto-sans-arabic-fonts; \
+    rpm -q chromium python3.12; python3.12 -V; \
+    curl -fsSL "$release/repodata/repomd.xml" -o /tmp/release.xml; \
+    curl -fsSL "$updates/repodata/repomd.xml" -o /tmp/updates.xml; \
+    printf '%s\n' 'b773d5b26da503ff3512dd90059216904a980ae046e77ec3cb6e65aec62a5802  /tmp/release.xml' '6c246969b73210e346e0919f80de4bd35304e4c94f3b64fcb1c40c8b80c6d1cf  /tmp/updates.xml' | sha256sum -c -; \
+    dnf clean all; rm -f /tmp/release.xml /tmp/updates.xml
 ARG CORE_VERSION
 ARG CORE_WHEEL_SHA256
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 HOME=/tmp/shahab-browser
 WORKDIR /app
-# Snapshot signatures are still checked by apt; validate immutable InRelease bytes
-# before disabling Valid-Until solely for this exact historical snapshot.
-RUN python -I -B -c 'import hashlib,urllib.request; pins={"https://snapshot.debian.org/archive/debian/20261231T000000Z/dists/bookworm/InRelease":"77737fa4b34f2693e982cc9ee35736816c35a7778fc2d326cc1bbf5b301fe1aa","https://snapshot.debian.org/archive/debian-security/20261231T000000Z/dists/bookworm-security/InRelease":"bc5ba36a4008b305f05e87d18548c2406485d1ea79b627288b153b7b3f5c919d"}; assert all(hashlib.sha256(urllib.request.urlopen(u,timeout=90).read()).hexdigest()==h for u,h in pins.items())' \
-    && rm -f /etc/apt/sources.list.d/debian.sources \
-    && printf '%s\n' \
-      'deb [check-valid-until=no signed-by=/usr/share/keyrings/debian-archive-keyring.gpg] https://snapshot.debian.org/archive/debian/20261231T000000Z/ bookworm main' \
-      'deb [check-valid-until=no signed-by=/usr/share/keyrings/debian-archive-keyring.gpg] https://snapshot.debian.org/archive/debian-security/20261231T000000Z/ bookworm-security main' \
-      > /etc/apt/sources.list \
-    && apt-get update \
-    && mkdir -p /tmp/browser-debs \
-    && cd /tmp/browser-debs \
-    && apt-get download chromium=156.0.8078.159-1~deb12u1 chromium-common=156.0.8078.159-1~deb12u1 chromium-sandbox=156.0.8078.159-1~deb12u1 \
-    && printf '%s\n' \
-       '9ba47e834fccfc539891a6d9b4c6deccf1fc950861e949ace77ef3337839c123  chromium_156.0.8078.159-1~deb12u1_amd64.deb' \
-       '415cb102cdc4e7b1f1fd3ae89a6209b01213da781998c5b1989f59f2b89f0bb9  chromium-common_156.0.8078.159-1~deb12u1_amd64.deb' \
-       '89543265af28ef6eefb93cbb32fb61b766e7644a138605425ba41b25c4838a1b  chromium-sandbox_156.0.8078.159-1~deb12u1_amd64.deb' \
-       | sha256sum -c - \
-    && apt-get install -y --no-install-recommends ./chromium_156.0.8078.159-1~deb12u1_amd64.deb ./chromium-common_156.0.8078.159-1~deb12u1_amd64.deb ./chromium-sandbox_156.0.8078.159-1~deb12u1_amd64.deb fonts-noto-core \
-    && test -x /usr/lib/chromium/chromium \
+RUN test -x /usr/lib64/chromium-browser/chromium-browser && test ! -L /usr/lib64/chromium-browser/chromium-browser \
     && mkdir -p /opt/shahab \
-    && dpkg-query -W -f='${Package}\t${Version}\n' | sort > /opt/shahab/browser-dpkg-inventory.txt \
-    && sha256sum /usr/lib/chromium/chromium > /opt/shahab/browser-binary.sha256 \
-    && cd /app \
-    && rm -rf /tmp/browser-debs /var/lib/apt/lists/* \
+    && rpm -qa --qf '%{NAME}\t%{EPOCHNUM}:%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort > /opt/shahab/browser-rpm-inventory.txt \
+    && sha256sum /usr/lib64/chromium-browser/chromium-browser > /opt/shahab/browser-binary.sha256 \
+    && python3.12 -m venv /opt/shahab-venv \
     && groupadd --gid 10001 shahab-browser \
     && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin shahab-browser
+ENV PATH="/opt/shahab-venv/bin:${PATH}"
 COPY requirements-${CORE_VERSION}.lock requirements-browser-render.lock ./
 RUN test -n "$CORE_VERSION" && test -n "$CORE_WHEEL_SHA256" \
+    && python -c 'import sys; assert sys.version_info[:3]==(3,12,16)' \
     && python -m pip install --only-binary=:all: -r "requirements-${CORE_VERSION}.lock" -r requirements-browser-render.lock
 COPY dist/shahab_mcp_core-${CORE_VERSION}-py3-none-any.whl ./
 RUN printf '%s  %s\n' "$CORE_WHEEL_SHA256" "shahab_mcp_core-${CORE_VERSION}-py3-none-any.whl" | sha256sum -c - \
     && python -m pip install --no-deps "shahab_mcp_core-${CORE_VERSION}-py3-none-any.whl" && python -m pip check
 USER 10001:10001
-# Default intentionally refuses standalone activation; trusted Host launches one
-# SessionV2-owned Worker with a verified OCI/Unix gateway policy.
 CMD ["python", "-I", "-B", "-c", "raise SystemExit('Host-owned ordinary browser launch required')"]
