@@ -26,13 +26,13 @@ jobs:
           cat > "$ctx/Dockerfile" <<'EOF'
           FROM registry.fedoraproject.org/fedora@sha256:080ec8621adb54387380bbf9ba3d5c5da25c3b3c2e905916ace253271781ac85
           RUN set -eux; \
-              test -f /etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary; \
+              printf '%s\n' '846912c73a910dab32da8ef0c0d68cb89d11ff514f598d2d1dd96d04d58b2425  /usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' | sha256sum -c -; \
               release=https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os; \
               updates=https://dl.fedoraproject.org/pub/fedora/linux/updates/45/Everything/x86_64; \
               curl -fsSL "$release/repodata/repomd.xml" -o /tmp/release.xml; \
               curl -fsSL "$updates/repodata/repomd.xml" -o /tmp/updates.xml; \
               printf '%s\n' 'b773d5b26da503ff3512dd90059216904a980ae046e77ec3cb6e65aec62a5802  /tmp/release.xml' '6c246969b73210e346e0919f80de4bd35304e4c94f3b64fcb1c40c8b80c6d1cf  /tmp/updates.xml' | sha256sum -c -; \
-              printf '%s\n' '[shahab-release]' "baseurl=$release" 'enabled=1' 'gpgcheck=1' 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' '[shahab-updates]' "baseurl=$updates" 'enabled=1' 'gpgcheck=1' 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' > /etc/yum.repos.d/shahab-preflight.repo; \
+              printf '%s\n' '[shahab-release]' "baseurl=$release" 'enabled=1' 'gpgcheck=1' 'gpgkey=file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' '[shahab-updates]' "baseurl=$updates" 'enabled=1' 'gpgcheck=1' 'gpgkey=file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary' > /etc/yum.repos.d/shahab-preflight.repo; \
               dnf -y --disable-repo='*' --enable-repo=shahab-release --enable-repo=shahab-updates --setopt=install_weak_deps=False --refresh upgrade; \
               dnf -y --disable-repo='*' --enable-repo=shahab-release --enable-repo=shahab-updates --setopt=install_weak_deps=False install chromium-159.0.8154.112-1.fc45 python3.12-3.12.16-2.fc45 google-noto-sans-arabic-fonts; \
               rpm -q chromium python3.12; python3.12 -V; \
