@@ -142,16 +142,6 @@ class PublicDocumentOCRTests(unittest.TestCase):
         self.assertFalse(swapped["ordered_tokens_agree"])
         self.assertEqual(swapped["first_ordered_mismatch"], {"token_index": 1, "primary": "2", "review": "3"})
 
-    def test_visual_numeric_group_preserves_observed_glyphs_and_order(self):
-        from bidi.algorithm import get_display
-        from shahab_mcp_core.onnx_document_ocr import _logical_visual
-        # Observed real OCR line fragments, not inferred dates.
-        self.assertEqual(_logical_visual("۱۴۰۴/۸/ ۲۸", get_display), "۱۴۰۴/۸/ ۲۸")
-        s = "بوصم ۱۳۸۶ /۱۱/۸ خیرات"
-        self.assertIn("۱۳۸۶ /۱۱/۸", _logical_visual(s, get_display))
-        self.assertIn("۵۸–۱۱/۷۲۱۱۵", _logical_visual("خروم ۵۸–۱۱/۷۲۱۱۵ هرامش", get_display))
-        self.assertIn("۴۰۲ /۹/۰۱۱", _logical_visual("۴۰۲ /۹/۰۱۱", get_display))  # never invent the missing digit
-
     def test_candidate_crop_stays_in_page_and_does_not_extend_into_other_line(self):
         from shahab_mcp_core.onnx_document_ocr import _expanded_numeric_box, _compound_numeric_disagreement
         b = (20, 20, 100, 40)
@@ -187,22 +177,6 @@ class PublicDocumentOCRTests(unittest.TestCase):
         with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_observation_invalid"):
             self.extract(engine=engine)
 
-    def test_thin_ruling_alternative_is_bounded_and_nonmutating(self):
-        import numpy as np
-        from shahab_mcp_core.onnx_document_ocr import _without_thin_ruling
-        image = np.full((100, 150), 255, dtype=np.uint8)
-        image[20:80, 20:25] = 0  # glyph stem
-        image[48:51, :] = 0  # thin form ruling
-        original = image.copy()
-        alternate = _without_thin_ruling(image)
-        self.assertIsNotNone(alternate)
-        self.assertTrue(np.array_equal(image, original))
-        self.assertEqual(int(alternate[49, 100]), 255)
-        self.assertEqual(int(alternate[49, 22]), 0)
-        thick = image.copy()
-        thick[40:60,:] = 0
-        self.assertIsNone(_without_thin_ruling(thick))
-
     def test_weak_contrast_numeric_never_deleted_or_adjudicated(self):
         from shahab_mcp_core.onnx_document_ocr import _weak_numeric_contrast
         self.assertTrue(_weak_numeric_contrast(250, 22))
@@ -225,11 +199,8 @@ class PublicDocumentOCRTests(unittest.TestCase):
         self.assertFalse(result["legal_acceptance"])
 
     def test_ascii_thousands_groups_preserve_observed_amount_and_word_redundancy(self):
-        from bidi.algorithm import get_display
-        from shahab_mcp_core.onnx_document_ocr import _logical_visual
         from shahab_mcp_core.public_document_ocr import _numeric_tokens
         # Actual law page 36 failure shape: mixed ASCII comma and period.
-        self.assertIn("۱,۰۰۰.۰۰۰", _logical_visual("لایر )۱,۰۰۰.۰۰۰( نویلیم کی غلبم ات", get_display))
         self.assertEqual(_numeric_tokens("۱,۰۰۰,۰۰۰"), ["1,000,000"])
         self.assertEqual(_numeric_tokens("۱, ۲"), ["1", "2"])
         self.assertEqual(numeric_word_conflicts("یک میلیون (۱,۰۰۰,۰۰۰) ریال"), [])

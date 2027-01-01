@@ -51,6 +51,37 @@ class PersianONNXPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_observation_invalid"):
             _ctc_visual([7], ["1"])
 
+    def test_visual_numeric_group_preserves_observed_glyphs_and_order(self):
+        from bidi.algorithm import get_display
+        from shahab_mcp_core.onnx_document_ocr import _logical_visual
+        # Observed real OCR line fragments, not inferred dates.
+        self.assertEqual(_logical_visual("۱۴۰۴/۸/ ۲۸", get_display), "۱۴۰۴/۸/ ۲۸")
+        s = "بوصم ۱۳۸۶ /۱۱/۸ خیرات"
+        self.assertIn("۱۳۸۶ /۱۱/۸", _logical_visual(s, get_display))
+        self.assertIn("۵۸–۱۱/۷۲۱۱۵", _logical_visual("خروم ۵۸–۱۱/۷۲۱۱۵ هرامش", get_display))
+        self.assertIn("۴۰۲ /۹/۰۱۱", _logical_visual("۴۰۲ /۹/۰۱۱", get_display))  # never invent the missing digit
+
+    def test_thin_ruling_alternative_is_bounded_and_nonmutating(self):
+        import numpy as np
+        from shahab_mcp_core.onnx_document_ocr import _without_thin_ruling
+        image = np.full((100, 150), 255, dtype=np.uint8)
+        image[20:80, 20:25] = 0  # glyph stem
+        image[48:51, :] = 0  # thin form ruling
+        original = image.copy()
+        alternate = _without_thin_ruling(image)
+        self.assertIsNotNone(alternate)
+        self.assertTrue(np.array_equal(image, original))
+        self.assertEqual(int(alternate[49, 100]), 255)
+        self.assertEqual(int(alternate[49, 22]), 0)
+        thick = image.copy()
+        thick[40:60,:] = 0
+        self.assertIsNone(_without_thin_ruling(thick))
+
+    def test_ascii_amount_visual_order_in_real_ocr_dependency_environment(self):
+        from bidi.algorithm import get_display
+        from shahab_mcp_core.onnx_document_ocr import _logical_visual
+        self.assertIn("۱,۰۰۰.۰۰۰", _logical_visual("لایر )۱,۰۰۰.۰۰۰( نویلیم کی غلبم ات", get_display))
+
 @unittest.skipUnless(os.environ.get("SHAHAB_OCR_MODEL_DIR"), "real pinned models not provisioned")
 class RealPersianONNXTests(unittest.TestCase):
     def test_real_cpu_models_exact_digits_in_synthetic_document(self):
