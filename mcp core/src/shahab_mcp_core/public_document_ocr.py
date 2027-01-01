@@ -326,7 +326,9 @@ def configured_ocr(policy: dict, *, timeout_ceiling: float) -> tuple[OCREngine, 
 
 # A conservative Arabic/Persian digit normalizer, not a numeric correction.
 _NUMERIC_SEPARATOR = r"[./\-‐‑‒–—٫٬،:]"
-_NUMERIC_TOKEN = re.compile(r"\d+(?:[ \t]*" + _NUMERIC_SEPARATOR + r"[ \t]*\d+)*")
+# ASCII comma binds only an observed three-digit thousands group. A comma
+# separating independent numbers (e.g. 1, 2) is not part of a numeric token.
+_NUMERIC_TOKEN = re.compile(r"\d+(?:(?:[ \t]*" + _NUMERIC_SEPARATOR + r"[ \t]*\d+)|(?:,(?=\d{3}(?!\d))\d{3}))*")
 _WORD_VALUES: dict[str, int] = {}
 for _value, _forms in (
     (0, "صفر"), (1, "یک اول یکم"), (2, "دو دوم"), (3, "سه سوم"), (4, "چهار چهارم"),
@@ -346,6 +348,12 @@ for _value, _forms in (
 _WORD = "(?:" + "|".join(map(re.escape, sorted(_WORD_VALUES, key=len, reverse=True))) + ")"
 _WRITTEN_DIGITS = re.compile(r"(?<![\w])(?P<words>" + _WORD + r"(?:[\s\u200c]+و[\s\u200c]+" + _WORD +
                              r"){0,2})[\s\u200c]*\((?P<digits>\d{1,3})\)")
+_SCALE_VALUES = {"هزار": 1000, "میلیون": 1000000, "میلیارد": 1000000000}
+_WRITTEN_SCALED = re.compile(
+    r"(?<![\w])(?P<words>(?P<coefficient>" + _WORD + r")[\s\u200c]+(?P<scale>هزار|میلیون|میلیارد))"
+    r"[\s\u200c]*\((?P<digits>\d{1,12}|\d{1,3}(?:[ \t]*[,٬،.][ \t]*\d{3}){1,4})\)"
+)
+
 
 
 def _normalize_digits(text: str) -> str:
@@ -360,8 +368,9 @@ def _numeric_tokens(text: str) -> list[str]:
 def numeric_word_conflicts(text: str) -> list[dict]:
     """Flag redundant printed number-words contradicting adjacent parenthesized digits.
 
-    Only simple 0..999 additive Persian forms with unambiguous descending place
-    values are recognized. A mismatch creates candidates, never a correction.
+    Simple 0..999 additive forms and an explicit single scale word (thousand,
+    million, billion) are recognized conservatively. Ambiguous punctuation or
+    mismatch creates candidates, never a correction.
     """
     normalized = text.translate(str.maketrans({"ي": "ی", "ك": "ک"}))
     result = []
@@ -380,6 +389,21 @@ def numeric_word_conflicts(text: str) -> list[dict]:
             result.append({"observed_words": text[match.start("words"):match.end("words")],
                            "observed_digits": text[match.start("digits"):match.end("digits")],
                            "words_candidate": str(candidate), "reason": "number_words_disagree_with_digits",
+                           "independent_adjudication_required": True})
+    for match in _WRITTEN_SCALED.finditer(normalized):
+        raw = _normalize_digits(match["digits"])
+        candidate = _WORD_VALUES[match["coefficient"]] * _SCALE_VALUES[match["scale"]]
+        observed_value = int(re.sub(r"[,٬،. \t]", "", raw))
+        # Punctuation is observed, not normalized to a monetary fact.
+        # A period or mixed grouping marks uncertain even if the arithmetic
+        # interpretation happens to match the written amount.
+        separators = {c for c in raw if c in ",٬،."}
+        if observed_value != candidate or "." in separators or len(separators) > 1:
+            result.append({"observed_words": text[match.start("words"):match.end("words")],
+                           "observed_digits": text[match.start("digits"):match.end("digits")],
+                           "words_candidate": str(candidate),
+                           "reason": "number_words_disagree_with_digits" if observed_value != candidate else
+                           "ambiguous_grouping_separators",
                            "independent_adjudication_required": True})
     return result
 

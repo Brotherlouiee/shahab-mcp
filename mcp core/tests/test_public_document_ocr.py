@@ -224,6 +224,22 @@ class PublicDocumentOCRTests(unittest.TestCase):
         self.assertEqual(page["numeric_spans_unverified"][1]["visual_support"], "suspected_low_contrast_review_required")
         self.assertFalse(result["legal_acceptance"])
 
+    def test_ascii_thousands_groups_preserve_observed_amount_and_word_redundancy(self):
+        from bidi.algorithm import get_display
+        from shahab_mcp_core.onnx_document_ocr import _logical_visual
+        from shahab_mcp_core.public_document_ocr import _numeric_tokens
+        # Actual law page 36 failure shape: mixed ASCII comma and period.
+        self.assertIn("۱,۰۰۰.۰۰۰", _logical_visual("لایر )۱,۰۰۰.۰۰۰( نویلیم کی غلبم ات", get_display))
+        self.assertEqual(_numeric_tokens("۱,۰۰۰,۰۰۰"), ["1,000,000"])
+        self.assertEqual(_numeric_tokens("۱, ۲"), ["1", "2"])
+        self.assertEqual(numeric_word_conflicts("یک میلیون (۱,۰۰۰,۰۰۰) ریال"), [])
+        warning = numeric_word_conflicts("یک میلیون (۱,۰۰۰.۰۰۰) ریال")[0]
+        self.assertEqual(warning["reason"], "ambiguous_grouping_separators")
+        self.assertEqual(warning["words_candidate"], "1000000")
+        self.assertEqual(warning["observed_digits"], "۱,۰۰۰.۰۰۰")
+        self.assertEqual(numeric_word_conflicts("یک میلیون (۱۰۰,۰۰۰) ریال")[0]["reason"],
+                         "number_words_disagree_with_digits")
+
     def test_signed_alternate_model_and_dll_inventory_fail_closed(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
