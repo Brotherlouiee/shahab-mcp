@@ -42,6 +42,12 @@ else:
     # Stable runtime must still equal its independently pinned accepted dev4.
     with zipfile.ZipFile(ROOT/'dist'/'shahab_mcp_core-0.2.6.dev4-py3-none-any.whl') as dev:
         expected = {n:dev.read(n) for n in dev.namelist() if n.startswith('shahab_mcp_core/') and not n.endswith('/')}
+        accepted = BytesParser().parsebytes(dev.read(next(n for n in dev.namelist() if n.endswith('.dist-info/METADATA'))))
+        # The dev4 bytes were independently hash-pinned above. Compare the
+        # stable wheel to its accepted dependency metadata, not the evolving
+        # development pyproject. The candidate still uses the live pyproject.
+        PROJECT = {'name': accepted['Name'], 'requires-python': accepted['Requires-Python'],
+                   'dependencies': accepted.get_all('Requires-Dist', [])}
 with zipfile.ZipFile(wheel) as archive:
     if archive.testzip() is not None:raise SystemExit('Wheel CRC mismatch')
     actual={n:archive.read(n) for n in archive.namelist() if n.startswith('shahab_mcp_core/') and not n.endswith('/')}

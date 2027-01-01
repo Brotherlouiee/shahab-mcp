@@ -1,7 +1,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 import soupsieve
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -395,10 +395,78 @@ class _ParsedHTML(dict):
     index_text: str
 
 
+def _embedded_public_documents(root, body_hash: str, max_text: int | None, reviewed_display_selectors=()) -> list[dict]:
+    """Project complete escaped document fragments from visible DOM text.
+
+    This is inert extraction, not execution or navigation. The original DOM and
+    link inventory remain intact; links in the derived fragment confer no
+    authority. Reject code examples, hidden text, and interactive/active markup.
+    """
+    docs=[]
+    structural={"div","article","section","table","p"}
+    excluded={"code","pre","script","style","noscript","template","textarea","input"}
+    active={"script","style","noscript","template","form","input","button","textarea",
+            "select","iframe","object","embed","link","meta","svg","math","video","audio"}
+    reviewed={}
+    for selector in reviewed_display_selectors:
+        for component in root.select(selector):
+            if component.name=="a-unsafe-html":
+                reviewed[id(component)]=selector
+    for node in root.find_all(string=True):
+        if not isinstance(node,NavigableString) or isinstance(node,Comment):
+            continue
+        selected=None
+        blocked=False
+        for parent in node.parents:
+            if not isinstance(parent,Tag):
+                continue
+            if parent.name in excluded:
+                blocked=True;break
+            hidden=(parent.has_attr("hidden") or parent.get("aria-hidden")=="true"
+                    or re.search(r"(?:display\s*:\s*none|visibility\s*:\s*hidden)",str(parent.get("style","")),re.I))
+            if hidden:
+                # Explicitly reviewed public APEX display component only; an
+                # unrelated hidden ancestor is still excluded. Never use inputs.
+                if id(parent) in reviewed and parent.name=="a-unsafe-html" and selected is None:
+                    selected=reviewed[id(parent)]
+                else:
+                    blocked=True;break
+        if blocked:
+            continue
+        literal=str(node).strip()
+        start=re.match(r"<(div|article|section|table|p)(?:\s|>)",literal,re.I)
+        if not start or not re.search(r"</(?:div|article|section|table|p)>\s*$",literal,re.I):
+            continue
+        fragment=BeautifulSoup(literal,"html.parser")
+        top=[child for child in fragment.contents if not (isinstance(child,NavigableString) and not str(child).strip())]
+        if any(not isinstance(child,Tag) or child.name not in structural for child in top):
+            continue
+        if fragment.find(list(active)):
+            continue
+        paragraphs=[normalize(x.get_text(" ",strip=True)) for x in fragment.select("p")]
+        paragraphs=[x for x in paragraphs if x]
+        tables=[{"rows":[row for row,_ in _table_rows(table)]} for table in fragment.select("table")]
+        tables=[t for t in tables if t["rows"]]
+        if not tables and len(paragraphs)<2:
+            continue
+        visible=normalize(fragment.get_text(" ",strip=True))
+        if not visible:
+            continue
+        docs.append({"source_body_sha256":body_hash,
+            "fragment_sha256":sha256(literal.encode("utf-8")).hexdigest(),
+            "projection":"reviewed_public_display_escaped_html" if selected else "inert_visible_escaped_html",
+            **({"reviewed_display_selector":selected} if selected else {}),
+            "text":visible[:max_text],"paragraphs":paragraphs,"tables":tables,
+            "truncated":max_text is not None and len(visible)>max_text,
+            "network_authority":False})
+    return docs
+
+
 def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int | None = 40000,
                content_root_selector: str | None = None,
                remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
-               extraction_rule_id: str | None = None, source_encoding: str | None = None) -> dict:
+               extraction_rule_id: str | None = None, source_encoding: str | None = None,
+               reviewed_display_selectors: tuple[str, ...] = ()) -> dict:
     """Extract common visible HTML text, lists, tables, links and contact data.
 
     Bank adapters may select an observed content root and add controls to remove;
@@ -542,6 +610,9 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int | None = 
             "removal_report":{"selectors":removal_counts,"invalid_selector_present":invalid_removal,
                 "link_occurrence_count":len(link_occurrences),"invalid_link_count":len(invalid_links),
                 "truncated_text_characters":truncated_chars}})
+    embedded=_embedded_public_documents(root,body_hash,max_text,reviewed_display_selectors)
+    if embedded:
+        parsed["embedded_documents"]=embedded
     for node in root.select('nav, footer, [role="navigation"], [role="menu"], [role="contentinfo"], .menu, .navbar, .footer, [class*="-menu"], [class*="menu-"]'):
         node.decompose()
     parsed.index_text = normalize(root.get_text(" ",strip=True))[:max_text]
@@ -988,6 +1059,23 @@ def _pdf_text(reader, raw, start, end):
                     pages[i] = ""
         if any(not pages[i].strip() or "\ufffd" in pages[i] for i in broken):
             warnings.append("pdf_font_mapping_uncertain")
+    # A nonempty selectable text layer is not necessarily the document text:
+    # some scanned publications contain only a website watermark and image(s).
+    # Never claim OCR or accept an incomplete strict document on that basis.
+    for i, text in enumerate(pages):
+        layer=text.strip()
+        if layer and not all(re.fullmatch(r"(?:https?://|www\.)[^\s]+", token,re.I)
+                             for token in layer.split()):
+            continue
+        resources=reader.pages[start+i].get("/Resources")
+        if resources is None:
+            continue
+        xobjects=resources.get_object().get("/XObject")
+        if xobjects is None:
+            continue
+        if any(obj.get_object().get("/Subtype")=="/Image" for obj in xobjects.get_object().values()):
+            warnings.append("pdf_image_text_layer_requires_visual_or_ocr")
+            break
     if not any(text.strip() for text in pages):
         warnings.append("pdf_text_unavailable")
     return "\n".join(pages), warnings

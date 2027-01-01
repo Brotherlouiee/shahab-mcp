@@ -1,0 +1,40 @@
+name: DEV58 Persian OCR CPU and offline Docker compatibility
+on:
+  pull_request:
+    paths:
+      - 'mcp core/src/shahab_mcp_core/**'
+      - 'mcp core/requirements-ocr-onnx.lock'
+      - 'mcp core/scripts/prepare_persian_ocr_models.py'
+      - 'mcp core/tests/test_persian_onnx.py'
+      - 'mcp core/tests/fixtures/persian-numeric-ocr.png'
+      - 'mcp core/tests/Dockerfile.ocr-validation'
+      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev58-py3-none-any.whl'
+      - '.github/workflows/persian-ocr-compatibility.yml'
+permissions:
+  contents: read
+jobs:
+  docker-cpu-offline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mcp core
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Verify canonical Core candidate and build compatibility-only image
+        run: |
+          python -c "import hashlib,json,pathlib; p=pathlib.Path('dist/shahab_mcp_core-0.2.7.dev58-py3-none-any.whl'); m=json.loads(pathlib.Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev58-manifest.json').read_text()); assert hashlib.sha256(p.read_bytes()).hexdigest()==m['wheel']['sha256']=='6f06ce1238c066a324bac8257e429dd11d34060f69a3afd174e952719694dd52' and m['version']=='0.2.7.dev58'"
+          ctx=$(mktemp -d)
+          mkdir -p "$ctx/dist" "$ctx/scripts" "$ctx/tests/fixtures"
+          cp requirements-0.2.7.dev58.lock requirements-ocr-onnx.lock "$ctx/"
+          cp dist/shahab_mcp_core-0.2.7.dev58-py3-none-any.whl "$ctx/dist/"
+          cp scripts/prepare_persian_ocr_models.py "$ctx/scripts/"
+          cp tests/test_persian_onnx.py "$ctx/tests/"
+          cp tests/fixtures/persian-numeric-ocr.png "$ctx/tests/fixtures/"
+          cp tests/Dockerfile.ocr-validation "$ctx/Dockerfile"
+          docker build --platform linux/amd64 --build-arg CORE_VERSION=0.2.7.dev58 -t shahab-ocr-ci:dev58 "$ctx"
+      - name: Real CPU OCR without network or filesystem writes
+        run: docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m shahab-ocr-ci:dev58

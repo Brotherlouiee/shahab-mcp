@@ -21,13 +21,14 @@ from .parsers import (
 from .profile import LoadedSiteProfile, build_observed_bank_profile, validate_observed_bank_profile, _draft_json
 from .source import SourceClient, SourceError
 from .discovery_config import configured_candidates
+from .public_interstitial import is_public_access_interstitial, INTERSTITIAL_WARNING
 
 # These names identify credential-like fields, not product-specific filters.
 # Observations report the existence of a form or link, never raw hidden values.
 _NONPUBLIC_ACTIONS = frozenset({"login","logout","signin","signout","authenticate","register","delete","remove","pay","payment","transfer","submit","confirm","withdraw"})
 _SENSITIVE = frozenset({
     "password", "passwd", "access_token", "refresh_token", "auth_token",
-    "token", "session_id", "sessionid", "api_key", "apikey", "authorization",
+    "token", "session", "session_id", "sessionid", "session_checksum", "api_key", "apikey", "authorization",
     "secret", "otp", "csrf", "csrf_token", "xsrf", "signature",
 })
 
@@ -199,7 +200,66 @@ class SiteDiscoveryAdapter(AdapterBase):
             return response("not_found", warnings=["page_id_not_observed"])
         if max_chars is not None:
             self._limit(max_chars)
-        return self._read_url(row["url"], max_chars=max_chars, prior=row)
+        public_referrer=None
+        if self.bank.public_referrer_pairs:
+            import json
+            from .public_referral import derive_public_referrer
+            digest=row.get("source_sha256", "")
+            if re.fullmatch(r"[a-f0-9]{64}",digest):
+                root=self.profile.resolve_project_path(self.bank.runtime.evidence_dir)/"raw"
+                body=root/(digest+".body");meta=root/(digest+".json")
+                if (body.is_file() and meta.is_file() and body.resolve()==body and meta.resolve()==meta and not body.is_symlink() and not meta.is_symlink()):
+                    raw=body.read_bytes()
+                    if hashlib.sha256(raw).hexdigest()==digest:
+                        matching=[o for o in json.loads(meta.read_bytes()).get("observations",[]) if o.get("sha256")==digest and o.get("url")==row.get("source_url") and o.get("observed_at")==row.get("observed_at") and o.get("freshness")=="live" and o.get("tls_verification")=="verified"]
+                        if len(matching)==1:
+                            public_referrer=derive_public_referrer(raw,row["source_url"],row["url"],matching[0].get("response_referrer_policy"),self.bank.public_referrer_pairs,set(self.bank.official_domains))
+        return self._read_url(row["url"], max_chars=max_chars, prior=row, public_referrer=public_referrer)
+
+    def _search_public(self, page_id, search_id, arguments_json, max_chars=None):
+        from .public_search_contract import PublicSearchContract, project_public_search_url
+        row = self.registry.get("pages", page_id)
+        reviewed = self.bank.public_search_contracts.get(search_id)
+        if row is None or reviewed is None or row.get("evidence_status") != "fetched":
+            return response("not_supported", warnings=["public_search_requires_verified_source_and_contract"])
+        if max_chars is not None:
+            self._limit(max_chars)
+        contract = PublicSearchContract.from_dict(reviewed)
+        digest = row.get("content_source_sha256", "")
+        if not re.fullmatch(r"[a-f0-9]{64}",digest) or row.get("content_source_url") != contract.source_url:
+            return response("not_supported", warnings=["public_search_source_changed"])
+        raw = self.profile.resolve_project_path(self.bank.runtime.evidence_dir) / "raw" / (digest + ".body")
+        if raw.is_symlink() or not raw.is_file() or raw.resolve() != raw:
+            return response("not_supported", warnings=["public_search_source_unavailable"])
+        arguments = _draft_json(arguments_json)
+        target = project_public_search_url(raw.read_bytes(), contract.source_url, contract, arguments, observed_source_sha256=digest)
+        # The trusted Host independently recomputes this exact request against
+        # its verified receipt. No arbitrary target, no generated POST, no redirects.
+        return self._read_url(target, max_chars=max_chars, deny_redirect=True)
+
+    def _ocr_public_document(self, page_id, pages_json):
+        import time
+        from .public_document_ocr import PublicDocumentOCRError, configured_ocr, extract_public_pdf_ocr
+        row = self.registry.get("pages", page_id)
+        if self.bank.public_ocr is None or row is None or row.get("evidence_status") != "fetched" or row.get("actual_content_type") != "application/pdf":
+            return response("not_supported", warnings=["ocr_requires_fetched_public_pdf_and_signed_policy"])
+        digest = row.get("content_source_sha256", "")
+        if not re.fullmatch(r"[a-f0-9]{64}", digest):
+            return response("not_supported", warnings=["ocr_source_unavailable"])
+        raw = self.profile.resolve_project_path(self.bank.runtime.evidence_dir) / "raw" / (digest + ".body")
+        if raw.is_symlink() or not raw.is_file() or raw.resolve() != raw:
+            return response("not_supported", warnings=["ocr_source_unavailable"])
+        deadline = getattr(self.authorization_provider, "deadline", None)
+        if not isinstance(deadline, (float,int)) or deadline <= time.monotonic():
+            return response("not_supported", warnings=["ocr_authority_deadline_unavailable"])
+        try:
+            engine, limits = configured_ocr(self.bank.public_ocr, timeout_ceiling=deadline-time.monotonic())
+            data = extract_public_pdf_ocr(raw.read_bytes(), expected_source_sha256=digest,
+                                          page_numbers=_draft_json(pages_json), engine=engine, limits=limits)
+        except PublicDocumentOCRError as exc:
+            return response("not_supported", warnings=[exc.code])
+        return response("partial", data, freshness="cached", warnings=["ocr_text_unverified"],
+                        coverage={"network_dispatches":0,"legal_acceptance":False,"independent_adjudication_required":True})
 
     def _render_page(self, page_id=None, max_chars=None):
         from .browser_render import render_public_page, policy_allows, RenderResource
@@ -225,7 +285,10 @@ class SiteDiscoveryAdapter(AdapterBase):
         if not isinstance(deadline, (float,int)) or deadline <= time.monotonic():
             return response("not_supported", warnings=["browser_authority_deadline_unavailable"])
         sources, failures, pending = [], [], {}
+        intermediary_seen = False
         def load_resource(uri, kind, cors=None):
+            nonlocal intermediary_seen
+            if intermediary_seen:raise SourceError(INTERSTITIAL_WARNING)
             if uri in pending and cors is None:
                 return pending.pop(uri)
             try:
@@ -235,6 +298,11 @@ class SiteDiscoveryAdapter(AdapterBase):
                 failures.append((uri, exc, cors.get("method") if cors else "GET"))
                 raise
             sources.append(result.source_ref())
+            if result.content_type.split(";",1)[0].strip().lower() in ("text/html","application/xhtml+xml") and is_public_access_interstitial(result.body,result.response_charset):
+                # Never execute a transfer/challenge page in the synthetic
+                # mediated renderer. An ordinary public browser provider is needed.
+                intermediary_seen=True
+                raise SourceError(INTERSTITIAL_WARNING)
             headers = result.browser_headers or (("Content-Type", result.content_type),)
             final = RenderResource(result.status_code, result.body, headers)
             if result.redirect_chain:
@@ -262,9 +330,12 @@ class SiteDiscoveryAdapter(AdapterBase):
                 return response("not_supported", warnings=[exc.code])
             rendering_error = exc.code
         warnings = []
+        if intermediary_seen:
+            view=None
+            warnings.append(INTERSTITIAL_WARNING)
         if view is None or not view.complete or failures:
             warnings.append("browser_render_partial")
-        if rendering_error:
+        if rendering_error and rendering_error not in warnings:
             warnings.append(rendering_error)
         # Status codes remain exact; never include bodies or request headers.
         failure_data = [{"url":uri,"code":exc.code,"status_code":exc.status_code,
@@ -322,8 +393,10 @@ class SiteDiscoveryAdapter(AdapterBase):
                       "denied_public_resources":list(view.denied_public) if view else [],
                       "diagnostics_truncated":view.diagnostics_truncated if view else False})
 
-    def _read_url(self, url, *, max_chars, prior=None):
-        result = self._fetch(url, accept="text/html, application/xhtml+xml, application/json, application/xml, text/xml, application/pdf, text/plain, */*")
+    def _read_url(self, url, *, max_chars, prior=None, deny_redirect=False, public_referrer=None):
+        result = self._fetch(url, accept="text/html, application/xhtml+xml, application/json, application/xml, text/xml, application/pdf, text/plain, */*",
+                             **({"redirect_authorizer": lambda *_: False} if deny_redirect or public_referrer else {}),
+                             **({"public_referrer":public_referrer} if public_referrer else {}))
         src = result.source_ref()
         mime = result.content_type.split(";", 1)[0].strip().lower()
         body, final = result.body, result.final_url
@@ -332,7 +405,14 @@ class SiteDiscoveryAdapter(AdapterBase):
         status = "ok"
         domains = set(self.bank.official_domains)
         if mime in ("text/html", "application/xhtml+xml"):
-            parsed = parse_html(body, url=final, allowed_domains=domains, max_text=max_chars,source_encoding=result.response_charset)
+            if is_public_access_interstitial(body, result.response_charset):
+                # Do not register this as fetched content or expose script or
+                # challenge identifiers. Preserve only the actual source receipt.
+                return response("partial", {**data,"public_access_intermediary":True,"text":"","links":[],"forms":[]},
+                                sources=[src],freshness=result.freshness,warnings=[INTERSTITIAL_WARNING],
+                                coverage={"public_content_available":False,"automatic_traversal":False})
+            parsed = parse_html(body, url=final, allowed_domains=domains, max_text=max_chars,
+                                source_encoding=result.response_charset,reviewed_display_selectors=tuple(self.bank.reviewed_display_selectors))
             data.update(title=parsed["title"], text=parsed["text"], headings=parsed["heading_rows"],
                         tables=parsed["tables"], lists=parsed["lists"], key_values=parsed["key_values"],
                         contact_channels=parsed["contact_channels"],
@@ -340,6 +420,18 @@ class SiteDiscoveryAdapter(AdapterBase):
                         forms=_form_observations(body, final, domains),
                         truncated=parsed["truncated"])
             warnings.extend(parsed["extraction_warnings"])
+            if parsed.get("embedded_documents"):
+                data["embedded_documents"]=parsed["embedded_documents"]
+            searches = []
+            from .public_search_contract import verify_public_search_contract, PublicSearchContractError
+            for search_id, contract in self.bank.public_search_contracts.items():
+                try:
+                    verify_public_search_contract(body, final, contract, observed_source_sha256=result.sha256)
+                except PublicSearchContractError:
+                    continue
+                searches.append({"search_id": search_id, "fields": contract["fields"], "network_authority": False})
+            if searches:
+                data["public_searches"] = searches
             # Preserve the original visible Unicode beside the existing normalized
             # representation so adjudication can distinguish script normalization
             # from loss of meaning (notably Persian digits).
