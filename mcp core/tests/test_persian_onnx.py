@@ -51,6 +51,8 @@ class PersianONNXPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(PublicDocumentOCRError, "ocr_engine_observation_invalid"):
             _ctc_visual([7], ["1"])
 
+@unittest.skipUnless(os.environ.get("SHAHAB_OCR_MODEL_DIR"), "real pinned models not provisioned")
+class RealPersianONNXTests(unittest.TestCase):
     def test_visual_numeric_group_preserves_observed_glyphs_and_order(self):
         from bidi.algorithm import get_display
         from shahab_mcp_core.onnx_document_ocr import _logical_visual
@@ -82,8 +84,6 @@ class PersianONNXPolicyTests(unittest.TestCase):
         from shahab_mcp_core.onnx_document_ocr import _logical_visual
         self.assertIn("۱,۰۰۰.۰۰۰", _logical_visual("لایر )۱,۰۰۰.۰۰۰( نویلیم کی غلبم ات", get_display))
 
-@unittest.skipUnless(os.environ.get("SHAHAB_OCR_MODEL_DIR"), "real pinned models not provisioned")
-class RealPersianONNXTests(unittest.TestCase):
     def test_real_cpu_models_exact_digits_in_synthetic_document(self):
         from PIL import Image
         root = Path(os.environ["SHAHAB_OCR_MODEL_DIR"]).resolve()
