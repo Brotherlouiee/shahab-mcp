@@ -377,6 +377,17 @@ class UnixBrowserControlClient:
         reply=self._invoke("settle",dict(request_id=request_id,response_bytes=response_bytes,outcome=outcome,tls_secure=tls_secure,cached=cached,status=status))
         if reply is None or set(reply)!={"sequence","ok"}: self.close(); _scope_denied()
 
+    def confirm_noncontent(self,*,request_id,kind):
+        # Only a data-free status tied to a verified settled root document.
+        # No source text, hidden fields, cookie, URL or new authority.
+        if not _ident(request_id) or kind not in {"intermediary","empty","no_discovery_links","interactive_blocked"}:
+            _scope_denied()
+        reply=self._invoke("noncontent",dict(request_id=request_id,kind=kind))
+        if (reply is None or set(reply)!={"sequence","ok","remaining_requests"}
+                or type(reply["remaining_requests"]) is not int or reply["remaining_requests"]<0):
+            self.close();_scope_denied()
+        return reply["remaining_requests"]
+
     def confirm_projection(self,*,request_id,projection_sha256,projection_bytes,visible_links):
         if not _ident(request_id) or not isinstance(projection_sha256,str) or not _SHA.fullmatch(projection_sha256) or type(projection_bytes) is not int or projection_bytes<=0 or type(visible_links) is not int or visible_links<=0:
             _scope_denied()
@@ -559,6 +570,8 @@ class DefaultDenyCdpController:
         self._initial_started=False
         self._initial_settlement=None
         self._initial_receipt=None
+        self._initial_observation=None
+        self._initial_terminal=None
         self._armed=set()
         self._denied=set()
         self.ready=False
@@ -644,7 +657,11 @@ class DefaultDenyCdpController:
                 return
             # Only the exact paused CDP request may continue. No URL/header/
             # method substitution, no direct socket and no arbitrary command.
-            if url==self._initial_url and kind=="Document":self._initial_receipt=None
+            if url==self._initial_url and kind=="Document":
+                self._initial_receipt=None
+                self._initial_settlement=None
+                self._initial_observation=None
+                self._initial_terminal=None
             self._active_http[(sid,network_id)]={"id":request_id,"url":url,"kind":kind,"ceiling":ceiling,"count":0,"seq":1,"response":None,"loader_id":None}
             self._network_urls[(sid,network_id)]=url
             self._send("Fetch.continueRequest",{"requestId":rid},session_id=sid)
@@ -747,7 +764,7 @@ class DefaultDenyCdpController:
         No script/source HTML, storage, cookie, hidden fields or arbitrary URL.
         Caller may wait for the browser's ordinary automatic transfer.
         """
-        from .ordinary_browser_projection import VISIBLE_DOM_EXPRESSION,project_initial_public_dom
+        from .ordinary_browser_projection import VISIBLE_DOM_EXPRESSION,classify_initial_public_dom
         receipt=self._initial_receipt
         if self._control is None or receipt is None or self._active_http:return None
         pages=[sid for sid,kind in self._kinds.items() if kind=="page" and sid in self._armed]
@@ -761,8 +778,19 @@ class DefaultDenyCdpController:
         result=self._send("Runtime.evaluate",{"expression":VISIBLE_DOM_EXPRESSION,"contextId":context_id,"returnByValue":True},session_id=sid)
         if result.get("exceptionDetails"):_unavailable()
         if receipt is not self._initial_receipt or self._active_http:return None
-        projection=project_initial_public_dom(result.get("result",{}).get("value"),expected_url=self._initial_url,ceiling=receipt["ceiling"])
-        if projection is None:return None
+        kind,projection=classify_initial_public_dom(result.get("result",{}).get("value"),expected_url=self._initial_url,ceiling=receipt["ceiling"])
+        if projection is None:
+            observed=(receipt["request_id"],kind)
+            if self._initial_observation is None or self._initial_observation[:2]!=observed:
+                remaining=self._control.confirm_noncontent(request_id=receipt["request_id"],kind=kind)
+                self._initial_observation=(*observed,remaining)
+            else:
+                remaining=self._initial_observation[2]
+            if kind=="interactive_blocked":
+                self._initial_terminal="interactive_blocked"
+            elif kind=="intermediary" and remaining==0:
+                self._initial_terminal="intermediary_budget_exhausted"
+            return None
         self._control.confirm_projection(request_id=receipt["request_id"],projection_sha256=projection.projection_sha256,
             projection_bytes=projection.projection_bytes,visible_links=projection.data["visible_link_count"])
         return projection
@@ -890,6 +918,8 @@ class ChromiumIsolatedRuntime:
 
     @property
     def initial_probe_outcome(self):
+        if self._initial_probe_outcome in {"interactive_blocked","intermediary_budget_exhausted"}:
+            return self._initial_probe_outcome
         if self._controller is not None and self._controller._initial_settlement is not None:
             return self._controller._initial_settlement
         return self._initial_probe_outcome
@@ -972,12 +1002,15 @@ class ChromiumIsolatedRuntime:
                 if self._config.initial_probe:
                     self._initial_probe_outcome=self._controller.navigate_initial()
                     if self._config.capture_projection:
-                        while self._remaining()>0 and self._initial_probe_outcome!="transport_error":
+                        while self._remaining()>0 and self.initial_probe_outcome!="transport_error":
                             self._initial_projection=self._controller.observe_initial_public_projection()
                             if self._initial_projection is not None:break
+                            if self._controller._initial_terminal is not None:
+                                self._initial_probe_outcome=self._controller._initial_terminal
+                                break
                             try:self._controller._pump(timeout=min(.1,self._remaining()))
                             except TimeoutError:continue
-                        if self._initial_projection is None:_unavailable()
+                        if self._initial_projection is None and self._initial_probe_outcome not in {"interactive_blocked","intermediary_budget_exhausted"}:_unavailable()
             self._monitor_thread=threading.Thread(target=self._monitor,daemon=True)
             self._monitor_thread.start()
         except Exception:

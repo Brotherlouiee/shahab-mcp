@@ -1,4 +1,4 @@
-name: Unified Core DEV54 G51-G53
+name: Unified Core DEV55 G51-G53
 on:
   pull_request:
     paths:
@@ -31,9 +31,9 @@ on:
       - 'mcp core/tests/test_site_profile.py'
       - 'mcp core/tests/test_observed_bank_profile.py'
       - 'mcp core/pyproject.toml'
-      - 'mcp core/requirements-0.2.7.dev54.lock'
-      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev54-py3-none-any.whl'
-      - 'mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev54-manifest.json'
+      - 'mcp core/requirements-0.2.7.dev55.lock'
+      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev55-py3-none-any.whl'
+      - 'mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev55-manifest.json'
       - '.github/workflows/g51-tool-discovery.yml'
 permissions:
   contents: read
@@ -55,15 +55,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install existing lock and one canonical DEV54 wheel
+      - name: Install existing lock and one canonical DEV55 wheel
         run: |
           python -m venv "$RUNNER_TEMP/g51-ci-venv"
           if [[ -f "$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe" ]]; then PY="$RUNNER_TEMP/g51-ci-venv/Scripts/python.exe"; else PY="$RUNNER_TEMP/g51-ci-venv/bin/python"; fi
           echo "G51_PY=$PY" >> "$GITHUB_ENV"
-          "$PY" -m pip install -r requirements-0.2.7.dev54.lock -r requirements-browser-render.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
-          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev54-py3-none-any.whl
+          "$PY" -m pip install -r requirements-0.2.7.dev55.lock -r requirements-browser-render.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev55-py3-none-any.whl
           "$PY" -m pip check
-          "$PY" -I -B -c "from hashlib import sha256; from pathlib import Path; assert sha256(Path('dist/shahab_mcp_core-0.2.7.dev54-py3-none-any.whl').read_bytes()).hexdigest()=='a8c5f0f76f7159ca3756aa2f2e0ef1cedb695fde65a211b1affbfac4c43f7a09'; assert sha256(Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev54-manifest.json').read_bytes()).hexdigest()=='7409ef86e745ec75a442b8b11f2f6a06b7585fc9e4191defdec7fe523fabd04d'; import sys; sys.path[:0]=['scripts','tests_candidate']; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; verify(**artifact())"
+          "$PY" -I -B -c "from hashlib import sha256; from pathlib import Path; assert sha256(Path('dist/shahab_mcp_core-0.2.7.dev55-py3-none-any.whl').read_bytes()).hexdigest()=='59e1cb4565fbd37ca7c89572251ae6cd6f2a0211b45f18c1ab662aed9148b992'; assert sha256(Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev55-manifest.json').read_bytes()).hexdigest()=='36efddd949712d2085a60a3b22dd1f8eb10e3486bbc6795e0f3bf113b9dbdfd6'; import sys; sys.path[:0]=['scripts','tests_candidate']; from test_p17_candidate_runtime import artifact; from run_post_candidate import verify; verify(**artifact())"
       - name: Select existing Chromium binary for real offline render
         run: |
           if [[ "$RUNNER_OS" == "Windows" ]]; then CHROME="C:/Program Files/Google/Chrome/Application/chrome.exe"; else CHROME="$(command -v google-chrome)"; fi

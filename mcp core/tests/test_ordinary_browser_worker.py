@@ -196,6 +196,28 @@ class ControlledCdpFixtureTests(unittest.TestCase):
         self.event("Network.loadingFinished",dict(requestId="n"))
         self.control.record.assert_called_once_with("session1:r",1,20)
         self.control.settle.assert_called_once_with(request_id="session1:r",response_bytes=20,outcome="response",tls_secure=True,cached=False,status=200)
+    def test_noncontent_terminal_only_after_actual_signed_budget_observation(self):
+        from unittest.mock import Mock,patch
+        root="https://public.example.com/"
+        self.c._initial_receipt=dict(request_id="root-1",loader_id="loader",ceiling=4096,status=200)
+        obs=dict(url=root,title="Transferring to the website",text="Please wait",anchors=[],challenge=False)
+        def reply(method,*args,**kw):
+            if method=="Page.getFrameTree":return {"frameTree":{"frame":{"url":root,"loaderId":"loader","id":"frame"}}}
+            if method=="Page.createIsolatedWorld":return {"executionContextId":1}
+            if method=="Runtime.evaluate":return {"result":{"value":obs}}
+            raise AssertionError(method)
+        self.control.confirm_noncontent=Mock(return_value=1)
+        with patch.object(self.c,"_send",side_effect=reply):
+            self.assertIsNone(self.c.observe_initial_public_projection())
+            self.assertIsNone(self.c._initial_terminal)
+            self.control.confirm_noncontent.assert_called_once_with(request_id="root-1",kind="intermediary")
+            # A new independently settled root receipt is not a replay.
+            self.c._initial_receipt=dict(request_id="root-2",loader_id="loader",ceiling=4096,status=200)
+            self.control.confirm_noncontent.return_value=0
+            self.assertIsNone(self.c.observe_initial_public_projection())
+            self.assertEqual(self.c._initial_terminal,"intermediary_budget_exhausted")
+            self.control.confirm_noncontent.assert_called_with(request_id="root-2",kind="intermediary")
+
     def test_denied_write_and_unadmitted_response_or_alternate_handshake_fail_closed(self):
         self.pause(method="POST")
         self.control.admit.assert_not_called()

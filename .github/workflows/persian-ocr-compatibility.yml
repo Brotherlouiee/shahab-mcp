@@ -1,4 +1,4 @@
-name: DEV54 Persian OCR CPU and offline Docker compatibility
+name: DEV55 Persian OCR CPU and offline Docker compatibility
 on:
   pull_request:
     paths:
@@ -8,7 +8,7 @@ on:
       - 'mcp core/tests/test_persian_onnx.py'
       - 'mcp core/tests/fixtures/persian-numeric-ocr.png'
       - 'mcp core/tests/Dockerfile.ocr-validation'
-      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev54-py3-none-any.whl'
+      - 'mcp core/dist/shahab_mcp_core-0.2.7.dev55-py3-none-any.whl'
       - '.github/workflows/persian-ocr-compatibility.yml'
 permissions:
   contents: read
@@ -25,15 +25,15 @@ jobs:
           persist-credentials: false
       - name: Verify canonical Core candidate and build compatibility-only image
         run: |
-          python -c "import hashlib,json,pathlib; p=pathlib.Path('dist/shahab_mcp_core-0.2.7.dev54-py3-none-any.whl'); m=json.loads(pathlib.Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev54-manifest.json').read_text()); assert hashlib.sha256(p.read_bytes()).hexdigest()==m['wheel']['sha256']=='a8c5f0f76f7159ca3756aa2f2e0ef1cedb695fde65a211b1affbfac4c43f7a09' and m['version']=='0.2.7.dev54'"
+          python -c "import hashlib,json,pathlib; p=pathlib.Path('dist/shahab_mcp_core-0.2.7.dev55-py3-none-any.whl'); m=json.loads(pathlib.Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev55-manifest.json').read_text()); assert hashlib.sha256(p.read_bytes()).hexdigest()==m['wheel']['sha256']=='59e1cb4565fbd37ca7c89572251ae6cd6f2a0211b45f18c1ab662aed9148b992' and m['version']=='0.2.7.dev55'"
           ctx=$(mktemp -d)
           mkdir -p "$ctx/dist" "$ctx/scripts" "$ctx/tests/fixtures"
-          cp requirements-0.2.7.dev54.lock requirements-ocr-onnx.lock "$ctx/"
-          cp dist/shahab_mcp_core-0.2.7.dev54-py3-none-any.whl "$ctx/dist/"
+          cp requirements-0.2.7.dev55.lock requirements-ocr-onnx.lock "$ctx/"
+          cp dist/shahab_mcp_core-0.2.7.dev55-py3-none-any.whl "$ctx/dist/"
           cp scripts/prepare_persian_ocr_models.py "$ctx/scripts/"
           cp tests/test_persian_onnx.py "$ctx/tests/"
           cp tests/fixtures/persian-numeric-ocr.png "$ctx/tests/fixtures/"
           cp tests/Dockerfile.ocr-validation "$ctx/Dockerfile"
-          docker build --platform linux/amd64 -t shahab-ocr-ci:dev54 "$ctx"
+          docker build --platform linux/amd64 -t shahab-ocr-ci:dev55 "$ctx"
       - name: Real CPU OCR without network or filesystem writes
-        run: docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m shahab-ocr-ci:dev54
+        run: docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m shahab-ocr-ci:dev55

@@ -152,3 +152,21 @@ class OrdinaryDomProjectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):project_initial_public_dom(dict(obs,challenge=True),expected_url=ROOT,ceiling=4096)
         with self.assertRaises(ValueError):project_initial_public_dom(obs,expected_url=ROOT,ceiling=10)
         self.assertIsNone(project_initial_public_dom(dict(obs,text="در حال انتقال به وب سایت",anchors=[]),expected_url=ROOT,ceiling=4096))
+
+
+    def test_noncontent_classification_never_exposes_body_or_confers_projection(self):
+        from shahab_mcp_core.ordinary_browser_projection import classify_initial_public_dom
+        base=dict(url=ROOT,title="",text="",anchors=[],challenge=False)
+        for obs,kind in (
+            (base,"empty"),
+            (dict(base,title="transferring to the website",text="please wait"),"intermediary"),
+            (dict(base,text="some visible public text"),"no_discovery_links"),
+            (dict(base,challenge=True),"interactive_blocked"),
+            (dict(base,text="verify that you are human"),"interactive_blocked"),
+        ):
+            self.assertEqual(classify_initial_public_dom(obs,expected_url=ROOT,ceiling=4096),(kind,None))
+        # Ordinary text containing a marker and a real discovery link remains
+        # subject to normal projection validation, not a transfer-page claim.
+        content=dict(base,text="checking your browser: public help article",anchors=[{"href":ROOT+"help","label":"Help"}])
+        kind,projection=classify_initial_public_dom(content,expected_url=ROOT,ceiling=4096)
+        self.assertEqual(kind,"projected");self.assertIsNotNone(projection)

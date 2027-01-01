@@ -33,7 +33,7 @@ class PublicDomProjection:
     projection_bytes: int
 
 
-def project_initial_public_dom(observation, *, expected_url: str, ceiling: int):
+def classify_initial_public_dom(observation, *, expected_url: str, ceiling: int):
     """Return a typed result or a reason to wait for ordinary browser only.
 
     Empty/non-content and access-transfer pages never count as source content.
@@ -48,17 +48,19 @@ def project_initial_public_dom(observation, *, expected_url: str, ceiling: int):
     combined=" ".join((observation["title"]+" "+text).split()).casefold()
     anchors=observation["anchors"]
     if observation["challenge"] or (not anchors and _INTERACTIVE.search(combined)):
-        raise ValueError("ordinary_browser_access_blocked")
+        return "interactive_blocked", None
     if any(type(a) is not dict or set(a)!={"href","label"} or not isinstance(a["href"],str) or not isinstance(a["label"],str) for a in anchors):
         raise ValueError("ordinary_browser_projection_unverified")
-    if not text or (not anchors and any(m.casefold() in combined for m in _MARKERS)):
-        # The browser itself may naturally complete automatic navigation. The
-        # caller may observe again, never inject or replay a challenge token.
-        return None
+    if not anchors and any(m.casefold() in combined for m in _MARKERS):
+        # Data-free classification only; never execute, extract or replay
+        # challenge values. The browser may naturally continue if authorised.
+        return "intermediary", None
+    if not text:
+        return "empty", None
     if not anchors:
         # A public site root should expose a usable discovery surface. Do not
         # assert content acceptance solely from text/HTTP 200.
-        return None
+        return "no_discovery_links", None
     urls=tuple(a["href"] for a in anchors)+(expected_url,)
     cleaned,redacted=_safe_text(text,urls)
     title,changed=_safe_text(observation["title"],urls)
@@ -72,4 +74,12 @@ def project_initial_public_dom(observation, *, expected_url: str, ceiling: int):
     raw=json.dumps(data,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf8")
     if len(raw)>ceiling:
         raise ValueError("ordinary_browser_projection_budget_exhausted")
-    return PublicDomProjection(data,hashlib.sha256(raw).hexdigest(),len(raw))
+    return "projected", PublicDomProjection(data,hashlib.sha256(raw).hexdigest(),len(raw))
+
+
+def project_initial_public_dom(observation, *, expected_url: str, ceiling: int):
+    """Preserve the existing positive-only projection API."""
+    kind, projection = classify_initial_public_dom(observation, expected_url=expected_url, ceiling=ceiling)
+    if kind == "interactive_blocked":
+        raise ValueError("ordinary_browser_access_blocked")
+    return projection

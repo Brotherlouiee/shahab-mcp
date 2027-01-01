@@ -52,10 +52,10 @@ def main():
         while runtime.initial_probe_outcome in {None,"navigation_started"} and runtime.deny_ready and time.time()<config.expires_at:
             time.sleep(min(.05,max(0,config.expires_at-time.time())))
         result=runtime.initial_probe_outcome
-        if result not in {"response","redirect","transport_error"}:
+        if result not in {"response","redirect","transport_error","interactive_blocked","intermediary_budget_exhausted"}:
             raise ValueError()
         output={"probe_outcome":result,"guard_verified":runtime.guard_verified}
-        if config.capture_projection:
+        if config.capture_projection and result not in {"interactive_blocked","intermediary_budget_exhausted"}:
             projection=runtime.initial_projection
             if projection is None:raise ValueError()
             output["public_projection"]={"data":projection.data,"projection_sha256":projection.projection_sha256,"projection_bytes":projection.projection_bytes}
