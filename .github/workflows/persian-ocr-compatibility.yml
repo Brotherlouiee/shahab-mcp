@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Verify canonical Core candidate and build compatibility-only image
         run: |
           python -c "import hashlib,json,pathlib; p=pathlib.Path('dist/shahab_mcp_core-0.2.7.dev58-py3-none-any.whl'); m=json.loads(pathlib.Path('reports/POST-READ-UNIFIED/wheel-0.2.7.dev58-manifest.json').read_text()); assert hashlib.sha256(p.read_bytes()).hexdigest()==m['wheel']['sha256']=='6f06ce1238c066a324bac8257e429dd11d34060f69a3afd174e952719694dd52' and m['version']=='0.2.7.dev58'"
@@ -34,6 +35,6 @@ jobs:
           cp tests/test_persian_onnx.py "$ctx/tests/"
           cp tests/fixtures/persian-numeric-ocr.png "$ctx/tests/fixtures/"
           cp tests/Dockerfile.ocr-validation "$ctx/Dockerfile"
-          docker build --platform linux/amd64 -t shahab-ocr-ci:dev58 "$ctx"
+          docker build --platform linux/amd64 --build-arg CORE_VERSION=0.2.7.dev58 -t shahab-ocr-ci:dev58 "$ctx"
       - name: Real CPU OCR without network or filesystem writes
         run: docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m shahab-ocr-ci:dev58
